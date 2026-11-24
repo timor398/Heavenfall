@@ -6,14 +6,9 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Coins are said after a reward, with the word, once.
-- [ ] Pause menu: speaks "Pause!" and the item, then each item. The cursor's place was
-      right in the log (2026-11-24); does it sound right?
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
-- [ ] B on the file menu, back to the title (from the game list the title is
-      only reached through the Café, the user says): only the title is read.
 - [ ] Results screen: stop on it for Claude to look. The score's number
       wasn't read (a picture?).
 
@@ -42,3 +37,5 @@ background, only when the user says go; it talks over NVDA).
 - General reader: "mostly works", before the fixes above (2026-11-24).
 - Coming to the game list: the order is good (2026-11-24).
 - C says the coins (2026-11-24).
+- Pause menu; coins after a reward; B on the file menu to the title
+  (2026-11-24; the reward isn't in the logs kept, so listen for it again).
