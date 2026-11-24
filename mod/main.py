@@ -11,12 +11,13 @@ sys.path.insert(1, paths.KIT)
 
 from retroaccess.runner import run  # noqa: E402
 from retroaccess.words import Words  # noqa: E402
+from screens.everything import Everything  # noqa: E402
 from screens.file_menu import FileMenu  # noqa: E402
 from system import SYSTEM  # noqa: E402
 
 WORDS = Words(paths.WORDS)
 BLOCKS = []     # reads are live (System.live)
-SCREENS = [FileMenu()]
+SCREENS = [FileMenu(), Everything()]     # Everything last: what the others don't handle
 
 if __name__ == "__main__":
     run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM)

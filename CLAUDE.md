@@ -37,7 +37,14 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
   cursors). Confirmed live by the user, 2026-11-24. The way for every
   screen: current scene, its state and cursor, then words from its panes. The
   user wants one general reader, and tests of going in, out and back.
-- [ ] Title screen; bottom screens (is something covering them?).
+- [ ] General reader (`mod/screens/everything.py`, last in SCREENS): says every
+  text that appears or changes on any screen without its own file, from the
+  game's own draw lists (`mod/game/layers.py`). Right on two memory copies
+  and live on the game select; the user hasn't heard it. Expect to trim it.
+- [ ] Messages typed letter by letter: does it wait for the whole text?
+- [ ] The user shouldn't have to visit every screen: find scenes and screens
+  in the code and the labelled texts; own files only where needed.
+- [ ] A second game state (pictures without words: NEW, question marks, medals).
 - [ ] "... ready" is still English: our own words per language.
 
 After every change: `python -I tools/replay_all.py`.

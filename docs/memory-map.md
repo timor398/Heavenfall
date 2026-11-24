@@ -57,8 +57,14 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (833F7E0 then) +F4, +FC, +100. Fixed pointers to some screens: 0052F3F4-
   0052F5AC (pause 0052F4F0). Title, file menu and title's bottom screen are
   held by one object (892ABB4, 892ABB8, 892ABBC then).
-- Byte +38 of a screen object: on (confirmed live, title <-> file menu, both
-  ways). +3A: not known.
+- Byte +38 of a screen object: drawn (confirmed live and in the drawing code,
+  001C0A74, which goes through four lists: +F4, +F8, +FC, +100). +30: 1 top
+  screen, 2 bottom. +3A: not known.
+- Pane +48: its place on screen, 3x4 floats (x at +54, y at +64, middle of the
+  screen is 0). +3C width and height. The pause menu is always "drawn" but
+  shrunk to nothing or off screen while closed.
+- Pause screen (kind 4F04C4; its code at 0018EE78, not seen live): +5C number
+  of items, +60 cursor, +58 on what each item is.
 - Pane names repeat between screens: look inside one screen's tree. Pane +10
   number of children, +14 list of children (links are at child +4).
   4F806C: a fifth kind, parts (the A icons).
