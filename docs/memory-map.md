@@ -93,6 +93,17 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Guess, to check on other screens: drawn = byte +38 and byte +3A both 1.
   On the title: title, its bottom screen and the system layout (3119A100);
   file menu has +38 = 0; pause has +3A = 0. +3A alone or +38 alone don't fit.
+## Texts and coins
+
+- Coins: text box moneyT (screen kind 4F0458; seen 6, then 12 after a game).
+  The game list: titleT_game1 name, explainT_game, record_scoreT, stageT.
+  Dialogue: T_name (who), T_window (the line, typed).
+- In a text: 0E, group, kind, size in bytes, then that many bytes is a code
+  (they hold zeros); 0F, group, kind ends one. Group 0 kind 3 colour, group 3
+  kind 2 a pause in typing. E000-F8FF: button pictures (E000 A, E073 HOME seen).
+- The language: no name of it was found in memory; `mod/game/language.py` looks
+  for one text from the game file.
+
 ## The game file
 
 - Text: /EU{EN,FR,GE,IT,SP}message/pajama.zlib: 4 bytes of size, zlib, SARC

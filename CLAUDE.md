@@ -25,12 +25,22 @@ General rules: `..\CLAUDE.md`.
 - `docs/memory-map.md`: what we know about memory and the game file.
 - `extracted/` (not in git): the game's files unpacked for research.
 
+- `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
+  `panes.py` (boxes and their words), `language.py`. No speech there.
+- `mod/screens/`: `file_menu.py`, `pause.py`, `everything.py` (the general
+  reader, last). `mod/words.py`: our words per language.
+- `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
+  (sighted players see them all the time; the user's wish).
+- The user's keyboard and controller: see `..\WarioAccess\CLAUDE.md`.
+
 ## Game file
 
 Path in `mod/paths.py`. Decrypted; the name says "modified", so it may
 differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 
 ## Status
+
+The user's log of what was said: `mod/mod.log` (fresh each run).
 
 - [x] Memory found and read, also after a restart.
 - [x] Every text box on screen is in memory by name (docs/memory-map.md;
