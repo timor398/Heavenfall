@@ -40,6 +40,9 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 
 ## Status
 
+What the user still has to test: `docs/to-test.md`. Keep it up to date: add
+to it with every change they can hear, and tick off what they confirm.
+
 The user's log of what was said: `mod/mod.log` (fresh each run).
 
 - [x] Memory found and read, also after a restart.
