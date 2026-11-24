@@ -57,6 +57,15 @@ class CopyTests(unittest.TestCase):
             self.assertIn(words, said[0])
         self.assertNotIn("Café", said[0])   # loaded but hidden
 
+    def test_coin_key(self):
+        from keys import say_coins
+        for name, want in (("game select karate man.pickle", ["6 coins"]),
+                           ("list start.pickle", [])):     # not shown there
+            said = []
+            ctx = types.SimpleNamespace(say=said.append, log=lambda text: None)
+            say_coins(copy(name), ctx)
+            self.assertEqual(said, want)
+
     def test_title_without_the_waiting_pause_menu(self):
         # the list copy, with the title switched on and the file menu off
         mem = copy("list start.pickle", [(0x3119A238, 1), (0x3119A2B8, 0)])
