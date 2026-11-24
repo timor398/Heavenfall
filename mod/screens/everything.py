@@ -17,12 +17,16 @@ from game import layers
 from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
+# Comes in late, and belongs before the box it is listed for: that one waits for
+# it (the game list: the name fades in after the description).
+WAIT_FOR = {"explainT_game": "titleT_game1"}
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
 
 
 class Everything(Screen):
     name = "general reader"
+    LATE = 30       # polls to wait for it at most (a second and a half)
     SETTLE = 5      # polls a text must stay the same (a quarter second)
 
     def __init__(self):
@@ -61,6 +65,12 @@ class Everything(Screen):
             else:
                 old = self.seen[key] = [words, 1]
             moving = moving or (old[1] < self.SETTLE and self.said.get(key) != words)
+        shown = {name for _, name in now}
+        for (screen, name), words in now.items():
+            first = WAIT_FOR.get(name)
+            if (first and first not in shown and self.said.get((screen, name)) != words
+                    and self.seen[(screen, name)][1] < self.LATE):
+                moving = True
         if moving:
             return          # wait for the others that appeared with it
         parts, names = [], []

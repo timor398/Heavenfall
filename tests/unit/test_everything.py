@@ -150,6 +150,14 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.play({a: "Punch."}, {a: "Punch.", b: "Karate Man"}, {a: "Fill."}),
                          [("Punch.", True), ("Karate Man", False), ("Fill.", True)])
 
+    def test_description_waits_for_the_name(self):
+        d, n, s = (1, "explainT_game"), (2, "titleT_game1"), (1, "record_scoreT")
+        late = {d: "Punch.", s: "High Score: 95"}
+        self.assertEqual(self.play(late, {n: "Karate Man", **late}),
+                         [("Karate Man, Punch., High Score: 95", True)])
+        # no name at all: said anyway
+        self.assertEqual(self.play(*[late] * 5), [("Punch., High Score: 95", True)])
+
     def test_coins_only_when_they_change(self):
         m, a = (1, "moneyT"), (1, "explain")
         self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
