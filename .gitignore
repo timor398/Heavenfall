@@ -1,0 +1,15 @@
+# Recordings: screenshots and RAM dumps (they hold copies of game data). Kept on disk only.
+recordings/
+*.bin
+*.png
+# The ROM and save files never go in here.
+*.gba
+*.srm
+*.sav
+# Logs and Python leftovers
+*.log
+__pycache__/
+# The game's own files, unpacked for research. Never in git.
+extracted/
+*.3ds
+*.cci
