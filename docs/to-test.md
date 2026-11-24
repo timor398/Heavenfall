@@ -15,8 +15,6 @@ background, only when the user says go; it talks over NVDA).
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
 - [ ] Back from the file menu to the title: only the title is read.
-- [ ] Coming to the game list: the game's name comes first, then the
-      description (it waits until the list says it is ready); moving to another game does cut off the old one.
 - [ ] Results screen: stop on it for Claude to look. The score's number
       wasn't read (a picture?).
 
@@ -43,3 +41,4 @@ background, only when the user says go; it talks over NVDA).
 
 - File menu slots and the slot list, in, out and back (2026-11-24).
 - General reader: "mostly works", before the fixes above (2026-11-24).
+- Coming to the game list: the order is good (2026-11-24).
