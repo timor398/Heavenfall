@@ -4,6 +4,7 @@ which screen is open and where the cursor is. No speech here."""
 import system
 
 CURRENT, OBJECT = system.VERSION.CURRENT_SCENE, 4
+READY = system.VERSION.SCENE_READY
 
 
 def current(mem, kind):
@@ -11,3 +12,11 @@ def current(mem, kind):
     else None."""
     scene = mem.follow(CURRENT, OBJECT, 0)
     return scene if scene and mem.u32(scene) == kind else None
+
+
+def ready(mem):
+    """Has the current scene finished coming in? (True for scenes we don't
+    know that about.)"""
+    scene = mem.follow(CURRENT, OBJECT, 0)
+    known = READY.get(mem.u32(scene)) if scene else None
+    return known is None or mem.u32(scene + known[0]) == known[1]

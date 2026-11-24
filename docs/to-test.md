@@ -9,14 +9,14 @@ background, only when the user says go; it talks over NVDA).
 - [ ] C on the game list says the coins ("12 coins"); nothing where the game
       doesn't show them. Try a real key press; also with NVDA running.
 - [ ] Coins are said after a reward, with the word, once.
-- [ ] Pause menu: "Pause!" and the item, then each item. The cursor's place is
-      from the code, never seen moving: the least certain.
+- [ ] Pause menu: "Pause!" and the item, then each item. The cursor's place was
+      right in the log (2026-11-24); does it sound right?
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
 - [ ] Back from the file menu to the title: only the title is read.
 - [ ] Coming to the game list: the game's name comes first, then the
-      description (it waits up to 1.5 s for the name); moving to another game does cut off the old one.
+      description (it waits until the list says it is ready); moving to another game does cut off the old one.
 - [ ] Results screen: stop on it for Claude to look. The score's number
       wasn't read (a picture?).
 

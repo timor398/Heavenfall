@@ -8,25 +8,22 @@ that has no file of its own. Comes last in SCREENS.
   to bottom (so a speaker's name comes before the line).
 - Texts that only came in addition wait for the ones before; when something
   said earlier changed or went away, they cut it off.
+- While the scene is still coming in (scene.ready), nothing is said.
 - While someone talks, the rest of the screen waits."""
 
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers
+from game import layers, scene
 from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
-# Comes in late, and belongs before the box it is listed for: that one waits for
-# it (the game list: the name fades in after the description).
-WAIT_FOR = {"explainT_game": "titleT_game1"}
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
 
 
 class Everything(Screen):
     name = "general reader"
-    LATE = 30       # polls to wait for it at most (a second and a half)
     SETTLE = 5      # polls a text must stay the same (a quarter second)
 
     def __init__(self):
@@ -65,13 +62,7 @@ class Everything(Screen):
             else:
                 old = self.seen[key] = [words, 1]
             moving = moving or (old[1] < self.SETTLE and self.said.get(key) != words)
-        shown = {name for _, name in now}
-        for (screen, name), words in now.items():
-            first = WAIT_FOR.get(name)
-            if (first and first not in shown and self.said.get((screen, name)) != words
-                    and self.seen[(screen, name)][1] < self.LATE):
-                moving = True
-        if moving:
+        if moving or not scene.ready(mem):
             return          # wait for the others that appeared with it
         parts, names = [], []
         for key, words in now.items():

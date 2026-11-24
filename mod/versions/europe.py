@@ -10,5 +10,7 @@ CURRENT_SCENE = 0x54EFDC    # pointer to the object whose +4 is the current scen
 PAUSE = 0x52F4F0            # pointer to the pause menu's screen object
 PAUSE_KIND = 0x4F04C4
 TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
+LIST_SCENE = 0x4F2B20       # kind: the game list
+SCENE_READY = {LIST_SCENE: (0x21C, 0)}   # kind -> (offset, value) once it has come in
 RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C

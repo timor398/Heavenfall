@@ -16,20 +16,22 @@ STATES = os.path.join(paths.RECORDINGS, "2026-11-24 states")
 if HAVE_GAME:
     import system
     import words
-    from game import panes
+    from game import panes, scene
     from retroaccess import systems
     from retroaccess.memory import LiveMemory
     from retroaccess.runner import Context, step
     from screens.everything import Everything
 
-LINEAR = 0x30000000
+LINEAR, HEAP = 0x30000000, 0x8000000
+LIST_SCENE = 0x892AB00      # in the game list copy
 
 
 def copy(name, changes=()):
     with open(os.path.join(STATES, name), "rb") as f:
         saved = {k: bytearray(v) for k, v in pickle.load(f).items()}
     for addr, value in changes:
-        saved["lin"][addr - LINEAR] = value
+        part, start = ("lin", LINEAR) if addr >= LINEAR else ("heap", HEAP)
+        saved[part][addr - start] = value
     regions = system.SYSTEM.regions
     pieces = [(regions["data"][0], bytes(saved["data"])),
               (regions["heap"][0], bytes(saved["heap"])), (LINEAR, bytes(saved["lin"]))]
@@ -56,6 +58,12 @@ class CopyTests(unittest.TestCase):
         for words in ("Fillbots", "Honeybee Land", "High Score: ---"):
             self.assertIn(words, said[0])
         self.assertNotIn("Café", said[0])   # loaded but hidden
+
+    def test_game_list_waits_until_it_has_come_in(self):
+        name = "game select karate man.pickle"
+        self.assertEqual(self.said(copy(name, [(LIST_SCENE + 0x21C, 1)])), [])
+        said = self.said(copy(name))        # ready: the name first
+        self.assertTrue(said[0].startswith("Fillbots, This factory"), said)
 
     def test_coin_key(self):
         from keys import say_coins
@@ -126,6 +134,9 @@ class SayingTests(unittest.TestCase):
     def setUp(self):
         words.LANGUAGE.now = lambda mem: "EN"
         self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        ready = scene.ready
+        scene.ready = lambda mem: True
+        self.addCleanup(lambda: setattr(scene, "ready", ready))
 
     def play(self, *situations):
         said = []
@@ -149,14 +160,6 @@ class SayingTests(unittest.TestCase):
         a, b = (1, "explain"), (1, "title")
         self.assertEqual(self.play({a: "Punch."}, {a: "Punch.", b: "Karate Man"}, {a: "Fill."}),
                          [("Punch.", True), ("Karate Man", False), ("Fill.", True)])
-
-    def test_description_waits_for_the_name(self):
-        d, n, s = (1, "explainT_game"), (2, "titleT_game1"), (1, "record_scoreT")
-        late = {d: "Punch.", s: "High Score: 95"}
-        self.assertEqual(self.play(late, {n: "Karate Man", **late}),
-                         [("Karate Man, Punch., High Score: 95", True)])
-        # no name at all: said anyway
-        self.assertEqual(self.play(*[late] * 5), [("Punch., High Score: 95", True)])
 
     def test_coins_only_when_they_change(self):
         m, a = (1, "moneyT"), (1, "explain")

@@ -93,6 +93,14 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Guess, to check on other screens: drawn = byte +38 and byte +3A both 1.
   On the title: title, its bottom screen and the system layout (3119A100);
   file menu has +38 = 0; pause has +3A = 0. +3A alone or +38 alone don't fit.
+- Scene kinds seen (recording "2026-11-24 game list"): 4F2B20 game list (+21C
+  goes 5, 4, 1, 0 as it comes in; 0 ready, the name appears at 1; +220 frames
+  since the last move), 4F1B90 after choosing a game (X play, A practice),
+  4F22FC the tutorial / game.
+- Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
+  Man, 05 Fillbots, 07 Air Rally.
+- Pause cursor and items confirmed in the log (Continue, then Quit, 2026-11-24).
+
 ## Texts and coins
 
 - Coins: text box moneyT (screen kind 4F0458; seen 6, then 12 after a game).
