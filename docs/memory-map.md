@@ -48,9 +48,18 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - 0028A46C makes a screen object: vtable 4F43D4, +0C its Layout (made by
   0011C6B0, vtable 4F8104), and single-byte switches from +30 on (+30, +38,
   +39, +44, +45 start as 1). Which switch means "drawn": not known yet.
-- 26 layouts in the heap; only 5 (parts inside other layouts) are pointed at
-  from data and heap. The owners' place is not found: next, search the
-  linear memory, live (the recorder doesn't save it).
+- 26 layouts in the heap: 5 are parts inside others, 21 belong to a screen object.
+- Found live on the title screen (2026-11-24): 21 screen objects in the
+  linear memory, 3 chained lists. +00 kind (vtable: each screen its own),
+  +04 previous, +08 next, +0C layout (its +10 is the RootPane), +34 order
+  (pause 3E6, message 1, system 64...), +38 to +3B one byte each.
+  The lists' last objects are pointed at from the object at 0054EFFC
+  (833F7E0 then) +F4, +FC, +100. Fixed pointers to some screens: 0052F3F4-
+  0052F5AC (pause 0052F4F0). Title, file menu and title's bottom screen are
+  held by one object (892ABB4, 892ABB8, 892ABBC then).
+- Guess, to check on other screens: drawn = byte +38 and byte +3A both 1.
+  On the title: title, its bottom screen and the system layout (3119A100);
+  file menu has +38 = 0; pause has +3A = 0. +3A alone or +38 alone don't fit.
 - Known faults: the list (Start / Change Mii / Delete) and coming back from it
   are silent, title to file menu too (heard by the user 2026-11-24). The
   recording "2026-11-24 file menu slot list" has pictures older than their
