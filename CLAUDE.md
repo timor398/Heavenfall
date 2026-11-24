@@ -40,7 +40,11 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 - [ ] General reader (`mod/screens/everything.py`, last in SCREENS): says every
   text that appears or changes on any screen without its own file, from the
   game's own draw lists (`mod/game/layers.py`). Right on two memory copies
-  and live on the game select; the user hasn't heard it. Expect to trim it.
+  and live; the user: mostly works (2026-11-24). Then fixed, not heard yet:
+  colour codes cut lines short, typed lines repeated, names after lines, names
+  cutting off descriptions, the file menu read while fading, the screen behind
+  a dialogue read. Open: the score number on the results (a picture?).
+- [ ] Pause menu (`mod/screens/pause.py`): cursor from the code, not live yet.
 - [ ] Messages typed letter by letter: does it wait for the whole text?
 - [ ] The user shouldn't have to visit every screen: find scenes and screens
   in the code and the labelled texts; own files only where needed.

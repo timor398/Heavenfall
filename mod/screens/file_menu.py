@@ -31,8 +31,8 @@ class FileMenu(Screen):
 
     def detect(self, mem):
         here = scene.current(mem, KIND)
-        # 0 and 1: the title screen, and fading back to it
-        return here is not None and mem.u8(here + STATE) >= 2
+        # 0: the title screen. The states between are ours too, silently.
+        return here is not None and mem.u8(here + STATE) >= 1
 
     def on_enter(self, ctx):
         self.reset()

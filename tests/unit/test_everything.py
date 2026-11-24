@@ -68,10 +68,59 @@ class CopyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class SpeakableTests(unittest.TestCase):
+    def test_a_colour_code_does_not_end_the_text(self):
+        # "The <colour>Cafe<colour> is open" as in the message file
+        units = [ord(c) for c in "The "] + [0x0E, 0, 3, 4, 0xE4, 0xFF00]
+        units += [ord(c) for c in "Cafe "] + [0x0E, 0, 3, 4, 0, 0xFF00]
+        units += [ord(c) for c in "is open"] + [0, 0x41]
+        self.assertEqual(panes.text_end(units), len(units) - 2)
+        self.assertEqual(panes.speakable(units[:-2]), "The Cafe is open")
+
     def test_codes_glyphs_and_lines(self):
         units = [ord(c) for c in "Hold"] + [0x0E, 0, 3, 4, 0x4924, 0xFFB3, 0x20, 0xE000]
         units += [0x0A] + [ord(c) for c in "now"] + [0x0F, 1, 2, ord("!")]
         self.assertEqual(panes.speakable(units), "Hold A now!")
+
+
+class FakeTexts:
+    def __init__(self, texts):
+        self.texts = texts
+
+    def read(self, mem):
+        return self.texts
+
+
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
+class SayingTests(unittest.TestCase):
+    """What is said for a row of situations: (words, cuts off?)."""
+
+    def play(self, *situations):
+        said = []
+        speech = types.SimpleNamespace(
+            say=lambda words, interrupt=True: said.append((words, interrupt)))
+        ctx = Context(speech, lambda text: None, None)
+        reader = Everything()
+        for texts in situations:
+            reader.texts = FakeTexts(texts)
+            for _ in range(8):
+                step([reader], None, ctx)
+        self.assertEqual(ctx.errors_reported, set())
+        return said
+
+    def test_typed_dialogue_says_only_what_is_new(self):
+        w = (1, "T_window")
+        self.assertEqual(self.play({w: "Oh!"}, {w: "Oh! Hello!"}, {w: "Bye."}),
+                         [("Oh!", True), ("Hello!", False), ("Bye.", True)])
+
+    def test_added_text_waits_and_changed_text_cuts_off(self):
+        a, b = (1, "explain"), (1, "title")
+        self.assertEqual(self.play({a: "Punch."}, {a: "Punch.", b: "Karate Man"}, {a: "Fill."}),
+                         [("Punch.", True), ("Karate Man", False), ("Fill.", True)])
+
+    def test_the_rest_waits_while_someone_talks(self):
+        w, a = (1, "T_window"), (2, "explain")
+        self.assertEqual(self.play({w: "Hi."}, {w: "Hi.", a: "Badminton."}, {a: "Badminton."}),
+                         [("Hi.", True), ("Badminton.", True)])
 
 
 if __name__ == "__main__":

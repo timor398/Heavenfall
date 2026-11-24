@@ -44,12 +44,29 @@ def text(mem, pane):
     units = []
     while len(units) < MAX_TEXT:
         piece = mem.bytes(at + 2 * len(units), 64)
-        piece = [piece[i] | piece[i + 1] << 8 for i in range(0, 64, 2)]
-        if 0 in piece:
-            units += piece[:piece.index(0)]
-            break
-        units += piece
-    return speakable(units)
+        units += [piece[k] | piece[k + 1] << 8 for k in range(0, 64, 2)]
+        end = text_end(units)
+        if end is not None:
+            return speakable(units[:end])
+    return ""
+
+
+def code_length(units, i):
+    """How many units the formatting code at i takes (0: not a code). Codes
+    hold zeros, so a zero in one is not the end of the text."""
+    if units[i] == 0x0E:        # group, kind, size in bytes, that many bytes
+        return 4 + (units[i + 3] + 1) // 2 if i + 3 < len(units) else 4
+    return 3 if units[i] == 0x0F else 0     # end of a code: group, kind
+
+
+def text_end(units):
+    """Where the zero that ends the text is, None if it isn't there yet."""
+    i = 0
+    while i < len(units):
+        if units[i] == 0:
+            return i
+        i += code_length(units, i) or 1
+    return None
 
 
 def speakable(units):
@@ -58,11 +75,9 @@ def speakable(units):
     out, i = [], 0
     while i < len(units):
         u = units[i]
-        if u == 0x0E and i + 3 < len(units):        # code: group, kind, size, bytes
-            i += 4 + (units[i + 3] + 1) // 2
-            continue
-        if u == 0x0F:                               # end of a code: group, kind
-            i += 3
+        skip = code_length(units, i)
+        if skip:
+            i += skip
             continue
         if 0xE000 <= u <= 0xF8FF:
             out.append(WORDS.get("glyph_%04x" % u, ""))

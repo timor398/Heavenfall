@@ -11,6 +11,7 @@ LISTS = (0xF4, 0xF8, 0xFC, 0x100)   # last screen object of each list
 PREVIOUS, DISPLAY, ON = 0x04, 0x30, 0x38    # in a screen object (display 1: top)
 PARENT, SIZE, FLAGS, MATRIX = 0x0C, 0x3C, 0x44, 0x48    # in a pane
 HALF_WIDTH, HALF_HEIGHT = {1: 200, 2: 160}, 120
+ROW = 12                            # texts this close in height are one row
 MAX_SCREENS, MAX_DEPTH = 200, 32
 
 
@@ -39,6 +40,12 @@ def shows(mem, pane):
         if not pane:
             return True
     return False
+
+
+def place(mem, pane):
+    """(x, y) of the pane on its screen; 0, 0 is the middle, y goes up."""
+    m = struct.unpack("<8f", mem.bytes(pane + MATRIX, 32))
+    return m[3], m[7]
 
 
 def in_view(mem, pane, display):
@@ -74,8 +81,9 @@ class Texts:
         return boxes
 
     def read(self, mem):
-        """{(screen, box name): words} of every text that shows, in order."""
-        out = {}
+        """{(screen, box name): words} of every text that shows: top screen
+        first, from top to bottom, left to right."""
+        out = []
         on = screens(mem)
         self.known = {s: k for s, k in self.known.items() if s in on}
         for screen in on:
@@ -83,5 +91,6 @@ class Texts:
             for name, pane in self.boxes(mem, screen):
                 words = panes.text(mem, pane)
                 if words and shows(mem, pane) and in_view(mem, pane, display):
-                    out[(screen, name)] = words
-        return out
+                    x, y = place(mem, pane)
+                    out.append(((display, -round(y / ROW), x, (screen, name)), words))
+        return {key[3]: words for key, words in sorted(out)}
