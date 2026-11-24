@@ -23,6 +23,8 @@ General rules: `..\CLAUDE.md`.
 - `mod/system.py`: console and version; the research tools take
   `--system mod/system.py`. `mod/versions/`: one file per game version.
 - `docs/memory-map.md`: what we know about memory and the game file.
+- `tools/watch_scene.py`: logs what changes in the current scene while the user
+  makes known presses; `tools/panes.py`: lists panes.
 - `extracted/` (not in git): the game's files unpacked for research.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
@@ -45,27 +47,24 @@ to it with every change they can hear, and tick off what they confirm.
 
 The user's log of what was said: `mod/mod.log` (fresh each run).
 
-- [x] Memory found and read, also after a restart.
-- [x] Every text box on screen is in memory by name (docs/memory-map.md;
-  `tools/panes.py` lists them). Next: which ones really show, the cursor.
-- [x] Game unpacked (`tools/extract.py`). Ghidra project Megamix, program
-  code.bin, in the Tools folder's ghidra_projects (as for WarioAccess).
-- [x] File menu and slot list, rebuilt on the game's own scene object (state and
-  cursors). Confirmed live by the user, 2026-11-24. The way for every
-  screen: current scene, its state and cursor, then words from its panes. The
-  user wants one general reader, and tests of going in, out and back.
-- [ ] General reader (`mod/screens/everything.py`, last in SCREENS): says every
-  text that appears or changes on any screen without its own file, from the
-  game's own draw lists (`mod/game/layers.py`). Right on two memory copies
-  and live; the user: mostly works (2026-11-24). Then fixed, not heard yet:
-  colour codes cut lines short, typed lines repeated, names after lines, names
-  cutting off descriptions, the file menu read while fading, the screen behind
-  a dialogue read. Open: the score number on the results (a picture?).
-- [ ] Pause menu (`mod/screens/pause.py`): cursor from the code, not live yet.
-- [ ] Messages typed letter by letter: does it wait for the whole text?
-- [ ] The user shouldn't have to visit every screen: find scenes and screens
-  in the code and the labelled texts; own files only where needed.
-- [ ] A second game state (pictures without words: NEW, question marks, medals).
+- [x] Memory found and read, also after a restart; the mod reconnects by itself.
+- [x] What is drawn, every text box by name, the current scene
+  (docs/memory-map.md). Game unpacked (`tools/extract.py`); Ghidra project
+  Megamix, program code.bin, with WarioAccess's; `ghidra_scripts/Look.java`.
+- [x] File menu and slot list: confirmed live by the user (2026-11-24). The way
+  for a screen of its own: current scene, its state and cursor, then words
+  from its panes. Test going in, out and back.
+- [x] Pause menu: right in the log (Continue, Quit); the user's ears: to-test.
+- [x] C says the coins; our words per language.
+- [ ] General reader (`mod/screens/everything.py`, last in SCREENS): every text
+  that appears or changes on screens without their own file. The user: mostly
+  works; then fixed (see to-test). `scene.ready` keeps it quiet while a scene
+  comes in (SCENE_READY in the version file). Keep box names out of it
+  unless they are general: the user dislikes hacks.
+- [ ] Pictures without words: NEW, medals, question marks on the game list (the
+  selected game's number is known). The results' score number.
+- [ ] Find scenes and screens in the code and the labelled texts, so the user
+  needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
 
 After every change: `python -I tools/replay_all.py`.
