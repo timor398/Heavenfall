@@ -3,5 +3,8 @@ Italian). Addresses: docs/memory-map.md says how sure each one is."""
 
 PRODUCT = "CTR-P-BPJP"
 HEAP = 0x2C00000    # where the heap (08000000) starts in the emulated memory
-PANE_KINDS = {0x4F8000, 0x4F81AC, 0x4F820C, 0x4F8150}
+RECORD_TOO = {"screens": (0x30C00000, 0x600000)}   # linear memory with the screen objects
+CURRENT_SCENE = 0x54EFDC    # pointer to the object whose +4 is the current scene
+TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
+RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C

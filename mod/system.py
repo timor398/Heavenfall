@@ -13,4 +13,4 @@ import versions  # noqa: E402
 from retroaccess.systems.n3ds import N3ds  # noqa: E402
 
 VERSION = versions.of(paths.GAME)
-SYSTEM = N3ds(paths.GAME, heap=VERSION.HEAP)
+SYSTEM = N3ds(paths.GAME, heap=VERSION.HEAP, extra=VERSION.RECORD_TOO)

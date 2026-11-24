@@ -33,13 +33,11 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
   `tools/panes.py` lists them). Next: which ones really show, the cursor.
 - [x] Game unpacked (`tools/extract.py`). Ghidra project Megamix, program
   code.bin, in the Tools folder's ghidra_projects (as for WarioAccess).
-- [ ] File menu: slots speak live, but coming from the title or back from
-  the slot list is silent (the user: broken). Don't patch it: the user wants
-  one general reader built on the game's own idea of what is open (found
-  with Ghidra), not one guessed rule per screen. Test going in, out and back.
-- [ ] Fix shotlog.py: pictures and dumps must belong together.
-- [ ] A on a slot (Start / Change Mii / Delete): record it.
-- [ ] General rule for which layouts really show (Ghidra: who draws them?).
+- [ ] File menu and slot list, rebuilt on the game's own scene object (state and
+  cursors); tested on a memory copy, not heard live yet. The way for every
+  screen: current scene, its state and cursor, then words from its panes. The
+  user wants one general reader, and tests of going in, out and back.
+- [ ] Title screen; bottom screens (is something covering them?).
 - [ ] "... ready" is still English: our own words per language.
 
 After every change: `python -I tools/replay_all.py`.

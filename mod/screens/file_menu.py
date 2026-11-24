@@ -1,48 +1,71 @@
-"""The file menu: "Select save data!", then the slot under the cursor: its
-number, name and Flow. All words are the game's own."""
+"""The file menu ("Select save data!"): the slot under the cursor, and the
+list of a slot (Start, Change Mii, Delete). Which of them is open and where
+the cursor is comes from the game's title scene; all words are the game's.
 
+It speaks whenever one of them opens or comes back, and when the cursor
+moves."""
+
+import system
 from retroaccess.memory import Settled
 from retroaccess.screen import Screen
 
-from game import panes
+from game import panes, scene
 
-SLOTS = 4
-TITLE, GROUP = "T_file_top", "N_file"
-CURSOR, NAME, FLOW, SCORE = "P_cursor_%02d", "T_name_%02d", "T_nori_t_%02d", "T_nori_%02d"
+KIND = system.VERSION.TITLE_SCENE
+STATE, SLOT, BUTTON, SCREEN = 0xA4, 0xAC, 0xB0, 0xB8    # in the scene object
+SLOTS, LIST = 4, 6      # states; the others are the title and the moves between
+TITLE = "T_file_top"
+NAME, FLOW, SCORE, CHOICE = "T_name_%02d", "T_nori_t_%02d", "T_nori_%02d", "T_button_%02d"
 
 
 class FileMenu(Screen):
     name = "file menu"
 
     def __init__(self):
-        self.panes = panes.Panes([TITLE, GROUP] + [
-            part % i for i in range(SLOTS) for part in (CURSOR, NAME, FLOW, SCORE)])
+        self.reset()
+
+    def reset(self):
         self.settled = Settled()
-        self.slot = None
+        self.last = None        # (state, cursor) spoken last
         self.title = True       # still to say
 
     def detect(self, mem):
-        return self.panes.ready(mem) and panes.visible(mem, self.panes[GROUP])
+        here = scene.current(mem, KIND)
+        # 0 and 1: the title screen, and fading back to it
+        return here is not None and mem.u8(here + STATE) >= 2
 
     def on_enter(self, ctx):
-        self.settled.reset()
-        self.slot, self.title = None, True
-
-    def cursor(self, mem):
-        """The slot under the cursor, None between two slots."""
-        on = [i for i in range(SLOTS) if panes.visible(mem, self.panes[CURSOR % i])]
-        return on[0] if len(on) == 1 else None
+        self.reset()
 
     def update(self, mem, ctx):
-        slot = self.settled.update(self.cursor(mem))
-        if slot is None or slot == self.slot:
+        here = scene.current(mem, KIND)
+        if here is None:
             return
-        self.slot = slot
+        state = mem.u8(here + STATE)
+        if state == SLOTS:
+            now = (state, mem.u32(here + SLOT))
+        elif state == LIST:
+            now = (state, mem.u32(here + BUTTON))
+        else:
+            self.last = None    # between the two: the next one is spoken anew
+            self.settled.reset()
+            return
+        now = self.settled.update(now)
+        if now is None or now == self.last:
+            return
+        screen = mem.pointer(here + SCREEN)
+        found = panes.tree(mem, screen) if screen else {}
 
-        def words(part):
-            return panes.text(mem, self.panes[part % slot])
+        def words(name):
+            if "%" in name:
+                name %= now[1]
+            return panes.text(mem, found[name]) if name in found else ""
 
-        parts = [panes.text(mem, self.panes[TITLE])] if self.title else []
-        self.title = False
-        parts += [str(slot + 1), words(NAME), words(FLOW) + " " + words(SCORE)]
-        ctx.announce([p for p in parts if p.strip()], "FILE MENU slot %d: {}" % slot)
+        if state == SLOTS:
+            parts = [words(TITLE)] if self.title else []
+            parts += [str(now[1] + 1), words(NAME), (words(FLOW) + " " + words(SCORE)).strip()]
+            self.title = False
+        else:
+            parts = [words(CHOICE)]
+        self.last = now
+        ctx.announce([p for p in parts if p], "FILE MENU state %d, cursor %d: {}" % now)

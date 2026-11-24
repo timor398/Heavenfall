@@ -57,14 +57,36 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (833F7E0 then) +F4, +FC, +100. Fixed pointers to some screens: 0052F3F4-
   0052F5AC (pause 0052F4F0). Title, file menu and title's bottom screen are
   held by one object (892ABB4, 892ABB8, 892ABBC then).
+- Byte +38 of a screen object: on (confirmed live, title <-> file menu, both
+  ways). +3A: not known.
+- Pane names repeat between screens: look inside one screen's tree. Pane +10
+  number of children, +14 list of children (links are at child +4).
+  4F806C: a fifth kind, parts (the A icons).
+
+## The current scene (confirmed live, 2026-11-24)
+
+- [0054EFDC] + 4: pointer to the current scene object; its first word says
+  which scene. 4F02D4: title screen and file menu.
+- Title scene: +A4 byte, state: 0 title, 2 to the slots, 4 slots, 5 to the
+  list, 6 list (Start / Change Mii / Delete), 3 back to the slots, 1 back to
+  the title. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
+  file menu, +BC title's bottom screen. Seen in "2026-11-24 states/watch.log".
+- "2026-11-24 file menu" recordings lack the linear memory (kept in
+  recordings/without linear memory); the second one's pictures are also older
+  than their dumps.
+
+- 26 layouts in the heap: 5 are parts inside others, 21 belong to a screen object.
+- Found live on the title screen (2026-11-24): 21 screen objects in the
+  linear memory, 3 chained lists. +00 kind (vtable: each screen its own),
+  +04 previous, +08 next, +0C layout (its +10 is the RootPane), +34 order
+  (pause 3E6, message 1, system 64...), +38 to +3B one byte each.
+  The lists' last objects are pointed at from the object at 0054EFFC
+  (833F7E0 then) +F4, +FC, +100. Fixed pointers to some screens: 0052F3F4-
+  0052F5AC (pause 0052F4F0). Title, file menu and title's bottom screen are
+  held by one object (892ABB4, 892ABB8, 892ABBC then).
 - Guess, to check on other screens: drawn = byte +38 and byte +3A both 1.
   On the title: title, its bottom screen and the system layout (3119A100);
   file menu has +38 = 0; pause has +3A = 0. +3A alone or +38 alone don't fit.
-- Known faults: the list (Start / Change Mii / Delete) and coming back from it
-  are silent, title to file menu too (heard by the user 2026-11-24). The
-  recording "2026-11-24 file menu slot list" has pictures older than their
-  dumps: shotlog.py waits too short a time for this core's screenshots.
-
 ## The game file
 
 - Text: /EU{EN,FR,GE,IT,SP}message/pajama.zlib: 4 bytes of size, zlib, SARC
