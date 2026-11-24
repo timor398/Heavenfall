@@ -1,0 +1,16 @@
+822  log FILE MENU slot 0: Select save data!, 1, Citra, Flow 0
+822  SAY Select save data!, 1, Citra, Flow 0
+902  log FILE MENU slot 1: 2, Flow 0
+902  SAY 2, Flow 0
+906  log FILE MENU slot 2: 3, Flow 0
+906  SAY 3, Flow 0
+908  log FILE MENU slot 3: 4, Citra, Flow 0
+908  SAY 4, Citra, Flow 0
+912  log FILE MENU slot 2: 3, Flow 0
+912  SAY 3, Flow 0
+915  log FILE MENU slot 1: 2, Flow 0
+915  SAY 2, Flow 0
+918  log FILE MENU slot 0: 1, Citra, Flow 0
+918  SAY 1, Citra, Flow 0
+921  log FILE MENU slot 3: 4, Citra, Flow 0
+921  SAY 4, Citra, Flow 0

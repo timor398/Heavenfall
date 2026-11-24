@@ -1,0 +1,22 @@
+"""Speech for Rhythm Heaven Megamix / Rhythm Paradise Megamix (3DS).
+Runs next to RetroArch (Citra core). Run: python -I main.py (Ctrl+C stops)."""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
+import paths  # noqa: E402
+
+sys.path.insert(1, paths.KIT)
+
+from retroaccess.runner import run  # noqa: E402
+from retroaccess.words import Words  # noqa: E402
+from screens.file_menu import FileMenu  # noqa: E402
+from system import SYSTEM  # noqa: E402
+
+WORDS = Words(paths.WORDS)
+BLOCKS = []     # reads are live (System.live)
+SCREENS = [FileMenu()]
+
+if __name__ == "__main__":
+    run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM)

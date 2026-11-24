@@ -33,4 +33,9 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
   `tools/panes.py` lists them). Next: which ones really show, the cursor.
 - [x] Game unpacked (`tools/extract.py`). Ghidra project Megamix, program
   code.bin, in the Tools folder's ghidra_projects (as for WarioAccess).
-- [ ] File menu ("Select save data!").
+- [ ] File menu: `mod/screens/file_menu.py`, replay right, not heard live yet.
+- [ ] A on a slot (Start / Change Mii / Delete): record it.
+- [ ] General rule for which layouts really show (Ghidra: who draws them?).
+- [ ] "... ready" is still English: our own words per language.
+
+After every change: `python -I tools/replay_all.py`.
