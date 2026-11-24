@@ -19,12 +19,24 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - +00 its kind (vtable): 4F8000 plain (RootPane: seen), 4F81AC and 4F8150
   picture and window (guess), 4F820C text box (seen).
 - +04 and +08 list links (guess), +0C parent (walked up to RootPane: seen).
-- +20 position x, y (guess, floats). +44 flags: lowest bit visible (guess).
+- +20 position x, y (guess, floats). +44 flags: lowest bit visible (the cursor).
 - +80 name, up to 24 bytes. Text box: +A4 pointer to its words, UTF-16 (seen).
 - Hidden screens stay in memory (Pause! was there on the file menu): which
   ones really show is not known yet.
 - File menu: T_file_top, T_name_00..03, T_nori_00..03 (Flow), T_button_00..02
   (Start, Change Mii, Delete).
+- +44, three bytes: flags (lowest bit visible), own opacity, and a third
+  that follows the parents' fading (seen: 12 hex while the menu faded out).
+- File menu cursor (recording "2026-11-24 file menu"; pictures checked at
+  slot 1 and slot 4, the other slots from the order of the presses):
+  P_cursor_00..03, the one with the visible bit is the slot. Left on the
+  first slot goes to the fourth. For a moment none may be visible.
+- Group N_file: opacity FF on the file menu, 0 after B (fading out, then
+  title screen). A pane whose parent has opacity 0 is not shown.
+- Not solved: whole layouts stay "visible" when not shown (Pause!, the
+  title's Press A, Start / Change Mii / Delete, all "visible" on both the
+  file menu and the title screen). A layout object (kind 4F8104 at root
+  pointer - 10 hex) has no flag that changed. So: who draws the layouts?
 - Texts in the message file are labelled layout name + pane name
   (select_file_T_file_top).
 
