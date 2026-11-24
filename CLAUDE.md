@@ -40,6 +40,15 @@ General rules: `..\CLAUDE.md`.
 Path in `mod/paths.py`. Decrypted; the name says "modified", so it may
 differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 
+## Where we stopped (2026-11-24, evening)
+
+- The user is playing a new file (slot 2 or 3) to test dialogue and reach a
+  results screen. Next: look at the results screen's score number while they
+  wait on it; then NEW and medals on the game list. Café: later, maybe.
+- Start the mod in the background only when the user says go. For a new
+  screen, run `tools/watch_scene.py "recordings/<date> <what>"` next to it.
+- Save backup of 20:14 in `recordings/2026-11-24 save backup`.
+
 ## Status
 
 What the user still has to test: `docs/to-test.md`. Keep it up to date: add
