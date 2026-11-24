@@ -40,6 +40,22 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Texts in the message file are labelled layout name + pane name
   (select_file_T_file_top).
 
+## From the code (Ghidra, 2026-11-24; 9557 functions)
+
+- 0054EFE4-0054F04C: pointers to 27 objects, probably the game's main systems
+  (each starts with its own vtable, seen in two dumps; what each one is: not
+  known).
+- 0028A46C makes a screen object: vtable 4F43D4, +0C its Layout (made by
+  0011C6B0, vtable 4F8104), and single-byte switches from +30 on (+30, +38,
+  +39, +44, +45 start as 1). Which switch means "drawn": not known yet.
+- 26 layouts in the heap; only 5 (parts inside other layouts) are pointed at
+  from data and heap. The owners' place is not found: next, search the
+  linear memory, live (the recorder doesn't save it).
+- Known faults: the list (Start / Change Mii / Delete) and coming back from it
+  are silent, title to file menu too (heard by the user 2026-11-24). The
+  recording "2026-11-24 file menu slot list" has pictures older than their
+  dumps: shotlog.py waits too short a time for this core's screenshots.
+
 ## The game file
 
 - Text: /EU{EN,FR,GE,IT,SP}message/pajama.zlib: 4 bytes of size, zlib, SARC
