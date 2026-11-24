@@ -65,9 +65,6 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   list, 6 list (Start / Change Mii / Delete), 3 back to the slots, 1 back to
   the title. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
   file menu, +BC title's bottom screen. Seen in "2026-11-24 states/watch.log".
-- "2026-11-24 file menu" recordings lack the linear memory (kept in
-  recordings/without linear memory); the second one's pictures are also older
-  than their dumps.
 - Scene kinds seen (recording "2026-11-24 game list"): 4F2B20 game list (+21C
   goes 5, 4, 1, 0 as it comes in; 0 ready, the name appears at 1; +220 frames
   since the last move), 4F1B90 after choosing a game (X play, A practice),
