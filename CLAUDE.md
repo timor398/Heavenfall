@@ -33,8 +33,8 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
   `tools/panes.py` lists them). Next: which ones really show, the cursor.
 - [x] Game unpacked (`tools/extract.py`). Ghidra project Megamix, program
   code.bin, in the Tools folder's ghidra_projects (as for WarioAccess).
-- [ ] File menu and slot list, rebuilt on the game's own scene object (state and
-  cursors); tested on a memory copy, not heard live yet. The way for every
+- [x] File menu and slot list, rebuilt on the game's own scene object (state and
+  cursors). Confirmed live by the user, 2026-11-24. The way for every
   screen: current scene, its state and cursor, then words from its panes. The
   user wants one general reader, and tests of going in, out and back.
 - [ ] Title screen; bottom screens (is something covering them?).
