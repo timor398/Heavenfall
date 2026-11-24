@@ -16,6 +16,7 @@ from retroaccess.screen import Screen
 from game import layers
 
 DIALOGUE = "T_window"       # the box of a talking character
+ON_CHANGE = {"moneyT"}      # said only when it changes, not when it appears (coins)
 
 
 class Everything(Screen):
@@ -24,6 +25,7 @@ class Everything(Screen):
 
     def __init__(self):
         self.texts = layers.Texts()
+        self.counts = {}    # ON_CHANGE box name -> its last words, kept over screens
         self.reset()
 
     def reset(self):
@@ -65,6 +67,12 @@ class Everything(Screen):
             if before == words:
                 continue
             self.said[key] = words
+            if key[1] in ON_CHANGE:
+                last, self.counts[key[1]] = self.counts.get(key[1]), words
+                if last is not None and last != words:
+                    names.append(key[1])
+                    parts.append(words)
+                continue
             names.append(key[1])
             if before and words.startswith(before):
                 words = words[len(before):].strip()

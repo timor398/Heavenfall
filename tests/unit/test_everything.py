@@ -117,6 +117,12 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.play({a: "Punch."}, {a: "Punch.", b: "Karate Man"}, {a: "Fill."}),
                          [("Punch.", True), ("Karate Man", False), ("Fill.", True)])
 
+    def test_coins_only_when_they_change(self):
+        m, a = (1, "moneyT"), (1, "explain")
+        self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
+                                   {m: "12", a: "Punch."}),
+                         [("Punch.", True), ("12", True)])
+
     def test_the_rest_waits_while_someone_talks(self):
         w, a = (1, "T_window"), (2, "explain")
         self.assertEqual(self.play({w: "Hi."}, {w: "Hi.", a: "Badminton."}, {a: "Badminton."}),
