@@ -29,5 +29,8 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 ## Status
 
 - [x] Memory found and read, also after a restart.
-- [ ] Does the game keep a list of what is on screen? (first)
+- [x] Every text box on screen is in memory by name (docs/memory-map.md;
+  `tools/panes.py` lists them). Next: which ones really show, the cursor.
+- [x] Game unpacked (`tools/extract.py`). Ghidra project Megamix, program
+  code.bin, in the Tools folder's ghidra_projects (as for WarioAccess).
 - [ ] File menu ("Select save data!").

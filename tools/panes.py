@@ -1,6 +1,8 @@
-import sys,re,struct
+"""List every layout pane tree in the running game, with the texts.
+Research; reads memory only. Usage: python -I tools/panes.py"""
+import os,sys,re,struct
 sys.stdout.reconfigure(encoding='utf-8')
-sys.path.insert(0,'D:/RetroAccess/RhythmHeavenMegamixAccess/mod')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','mod'))
 import system
 from retroaccess.memory import LiveMemory
 from collections import Counter

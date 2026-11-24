@@ -10,8 +10,23 @@ code, or guess. Game addresses.
 - 08000000 heap, at 2C00000 in the emulated memory (confirmed by reading
   message files and pointers there). Its size F22000 is a guess.
 - 30000000 linear memory, at 0 (guess, from pointers).
-- 083F1062 and 089481A4: "Select save data" on the file menu. The first is
-  in the message file; the second may be the text box (guess).
+
+## What is on screen: layout panes (seen live on the file menu, 2026-11-24)
+
+The game uses Nintendo's layout system: every picture, text box and group is
+a pane in memory, with its name from the layout file. A pane (offsets):
+
+- +00 its kind (vtable): 4F8000 plain (RootPane: seen), 4F81AC and 4F8150
+  picture and window (guess), 4F820C text box (seen).
+- +04 and +08 list links (guess), +0C parent (walked up to RootPane: seen).
+- +20 position x, y (guess, floats). +44 flags: lowest bit visible (guess).
+- +80 name, up to 24 bytes. Text box: +A4 pointer to its words, UTF-16 (seen).
+- Hidden screens stay in memory (Pause! was there on the file menu): which
+  ones really show is not known yet.
+- File menu: T_file_top, T_name_00..03, T_nori_00..03 (Flow), T_button_00..02
+  (Start, Change Mii, Delete).
+- Texts in the message file are labelled layout name + pane name
+  (select_file_T_file_top).
 
 ## The game file
 
