@@ -11,3 +11,10 @@ glyph_e003	Y
 glyph_e004	L
 glyph_e005	R
 glyph_e073	HOME
+# One line per language (EN, FR, GE, IT, SP); {} is the number. Not checked by
+# a native speaker: the words are from the game's own sentences about coins.
+coins_EN	{} coins
+coins_FR	{} pièces
+coins_GE	{} Münzen
+coins_IT	{} monete
+coins_SP	{} monedas

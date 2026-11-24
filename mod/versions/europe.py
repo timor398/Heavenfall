@@ -2,6 +2,7 @@
 Italian). Addresses: docs/memory-map.md says how sure each one is."""
 
 PRODUCT = "CTR-P-BPJP"
+LANGUAGE_FOLDERS = {"EU%smessage" % code: code for code in ("EN", "FR", "GE", "IT", "SP")}
 HEAP = 0x2C00000    # where the heap (08000000) starts in the emulated memory
 RECORD_TOO = {"screens": (0x30C00000, 0x1600000)}   # linear memory with the screen objects
 LAYERS = 0x54EFFC           # pointer to the object holding the lists of screens

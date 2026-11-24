@@ -15,6 +15,7 @@ HAVE_GAME = os.path.exists(paths.GAME)
 STATES = os.path.join(paths.RECORDINGS, "2026-11-24 states")
 if HAVE_GAME:
     import system
+    import words
     from game import panes
     from retroaccess import systems
     from retroaccess.memory import LiveMemory
@@ -82,6 +83,25 @@ class SpeakableTests(unittest.TestCase):
         self.assertEqual(panes.speakable(units), "Hold A now!")
 
 
+@unittest.skipUnless(HAVE_GAME and os.path.isdir(STATES), "needs the game and the recordings")
+class LanguageTests(unittest.TestCase):
+    def test_every_language_is_told_from_its_text(self):
+        texts = words.LANGUAGE.__class__
+        from game import language
+        found = language.texts()
+        self.assertEqual(sorted(found), ["EN", "FR", "GE", "IT", "SP"])
+        start, size = system.SYSTEM.regions["heap"]
+        for code, data in found.items():
+            heap = bytearray(size)
+            heap[0x1000:0x1000 + len(data)] = data
+            mem = LiveMemory(systems.RomFile([(start, bytes(heap))]).read)
+            self.assertEqual(texts().now(mem), code)
+            self.assertIn("{}", words.WORDS["coins_" + code])
+
+    def test_the_recorded_game_is_english(self):
+        self.assertEqual(words.LANGUAGE.__class__().now(copy("list start.pickle")), "EN")
+
+
 class FakeTexts:
     def __init__(self, texts):
         self.texts = texts
@@ -93,6 +113,10 @@ class FakeTexts:
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class SayingTests(unittest.TestCase):
     """What is said for a row of situations: (words, cuts off?)."""
+
+    def setUp(self):
+        words.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
 
     def play(self, *situations):
         said = []
@@ -121,7 +145,7 @@ class SayingTests(unittest.TestCase):
         m, a = (1, "moneyT"), (1, "explain")
         self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
                                    {m: "12", a: "Punch."}),
-                         [("Punch.", True), ("12", True)])
+                         [("Punch.", True), ("12 coins", True)])
 
     def test_the_rest_waits_while_someone_talks(self):
         w, a = (1, "T_window"), (2, "explain")

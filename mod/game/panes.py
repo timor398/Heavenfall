@@ -2,16 +2,14 @@
 in memory by name (docs/memory-map.md). Names repeat between screens, so
 they are looked up inside one screen's own tree. No speech here."""
 
-import paths
 import system
-from retroaccess.words import Words
+from words import WORDS
 
 RODATA, TEXT_BOX = system.VERSION.RODATA, system.VERSION.TEXT_BOX
 CHILDREN, TEXT = 0x14, 0xA4
 NAME, NAME_SIZE = 0x80, 0x18
 LAYOUT, ROOT = 0x0C, 0x10       # in a screen object, in a layout
 MAX_PANES, MAX_TEXT = 1000, 512
-WORDS = Words(paths.WORDS)
 
 
 def tree(mem, screen):

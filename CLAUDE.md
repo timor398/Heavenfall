@@ -14,6 +14,10 @@ General rules: `..\CLAUDE.md`.
 - Citra core in RetroArch (`D:\RetroArch-Win64`); it fails on the Azahar
   core. Mii faces don't draw on the Citra core (a plain square).
 
+- Our own words (no clean text in the game): `data/words.tsv`, one line per
+  language, name_EN / _FR / _GE / _IT / _SP, said with `words.local`. So far:
+  coins (the user agreed; only said when they change). Not native-checked.
+
 ## Layout
 
 - `mod/system.py`: console and version; the research tools take
@@ -49,6 +53,6 @@ differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
 - [ ] The user shouldn't have to visit every screen: find scenes and screens
   in the code and the labelled texts; own files only where needed.
 - [ ] A second game state (pictures without words: NEW, question marks, medals).
-- [ ] "... ready" is still English: our own words per language.
+- [ ] "... ready" (said by the kit) is still English.
 
 After every change: `python -I tools/replay_all.py`.

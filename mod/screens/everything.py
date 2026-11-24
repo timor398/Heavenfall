@@ -14,9 +14,11 @@ from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
 from game import layers
+from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
-ON_CHANGE = {"moneyT"}      # said only when it changes, not when it appears (coins)
+# Said only when it changes, not when it appears: box -> our words for it.
+ON_CHANGE = {"moneyT": "coins"}
 
 
 class Everything(Screen):
@@ -71,7 +73,7 @@ class Everything(Screen):
                 last, self.counts[key[1]] = self.counts.get(key[1]), words
                 if last is not None and last != words:
                     names.append(key[1])
-                    parts.append(words)
+                    parts.append(local(mem, ON_CHANGE[key[1]]).format(words))
                 continue
             names.append(key[1])
             if before and words.startswith(before):
