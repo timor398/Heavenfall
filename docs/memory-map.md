@@ -72,6 +72,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   goes 5, 4, 1, 0 as it comes in; 0 ready, the name appears at 1; +220 frames
   since the last move), 4F1B90 after choosing a game (X play, A practice),
   4F22FC the tutorial / game.
+- 4F05E4 Café: titleT_game1 the place ("Talk to Barista", "???" when closed),
+  operationT help, masterT the barista's line (seen in the log, 2026-11-24).
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
   Man, 05 Fillbots, 07 Air Rally.
 

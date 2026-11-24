@@ -12,6 +12,14 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Results screen: stop on it for Claude to look. The score's number
       wasn't read (a picture?).
 
+## Maybe fix later (the user, 2026-11-24: fine for now)
+
+- Café (scene 4F05E4), coming in: reads everything ("Talk to Barista, B Exit
+  Café, Manual, Settings"; the last two are touch screen buttons), then the
+  barista's talk cuts it off, then the menu is read again. Find its ready
+  signal (recording "2026-11-24 new file/watch.log"). Closed places are "???"
+  in the game's own text. The barista's lines (masterT) have no speaker's name.
+
 ## Later
 
 - [ ] Another language (console language in Citra): the texts, and our words
