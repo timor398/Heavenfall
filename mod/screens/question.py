@@ -28,38 +28,18 @@ def chosen(arrow_y, answers):
 
 class Question(Screen):
     name = "question"
-    AGAIN = 40      # polls before a screen's parts are looked up again
 
     def __init__(self):
-        self.trees = {}     # screen -> (layout, polls left, {name: pane})
+        self.layouts = layers.Layouts()
         self.settled = Settled(3)
         self.last = None
 
-    def tree(self, mem, screen):
-        layout = mem.u32(screen + panes.LAYOUT)
-        known = self.trees.get(screen)
-        if known and known[0] == layout and known[1] > 0:
-            self.trees[screen] = (layout, known[1] - 1, known[2])
-            return known[2]
-        found = panes.tree(mem, screen)
-        if found:           # empty: being built; look again next time
-            self.trees[screen] = (layout, self.AGAIN, found)
-        return found
-
     def find(self, mem):
-        """(display, {name: pane}) of the question showing with its arrow, or
-        None."""
-        on = layers.screens(mem)
-        self.trees = {s: t for s, t in self.trees.items() if s in on}
-        for screen in on:
-            found = self.tree(mem, screen)
-            if ARROW not in found or QUESTION not in found:
-                continue
-            display = mem.u8(screen + layers.DISPLAY)
-            if all(name in found and layers.shows(mem, found[name])
-                   and layers.in_view(mem, found[name], display)
-                   for name in (ARROW, QUESTION) + ANSWERS):
-                return found
+        """{name: pane} of the question showing with its arrow, or None."""
+        screen, found = self.layouts.find(mem, (ARROW, QUESTION) + ANSWERS)
+        if screen and all(self.layouts.visible(mem, screen, found[name])
+                          for name in (ARROW, QUESTION) + ANSWERS):
+            return found
         return None
 
     def detect(self, mem):

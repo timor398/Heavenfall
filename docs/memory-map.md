@@ -79,9 +79,17 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   scene or the screen's first 400 (hex) bytes; the arrow stands level with
   the chosen answer (its y equals the answer's: -26 upper, -56 lower; its x
   pulses). Confirmed in "2026-11-27 yes no up and down".
-- Other choice layouts in the game files (not seen live yet): cmn_select_talk
-  (talk choices, select_talk_00T..02T, cursor_00P..02P), platform in
-  treasure_common (T_ok1P..4P, cursor_ok1P..4P).
+- Talk choices: cmn_select_talk (select_talk_00T..02T the answers, blank for
+  "cancel"; cursor_00P..02P). Seen live after the Gatekeeper Trio's "ARE YOU
+  PREPARED FOR THIS CHALLENGE?" (recording "2026-11-27 yes no and back from a
+  game", 248 s): screen kind 4F3500 on the top screen, byte +46: 1 opening,
+  2 waiting, 3 closing. Which answer is chosen: not recorded yet. In the text,
+  a line offering them holds code group 2 kind 1 with the answers' labels:
+  the gates (map_gate_0N_branch), the coin helper (map_retry_help), the
+  museum (museum_talk_branch), the Challenges (treasure_talk_branch,
+  treasure_talk_campaign).
+- Another choice layout, not seen live: platform in treasure_common (T_ok1P..4P,
+  cursor_ok1P..4P).
 - 4F05E4 Café: titleT_game1 the place ("Talk to Barista", "???" when closed),
   operationT help, masterT the barista's line (seen in the log, 2026-11-24).
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate

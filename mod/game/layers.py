@@ -94,3 +94,41 @@ class Texts:
                     x, y = place(mem, pane)
                     out.append(((display, -round(y / ROW), x, (screen, name)), words))
         return {key[3]: words for key, words in sorted(out)}
+
+
+class Layouts:
+    """Finds the screen that has certain panes by name (a shared layout, such
+    as the Yes/No box, can belong to different screens). Each screen's panes
+    are remembered and looked up again when its layout changes, and now and
+    then."""
+
+    AGAIN = 40      # polls
+
+    def __init__(self):
+        self.known = {}     # screen -> (layout, polls left, {name: pane})
+
+    def tree(self, mem, screen):
+        layout = mem.u32(screen + panes.LAYOUT)
+        known = self.known.get(screen)
+        if known and known[0] == layout and known[1] > 0:
+            self.known[screen] = (layout, known[1] - 1, known[2])
+            return known[2]
+        found = panes.tree(mem, screen)
+        if found:           # empty: being built; look again next time
+            self.known[screen] = (layout, self.AGAIN + len(self.known) % 20, found)
+        return found
+
+    def find(self, mem, names):
+        """(screen, {name: pane}) of the first screen drawn whose layout has
+        all these panes, or (None, {})."""
+        on = screens(mem)
+        self.known = {s: k for s, k in self.known.items() if s in on}
+        for screen in on:
+            found = self.tree(mem, screen)
+            if all(name in found for name in names):
+                return screen, found
+        return None, {}
+
+    def visible(self, mem, screen, pane):
+        """Does this pane of the screen show, within the screen?"""
+        return shows(mem, pane) and in_view(mem, pane, mem.u8(screen + DISPLAY))

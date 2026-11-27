@@ -29,7 +29,7 @@ General rules: `..\CLAUDE.md`.
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
   `panes.py` (boxes and their words), `language.py`. No speech there.
 - `mod/screens/`: `file_menu.py`, `pause.py`, `question.py` (every Yes/No
-  question), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
+  question), `talk_choice.py` (answers at the end of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
 - The keyboard keys for giving the user sequences: see
@@ -50,7 +50,7 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
 - Fixed, for the user to hear: Yes/No questions (`question.py`) and the game
   list after a game (waits until it is in hand, +200). See docs/to-test.md.
 - Next: the results screen's score number; NEW and medals on the game list;
-  talk choices (cmn_select_talk) when one comes up. Café: later, maybe.
+  which talk choice is chosen, when one comes up. Café: later, maybe.
 - Start the mod in the background only when the user says go. For a new
   screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
   to it (KIND: a screen to look at closely, each of its panes too). It waits
@@ -75,7 +75,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   from its panes. Test going in, out and back.
 - [x] Pause menu: right in the log (Continue, Quit); the user's ears: to-test.
 - [ ] Yes/No questions (one shared box, cursor = the arrow's height): to-test.
-  Talk choices (cmn_select_talk) not seen yet.
+- [ ] Talk choices: the answers are said; which is chosen not yet (record
+  with KIND 4F3500 next time one shows: the next gate, the coin helper).
 - [x] C says the coins; our words per language.
 - [ ] General reader (`mod/screens/everything.py`, last in SCREENS): every text
   that appears or changes on screens without their own file. The user: mostly

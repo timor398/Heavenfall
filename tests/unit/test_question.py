@@ -57,3 +57,20 @@ class QuestionTests(unittest.TestCase):
     def test_nothing_while_the_arrow_moves(self):
         self.assertEqual(self.play(UPPER, -41.0, LOWER),
                          ["Wanna use 10 coins?, No", "Yes"])
+
+
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
+class TalkChoiceTests(unittest.TestCase):
+    def test_the_answers_in_order_once(self):
+        from screens import talk_choice
+        shown = [("You know it!", "Nope!")] * 5 + [()]
+        screen = talk_choice.TalkChoice()
+        screen.answers = lambda mem: shown[0]
+        said = []
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        ctx = Context(speech, lambda text: None, None)
+        while shown:
+            step([screen], None, ctx)
+            shown.pop(0)
+        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(said, ["You know it!, Nope!"])

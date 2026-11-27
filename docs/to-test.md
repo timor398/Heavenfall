@@ -15,6 +15,10 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Back on the game list after a game: nothing from the list while the
       talk after the game plays; the talk is read; then, once the list is in
       your hands, the name first, then the rest (2026-11-27).
+- [ ] Talk choices (the Gatekeepers' "ARE YOU PREPARED...?", the coin helper,
+      the museum, the Challenges): the answers are said in order when they
+      appear (they weren't said at all before). Which one is chosen: not yet;
+      start the recorder with 4F3500 when one comes up, press down, up, down.
 - [ ] Yes/No questions (Gatekeeper Trio, shop, Challenges, any): the question
       and the answer the arrow is on; up and down say the other answer. Then
       try one away from the game list (shop, Challenges) too: same box, so it
