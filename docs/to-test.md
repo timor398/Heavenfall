@@ -11,8 +11,11 @@ background, only when the user says go; it talks over NVDA).
       nothing from behind the box.
 - [ ] Results: the score is said when it has finished counting up, after
       "High Score" when there is one ("High Score, 93"). Confirmed by the
-      user after a new record (2026-11-27). Still to check: a score below
-      the record: is "High Score" left out, and is the number still said?
+      user after a new record (2026-11-27). Below the record (Karate Man, 94
+      against 95): no "High Score" from the game, "94" said (log, 2026-11-27).
+- [ ] Back on the list after clearing a land (All Clear, LumBEARjack,
+      2026-11-27): "Saving...", the description, the high score, but no
+      name; the user moved on a second later. Record it if it happens again.
 - [ ] Coming to the game list from the file menu: the name first (it came
       after the description once, 2026-11-27).
 
