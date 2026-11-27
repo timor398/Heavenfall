@@ -45,14 +45,19 @@ recent games whose product code is a version in `mod/versions/`); never
 copied here. Decrypted; the name says "modified", so it may differ from
 the original. Product code CTR-P-BPJP, program 000400000018A500.
 
-## Where we stopped (2026-11-24, evening)
+## Where we stopped (2026-11-27, evening)
 
-- The user is playing a new file (slot 2 or 3) to test dialogue and reach a
-  results screen. Next: look at the results screen's score number while they
-  wait on it; then NEW and medals on the game list. Café: later, maybe.
+- Fixed, for the user to hear: Yes/No questions (`question.py`) and the game
+  list after a game (waits until it is in hand, +200). See docs/to-test.md.
+- Next: the results screen's score number; NEW and medals on the game list;
+  talk choices (cmn_select_talk) when one comes up. Café: later, maybe.
 - Start the mod in the background only when the user says go. For a new
-  screen, run `tools/watch_scene.py "recordings/<date> <what>"` next to it.
-- Save backup of 20:14 in `recordings/2026-11-24 save backup`.
+  screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
+  to it (KIND: a screen to look at closely, each of its panes too). It waits
+  quietly for RetroArch; start it once RetroArch answers (probe).
+- Ghidra's decompiler gave empty function bodies on 2026-11-27 (even for
+  0018EE78, which worked before); not looked into. Recordings did the job.
+- Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
 
 ## Status
 
