@@ -72,9 +72,16 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   name shows only then; confirmed in "2026-11-27 yes no and back from a
   game"; +220 frames since the last move), 4F1B90 after choosing a game (X play, A practice),
   4F22FC the tutorial / game.
-- Yes/No questions on the game list (Gatekeeper Trio: confirmT the question,
-  confirmUT No, confirmDT Yes): screen kind 4F3BC8. Its cursor was not in the
-  scene object nor the screen's first 80 (hex) bytes (2026-11-27).
+- Yes/No questions: one shared layout, cmn_dialog_wdw in EUlayout/common.zlib
+  (confirmT the question, confirmUT the upper answer, confirmDT the lower,
+  menuU_arrow the arrow; wdwT a plain message, then without the arrow). On
+  the game list its screen kind is 4F3BC8. No number for the choice in the
+  scene or the screen's first 400 (hex) bytes; the arrow stands level with
+  the chosen answer (its y equals the answer's: -26 upper, -56 lower; its x
+  pulses). Confirmed in "2026-11-27 yes no up and down".
+- Other choice layouts in the game files (not seen live yet): cmn_select_talk
+  (talk choices, select_talk_00T..02T, cursor_00P..02P), platform in
+  treasure_common (T_ok1P..4P, cursor_ok1P..4P).
 - 4F05E4 Café: titleT_game1 the place ("Talk to Barista", "???" when closed),
   operationT help, masterT the barista's line (seen in the log, 2026-11-24).
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate

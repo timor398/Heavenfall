@@ -28,8 +28,8 @@ General rules: `..\CLAUDE.md`.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
   `panes.py` (boxes and their words), `language.py`. No speech there.
-- `mod/screens/`: `file_menu.py`, `pause.py`, `everything.py` (the general
-  reader, last). `mod/words.py`: our words per language.
+- `mod/screens/`: `file_menu.py`, `pause.py`, `question.py` (every Yes/No
+  question), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
 - The keyboard keys for giving the user sequences: see
@@ -69,6 +69,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   for a screen of its own: current scene, its state and cursor, then words
   from its panes. Test going in, out and back.
 - [x] Pause menu: right in the log (Continue, Quit); the user's ears: to-test.
+- [ ] Yes/No questions (one shared box, cursor = the arrow's height): to-test.
+  Talk choices (cmn_select_talk) not seen yet.
 - [x] C says the coins; our words per language.
 - [ ] General reader (`mod/screens/everything.py`, last in SCREENS): every text
   that appears or changes on screens without their own file. The user: mostly

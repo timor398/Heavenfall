@@ -15,9 +15,10 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Back on the game list after a game: nothing from the list while the
       talk after the game plays; the talk is read; then, once the list is in
       your hands, the name first, then the rest (2026-11-27).
-- [ ] Yes/No questions (Gatekeeper Trio, shop, Challenges): the question and
-      both answers are read at once, arrows say nothing. Not fixed yet: being
-      looked for.
+- [ ] Yes/No questions (Gatekeeper Trio, shop, Challenges, any): the question
+      and the answer the arrow is on; up and down say the other answer. Then
+      try one away from the game list (shop, Challenges) too: same box, so it
+      should work there, not checked (2026-11-27).
 
 ## Maybe fix later (the user, 2026-11-24: fine for now)
 
