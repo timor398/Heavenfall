@@ -11,8 +11,7 @@ General rules: `..\CLAUDE.md`.
   is read from the game in the language being played. Our own words need a
   version per language. The US version maybe, just in case: a new file in
   `mod/versions/`, nothing else.
-- Citra core in RetroArch (`D:\RetroArch-Win64`); it fails on the Azahar
-  core. Mii faces don't draw on the Citra core (a plain square).
+- Citra core in RetroArch; it fails on the Azahar core. Mii faces don't draw on the Citra core (a plain square).
 
 - Our own words (no clean text in the game): `data/words.tsv`, one line per
   language, name_EN / _FR / _GE / _IT / _SP, said with `words.local`. So far:
@@ -33,12 +32,18 @@ General rules: `..\CLAUDE.md`.
   reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
-- The user's keyboard and controller: see `..\WarioAccess\CLAUDE.md`.
+- The keyboard keys for giving the user sequences: see
+  `..\WarioAccess\CLAUDE.md`.
+- `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
+  the kit's `sync.py`; never edit it here. Research tools:
+  `python -I kit\run.py TOOL --system mod/system.py`.
 
 ## Game file
 
-Path in `mod/paths.py`. Decrypted; the name says "modified", so it may
-differ from the original. Product code CTR-P-BPJP, program 000400000018A500.
+Found by itself (`mod/paths.py`: the most recent game in RetroArch's
+recent games whose product code is a version in `mod/versions/`); never
+copied here. Decrypted; the name says "modified", so it may differ from
+the original. Product code CTR-P-BPJP, program 000400000018A500.
 
 ## Where we stopped (2026-11-24, evening)
 

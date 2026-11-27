@@ -10,19 +10,29 @@ file. The mod needs it while playing too (the game's code and texts).
 import functools
 import os
 
-try:
-    import retroaccess
-    from retroaccess import settings
-except ImportError:
-    raise SystemExit("RetroAccessKit is not installed for this Python. Once, run:\n"
-                     "  python -I <the RetroAccessKit folder>\\install.py")
+# The kit: this game's own copy in kit/ (made by RetroAccessKit's sync.py;
+# never edit it here).
+import sys  # noqa: E402
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
-KIT = os.path.dirname(os.path.dirname(os.path.abspath(retroaccess.__file__)))
+KIT = os.path.join(ROOT, "kit")
+if KIT not in sys.path:
+    sys.path.insert(1, KIT)
+from retroaccess import settings  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 WORDS = os.path.join(DATA, "words.tsv")
 LOG = os.path.join(MOD, "mod.log")
+
+
+def kit_tool(name):
+    """The start of a command line running one of the kit's tools, with the
+    same kit this game uses (installed or not)."""
+    return [sys.executable, "-I", "-c",
+            "import sys; sys.path.insert(0, %r); from retroaccess.__main__ import main; "
+            "sys.argv = ['retroaccess'] + sys.argv[1:]; sys.exit(main())" % KIT, name]
+
+
 RECORDINGS = os.path.join(ROOT, "recordings")
 EXTRACTED = os.path.join(ROOT, "extracted")
 

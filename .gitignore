@@ -13,3 +13,4 @@ __pycache__/
 extracted/
 *.3ds
 *.cci
+kit.old*/
