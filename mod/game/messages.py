@@ -1,0 +1,41 @@
+"""The game's own texts by label, in every language, from the game file
+(docs/memory-map.md: the game file). Read once, when first needed. No
+speech here."""
+
+import os
+import zlib
+
+import paths
+import system
+from retroaccess.systems.n3ds_files import msbt, romfs_files, sarc
+
+FOLDERS = system.VERSION.LANGUAGE_FOLDERS
+_texts = None   # {(language, part, label): UTF-16 bytes}
+
+
+def all_texts():
+    global _texts
+    if _texts is None:
+        found = {}
+        with open(paths.game(), "rb") as game:
+            for name, at, size in romfs_files(paths.game()):
+                language = FOLDERS.get(os.path.basename(os.path.dirname(name)))
+                if language is None:
+                    continue
+                game.seek(at)
+                for part, data in sarc(zlib.decompress(game.read(size)[4:])):
+                    for label, words in msbt(data):
+                        found[(language, os.path.basename(part), label)] = words
+        _texts = found
+    return _texts
+
+
+def raw(language, part, label):
+    """The text's UTF-16 bytes in that language, None if there is none."""
+    return all_texts().get((language, part, label))
+
+
+def every_language(part, label):
+    """{language: UTF-16 bytes} of one text."""
+    return {lang: words for (lang, p, name), words in all_texts().items()
+            if p == part and name == label}

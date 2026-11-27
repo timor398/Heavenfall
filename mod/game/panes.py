@@ -34,6 +34,14 @@ def tree(mem, screen):
     return found
 
 
+def named(mem, pane, name):
+    """Is this still the pane of that name? (A screen's panes are rebuilt now
+    and then, at the same places.)"""
+    if mem.u32(pane) not in RODATA:
+        return False
+    return mem.bytes(pane + NAME, NAME_SIZE).split(b"\0")[0].decode("latin-1") == name
+
+
 def text(mem, pane):
     """A text box's words ("" for none)."""
     at = mem.pointer(pane + TEXT) if mem.u32(pane) == TEXT_BOX else None

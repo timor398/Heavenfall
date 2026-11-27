@@ -106,6 +106,13 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - The score is digit pictures in the layouts (epilogue_common: P_figure_0..3
   by T_hiscore; coin_score_00..07 by coin_scoreT); the rank (Try again, OK,
   Superb) is a picture too: the user tells it by ear, so not said.
+- "High Score" (T_hiscore) shows only after a new record (Karate Man, 94
+  against 95: not shown; log 2026-11-27). Without it the mod says the game's
+  word "Score" first: layout.msbt museumU_paper_scoreT (Score, Punktzahl,
+  Punteggio, Puntuación). Not coin_scoreT: in German that one says "Münzen".
+- A screen object can be rebuilt at the same address with new panes (the
+  results, second game): a remembered pane is checked for its name first
+  (panes.named), or garbage pointers are followed.
 
 ## Texts and coins
 

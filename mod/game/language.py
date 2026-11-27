@@ -1,31 +1,16 @@
 """Which language the game is running in. One text is read from the game file
 in every language; the one that is in memory is the game's. No speech here."""
 
-import os
-import zlib
-
-import paths
 import system
+from game import messages
 from retroaccess.retroarch import RetroArchError
-from retroaccess.systems.n3ds_files import msbt, romfs_files, sarc
 
-FOLDERS = system.VERSION.LANGUAGE_FOLDERS
 PART, LABEL = "game_info.msbt", "mascot_info_07"    # a text that differs in every language
 
 
 def texts():
     """{language: that text's bytes}."""
-    out = {}
-    with open(paths.game(), "rb") as game:
-        for name, at, size in romfs_files(paths.game()):
-            language = FOLDERS.get(os.path.basename(os.path.dirname(name)))
-            if language is None:
-                continue
-            game.seek(at)
-            for part, data in sarc(zlib.decompress(game.read(size)[4:])):
-                if os.path.basename(part) == PART:
-                    out[language] = dict(msbt(data))[LABEL]
-    return out
+    return messages.every_language(PART, LABEL)
 
 
 class Language:
@@ -61,3 +46,13 @@ class Language:
 
 
 LANGUAGE = Language()
+
+
+def game_text(mem, part, label):
+    """A text of the game's by label, in the language being played (English
+    until that is known), as plain words."""
+    from game import panes
+    words = messages.raw(LANGUAGE.now(mem) or "EN", part, label) or b""
+    units = [words[k] | words[k + 1] << 8 for k in range(0, len(words) - 1, 2)]
+    end = panes.text_end(units + [0])
+    return panes.speakable(units[:end])

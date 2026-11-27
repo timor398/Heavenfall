@@ -13,6 +13,7 @@ background, only when the user says go; it talks over NVDA).
       "High Score" when there is one ("High Score, 93"). Confirmed by the
       user after a new record (2026-11-27). Below the record (Karate Man, 94
       against 95): no "High Score" from the game, "94" said (log, 2026-11-27).
+      Now "Score, 94" there (the user's wish); to hear.
 - [ ] Back on the list after clearing a land (All Clear, LumBEARjack,
       2026-11-27): "Saving...", the description, the high score, but no
       name; the user moved on a second later. Record it if it happens again.

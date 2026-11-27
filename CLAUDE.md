@@ -27,7 +27,9 @@ General rules: `..\CLAUDE.md`.
 - `extracted/` (not in git): the game's files unpacked for research.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
-  `panes.py` (boxes and their words), `language.py`. No speech there.
+  `panes.py` (boxes and their words), `language.py` (also `game_text`: a
+  game text by label in the language played), `messages.py` (every game
+  text, from the game file), `results.py` (the score). No speech there.
 - `mod/screens/`: `file_menu.py`, `pause.py`, `question.py` (every Yes/No
   question), `talk_choice.py` (answers at the end of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them

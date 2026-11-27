@@ -107,10 +107,11 @@ class Layouts:
     def __init__(self):
         self.known = {}     # screen -> (layout, polls left, {name: pane})
 
-    def tree(self, mem, screen):
+    def tree(self, mem, screen, names=()):
         layout = mem.u32(screen + panes.LAYOUT)
         known = self.known.get(screen)
-        if known and known[0] == layout and known[1] > 0:
+        if (known and known[0] == layout and known[1] > 0
+                and all(panes.named(mem, known[2][n], n) for n in names if n in known[2])):
             self.known[screen] = (layout, known[1] - 1, known[2])
             return known[2]
         found = panes.tree(mem, screen)
@@ -124,7 +125,7 @@ class Layouts:
         on = screens(mem)
         self.known = {s: k for s, k in self.known.items() if s in on}
         for screen in on:
-            found = self.tree(mem, screen)
+            found = self.tree(mem, screen, names)
             if all(name in found for name in names):
                 return screen, found
         return None, {}
