@@ -49,7 +49,8 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
 
 - Fixed, for the user to hear: Yes/No questions (`question.py`) and the game
   list after a game (waits until it is in hand, +200). See docs/to-test.md.
-- Next: the results screen's score number; NEW and medals on the game list;
+- Results: the score is said (game/results.py, a "picture" in the general
+  reader). Next: NEW and medals on the game list;
   which talk choice is chosen, when one comes up. Café: later, maybe.
 - Start the mod in the background only when the user says go. For a new
   screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
@@ -83,8 +84,9 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   works; then fixed (see to-test). `scene.ready` keeps it quiet while a scene
   comes in (SCENE_READY in the version file). Keep box names out of it
   unless they are general: the user dislikes hacks.
+- [x] The results' score: said (game/results.py); to-test.
 - [ ] Pictures without words: NEW, medals, question marks on the game list (the
-  selected game's number is known). The results' score number.
+  selected game's number is known).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.

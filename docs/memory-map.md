@@ -95,6 +95,18 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
   Man, 05 Fillbots, 07 Air Rally.
 
+## The results after a game (confirmed, recording "2026-11-27 score")
+
+- The score is kept in hundredths and shown without its decimals: 9362 is
+  93, 9190 is 91 (the user heard 91: dropped, not rounded).
+- Screen kind 4FA068 counts it up: +DC the number shown (FFFFFFFF before),
+  +E0 the score, +E4 6000 (the gauge's 60 line, guess). Done when +DC = +E0.
+- The game's own copy: [0054F008] + 36 (u16, FFFF outside the results), +38
+  the coins earned, +30 a counter of games played, +34 (byte) maybe the game.
+- The score is digit pictures in the layouts (epilogue_common: P_figure_0..3
+  by T_hiscore; coin_score_00..07 by coin_scoreT); the rank (Try again, OK,
+  Superb) is a picture too: the user tells it by ear, so not said.
+
 ## Texts and coins
 
 - Coins: text box moneyT (screen kind 4F0458; seen 6, then 12 after a game).

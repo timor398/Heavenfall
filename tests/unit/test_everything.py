@@ -139,6 +139,10 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
+        from screens import everything
+        pictures = everything.PICTURES
+        everything.PICTURES = {}
+        self.addCleanup(lambda: setattr(everything, "PICTURES", pictures))
 
     def play(self, *situations):
         said = []
@@ -159,6 +163,22 @@ class SayingTests(unittest.TestCase):
         list_texts = {(2, "explainT_game"): "Chameleons...", (2, "stageT"): "Donut Land"}
         self.assertEqual(self.play(list_texts, {**list_texts, **talk}, list_texts),
                          [("Donna, Whoa!", True)])
+
+    def test_a_number_drawn_as_a_picture_follows_its_word(self):
+        from screens import everything
+        shown = {"score": None}
+        everything.PICTURES = {"score": lambda mem: shown["score"]}
+        said = []
+        speech = types.SimpleNamespace(
+            say=lambda words, interrupt=True: said.append((words, interrupt)))
+        ctx = Context(speech, lambda text: None, None)
+        reader = Everything()
+        reader.texts = FakeTexts({(1, "T_hiscore"): "High Score"})
+        for score in (None, "93"):
+            shown["score"] = score
+            for _ in range(8):
+                step([reader], None, ctx)
+        self.assertEqual(said, [("High Score", True), ("93", False)])
 
     def test_typed_dialogue_says_only_what_is_new(self):
         w = (1, "T_window")

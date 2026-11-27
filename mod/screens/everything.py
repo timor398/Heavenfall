@@ -10,17 +10,21 @@ that has no file of its own. Comes last in SCREENS.
   said earlier changed or went away, they cut it off.
 - While the scene isn't in the player's hands yet (scene.ready: coming in,
   an event playing), only someone talking is said.
-- While someone talks, the rest of the screen waits."""
+- While someone talks, the rest of the screen waits.
+- Numbers the game draws as pictures (PICTURES: the score after a game) are
+  read from memory and taken as one more text."""
 
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers, scene
+from game import layers, results, scene
 from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
+# Numbers drawn as pictures: name -> function giving their words, or None.
+PICTURES = {"score": results.score}
 
 
 class Everything(Screen):
@@ -36,6 +40,7 @@ class Everything(Screen):
         self.seen = {}      # (screen, box) -> [words, polls it was the same]
         self.said = {}      # (screen, box) -> words said
         self.gone = True    # something said is no longer there: cut it off
+        self.ready = 0      # polls the scene has been ready
 
     def detect(self, mem):
         return True
@@ -46,6 +51,10 @@ class Everything(Screen):
     def update(self, mem, ctx):
         try:
             now = self.texts.read(mem)
+            for name, read in PICTURES.items():
+                words = read(mem)
+                if words:
+                    now[("picture", name)] = words
         except RetroArchError:
             return          # a screen is being built or torn down
         for key in [k for k in self.seen if k not in now]:
@@ -63,7 +72,9 @@ class Everything(Screen):
             else:
                 old = self.seen[key] = [words, 1]
             moving = moving or (old[1] < self.SETTLE and self.said.get(key) != words)
-        if moving or not (talking or scene.ready(mem)):
+        # ready for a moment first: a box may come in just after (the list's name)
+        self.ready = self.ready + 1 if scene.ready(mem) else 0
+        if moving or not (talking or self.ready >= self.SETTLE):
             return          # wait for the others that appeared with it
         parts, names = [], []
         for key, words in now.items():

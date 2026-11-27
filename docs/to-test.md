@@ -9,8 +9,10 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
-- [ ] Results screen: stop on it for Claude to look. The score's number
-      wasn't read (a picture?).
+- [ ] Results: the score is said when it has finished counting up, after
+      "High Score" when there is one ("High Score, 93").
+- [ ] Coming to the game list from the file menu: the name first (it came
+      after the description once, 2026-11-27).
 
 - [ ] Back on the game list after a game: nothing from the list while the
       talk after the game plays; the talk is read; then, once the list is in

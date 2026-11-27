@@ -1,0 +1,96 @@
+  15.77  log TEXT titleT_game1 explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Sneaky Spirits, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
+  15.77  SAY Sneaky Spirits, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
+  16.78  log TEXT titleT_game1 explainT_game record_scoreT: Rhythm Rally, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
+  16.78  SAY Rhythm Rally, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
+  22.69  log TEXT logo_00: Rhythm Rally
+  22.69  SAY Rhythm Rally
+  27.25  log PAUSE cursor 0: Pause!, Continue
+  27.25  SAY Pause!, Continue
+  69.78  log TEXT T_comment_00: Reward
+  69.78  SAY Reward
+  70.80  log TEXT T_comment_00: Ref's Call
+  70.80  SAY Ref's Call
+  71.81  log TEXT T_comment_01: You've nailed the fundamentals!
+  71.81  SAY You've nailed the fundamentals!
+  72.82  log TEXT T_comment_03: Also...you have a good eye for distance.
+  72.82  SAY Also...you have a good eye for distance.
+  76.87  log TEXT T_hiscore score: High Score, 93
+  76.87  SAY High Score, 93
+  81.92  log TEXT coin_scoreT: Score
+  81.92  SAY Score
+  82.93  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+  82.93  SAY Skill Star Bonus!, First Skill Star!
+  83.94  log TEXT coin_perfectT: No-Miss Bonus!
+  83.94  SAY No-Miss Bonus!
+  84.95  log TEXT resultT resultT_s01 sub_star_T sub_perfect_T moneyT: 6, Collected!, Skill Star, No Miss, 56 coins
+  84.95  SAY 6, Collected!, Skill Star, No Miss, 56 coins
+  85.96  log TEXT moneyT: 61 coins
+  85.96  SAY 61 coins
+  87.98  log TEXT T_message_00: Nothing beats a good rally!
+  87.98  SAY Nothing beats a good rally!
+  99.88  log TEXT T_name T_window: Hairold, Aw, yeah! What's up, stylin' tools?!
+  99.88  SAY Hairold, Aw, yeah! What's up, stylin' tools?!
+ 101.91  log TEXT T_window: You know what I got in common with those tools? We're BOTH stylin'!
+ 101.91  SAY You know what I got in common with those tools? We're BOTH stylin'!
+ 103.92  log TEXT T_name T_window: Tibby, I'm just...SO proud of you.
+ 103.92  SAY Tibby, I'm just...SO proud of you.
+ 106.94  log TEXT titleT_game1 T_save explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Flipper-Flop, Saving..., We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---, Café, Barbershop Land, Challenges, Open Map
+ 106.94  SAY Flipper-Flop, Saving..., We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---, Café, Barbershop Land, Challenges, Open Map
+ 112.00  log TEXT logo_00: Flipper-Flop
+ 112.00  SAY Flipper-Flop
+ 119.06  log TEXT T_icon_you: You
+ 119.06  SAY You
+ 120.07  log TEXT window_T: Attention! Expedition team, fall in!
+ 120.07  SAY Attention! Expedition team, fall in!
+ 120.58  log PAUSE cursor 0: Pause!, Continue
+ 120.58  SAY Pause!, Continue
+ 122.09  log TEXT T_icon_you: You
+ 122.09  SAY You
+ 137.04  log TEXT window_T: One flipper-roll!
+ 137.04  SAY One flipper-roll!
+ 144.11  log TEXT window_T: One flipper-roll!
+ 144.11  SAY One flipper-roll!
+ 152.22  log TEXT window_T: Two flipper-rolls!
+ 152.22  SAY Two flipper-rolls!
+ 159.05  log TEXT window_T: Two flipper-rolls!
+ 159.05  SAY Two flipper-rolls!
+ 164.09  log TEXT window_T: One flipper-roll!
+ 164.09  SAY One flipper-roll!
+ 167.11  log TEXT window_T: Two flipper-rolls!
+ 167.11  SAY Two flipper-rolls!
+ 171.14  log TEXT window_T: One flipper-roll!
+ 171.14  SAY One flipper-roll!
+ 175.18  log TEXT window_T: Two flipper-rolls!
+ 175.18  SAY Two flipper-rolls!
+ 178.21  log TEXT window_T: Two flipper-rolls!
+ 178.21  SAY Two flipper-rolls!
+ 185.10  log TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
+ 185.10  SAY Seals of Approval, Reward
+ 186.10  log TEXT T_comment_01: We had fun rolling!
+ 186.10  SAY We had fun rolling!
+ 187.12  log TEXT T_comment_03: Also...we coordinated our flipper-rolls well!
+ 187.12  SAY Also...we coordinated our flipper-rolls well!
+ 189.13  log TEXT T_hiscore score: High Score, 91
+ 189.13  SAY High Score, 91
+ 194.17  log TEXT coin_scoreT: Score
+ 194.17  SAY Score
+ 195.18  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+ 195.18  SAY Skill Star Bonus!, First Skill Star!
+ 196.18  log TEXT coin_perfectT: No-Miss Bonus!
+ 196.18  SAY No-Miss Bonus!
+ 197.19  log TEXT resultT resultT_s01 sub_star_T sub_perfect_T: 6, Collected!, Skill Star, No Miss
+ 197.19  SAY 6, Collected!, Skill Star, No Miss
+ 198.21  log TEXT moneyT: 67 coins
+ 198.21  SAY 67 coins
+ 200.22  log TEXT T_message_00: Let's roll!
+ 200.22  SAY Let's roll!
+ 212.33  log TEXT T_name T_window: Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
+ 212.33  SAY Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
+ 214.13  log TEXT T_name T_window: Tibby, I hoped you'd like it.
+ 214.13  SAY Tibby, I hoped you'd like it.
+ 216.17  log TEXT T_name T_window: Hairold, It's the best! It's like candy that ROTATES!
+ 216.17  SAY Hairold, It's the best! It's like candy that ROTATES!
+ 218.19  log TEXT T_name T_window: Tibby, ...I hadn't considered it that way. Ever.
+ 218.19  SAY Tibby, ...I hadn't considered it that way. Ever.
+ 223.24  log TEXT titleT_game1 explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: LumBEARjack, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---, Café, Barbershop Land, Challenges, Open Map
+ 223.24  SAY LumBEARjack, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---, Café, Barbershop Land, Challenges, Open Map
