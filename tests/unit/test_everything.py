@@ -59,9 +59,11 @@ class CopyTests(unittest.TestCase):
             self.assertIn(words, said[0])
         self.assertNotIn("Café", said[0])   # loaded but hidden
 
-    def test_game_list_waits_until_it_has_come_in(self):
+    def test_game_list_waits_until_it_is_in_hand(self):
         name = "game select karate man.pickle"
-        self.assertEqual(self.said(copy(name, [(LIST_SCENE + 0x21C, 1)])), [])
+        for busy in (1, 0x101):     # coming in, an event playing
+            self.assertEqual(self.said(copy(name, [(LIST_SCENE + 0x200, busy & 0xFF),
+                                                   (LIST_SCENE + 0x201, busy >> 8)])), [])
         said = self.said(copy(name))        # ready: the name first
         self.assertTrue(said[0].startswith("Fillbots, This factory"), said)
 
@@ -150,6 +152,13 @@ class SayingTests(unittest.TestCase):
                 step([reader], None, ctx)
         self.assertEqual(ctx.errors_reported, set())
         return said
+
+    def test_while_an_event_plays_only_talk_is_said(self):
+        scene.ready = lambda mem: False
+        talk = {(1, "T_name"): "Donna", (1, "T_window"): "Whoa!"}
+        list_texts = {(2, "explainT_game"): "Chameleons...", (2, "stageT"): "Donut Land"}
+        self.assertEqual(self.play(list_texts, {**list_texts, **talk}, list_texts),
+                         [("Donna, Whoa!", True)])
 
     def test_typed_dialogue_says_only_what_is_new(self):
         w = (1, "T_window")

@@ -8,7 +8,8 @@ that has no file of its own. Comes last in SCREENS.
   to bottom (so a speaker's name comes before the line).
 - Texts that only came in addition wait for the ones before; when something
   said earlier changed or went away, they cut it off.
-- While the scene is still coming in (scene.ready), nothing is said.
+- While the scene isn't in the player's hands yet (scene.ready: coming in,
+  an event playing), only someone talking is said.
 - While someone talks, the rest of the screen waits."""
 
 from retroaccess.retroarch import RetroArchError
@@ -62,7 +63,7 @@ class Everything(Screen):
             else:
                 old = self.seen[key] = [words, 1]
             moving = moving or (old[1] < self.SETTLE and self.said.get(key) != words)
-        if moving or not scene.ready(mem):
+        if moving or not (talking or scene.ready(mem)):
             return          # wait for the others that appeared with it
         parts, names = [], []
         for key, words in now.items():

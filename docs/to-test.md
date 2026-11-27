@@ -12,6 +12,13 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Results screen: stop on it for Claude to look. The score's number
       wasn't read (a picture?).
 
+- [ ] Back on the game list after a game: nothing from the list while the
+      talk after the game plays; the talk is read; then, once the list is in
+      your hands, the name first, then the rest (2026-11-27).
+- [ ] Yes/No questions (Gatekeeper Trio, shop, Challenges): the question and
+      both answers are read at once, arrows say nothing. Not fixed yet: being
+      looked for.
+
 ## Maybe fix later (the user, 2026-11-24: fine for now)
 
 - Café (scene 4F05E4), coming in: reads everything ("Talk to Barista, B Exit

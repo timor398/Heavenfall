@@ -11,6 +11,8 @@ PAUSE = 0x52F4F0            # pointer to the pause menu's screen object
 PAUSE_KIND = 0x4F04C4
 TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
 LIST_SCENE = 0x4F2B20       # kind: the game list
-SCENE_READY = {LIST_SCENE: (0x21C, 0)}   # kind -> (offset, value) once it has come in
+# kind -> (offset, value) while the player has it in hand. Game list +200: 1 while
+# it comes in, 101 (hex) while an event plays (talk after a game), 0 in hand.
+SCENE_READY = {LIST_SCENE: (0x200, 0)}
 RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C

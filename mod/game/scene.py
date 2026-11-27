@@ -15,8 +15,8 @@ def current(mem, kind):
 
 
 def ready(mem):
-    """Has the current scene finished coming in? (True for scenes we don't
-    know that about.)"""
+    """Is the current scene in the player's hands: come in, no event playing?
+    (True for scenes we don't know that about.)"""
     scene = mem.follow(CURRENT, OBJECT, 0)
     known = READY.get(mem.u32(scene)) if scene else None
     return known is None or mem.u32(scene + known[0]) == known[1]

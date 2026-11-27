@@ -3,8 +3,10 @@ drawn, and the texts that show, 20 times a second. Reads memory only. For
 finding a screen's state and cursor: the player makes a known sequence of
 presses, then compare.
 
-Usage: python -I tools/watch_scene.py "recordings/<date> <what>"
-Writes watch.log there (stop with Ctrl+C). Words that change almost every
+Usage: python -I tools/watch_scene.py "recordings/<date> <what>" [KIND ...]
+KIND (hex, e.g. 4F3BC8): a screen to look at closely: more of its object,
+and each of its panes (place, scale, size, shown, opacity; "pane KIND NAME").
+Waits quietly until a game is running. Writes watch.log there (stop with Ctrl+C). Words that change almost every
 time are left out of the log after NOISY changes.
 
 A line: seconds, then "scene +OFFSET old->new", "screen KIND +OFFSET ..." or
@@ -18,17 +20,20 @@ from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod"))
 import system  # noqa: E402
-from game import layers, scene  # noqa: E402
+from game import layers, panes, scene  # noqa: E402
 from retroaccess.memory import LiveMemory  # noqa: E402
 from retroaccess.retroarch import RetroArchError  # noqa: E402
 
 NOISY = 60
 SCREEN_BYTES = 0x80
 MOST = 0x1000       # bytes of a scene object
+CLOSE_BYTES = 0x400     # of a screen looked at closely
+PANE_FROM, PANE_TO = 0x1C, 0x48     # in a pane: place, turn, scale, size, flags, opacity
 
 
 def main():
     folder = sys.argv[1]
+    close = {int(kind, 16) for kind in sys.argv[2:]}
     os.makedirs(folder, exist_ok=True)
     mem = LiveMemory(system.SYSTEM.connect(timeout=2).read)
     texts = layers.Texts()
@@ -48,15 +53,23 @@ def main():
                     for o in range(4, size, 4):
                         now["scene %X +%X" % (kind, o)] = data[o:o + 4][::-1].hex()
                 for screen in layers.screens(mem):
-                    data = mem.bytes(screen, SCREEN_BYTES)
-                    name = "screen %X" % int.from_bytes(data[:4], "little")
+                    kind = mem.u32(screen)
+                    data = mem.bytes(screen, CLOSE_BYTES if kind in close else SCREEN_BYTES)
+                    name = "screen %X" % kind
                     now[name] = "drawn"
-                    for o in range(0x10, SCREEN_BYTES, 4):
+                    for o in range(0x10, len(data), 4):
                         now["%s +%X" % (name, o)] = data[o:o + 4][::-1].hex()
+                    if kind in close:
+                        for box, pane in panes.tree(mem, screen).items():
+                            now["pane %X %s" % (kind, box)] = mem.bytes(
+                                pane + PANE_FROM, PANE_TO - PANE_FROM).hex()
                 for (screen, box), words in texts.read(mem).items():
                     now["text " + box] = words
             except (RetroArchError, OSError):
                 time.sleep(0.05)
+                continue
+            if not now:         # no game yet (RetroArch closed or starting): wait quietly
+                time.sleep(0.5)
                 continue
             changes = []
             for key in sorted(set(before) | set(now)):

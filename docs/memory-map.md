@@ -66,9 +66,15 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   the title. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
   file menu, +BC title's bottom screen. Seen in "2026-11-24 states/watch.log".
 - Scene kinds seen (recording "2026-11-24 game list"): 4F2B20 game list (+21C
-  goes 5, 4, 1, 0 as it comes in; 0 ready, the name appears at 1; +220 frames
-  since the last move), 4F1B90 after choosing a game (X play, A practice),
+  goes 5, 4, 1, 0 as it comes in, but is 0 too while the scene is still being
+  built; +200 (word): 0 only while the player has the list in hand, 1 while
+  it comes in, 101 while an event plays, such as the talk after a game; the
+  name shows only then; confirmed in "2026-11-27 yes no and back from a
+  game"; +220 frames since the last move), 4F1B90 after choosing a game (X play, A practice),
   4F22FC the tutorial / game.
+- Yes/No questions on the game list (Gatekeeper Trio: confirmT the question,
+  confirmUT No, confirmDT Yes): screen kind 4F3BC8. Its cursor was not in the
+  scene object nor the screen's first 80 (hex) bytes (2026-11-27).
 - 4F05E4 Café: titleT_game1 the place ("Talk to Barista", "???" when closed),
   operationT help, masterT the barista's line (seen in the log, 2026-11-24).
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
