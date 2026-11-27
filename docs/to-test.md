@@ -10,7 +10,9 @@ background, only when the user says go; it talks over NVDA).
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
 - [ ] Results: the score is said when it has finished counting up, after
-      "High Score" when there is one ("High Score, 93").
+      "High Score" when there is one ("High Score, 93"). Confirmed by the
+      user after a new record (2026-11-27). Still to check: a score below
+      the record: is "High Score" left out, and is the number still said?
 - [ ] Coming to the game list from the file menu: the name first (it came
       after the description once, 2026-11-27).
 
