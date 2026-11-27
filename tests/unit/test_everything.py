@@ -11,7 +11,7 @@ MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 sys.path.insert(0, MOD)
 import paths  # noqa: E402
 
-HAVE_GAME = os.path.exists(paths.GAME)
+HAVE_GAME = paths.have_game()
 STATES = os.path.join(paths.RECORDINGS, "2026-11-24 states")
 if HAVE_GAME:
     import system

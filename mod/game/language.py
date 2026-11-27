@@ -16,8 +16,8 @@ PART, LABEL = "game_info.msbt", "mascot_info_07"    # a text that differs in eve
 def texts():
     """{language: that text's bytes}."""
     out = {}
-    with open(paths.GAME, "rb") as game:
-        for name, at, size in romfs_files(paths.GAME):
+    with open(paths.game(), "rb") as game:
+        for name, at, size in romfs_files(paths.game()):
             language = FOLDERS.get(os.path.basename(os.path.dirname(name)))
             if language is None:
                 continue

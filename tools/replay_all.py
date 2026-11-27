@@ -16,7 +16,7 @@ for tests in (os.path.join(paths.ROOT, "tests", "unit"), os.path.join(paths.KIT,
     ok = subprocess.call([sys.executable, "-I", "-m", "unittest", "discover", "-q",
                           "-s", tests, "-t", tests]) == 0 and ok
 same = subprocess.call([
-    sys.executable, "-I", os.path.join(paths.KIT, "research", "replay.py"),
+    sys.executable, "-I", "-m", "retroaccess", "replay",
     os.path.join(paths.MOD, "main.py"), "--system", os.path.join(paths.MOD, "system.py"),
     "--all", paths.RECORDINGS, "--out", os.path.join(paths.ROOT, "tests", "replay"),
 ] + sys.argv[1:]) == 0

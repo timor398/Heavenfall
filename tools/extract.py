@@ -13,8 +13,6 @@ import zlib
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod"))
 import paths  # noqa: E402
-
-sys.path.insert(1, paths.KIT)
 from retroaccess.systems.n3ds import game_program  # noqa: E402
 from retroaccess.systems.n3ds_files import msbt, romfs_files, sarc  # noqa: E402
 
@@ -23,10 +21,10 @@ def main():
     out = paths.EXTRACTED
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "code.bin"), "wb") as f:
-        f.write(game_program(paths.GAME)[0])
+        f.write(game_program(paths.game())[0])
     count = 0
-    with open(paths.GAME, "rb") as g:
-        for name, at, size in romfs_files(paths.GAME):
+    with open(paths.game(), "rb") as g:
+        for name, at, size in romfs_files(paths.game()):
             target = os.path.join(out, "romfs", name)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             g.seek(at)

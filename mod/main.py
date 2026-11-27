@@ -5,9 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
-import paths  # noqa: E402
-
-sys.path.insert(1, paths.KIT)
+import paths  # noqa: E402,F401  (says how to install the kit if it is missing)
 
 from retroaccess.runner import run  # noqa: E402
 from keys import KEYS  # noqa: E402

@@ -12,7 +12,7 @@ sys.path.insert(0, MOD)
 import paths  # noqa: E402
 
 STATE_FILE = os.path.join(paths.RECORDINGS, "2026-11-24 states", "list start.pickle")
-READY = os.path.exists(STATE_FILE) and os.path.exists(paths.GAME)
+READY = os.path.exists(STATE_FILE) and paths.have_game()
 if READY:
     import system
     from retroaccess import systems
