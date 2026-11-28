@@ -53,21 +53,33 @@ def label(mem, at):
     return mem.bytes(at + LABEL, 0x21).split(b"\0")[0].decode("ascii", "replace")
 
 
+END = "end"
+
+
 def skip_target(mem, at):
-    """The line a skip jumps to: the first line ahead with a command that
-    acts, else the last line. None when there is nothing to skip (the last
-    line is next, the opening, or a line the game file doesn't have)."""
+    """Where a skip goes: the first line ahead with a command that acts (its
+    number), or END when none is ahead: the talk ends. None when there is
+    nothing to skip (that line is next, the opening, or a line the game file
+    doesn't have)."""
     name = label(mem, at)
     if name in NEVER:
         return None
     lines, shown = mem.u32(at + LINES), mem.u32(at + SHOWN)
     language = LANGUAGE.now(mem) or "EN"
-    target = lines - 1
     for n in range(shown, lines):
         words = messages.by_label(language, "%s_%02d" % (name, n))
         if words is None:
             return None
         if not all(harmless(*c) for c in commands(words)):
-            target = n
-            break
-    return target if target > shown else None
+            return n if n > shown else None
+    return END
+
+
+def skip_writes(at, target, lines):
+    """(address, bytes) to write for a skip. To a line: the count of lines
+    shown, so that line comes next on A, through the game's own way (the
+    line before it shows at once). END: every line shown and A just let go;
+    the game then ends the talk itself (its jingle, what comes after)."""
+    if target == END:
+        return [(at + SHOWN, lines.to_bytes(4, "little")), (at + STEP, bytes([A_HELD]))]
+    return [(at + SHOWN, target.to_bytes(4, "little"))]

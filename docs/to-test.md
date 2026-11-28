@@ -8,12 +8,13 @@ background, only when the user says go; it talks over NVDA).
 
 - [ ] Talk skip (2026-11-28; save backed up in "recordings/2026-11-28 save
       backup before talk skip"): in a story talk, Select while a line shows.
-      Nothing is said; the line on screen changes at once (the one before
-      the last) and is read; A then brings the last line, and the next A
-      ends the talk as usual. It stops early on a line that does something
-      (a question, coins, a notice, music). The opening talk: never. In
-      mod.log: "write ... (skip LABEL to line N of M)", or "SELECT: nothing
-      to skip". Check after the talk: the lock opens after an All Clear, the
+      Nothing is said by the mod; the talk ends at once the game's way (its
+      jingle, then the game list or what comes next). If a line ahead does
+      something (a question, coins, a notice, the talk's music), it stops
+      there instead: the line before it shows at once, A brings that line,
+      Select again ends the rest. The opening talk: never. In mod.log:
+      "write ... (skip LABEL: end)" or "(... to line N of M)", or "SELECT:
+      nothing to skip". Also: the music after a skipped talk is right. Check after the talk: the lock opens after an All Clear, the
       next game unlocks, the game saves; and Select outside talks does what
       it did before.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open

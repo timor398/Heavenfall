@@ -67,23 +67,35 @@ class TalkSkipTest(unittest.TestCase):
         return ctx.writes
 
     def target(self, writes):
+        """The line a skip stops at (one write: the count of lines shown)."""
         self.assertEqual(len(writes), 1)
         self.assertEqual(writes[0][0], BOX_AT + talk.SHOWN)
         return int.from_bytes(writes[0][1], "little")
 
-    def test_jumps_to_the_last_line(self):
-        # 42 lines, no command that acts (typing sounds only): line 1 is on screen
-        self.assertEqual(self.target(self.press("map_stage_gr05_intro", 42, 2)), 41)
+    def ended(self, writes, lines):
+        """Every line shown, then A just let go: the game ends the talk."""
+        self.assertEqual([(a, d) for a, d, _why in writes],
+                         [(BOX_AT + talk.SHOWN, lines.to_bytes(4, "little")),
+                          (BOX_AT + talk.STEP, bytes([talk.A_HELD]))])
+        self.assertIn("end", writes[0][2])
+
+    def test_ends_the_talk(self):
+        # 42 lines, no command that acts (voices only): line 1 is on screen
+        self.ended(self.press("map_stage_gr05_intro", 42, 2), 42)
+        self.ended(self.press("map_stage_gr05_intro", 42, 41), 42)   # one line left
+        self.ended(self.press("map_stage_gr05_intro", 42, 42), 42)   # the last on screen
+        self.ended(self.press("map_stage_gr05_intro", 42, 2, step=talk.A_HELD), 42)
 
     def test_stops_where_a_command_acts(self):
         # the Gatekeepers: line 20 goes on with another talk
         self.assertEqual(self.target(self.press("map_gate_00_intro", 21, 3)), 20)
-        # music started or stopped on line 3
+        # the talk's music, line 3
         self.assertEqual(self.target(self.press("map_stage_gr00_intro", 20, 1)), 3)
+        # past it: Select again ends the rest
+        self.ended(self.press("map_stage_gr00_intro", 20, 4), 20)
 
     def test_nothing_to_skip(self):
         self.assertEqual(self.press("map_gate_00_intro", 21, 20), [])    # the acting line is next
-        self.assertEqual(self.press("map_stage_gr05_intro", 42, 41), [])  # the last line is next
         self.assertEqual(self.press("map_gr_opening", 41, 2), [])        # the opening: never
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file
         self.assertEqual(self.press("map_stage_gr05_intro", 42, 2, step=2), [])  # no line on screen
@@ -92,7 +104,7 @@ class TalkSkipTest(unittest.TestCase):
         skip, ctx = TalkSkip(), Ctx()
         for held in (0, SELECT, SELECT, SELECT):     # held down: one skip
             skip.watch(memory("map_stage_gr05_intro", 42, 2, held=held), ctx)
-        self.assertEqual(len(ctx.writes), 1)
+        self.assertEqual(ctx.writes, self.press("map_stage_gr05_intro", 42, 2))   # one skip
         skip = TalkSkip()
         skip.watch(memory("map_stage_gr05_intro", 42, 2, held=SELECT), Ctx())
         self.assertEqual(skip.held, True)       # held at the start: not a press

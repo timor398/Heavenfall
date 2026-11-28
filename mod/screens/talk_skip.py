@@ -1,12 +1,13 @@
-"""Select skips a story talk to its last line (the user's wish: the story is
-filler on later playthroughs). Says nothing: the next line the game shows is
-read as usual.
+"""Select ends a story talk (the user's wish: the story is filler on later
+playthroughs). Says nothing: the game's own jingle and what comes next tell.
 
-How: while a line is on screen, the talk box's count of lines shown is set
-so the next line is the last one, or the first one ahead whose commands act
-on the game (game/talk.py). One A then shows that line, and the game ends
-the talk itself, with everything it does at the end (the lock after an All
-Clear opens after the talk). The opening talk is never skipped.
+How: while a line is on screen, the talk box is set to "every line shown, A
+just let go" and the game ends the talk itself, with everything it does at
+the end (the lock after an All Clear opens after the talk). If a line ahead
+has commands that act on the game (a question, coins, a notice, music:
+game/talk.py), the skip stops there instead: the count of lines shown is
+set so that line comes on A, through the game's own way; Select again ends
+the rest. The opening talk is never skipped.
 
 Select is read from the game's own buttons, so a controller works too. The
 game gets Select as well; the talk box doesn't use it."""
@@ -39,5 +40,8 @@ class TalkSkip(Screen):
         if target is None:
             ctx.log("SELECT: nothing to skip")
             return
-        ctx.write(at + talk.SHOWN, target.to_bytes(4, "little"),
-                  "skip %s to line %d of %d" % (talk.label(mem, at), target, mem.u32(at + talk.LINES)))
+        lines = mem.u32(at + talk.LINES)
+        why = "skip %s: %s" % (talk.label(mem, at), "end" if target == talk.END
+                               else "to line %d of %d" % (target, lines))
+        for addr, data in talk.skip_writes(at, target, lines):
+            ctx.write(addr, data, why)
