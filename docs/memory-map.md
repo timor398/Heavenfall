@@ -113,9 +113,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B,
   40 up, 80 down), +10 repeat.
-- Skip idea (the user's choice): in step 3, set +48 to the line before the
-  last (or before a line with a choice); one A then shows that line and the
-  game closes the talk itself. Not the opening (map_gr_opening).
+- Skip idea (the user's choice): in step 3, set +48 to the last line's
+  number (+44 minus 1; or a line with a choice, so it still comes); one A
+  then shows that line, and after the next A the game closes the talk. Not the opening (map_gr_opening).
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
