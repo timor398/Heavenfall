@@ -183,7 +183,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   Intro, Return to Title, timing, play log, StreetPass, control type),
   004F9E14 (one setting's page: back, and its two choices). All are drawn
   all the time; a page that isn't open has its touch areas shrunk to
-  nothing (layers.in_view). Pages behind the one open are ignored: the
+  nothing (layers.in_view), or, once it has been open, is faded out with its
+  touch areas left in place (layers.shows on the button's picture). Pages behind the one open are ignored: the
   voice icon tapped while the settings were open did nothing.
 - Tapped by hand: the voice icon (switched to Japanese), the settings icon
   (the settings opened).
