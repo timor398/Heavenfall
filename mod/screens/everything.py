@@ -32,11 +32,12 @@ ON_CHANGE = {"moneyT": "coins"}
 # ("Fin.", only in that game's layout): the end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
 # Pictures without words: name -> (function giving our words for them or None,
-# the box they belong to or None). One that belongs to a box is said right
+# the box (or boxes) they belong to, or None). One that belongs to a box is said right
 # after it, each time that box is said (a game's result after its name on the
 # game list: game/medals.py).
 PICTURES = {"score": (results.score, None),
-            "rating": (lambda mem: medals.rating(mem) and local(mem, medals.rating(mem)), "titleT_game1")}
+            "rating": (lambda mem: medals.rating(mem) and local(mem, medals.rating(mem)),
+                       ("titleT_game1", "titleT"))}     # the game list's name, a tower's
 
 
 class Everything(Screen):
@@ -71,7 +72,8 @@ class Everything(Screen):
     def add_picture(self, now, key, words, after):
         """now with the picture's words, right after the box it belongs to
         (said again whenever that box changes), else at the end."""
-        box = next((k for k in now if k[1] == after), None) if after else None
+        after = (after,) if isinstance(after, str) else after or ()
+        box = next((k for k in now if k[1] in after), None)
         if box is None:
             return {**now, key: words}
         if self.said.get(box) != now[box]:

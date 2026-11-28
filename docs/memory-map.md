@@ -345,5 +345,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   more checks (0024D5E0, 0024D518). Live, +301C is 2 on nearly every game
   played: not understood yet, so the mod doesn't say NEW. Check with a
   screenshot of the game list.
-- The rating is said after the name on the game list (titleT_game1); not
-  yet in the towers (their list screen and name box differ).
+- The rating is said after the name on the game list (titleT_game1) and in
+  a tower (titleT). A tower's games (from the code, 001F31E8, 0022CCDC):
+  scene +1E8 the towers (+204 list, +21C the one open); a tower +114 its
+  games, +124 how many; a game +10C its number. The scene's +F8: the game
+  the tower stands on (guess from the recording; to check live).

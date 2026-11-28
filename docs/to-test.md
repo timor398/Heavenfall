@@ -35,8 +35,9 @@ background, only when the user says go; it talks over NVDA).
       sign with something new, Super Hard!).
 - [ ] Game list: after the game's name, its result: "Superb", "Perfect" or
       "OK" (our words, in the game's language; nothing for Try Again or not
-      played). A replay says "Sneaky Spirits, Superb" (High Score 88). Not
-      in the towers yet.
+      played). A replay says "Sneaky Spirits, Superb" (High Score 88). The
+      towers too (2026-11-28, built from the code; the game the tower
+      stands on is still to be checked live).
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
