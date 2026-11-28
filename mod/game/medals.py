@@ -31,30 +31,20 @@ def state(mem, game):
 
 
 TOWER = system.VERSION.TOWER_SCENE
-# A tower (from the code, 001F31E8 and 0022CCDC): the scene's +1E8 holds the
-# towers (+204 a list, +21C the one open); a tower's +114 lists its games
-# (+124 how many), each game's +10C low byte its number. The scene's +F8 is
-# the game the tower stands on (2 to 3 as it moved on, recording
-# "2026-11-28 back to the tower"; not yet checked against the games).
-TOWERS, TOWER_LIST, TOWER_OPEN = 0x1E8, 0x204, 0x21C
-TOWER_GAMES, TOWER_COUNT, GAME_NUMBER, TOWER_AT = 0x114, 0x124, 0x10C, 0xF8
-MOST_IN_TOWER = 16
+# A tower (seen live in Lush Tower, 2026-11-28; the code: 0016311C): the
+# scene's +A5 on, one byte per floor, the games' numbers (Lush: 0F Spaceball,
+# 25 Dog Ninja, 34 Hole in One, 4A Sumo Brothers, 5E Lush Remix); +F8 the
+# floor it stands on (0 at the start; 2 to 3 as it moved on from Hole in One).
+TOWER_GAMES, TOWER_AT, FLOORS = 0xA5, 0xF8, 6
 
 
 def in_tower(mem):
     """The game the tower stands on, or None."""
     here = scene.current(mem, TOWER)
-    towers = here and mem.pointer(here + TOWERS)
-    if not towers:
+    if here is None:
         return None
-    slot = mem.follow(towers + TOWER_LIST, 4 * mem.u32(towers + TOWER_OPEN))
-    tower = slot and mem.pointer(slot)
-    count, at = (mem.u32(tower + TOWER_COUNT), mem.u32(here + TOWER_AT)) if tower else (0, 0)
-    if not at < count <= MOST_IN_TOWER:
-        return None
-    slot = mem.follow(tower + TOWER_GAMES, 4 * at)
-    game = slot and mem.pointer(slot)
-    return mem.u8(game + GAME_NUMBER) if game else None
+    at = mem.u32(here + TOWER_AT)
+    return mem.u8(here + TOWER_GAMES + at) if at < FLOORS else None
 
 
 def selected(mem):

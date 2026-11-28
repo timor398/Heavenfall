@@ -346,10 +346,13 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   played: not understood yet, so the mod doesn't say NEW. Check with a
   screenshot of the game list.
 - The rating is said after the name on the game list (titleT_game1) and in
-  a tower (titleT). A tower's games (from the code, 001F31E8, 0022CCDC):
-  scene +1E8 the towers (+204 list, +21C the one open); a tower +114 its
-  games, +124 how many; a game +10C its number. The scene's +F8: the game
-  the tower stands on (guess from the recording; to check live).
+  a tower (titleT). A tower (scene 4EFD10; confirmed live in Lush Tower,
+  2026-11-28): +A5 on, one byte per floor, the games' numbers (0F Spaceball,
+  25 Dog Ninja, 34 Hole in One, 4A Sumo Brothers, 5E Lush Remix); +F8 the
+  floor it stands on (0 Spaceball, Up: 1 Dog Ninja). The map's places
+  (scene 4F2B20 +1E8: +204 list, +21C the one open; a place +114 its
+  games, +124 how many, +128 the cursor, a game +10C its number) hold the
+  lands' games; their towers hold other numbers.
 - The rating after a game (layout epilogue_common): groups N_grading_hi,
   _ok, _ng are always on; the logo N_logo_hi / _ok / _ng shows only for the
   rating given (replay of "2026-11-27 score": N_logo_hi with 93 and 91).

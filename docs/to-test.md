@@ -36,8 +36,8 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Game list: after the game's name, its result: "Superb", "Perfect" or
       "OK" (our words, in the game's language; nothing for Try Again or not
       played). A replay says "Sneaky Spirits, Superb" (High Score 88). The
-      towers too (2026-11-28, built from the code; the game the tower
-      stands on is still to be checked live).
+      towers too (the tower's games and floor confirmed live in Lush Tower:
+      Spaceball, then Up, Dog Ninja; to hear after a restart).
 - [ ] Results: the rating after the score ("Superb", "OK", "Try Again"; our
       words), after "But, just..." when the game says that. A replay says
       "High Score, 93", then "Superb".
