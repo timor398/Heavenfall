@@ -56,6 +56,11 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   closed.
 - Pause screen (kind 4F04C4; its code at 0018EE78; cursor seen in the log): +5C number
   of items, +60 cursor, +58 on what each item is.
+- Quit from the pause menu: a Yes/No question opens over it (the pause menu
+  stays up), in its own dialog [0052F4F4] (kind 4F3BC8; the shared question
+  layout: confirmT, confirmUT No, confirmDT Yes, menuU_arrow; seen live
+  2026-11-28). The text by case (0018EE78): pause_exit_confirm_gate_not_clear
+  or _gate_clear at a gate, _perfect, _challenge_... (common.msbt).
 
 ## The current scene (confirmed live, 2026-11-24)
 

@@ -20,7 +20,7 @@ from system import SYSTEM  # noqa: E402
 from words import WORDS  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
-SCREENS = [Skip(), FileMenu(), Pause(), Question(), TalkChoice(), Everything(),     # Everything last of those that speak: what the others don't handle
+SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), Everything(),     # Question before Pause: the quit question opens over the pause menu     # Everything last of those that speak: what the others don't handle
            SickBeats()]     # a sound only, in watch(): never takes a poll from the others
 
 if __name__ == "__main__":
