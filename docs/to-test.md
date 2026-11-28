@@ -6,10 +6,6 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Quitting a game from the pause menu: its question ("Your coins will be
-      lost. Do you still want to quit?" at a gate), then No or Yes as the
-      arrow moves; back on the pause menu after No. Was silent (the user,
-      2026-11-28): the pause menu stays open under it and took the poll.
 - [ ] Sick Beats: a short beep with each virus laugh, from where it must be
       hit a beat later: from the right for right, from the left for left, a
       high beep in the middle for up, a low one for down. First try
