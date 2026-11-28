@@ -6,10 +6,6 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Touch icons by keys (2026-11-28): on the game list, N says the next
-      touch icon ("Café", "Challenges", in the game's words; only those
-      unlocked), M taps it: the game's own sound, then the Café or Challenge
-      Land. M before N says the first one. Tapped once by hand and it worked.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
