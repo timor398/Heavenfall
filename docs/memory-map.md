@@ -95,6 +95,28 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
   Man, 05 Fillbots, 07 Air Rally.
 
+## The talk box (from the code, Ghidra 2026-11-28; not yet seen live)
+
+- [0054D044]: the talk box last started (set by 003577F4, which starts a
+  talk). Its update is 00357A50; 003572CC types the line out.
+- Started by 002593B8(holder, part, label): the opening scene (00292A70)
+  calls it with "map_gr_opening" and waits for the box's +4 = 0 and +5 = 6.
+- +04 step: 1 opening, 2 next line coming, 3 line shown (A goes to 4),
+  4 waiting for A to be let go (then: last line? close through vtable +14,
+  else step 2), 6 closing, 0 done, 7 a talk choice. +05 the step last poll.
+- +18 the talk's label (map_stage_gr00_intro...); lines are label_00,
+  label_01... (counted by 0022564C, up to 100). +3C, +40 which message file.
+- +44 number of lines, +48 lines shown so far (goes up as each line comes:
+  in step 3, line +48 minus 1 is on screen).
+- +58 letters typed so far; +5A paused (no update).
+- Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
+  the cursor), +108 the answer taken (99 cancel).
+- Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B,
+  40 up, 80 down), +10 repeat.
+- Skip idea (the user's choice): in step 3, set +48 to the line before the
+  last (or before a line with a choice); one A then shows that line and the
+  game closes the talk itself. Not the opening (map_gr_opening).
+
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
 - The score is kept in hundredths and shown without its decimals: 9362 is
