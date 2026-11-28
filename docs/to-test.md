@@ -50,9 +50,11 @@ background, only when the user says go; it talks over NVDA).
       "Skill Star chance". First version beeped at the star command: way too
       early (the user, Karate Man). Confirmed by the user 2026-11-28: works
       well. In the museum it didn't beep at all (to look into).
-- [ ] Azahar: the mod with the Azahar core in RetroArch (found and read
-      live, New 3DS layout, 2026-11-28), and with Azahar on its own (not
-      yet tried with the game running): "ready", texts, keys C, N, M.
+- [ ] Azahar: the Azahar core in RetroArch confirmed by the user
+      (2026-11-28: works; the log shows the file menu read, with its own
+      save, Flow 0). Azahar on its own: not yet in a log (the mod's log
+      says "connected: GET_STATUS PLAYING (azahar.exe)" there): "ready",
+      texts, keys C, N, M.
       The game file is found without being played first: in Azahar's or
       RetroArch's game folders too; .cci files count. If it is nowhere, the
       mod says once "start the game in RetroArch or Azahar" and waits.
