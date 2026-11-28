@@ -17,7 +17,9 @@ General rules: `kit/RULES.md`, loaded by the first line.
 
 - Our own words (no clean text in the game): `data/words.tsv`, one line per
   language, name_EN / _FR / _GE / _IT / _SP, said with `words.local`. So far:
-  coins (the user agreed; only said when they change). Not native-checked.
+  coins (the user agreed; only said when they change); a game's result on the
+  game list (Superb, OK, Perfect: the user agreed 2026-11-28; from the game's
+  own longer lines). Not native-checked.
 
 ## Layout
 
@@ -116,8 +118,9 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   script sent to its fade; confirmed by the user 2026-11-28). The song plays
   on until the next music fades it: fine (the user). The last ending works
   the same way, untested.
-- [ ] Pictures without words: NEW, medals, question marks on the game list (the
-  selected game's number is known).
+- [ ] Pictures without words on the game list: the result (Superb, Perfect,
+  OK) is said (game/medals.py; to-test). Still NEW (not understood, memory
+  map "Results per game"), question marks, and the towers.
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.

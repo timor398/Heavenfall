@@ -33,6 +33,10 @@ background, only when the user says go; it talks over NVDA).
       and the sign says nothing already said (right in the log, and the
       user liked hearing the goal after, 2026-11-28; still to hear: a
       sign with something new, Super Hard!).
+- [ ] Game list: after the game's name, its result: "Superb", "Perfect" or
+      "OK" (our words, in the game's language; nothing for Try Again or not
+      played). A replay says "Sneaky Spirits, Superb" (High Score 88). Not
+      in the towers yet.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

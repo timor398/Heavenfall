@@ -167,7 +167,7 @@ class SayingTests(unittest.TestCase):
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
         from screens import everything
         shown = {"score": None}
-        everything.PICTURES = {"score": lambda mem: shown["score"]}
+        everything.PICTURES = {"score": (lambda mem: shown["score"], None)}
         said = []
         speech = types.SimpleNamespace(
             say=lambda words, interrupt=True: said.append((words, interrupt)))
@@ -179,6 +179,23 @@ class SayingTests(unittest.TestCase):
             for _ in range(8):
                 step([reader], None, ctx)
         self.assertEqual(said, [("High Score", True), ("93", False)])
+
+    def test_a_picture_follows_its_box_each_time(self):
+        # a game's result after its name on the game list, also when the next
+        # game has the same result
+        from screens import everything
+        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT_game1")}
+        said = []
+        speech = types.SimpleNamespace(
+            say=lambda words, interrupt=True: said.append((words, interrupt)))
+        ctx = Context(speech, lambda text: None, None)
+        reader = Everything()
+        for name in ("Karate Man", "Fillbots"):
+            reader.texts = FakeTexts({(1, "titleT_game1"): name, (1, "explainT_game"): name + "!"})
+            for _ in range(8):
+                step([reader], None, ctx)
+        self.assertEqual(said, [("Karate Man, Superb, Karate Man!", True),
+                                ("Fillbots, Superb, Fillbots!", True)])
 
     def test_typed_dialogue_says_only_what_is_new(self):
         w = (1, "T_window")

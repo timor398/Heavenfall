@@ -331,3 +331,19 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   2026-11-28). A fade through the volume slide was tried: no object with
   that number at +B0 was found in the heap, so the sound objects are
   elsewhere. Taken out again.
+
+## Results per game (from the code, 2026-11-28; values read live)
+
+- The save data: [0054D448] (from the code, 0024DB14). +7560 the file
+  played (0-3); a file is 2C9 x 8 bytes. In a file, one byte per game
+  (0 to 67 hex, the game list's number, e.g. 59 Karate Man): +1CB4 the
+  result: 4 OK (icon_clear), 5 Superb (gold frame, icon_medal), 6 Perfect
+  (platinum frame, icon_perfect); others no picture (seen: 0 and 1). Read
+  by 002619C4; the icon is set up by 0024D6EC. The Rhythm Heaven Wiki
+  ("Medal"): gold frame and medal = Superb, platinum and P = Perfect.
+- "NEW" (icon_new) shows when +301C is 2, or +2DF8 or +2EFC is 3, or two
+  more checks (0024D5E0, 0024D518). Live, +301C is 2 on nearly every game
+  played: not understood yet, so the mod doesn't say NEW. Check with a
+  screenshot of the game list.
+- The rating is said after the name on the game list (titleT_game1); not
+  yet in the towers (their list screen and name box differ).

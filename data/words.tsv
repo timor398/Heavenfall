@@ -18,3 +18,23 @@ coins_FR	{} pièces
 coins_GE	{} Münzen
 coins_IT	{} monete
 coins_SP	{} monedas
+# A game's result on the game list, drawn as a picture on its icon (gold frame:
+# Superb, platinum: Perfect, a mark: OK). The game has these words only inside
+# longer lines; these are taken from them: "Memories of Superb / OK" (the
+# Café's slideshow titles) and "Go for Perfect!" (Spanish: "¡A por el
+# perfecto!").
+rating_ok_EN	OK
+rating_ok_FR	OK
+rating_ok_GE	O.K.
+rating_ok_IT	OK
+rating_ok_SP	Bien
+rating_superb_EN	Superb
+rating_superb_FR	Super
+rating_superb_GE	Superb
+rating_superb_IT	Ottimo
+rating_superb_SP	Genial
+rating_perfect_EN	Perfect
+rating_perfect_FR	Parfait
+rating_perfect_GE	Perfekt
+rating_perfect_IT	Perfetto
+rating_perfect_SP	Perfecto

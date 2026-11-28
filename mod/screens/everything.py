@@ -20,7 +20,7 @@ that has no file of its own. Comes last in SCREENS.
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers, results, scene
+from game import layers, medals, results, scene
 from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
@@ -31,8 +31,12 @@ ON_CHANGE = {"moneyT": "coins"}
 # to find their character, by ear it says nothing. Blue Birds' end card
 # ("Fin.", only in that game's layout): the end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
-# Numbers drawn as pictures: name -> function giving their words, or None.
-PICTURES = {"score": results.score}
+# Pictures without words: name -> (function giving our words for them or None,
+# the box they belong to or None). One that belongs to a box is said right
+# after it, each time that box is said (a game's result after its name on the
+# game list: game/medals.py).
+PICTURES = {"score": (results.score, None),
+            "rating": (lambda mem: medals.rating(mem) and local(mem, medals.rating(mem)), "titleT_game1")}
 
 
 class Everything(Screen):
@@ -64,13 +68,28 @@ class Everything(Screen):
         # choice: overlay = True): what is still there was said already.
         self.keep = getattr(ctx.active, "overlay", False)
 
+    def add_picture(self, now, key, words, after):
+        """now with the picture's words, right after the box it belongs to
+        (said again whenever that box changes), else at the end."""
+        box = next((k for k in now if k[1] == after), None) if after else None
+        if box is None:
+            return {**now, key: words}
+        if self.said.get(box) != now[box]:
+            self.said.pop(key, None)
+        out = {}
+        for k, w in now.items():
+            out[k] = w
+            if k == box:
+                out[key] = words
+        return out
+
     def update(self, mem, ctx):
         try:
             now = self.texts.read(mem)
-            for name, read in PICTURES.items():
+            for name, (read, after) in PICTURES.items():
                 words = read(mem)
                 if words:
-                    now[("picture", name)] = words
+                    now = self.add_picture(now, ("picture", name), words, after)
         except RetroArchError:
             return          # a screen is being built or torn down
         now = {k: w for k, w in now.items() if k[1] not in NEVER}

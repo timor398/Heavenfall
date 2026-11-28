@@ -1,5 +1,5 @@
-  15.77  log TEXT titleT_game1 explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Sneaky Spirits, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
-  15.77  SAY Sneaky Spirits, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
+  15.77  log TEXT titleT_game1 rating explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Sneaky Spirits, Superb, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
+  15.77  SAY Sneaky Spirits, Superb, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
   16.78  log TEXT titleT_game1 explainT_game record_scoreT: Rhythm Rally, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   16.78  SAY Rhythm Rally, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   22.69  log TEXT logo_00: Rhythm Rally
