@@ -52,6 +52,14 @@ check against our European version before using it.
   artists), and the *_result files. No list of the commands inside the
   texts (ours: docs/memory-map.md, the talk box). Playing mods needs the US
   version, so the guide's paths are US ones.
+- For descriptions of what happens on screen (an idea for later): the
+  animations (cellanim folder, BCCAD files) have a name for every animation
+  (seen in the code: girl_body_blow_end, samurai_roll_end, map_keyBreak01).
+  The community's editors read that format, and their code is public:
+  toast https://github.com/rhmodding/toast and Bread
+  https://github.com/rhmodding/bread. With Tickflow (when each cue comes),
+  the way would be: which animation a character plays now, by name, then
+  our own line for it (a file the user edits).
 - Tox's docs (Google Drive folder, not read yet):
   https://drive.google.com/open?id=1gfrX1GJZhQfz4vR8HyQBV56OqO_rYHGG
 
