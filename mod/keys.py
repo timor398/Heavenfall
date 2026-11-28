@@ -23,8 +23,12 @@ def say_coins(mem, ctx):
 
 
 class TouchKeys:
+    """The chosen button is remembered by its place on screen, as a finger
+    would: a toggle (the Café's voice icon) swaps in another button with
+    other words at the same place, and M taps that one again."""
+
     def __init__(self):
-        self.chosen = None      # (names on this screen, index) last said
+        self.chosen = None      # (names on this screen, index, place) last said
 
     def step(self, mem, ctx):
         found = touch.buttons(mem)
@@ -33,14 +37,17 @@ class TouchKeys:
             return
         names = tuple(name for name, _button in found)
         at = 0 if not self.chosen or self.chosen[0] != names else (self.chosen[1] + 1) % len(names)
-        self.chosen = (names, at)
+        self.chosen = (names, at, touch.place(mem, found[at][1]))
         ctx.log("KEY touch %d of %d: %s" % (at + 1, len(names), names[at]))
         ctx.say(names[at])
 
     def tap(self, mem, ctx):
         found = touch.buttons(mem)
         names = tuple(name for name, _button in found)
-        if not found or not self.chosen or self.chosen[0] != names:
+        if self.chosen and self.chosen[0] != names:     # the screen changed: the same place, if any
+            same = [i for i, (_n, b) in enumerate(found) if touch.place(mem, b) == self.chosen[2]]
+            self.chosen = (names, same[0], self.chosen[2]) if same else None
+        if not found or not self.chosen:
             self.step(mem, ctx)         # nothing chosen on this screen yet: say the first
             return
         name, button = found[self.chosen[1]]

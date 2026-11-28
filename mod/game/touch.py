@@ -101,6 +101,16 @@ def named(mem, screen, buttons):
     return out
 
 
+def place(mem, button):
+    """Where a button's touch area is on screen, rounded (two buttons at one
+    place: a toggle, one shown at a time)."""
+    pane = mem.pointer(button + PANE)
+    if pane is None:        # the button itself if its area can't be read
+        return button
+    x, y = layers.place(mem, pane)
+    return round(x), round(y)
+
+
 def reading_order(mem, button):
     """Top to bottom, then left to right, as the buttons are read on screen."""
     x, y = layers.place(mem, mem.u32(button + PANE))
