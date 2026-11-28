@@ -40,7 +40,7 @@ General rules: `kit/RULES.md`, loaded by the first line.
   of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/cues/`: sounds in the rhythm games (the kit's tone), run in watch() so
   they never take a poll from the screens. `sick_beats.py`: a beep per
-  virus dash, panned by direction (game/sick_beats.py; the user, 2026-11-28).
+  virus laugh (a beat before the press), panned by direction (game/sick_beats.py; the user, 2026-11-28).
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
   N, M: step through and tap the screen's touch buttons (game/touch.py:
@@ -113,8 +113,7 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
-- [ ] Sick Beats: a beep per virus dash, from its direction (from the code;
-  to-test). Other rhythm games may want the same: find the dash or cue in
+- [ ] Sick Beats: a beep per virus laugh, from its direction (to-test). Other rhythm games may want the same: find the dash or cue in
   the scene's Tickflow command handler (memory map, "Sick Beats").
 - [ ] Idea (the user, 2026-11-28): spoken descriptions of what happens on
   screen in the rhythm games, some day (the kit's cutscene way: one line per

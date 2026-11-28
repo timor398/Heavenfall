@@ -156,7 +156,22 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   text) at 3, going back to 406F50 at 2C, then 406ED0 at 2. Writing 464
   into the lesson's place ended the lesson on the next A (2026-11-28).
 
-## Sick Beats (scene 40 hex; from the code, 2026-11-28, not yet live)
+## Sick Beats (scene 40 hex; from the code, 2026-11-28)
+
+- Confirmed live (first try): the scene kind, the viruses, their steps
+  changing. But the dash (below) is not the cue the player goes by.
+- The cue is the laugh, a beat before each press: command 103 (003565F8)
+  sets the virus's picture to VirusUp0/1/2 (by colour; animations 3, 4, 5
+  if the order in cellanim/agbVirus_v0, virus.bccad, is their number: not
+  yet confirmed live), tells the input code which direction (place 1 right,
+  2 up, 3 left, 4 down, at that moment), and plays SE_AGB_VIRUS_USHISHI
+  (01000B43) in the middle. A hit (00206C20) takes one off +18 (the hits
+  left: blue 1, pink 2, black 3) and moves +1C on by one.
+- A picture: +0C which animation file, +0E the animation playing (u16, set
+  by 002895E0 by name), +6C and +70 its place on screen.
+- The script (from 003BDE90, the Tickflow commands with 28<40>): a blue
+  virus is 100, 101 0, two beats, 102, two beats, then 103 30 (the press a
+  beat later), a beat, 104, a beat, 105, and again.
 
 - Scene kind 004F1974 (its vtable holds the scene's own code, 001C41FC to
   001C5294). Its Tickflow commands (100 to 10C, docs/resources.md) are
@@ -170,9 +185,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (SE_AGB_VIRUS_IN).
 - Each dash plays SE_AGB_VIRUS_DASH (01000B3F) with 002860FC(player, sound,
   handle), the game's usual way to play a sound, with no left/right: the
-  sound is in the middle whatever the step. Panning the game's own sound
+  sound is in the middle whatever the step. Panning the game's own sounds
   would mean changing its code (Citra's JIT keeps old code, so not while it
-  runs); the mod beeps instead (cues/sick_beats.py).
+  runs); the mod beeps instead (cues/sick_beats.py), at the laugh.
 - Sound numbers: the sound archive's name tree (sound/ctr_tengoku.bcsar,
   section 2401): leaves give string number and item number (01 sounds, 02
   wave sets, 03 banks, 06 groups).

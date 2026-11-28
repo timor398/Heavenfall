@@ -1,28 +1,37 @@
-"""Sick Beats (scene 40 hex): where each virus is. No sound here.
-docs/memory-map.md, "Sick Beats".
+"""Sick Beats (scene 40 hex): where each virus laughs, a beat before it
+must be hit. No sound here. docs/memory-map.md, "Sick Beats".
 
-The scene object holds 8 viruses (+A4 on, a pointer each). A virus: +18 its
-colour (0 blue, 1 pink, 2 black; below zero: not in use), +1C its step:
-0 waiting, 1 in the pipe, then one step per dash (Tickflow command 102):
-2 right, 3 up, 4 left, 5 down, 6 it goes in. From the code (00206828, the
-dash; 003567B0, the scene's Tickflow commands)."""
+The scene object holds 8 viruses (+A4 on, a pointer each). A virus: +04 its
+picture, +18 its colour, which is also the hits it still takes (0 blue,
+1 pink, 2 black; below zero: gone), +1C its place.
+
+A beat before each press (Tickflow command 103, code 003565F8) the virus
+laughs (the sound SE_AGB_VIRUS_USHISHI, in the middle): its picture
+switches to VirusUp0, 1 or 2 (by colour) and the game waits for the
+direction of its place: 1 right, 2 up, 3 left, 4 down. A hit moves it one
+place on (00206C20). From the code; the animation numbers are the order of
+the animations in cellanim/agbVirus_v0 (virus.bccad: VirusMove0 to 2, then
+VirusUp0 to 2)."""
 
 import system
 
 KIND = system.VERSION.SICK_BEATS_SCENE
 VIRUSES, COUNT = 0xA4, 8
-COLOUR, STEP = 0x18, 0x1C
-RIGHT, UP, LEFT, DOWN = 2, 3, 4, 5
+PICTURE, COLOUR, PLACE = 0x04, 0x18, 0x1C
+ANIMATION = 0x0E        # in the picture: which animation plays (u16)
+LAUGH = (3, 4, 5)       # VirusUp0, 1, 2
+RIGHT, UP, LEFT, DOWN = 1, 2, 3, 4
 
 
-def steps(mem, scene):
-    """Each virus's step, in their order in the scene; None for one not in
-    use (or not readable)."""
+def viruses(mem, scene):
+    """Each virus, in their order in the scene: (place, its animation), or
+    None for one not in use (or not readable)."""
     out = []
     for i in range(COUNT):
         virus = mem.follow(scene + VIRUSES + 4 * i, 0)
-        if virus is None or mem.u32(virus + COLOUR) >= 0x80000000:
+        picture = virus is not None and mem.follow(virus + PICTURE, 0)
+        if not picture or mem.u32(virus + COLOUR) >= 0x80000000:
             out.append(None)
         else:
-            out.append(mem.u8(virus + STEP))
+            out.append((mem.u8(virus + PLACE), mem.u16(picture + ANIMATION)))
     return out
