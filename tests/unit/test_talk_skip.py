@@ -90,10 +90,8 @@ class TalkSkipTest(unittest.TestCase):
     def test_stops_where_a_command_acts(self):
         # the Gatekeepers: line 20 goes on with another talk
         self.assertEqual(self.target(self.press("map_gate_00_intro", 21, 3)), 20)
-        # the talk's music, line 3
-        self.assertEqual(self.target(self.press("map_stage_gr00_intro", 20, 1)), 3)
-        # past it: Select again ends the rest
-        self.ended(self.press("map_stage_gr00_intro", 20, 4), 20)
+        # the talk's music (line 3, Boondog's entrance) doesn't stop it
+        self.ended(self.press("map_stage_gr00_intro", 20, 1), 20)
 
     def test_nothing_to_skip(self):
         self.assertEqual(self.press("map_gate_00_intro", 21, 20), [])    # the acting line is next

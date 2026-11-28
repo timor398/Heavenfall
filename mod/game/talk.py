@@ -21,11 +21,11 @@ CODE = 0x0E
 def harmless(group, kind):
     """Commands that only change the look: colour and size (group 0), a
     number or name put in (1), the speaker's face and pose (2: 3, 4), the
-    box's style, pauses and the speaker's voice (3: 1, 2, 3), and group 4
-    (variants of a line, credits). Not
-    harmless: 3, 4 starts or stops a sound or music (002AB8E0), and the
-    rest of group 2 acts on the game."""
-    return group in (0, 1, 4) or (group, kind) in ((2, 3), (2, 4), (3, 1), (3, 2), (3, 3))
+    box's style, pauses, the speaker's voice and the talk's music (group 3:
+    the game list starts its own music once a talk ends, the user,
+    2026-11-28), and group 4 (variants of a line, credits). The rest of
+    group 2 acts on the game."""
+    return group in (0, 1, 3, 4) or (group, kind) in ((2, 3), (2, 4))
 
 
 def commands(words):

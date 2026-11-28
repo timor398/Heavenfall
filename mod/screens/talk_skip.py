@@ -4,7 +4,7 @@ playthroughs). Says nothing: the game's own jingle and what comes next tell.
 How: while a line is on screen, the talk box is set to "every line shown, A
 just let go" and the game ends the talk itself, with everything it does at
 the end (the lock after an All Clear opens after the talk). If a line ahead
-has commands that act on the game (a question, coins, a notice, music:
+has commands that act on the game (a question, coins, a notice:
 game/talk.py), the skip stops there instead: the count of lines shown is
 set so that line comes on A, through the game's own way; a press again ends
 the rest. Every talk, the opening too.

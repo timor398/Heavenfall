@@ -16,12 +16,12 @@ background, only when the user says go; it talks over NVDA).
       backup before talk skip"): in a story talk, Start or Select while a line shows (the game makes them one button).
       Nothing is said by the mod; the talk ends at once the game's way (its
       jingle, then the game list or what comes next). If a line ahead does
-      something (a question, coins, a notice, the talk's music), it stops
+      something (a question, coins, a notice), it stops
       there instead: the line before it shows at once, A brings that line,
       a press again ends the rest. The opening talk too (test it on a new
       save; the drum lesson is a scene of its own). In mod.log:
       "write ... (skip LABEL: end)" or "(... to line N of M)", or "SELECT:
-      nothing to skip". Also: the music after a skipped talk is right. Check after the talk: the lock opens after an All Clear, the
+      nothing to skip". It goes past lines that start music (the game list starts its own). Check after the talk: the lock opens after an All Clear, the
       next game unlocks, the game saves; and Start or Select outside talks
       does what it did before (pause in a rhythm game).
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
