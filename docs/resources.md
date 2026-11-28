@@ -88,6 +88,7 @@ in our words:
   replay the intro (bottom left), return to title (bottom right), back (where
   the settings icon was); the rest is data sharing, StreetPass, resetting
   high scores, the timing display.
-- Challenge Land: the guide calls its main menu touch only, but the user
-  plays it all with buttons (2026-11-28): not touch only.
+- Challenge Land: getting there is touch only (its icon on the game list),
+  but its menu works with buttons (the user, 2026-11-28; the guide says
+  touch only).
 - The museum's ending cards: tapping the picture starts a slideshow.
