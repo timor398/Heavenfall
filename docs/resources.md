@@ -88,6 +88,6 @@ in our words:
   replay the intro (bottom left), return to title (bottom right), back (where
   the settings icon was); the rest is data sharing, StreetPass, resetting
   high scores, the timing display.
-- Challenge Land's main menu: Go for Perfect (left), the Challenge Train
-  (right), Download Play (bottom right), and its Yes/No (Yes right).
+- Challenge Land: the guide calls its main menu touch only, but the user
+  plays it all with buttons (2026-11-28): not touch only.
 - The museum's ending cards: tapping the picture starts a slideshow.
