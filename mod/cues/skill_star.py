@@ -1,5 +1,8 @@
 """The Skill Star: a short rising beep, in the middle, the moment the star
-chance comes up in a rhythm game (game/skill_star.py). Sighted players
+comes up in a rhythm game (game/skill_star.py): when the star command's
+countdown runs out and the corner star starts to pulse, just before the
+press. At the command itself it came far too early (the user, Karate Man,
+2026-11-28). Sighted players
 see the star in the corner; the game's own sound only comes once it is
 got. The user chose a tone over speech (2026-11-28), so it never covers
 the beat. Change the beep in BEEP below.
@@ -18,11 +21,13 @@ class SkillStar(Screen):
     name = "Skill Star"
 
     def __init__(self):
-        self.running = True     # as if already on when the mod starts: no beep mid-chance
+        self.running = False    # a countdown was running on the last poll
 
     def watch(self, mem, ctx):
-        now = bool(skill_star.chance(mem))
-        if now and not self.running:
+        state = skill_star.chance(mem)
+        now = bool(state)
+        # the countdown has run out: the star "comes up" (pulses) now
+        if state is False and self.running:
             steps = [(NOTE * i, {"freq": f, "pan": 0.0, "volume": VOLUME, "shape": "sine"})
                      for i, f in enumerate(BEEP)]
             ctx.tone.schedule(steps + [(NOTE * len(BEEP), {"volume": 0})], label="skill star beep")

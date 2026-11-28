@@ -6,7 +6,9 @@ Karate Man, 2026-11-28 (recordings/2026-11-28 skill star 2): the star
 manager [0054F018] waits with +10 = 7; the star command sets +10 to a
 number 0 to 5 and +14 to a countdown (frames, as a float) for the press;
 when that runs out, +10 is 7 again and the star picture in the corner
-pulses (got or missed). So the star chance begins when +10 leaves 7."""
+starts to pulse: that is when it comes up for sighted players. The command
+itself comes about 1.7 s earlier in Karate Man: far too early to be useful
+(the user, 2026-11-28)."""
 
 import struct
 
@@ -18,8 +20,8 @@ WAITING = 7
 
 
 def chance(mem):
-    """Is a Skill Star chance running now (between the star command and the
-    end of its countdown)? None when there is no star manager."""
+    """Is the star command's countdown running now? None when there is no
+    star manager."""
     manager = mem.pointer(MANAGER)
     if not manager:
         return None

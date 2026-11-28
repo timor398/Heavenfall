@@ -46,8 +46,10 @@ background, only when the user says go; it talks over NVDA).
       words), after "But, just..." when the game says that. A replay says
       "High Score, 93", then "Superb".
 - [ ] Skill Star: a short rising beep (two notes, middle) the moment the
-      star chance comes up in a rhythm game, before the press. Not checked
-      live yet; the log says "Skill Star chance".
+      corner star starts to pulse, just before the press; the log says
+      "Skill Star chance". First version beeped at the star command: way too
+      early (the user, Karate Man). In the museum it didn't beep at all
+      (to look into).
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
