@@ -86,21 +86,35 @@ found: the mod says once "start the game in RetroArch or Azahar" and waits.
 Decrypted. Product code CTR-P-BPJP, program 000400000018A500. For Azahar:
 a fully decrypted file (Decisions, above).
 
-## Where we stopped (2026-11-28, night)
+## Where we stopped (2026-11-28, late night)
 
 - Done today and confirmed by the user: towers (rating, high score, no
   stale game), the endings' skip, the Skill Star beep, the Challenge Train
   list and its start, Azahar (core and on its own). For the user to hear:
   docs/to-test.md (ratings on the game list and results, Super Hard!).
-- Next (the user, 2026-11-28): a real GitHub release for people to test, in
-  a new session: the repository pushed and a Release with a download
-  (version number, notes, a zip players can unpack and run; the kit's plan
-  item 7, an exe with Python inside, is the easiest for players). Push and
-  publish only when the user says so then. Before it: a player's
-  README (what it does, RetroArch with Citra or Azahar core, or Azahar;
-  Python and how to start it; the keys; the .cci copy for Azahar if the
-  dump is partly encrypted; how to report: mod.log), check no ROM, save,
-  recording, log or personal path is in git, and what's still unfinished.
+- Done before the release (2026-11-28, late): git checked clean (no ROM,
+  save, recording, log or personal path, ever); history rewritten to
+  timor398 and the GitHub noreply address (git's global name and email now
+  too; backup bundle in `recordings/2026-11-28 git backup before email
+  rewrite`); .gitignore covers release builds; replay copes with a fresh
+  clone (kit aca912b, tested in a clone); README.md for players written,
+  for the user to read through. gh (GitHub CLI) installed, portable, in
+  the user's AppData Local Programs "GitHub CLI", logged in as timor398.
+  The kit and WarioAccess histories still have the old Gmail address: fix
+  the same way before pushing them.
+- Next: the exe for players (the user said yes). Plan: PyInstaller (not
+  installed yet: the user stopped before it, ask again) builds a small
+  launcher exe holding Python; the release zip has it next to mod/, kit/,
+  data/ and README.md in their usual layout, so paths, pkgutil and
+  prism.dll work unchanged (the launcher runs mod/main.py; hidden imports:
+  every stdlib module mod/ and kit/ import). Console window kept (Control+C
+  stops). A version number; a build script in tools/. Then change the
+  README: players use the exe, Python only for developers; mention
+  antivirus warnings. The user tests the exe once with the game. Then push
+  (repo name RhythmHeavenMegamixAccess, fine; ask public or private) and a
+  Release with the zip, only when the user says so.
+- README claims to check: Network Commands needed for RetroArch (not tested
+  with them off); Python 3.12 or newer (only 3.12 tested).
 - Open: the StreetPass reward's icons (coins and turnips, our words agreed:
   run tools/reward_icons.py while a reward shows); the Skill Star in the
   museum (no beep there); the Feed Goat counts (turnip pictures); which talk
