@@ -113,8 +113,17 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B,
   40 up, 80 down), +10 repeat.
+- Commands inside a line (code group 2, run by 0029BEA4 as the line is
+  typed): kind 0 go on with another talk, 1 a talk choice, 2 a branch, 3 and
+  4 the speaker's face and pose, 5 pay coins, 6 and 7 flags on the map
+  scene, 8 a map call, 9 a notice (Café, Challenge Land open). Group 3
+  (0029BD78 and the typing): 1 box style, 2 a pause, 3 and 4 not known.
+- The lock after an All Clear ("I'll open the lock now"): not in the line.
+  The map's event code (00166E24) waits for the talk to end, then plays
+  map_keyBreak01 itself.
 - Skip idea (the user's choice): in step 3, set +48 to the last line's
-  number (+44 minus 1; or a line with a choice, so it still comes); one A
+  number (+44 minus 1; or the first line ahead with a group 2 command other
+  than 3 and 4, so it still runs); one A
   then shows that line, and after the next A the game closes the talk. Not the opening (map_gr_opening).
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
