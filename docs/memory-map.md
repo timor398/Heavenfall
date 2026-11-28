@@ -229,6 +229,21 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   voice icon tapped while the settings were open did nothing.
 - Tapped by hand: the voice icon (switched to Japanese), the settings icon
   (the settings opened).
+- A button's sounds (001BBFB0, its update(button, finger down, let go)):
+  +20 points to two sound numbers, [0] on finger down (state 0 to 1), [1]
+  on let go over it (1 to 3); FFFFFFFF none. The mod's tap (straight to 3)
+  skips both. Only the screen's own sound plays (the game list's icons).
+  The area check (00238B58) uses the touch place the screen passes in
+  (-9999 when no finger), so a finger can't be faked in the button alone.
+- The touch object [[0054EFC8]+8] is rewritten every frame from the
+  emulator's input: a place written there was gone within 50 ms (tried
+  2026-11-28, game running). No fake finger through memory.
+- The sound player [0054EFE8] (kind 4F14D8; play: 002860FC(player, sound,
+  handle), with a delay in s0) keeps 32 waiting sounds at +D4, 34 (hex)
+  bytes each: +00 in use, +04 sound, +20 delay, +24 handle. What plays them
+  when due was not found (searched 2026-11-28 with ghidra_scripts/Grep.java:
+  00281298, 00240E70 and 00378754 only clear them). Unknown whether the mod
+  could add a button's sound there.
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 

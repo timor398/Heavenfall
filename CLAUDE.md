@@ -73,7 +73,8 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
 - Ghidra works (fixed 2026-11-28: the kit's tool dropped indented lines).
   Run it from the kit (3DS copies don't get it): `python -I run.py ghidra
   --scripts <this game>\ghidra_scripts run Megamix Look.java d:ADDR
-  --program code.bin`.
+  --program code.bin`. `Grep.java START END WORD...`: every function in a
+  range whose decompiled C has all the words (the whole code: ~5 minutes).
 - Talk skip built (2026-11-28; the user chose changing the game's state):
   Start or Select (the game makes them one button, 8; the user chose it)
   ends the talk the game's way, nothing said, every talk (the opening too), stops at
