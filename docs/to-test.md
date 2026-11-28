@@ -27,8 +27,10 @@ background, only when the user says go; it talks over NVDA).
       Save backup: "recordings/2026-11-28 save backup before talk skip".
 - [ ] Endings (2026-11-28): Start or Select during Lush Tower's ending
       (Tibby's good-bye or the credits after it) jumps to its fade; the game
-      goes on as after the credits. Not tried live yet: listen for the music
-      stopping, the game going on, and no crash. A save state just before
+      goes on as after the credits. Confirmed by the user: the skip works,
+      no crash. New: the song fades out within half a second (it kept
+      playing before). The log says "fade out the ending's song" or "the
+      ending's song was not found". A save state just before
       the ending lets you try again. The last ending (the long staff
       credits) works the same way, untested.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open

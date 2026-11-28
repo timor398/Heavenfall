@@ -13,7 +13,7 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import talk, tickflow
+    from game import sound, talk, tickflow
     from game.language import LANGUAGE
     from retroaccess.memory import Memory
     from screens.skip import MENU, Skip
@@ -69,12 +69,14 @@ def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
 class SkipTest(unittest.TestCase):
 
     def setUp(self):
-        self.now, self.runners = LANGUAGE.now, tickflow.runners
+        self.now, self.runners, self.playing = LANGUAGE.now, tickflow.runners, sound.playing
         LANGUAGE.now = lambda mem: "EN"
         tickflow.runners = self.fake_runners
+        self.songs = {}     # sound number -> objects playing it (the real search reads the heap)
+        sound.playing = lambda mem, number: self.songs.get(number, [])
 
     def tearDown(self):
-        LANGUAGE.now, tickflow.runners = self.now, self.runners
+        LANGUAGE.now, tickflow.runners, sound.playing = self.now, self.runners, self.playing
 
     @staticmethod
     def fake_runners(mem):
@@ -133,6 +135,14 @@ class SkipTest(unittest.TestCase):
         writes = self.press("map_demo_LED", 11, 1, runner=lush)
         self.assertEqual([(a, d) for a, d, _why in writes],
                          [(RUNNER_AT + tickflow.NOW_AT, (0xA4).to_bytes(4, "little"))])
+        # its song playing: faded to silence through its volume slide
+        self.songs = {0x10011C1: [0x08500000]}
+        writes = self.press("map_demo_LED", 11, 1, runner=lush)
+        self.assertEqual([(a, d) for a, d, _why in writes[1:]],
+                         [(0x08500000 + sound.TARGET, bytes(4)),
+                          (0x08500000 + sound.FRAMES, (30).to_bytes(4, "little")),
+                          (0x08500000 + sound.GONE, bytes(4))])
+        self.songs = {}
         # in the credits (no talk line): the same; at the fade already: nothing
         self.assertEqual(len(self.press("map_demo_LED", 11, 0, step=0,
                                         runner=runner(now=(0x406020, 0x80), back=()))), 1)

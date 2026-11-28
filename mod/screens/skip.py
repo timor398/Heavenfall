@@ -13,7 +13,9 @@ runs the lines itself; ending the box under it crashed the game).
 
 The endings with credits (Lush Tower's, the last one): their script is sent
 on past the talk and the credits to its fade (game/tickflow.py, ENDINGS),
-as with the drum lesson. The user's wish, 2026-11-28.
+as with the drum lesson, and its song (which the script never stops) is
+faded out through its volume slide (game/sound.py). The user's wish,
+2026-11-28.
 
 The drum lesson (the first time, and "Play Intro"): when no talk line shows,
 the lesson's script is sent to its last instruction, a return (game/
@@ -34,8 +36,9 @@ game still pauses)."""
 from retroaccess.screen import Screen
 
 import system
-from game import scene, talk, tickflow
+from game import scene, sound, talk, tickflow
 
+FADE = 30       # frames (half a second) for the ending's song to fade out
 BUTTONS, MENU = system.VERSION.BUTTONS, 0x08     # Start or Select, seen live; A 1, B 2
 
 
@@ -63,6 +66,13 @@ class Skip(Screen):
         if ending:
             for addr, data in ending:
                 ctx.write(addr, data, "skip the ending")
+            faded = False
+            for song in system.VERSION.ENDING_SONGS:
+                for addr, data in sound.fade_out_writes(mem, song, FADE):
+                    ctx.write(addr, data, "fade out the ending's song %X" % song)
+                    faded = True
+            if not faded:
+                ctx.log("START/SELECT: the ending's song was not found")
             return
         at = talk.box(mem)
         if at is None:

@@ -312,3 +312,17 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   animations (00283294), 1 and 2 the icons. Function table near 004F5280.
 - tools/reward_icons.py: run while the screen shows, to find where an
   animation keeps its frame.
+
+## Sounds playing (from the code, 2026-11-28; not yet seen live)
+
+- 0027BA08(player, what, value, handle) changes a sound (what: 0 volume, s0
+  the volume, value the frames; 1 pitch?, 2 pan?, 4 stop with a fade
+  (00271820), 5 pause?). Handle 0: the player's own (+7C). For a sound
+  waiting to start, it writes the waiting entry (+D4 list); for one
+  playing, the sound object (handle +4): +B0 its number, volume slide +B8
+  from, +BC to, +C0 frames, +C4 frames gone (moved on by the game). 00276338
+  (player, sound, handle) stops a sound.
+- The endings' songs (play_sfx 010011C1, 010011C2 in Lush Tower's, 010011C3
+  in the last) are never stopped by their script; they end with the
+  credits. The ending skip fades them through the volume slide
+  (game/sound.py), finding the object by its number in the heap.
