@@ -12,7 +12,8 @@ background, only when the user says go; it talks over NVDA).
       jingle, then the game list or what comes next). If a line ahead does
       something (a question, coins, a notice, the talk's music), it stops
       there instead: the line before it shows at once, A brings that line,
-      a press again ends the rest. The opening talk: never. In mod.log:
+      a press again ends the rest. The opening talk too (test it on a new
+      save; the drum lesson is a scene of its own). In mod.log:
       "write ... (skip LABEL: end)" or "(... to line N of M)", or "SELECT:
       nothing to skip". Also: the music after a skipped talk is right. Check after the talk: the lock opens after an All Clear, the
       next game unlocks, the game saves; and Start or Select outside talks

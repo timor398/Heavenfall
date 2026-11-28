@@ -7,7 +7,7 @@ the end (the lock after an All Clear opens after the talk). If a line ahead
 has commands that act on the game (a question, coins, a notice, music:
 game/talk.py), the skip stops there instead: the count of lines shown is
 set so that line comes on A, through the game's own way; a press again ends
-the rest. The opening talk is never skipped.
+the rest. Every talk, the opening too.
 
 Read from the game's own buttons, so a controller works too. The game makes
 Start and Select one button there (both 8, recordings/2026-11-28 select

@@ -15,14 +15,14 @@ from game.language import LANGUAGE
 BOX = system.VERSION.TALK_BOX
 STEP, LABEL, LINES, SHOWN, PAUSED = 0x04, 0x18, 0x44, 0x48, 0x5A
 LINE_SHOWN, A_HELD = 3, 4       # steps where a line is on screen
-NEVER = ("map_gr_opening",)     # the game introducing itself: never skipped (the user)
 CODE = 0x0E
 
 
 def harmless(group, kind):
     """Commands that only change the look: colour and size (group 0), a
     number or name put in (1), the speaker's face and pose (2: 3, 4), the
-    box's style, pauses and typing sound (3: 1, 2, 3), credits (4). Not
+    box's style, pauses and the speaker's voice (3: 1, 2, 3), and group 4
+    (variants of a line, credits). Not
     harmless: 3, 4 starts or stops a sound or music (002AB8E0), and the
     rest of group 2 acts on the game."""
     return group in (0, 1, 4) or (group, kind) in ((2, 3), (2, 4), (3, 1), (3, 2), (3, 3))
@@ -59,11 +59,10 @@ END = "end"
 def skip_target(mem, at):
     """Where a skip goes: the first line ahead with a command that acts (its
     number), or END when none is ahead: the talk ends. None when there is
-    nothing to skip (that line is next, the opening, or a line the game file
-    doesn't have)."""
+    nothing to skip (that line is next, or a line the game file doesn't
+    have). Every talk can be skipped, the opening too (the user, 2026-11-28:
+    its 41 lines carry no command that acts)."""
     name = label(mem, at)
-    if name in NEVER:
-        return None
     lines, shown = mem.u32(at + LINES), mem.u32(at + SHOWN)
     language = LANGUAGE.now(mem) or "EN"
     for n in range(shown, lines):

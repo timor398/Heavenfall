@@ -85,6 +85,7 @@ class TalkSkipTest(unittest.TestCase):
         self.ended(self.press("map_stage_gr05_intro", 42, 41), 42)   # one line left
         self.ended(self.press("map_stage_gr05_intro", 42, 42), 42)   # the last on screen
         self.ended(self.press("map_stage_gr05_intro", 42, 2, step=talk.A_HELD), 42)
+        self.ended(self.press("map_gr_opening", 41, 2), 41)        # the opening too
 
     def test_stops_where_a_command_acts(self):
         # the Gatekeepers: line 20 goes on with another talk
@@ -96,7 +97,6 @@ class TalkSkipTest(unittest.TestCase):
 
     def test_nothing_to_skip(self):
         self.assertEqual(self.press("map_gate_00_intro", 21, 20), [])    # the acting line is next
-        self.assertEqual(self.press("map_gr_opening", 41, 2), [])        # the opening: never
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file
         self.assertEqual(self.press("map_stage_gr05_intro", 42, 2, step=2), [])  # no line on screen
 

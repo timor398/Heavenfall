@@ -66,7 +66,7 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
   --program code.bin`.
 - Talk skip built (2026-11-28; the user chose changing the game's state):
   Start or Select (the game makes them one button, 8; the user chose it)
-  ends the talk the game's way, nothing said, never the opening, stops at
+  ends the talk the game's way, nothing said, every talk (the opening too), stops at
   lines whose commands act. Talk box confirmed live (recordings/2026-11-28
   talk box). To hear: docs/to-test.md.
 - Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
