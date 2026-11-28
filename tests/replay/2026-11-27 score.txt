@@ -39,8 +39,6 @@
  106.94  SAY Flipper-Flop, Saving..., We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---, Café, Barbershop Land, Challenges, Open Map
  112.00  log TEXT logo_00: Flipper-Flop
  112.00  SAY Flipper-Flop
- 119.06  log TEXT T_icon_you: You
- 119.06  SAY You
  120.07  log TEXT window_T: Attention! Expedition team, fall in!
  120.07  SAY Attention! Expedition team, fall in!
  120.58  log PAUSE cursor 0: Pause!, Continue

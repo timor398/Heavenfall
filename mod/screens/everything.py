@@ -26,6 +26,10 @@ from words import local
 DIALOGUE = "T_window"       # the box of a talking character
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
+# Never said: the shared marker over the player's character in group games
+# (layout cmn_icon, "You"): sighted players need it to find their character,
+# by ear it says nothing (the user, 2026-11-28).
+NEVER = {"T_icon_you"}
 # Numbers drawn as pictures: name -> function giving their words, or None.
 PICTURES = {"score": results.score}
 
@@ -68,6 +72,7 @@ class Everything(Screen):
                     now[("picture", name)] = words
         except RetroArchError:
             return          # a screen is being built or torn down
+        now = {k: w for k, w in now.items() if k[1] not in NEVER}
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
             if self.said.pop(key, None):        # said again when it comes back
