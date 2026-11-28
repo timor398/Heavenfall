@@ -357,3 +357,17 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   _ok, _ng are always on; the logo N_logo_hi / _ok / _ng shows only for the
   rating given (replay of "2026-11-27 score": N_logo_hi with 93 and 91).
   "But, just..." (T_but) is the game's own line before it.
+
+## Skill Star (from the code and live, Karate Man, 2026-11-28)
+
+- The script's "star" command (0xAE, e.g. "star 0xC0" in Clap Trap) runs
+  001E78D8 on the star manager [0054F018]: +10 goes from 7 (waiting) to 0-5,
+  +14 a countdown (float) for the press. Live: +10 3, +14 162 counting down
+  over 1.7 s, then +10 7 again and the corner star (screen 4F3BA4, pane
+  P_star_00) pulses three times (got or missed). Its +4: the star screen
+  (+38 on while a game runs). The star picture shows in the top-left corner
+  the whole game (grows in at the start). Its animations (0054F07C):
+  star_non, star_get, star_miss, star_ready.
+- The old recording "2026-11-27 score" shows no change of the manager (its
+  heap was recorded once a second): the beep can't be checked by replay.
+  recordings/2026-11-28 skill star 2/star.log has the live timeline.

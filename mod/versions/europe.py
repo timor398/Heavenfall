@@ -27,6 +27,7 @@ BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8
 SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script, the same layout
                             # (where it is, where to go back): the drum lesson's; the endings'
                             # (seen live in Lush Tower's ending, 2026-11-28)
+STAR_MANAGER = 0x54F018     # pointer to the Skill Star manager (game/skill_star.py)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
 # The endings with credits (Tickflow; their list at 00342970, scenes 56 hex on):
