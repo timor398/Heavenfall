@@ -16,6 +16,7 @@ ANSWER, MOST = "select_talk_%02dT", 3
 
 class TalkChoice(Screen):
     name = "talk choice"
+    overlay = True      # a box over the screen: the general reader keeps what it said
 
     def __init__(self):
         self.layouts = layers.Layouts()

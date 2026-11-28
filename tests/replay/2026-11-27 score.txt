@@ -45,8 +45,6 @@
  120.07  SAY Attention! Expedition team, fall in!
  120.58  log PAUSE cursor 0: Pause!, Continue
  120.58  SAY Pause!, Continue
- 122.09  log TEXT T_icon_you: You
- 122.09  SAY You
  137.04  log TEXT window_T: One flipper-roll!
  137.04  SAY One flipper-roll!
  144.11  log TEXT window_T: One flipper-roll!

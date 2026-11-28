@@ -11,6 +11,9 @@ that has no file of its own. Comes last in SCREENS.
 - While the scene isn't in the player's hands yet (scene.ready: coming in,
   an event playing), only someone talking is said.
 - While someone talks, the rest of the screen waits.
+- After a box laid over the screen (pause menu, question, talk choice),
+  what is still there is not said again (Blue Birds' "You" after every
+  pause, 2026-11-28).
 - Numbers the game draws as pictures (PICTURES: the score after a game) are
   read from memory and taken as one more text."""
 
@@ -34,6 +37,7 @@ class Everything(Screen):
     def __init__(self):
         self.texts = layers.Texts()
         self.counts = {}    # ON_CHANGE box name -> its last words, kept over screens
+        self.keep = False   # left for a box over the screen: keep what was said
         self.reset()
 
     def reset(self):
@@ -46,7 +50,14 @@ class Everything(Screen):
         return True
 
     def on_enter(self, ctx):
-        self.reset()
+        if not self.keep:
+            self.reset()
+        self.keep = False
+
+    def on_exit(self, ctx):
+        # Back from a box laid over this screen (pause, a question, a talk
+        # choice: overlay = True): what is still there was said already.
+        self.keep = getattr(ctx.active, "overlay", False)
 
     def update(self, mem, ctx):
         try:

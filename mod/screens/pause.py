@@ -17,6 +17,7 @@ MOST = 8
 
 class Pause(Screen):
     name = "pause menu"
+    overlay = True      # a box over the screen: the general reader keeps what it said
 
     def __init__(self):
         self.settled = Settled()

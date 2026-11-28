@@ -28,6 +28,7 @@ def chosen(arrow_y, answers):
 
 class Question(Screen):
     name = "question"
+    overlay = True      # a box over the screen: the general reader keeps what it said
 
     def __init__(self):
         self.layouts = layers.Layouts()
