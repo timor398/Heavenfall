@@ -34,6 +34,31 @@ def tree(mem, screen):
     return found
 
 
+def words_in(mem, pane, shown=None):
+    """The words of the text boxes inside a pane (itself and everything under
+    it), in order, each once; shown(mem, pane) leaves out hidden ones."""
+    out, todo = [], [pane]
+    while todo and len(out) < MAX_PANES:
+        here = todo.pop()
+        if mem.u32(here) not in RODATA:
+            return []
+        if shown is None or shown(mem, here):
+            words = text(mem, here)
+            if words and words not in out:
+                out.append(words)
+        link, end = mem.u32(here + CHILDREN), here + CHILDREN
+        children = []
+        while link != end and len(children) < MAX_PANES:
+            children.append(link - 4)
+            link = mem.u32(link)
+        todo += reversed(children)
+    return out
+
+
+def name(mem, pane):
+    return mem.bytes(pane + NAME, NAME_SIZE).split(b"\0")[0].decode("latin-1")
+
+
 def named(mem, pane, name):
     """Is this still the pane of that name? (A screen's panes are rebuilt now
     and then, at the same places.)"""

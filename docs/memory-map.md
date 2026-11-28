@@ -174,6 +174,19 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   the map is in hand. Lower screens: scene +234 (drawn now) and +238.
 - A tap by the mod: +30 set to 3. Tried by hand on the Café icon: the
   scene's +20C began its countdown with +210 = 6 and the Café opened.
+- Screens built from their layout (the Café's pages) keep their buttons in a
+  list: screen +48 the first, each button +04 the next; button +10 its
+  picture (pane named btn_..., with its words), +0C the touch area. The
+  Café (scene 004F05E4), seen live 2026-11-28: page kinds 004F9D60 (its
+  own icons: +70 manual, +74 English, +78 Japanese, +7C the one shown),
+  004F9DA8 (the Settings / Close icon), 004F9DCC (the settings: Play
+  Intro, Return to Title, timing, play log, StreetPass, control type),
+  004F9E14 (one setting's page: back, and its two choices). All are drawn
+  all the time; a page that isn't open has its touch areas shrunk to
+  nothing (layers.in_view). Pages behind the one open are ignored: the
+  voice icon tapped while the settings were open did nothing.
+- Tapped by hand: the voice icon (switched to Japanese), the settings icon
+  (the settings opened).
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 

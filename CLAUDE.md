@@ -42,7 +42,8 @@ General rules: `kit/RULES.md`, loaded by the first line.
   (sighted players see them all the time; the user's wish).
   N, M: step through and tap the screen's touch buttons (game/touch.py:
   the shared touch button, and each screen's list; the game list so far).
-  Next: the Café's icons (manual, settings, voice language), the settings.
+  The Café and its settings too (a page's buttons from its list, named by
+  their words). Next: the map icon, the museum's ending cards, if wanted.
 - `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
   the kit's `sync.py`; never edit it here. Research tools:
   `python -I kit\run.py TOOL --system mod/system.py`.

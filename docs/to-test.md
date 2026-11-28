@@ -6,6 +6,13 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Touch buttons in the Café (2026-11-28): N and M there. The Café: the
+      voice icon (says the language now on: "English") and "Settings"; never
+      the manual (it crashes the game here). With the settings open:
+      "Control Guide, Buttons, Change", "Sending Play Data, Yes, Change",
+      "Timing Display, On, Change", "Play Intro", "Return to Title", "Close"
+      (StreetPass is switched off by the game). After a "Change": that
+      setting's page with its choices and back (not yet heard by anyone).
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
