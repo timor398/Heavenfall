@@ -11,6 +11,7 @@ background, only when the user says go; it talks over NVDA).
       Continue, 2026-11-28). A real change of screen is still read.
 - [ ] "You" (the marker over your character in Blue Birds, Flipper-Flop and
       other group games) is never said; the rest of the screen still is.
+- [ ] "Fin." at the end of Blue Birds is never said.
 - [ ] Talk skip (2026-11-28; save backed up in "recordings/2026-11-28 save
       backup before talk skip"): in a story talk, Start or Select while a line shows (the game makes them one button).
       Nothing is said by the mod; the talk ends at once the game's way (its
