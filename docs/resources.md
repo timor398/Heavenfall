@@ -72,3 +72,22 @@ check against our European version before using it.
   decompilation of Rhythm Tengoku (GBA): on the list page.
 - Save files for every game in the series (for testing): on the list page.
   Never put one in git.
+
+## Touch-only parts of the game (from a players' menu guide)
+
+"Rhythm Heaven Megamix menu guide" by Threeblacknoises (2016, a guide for
+blind players; the user pasted it 2026-11-28). What it says is touch only,
+in our words:
+
+- The game list (world view): three icons at the bottom: the Café (left),
+  the map (middle, opens or closes a map), Challenge Land (right).
+- The Café: its choices work with buttons, but its three icons at the
+  bottom don't: the manual (left), the settings (middle), the voice
+  language, Japanese or English (right).
+- The settings: all of it. Control type (top left: buttons or simple tap),
+  replay the intro (bottom left), return to title (bottom right), back (where
+  the settings icon was); the rest is data sharing, StreetPass, resetting
+  high scores, the timing display.
+- Challenge Land's main menu: Go for Perfect (left), the Challenge Train
+  (right), Download Play (bottom right), and its Yes/No (Yes right).
+- The museum's ending cards: tapping the picture starts a slideshow.
