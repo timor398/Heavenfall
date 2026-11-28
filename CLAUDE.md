@@ -41,15 +41,22 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `docs/resources.md`: the modding community's documents (Tickflow, scene
   numbers, sound names). Look there before researching something new.
 - `tools/watch_scene.py`: logs what changes in the current scene while the user
-  makes known presses; `tools/panes.py`: lists panes.
+  makes known presses; `tools/panes.py`: lists panes. Research, once each:
+  `watch_star.py` (the Skill Star), `scripts_running.py` (script runners),
+  `reward_icons.py` (the StreetPass reward, to run while it shows).
 - `extracted/` (not in git): the game's files unpacked for research.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
   `panes.py` (boxes and their words), `language.py` (also `game_text`: a
   game text by label in the language played), `messages.py` (every game
-  text, from the game file), `results.py` (the score). No speech there.
-- `mod/screens/`: `skip.py` (Start/Select ends a story talk, or the drum lesson: sets the talk
-  box to its end, or stops at a line that acts; game/talk.py says which), `file_menu.py`, `pause.py`,
+  text, from the game file), `results.py` (the score, the rating after a
+  game), `medals.py` (a game's result on the game list and in a tower, from
+  the save data), `talk.py` (the talk box), `tickflow.py` (scripts: the drum
+  lesson's and the endings' ends), `touch.py` (touch buttons),
+  `sick_beats.py`, `skill_star.py` (the star manager). No speech there.
+- `mod/screens/`: `skip.py` (Start/Select ends a story talk, the drum lesson
+  (not a replay from the Café) or an ending with credits; never a cutscene's
+  talk box itself: that crashed the game), `file_menu.py`, `pause.py`,
   `question.py` (every Yes/No question), `talk_choice.py` (answers at the end
   of a line), `challenge_list.py` (the Challenge Train: the chosen one only), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/cues/`: sounds in the rhythm games (the kit's tone), run in watch() so
@@ -72,35 +79,38 @@ General rules: `kit/RULES.md`, loaded by the first line.
 
 ## Game file
 
-Found by itself (`mod/paths.py`: the most recent game in RetroArch's
-recent games whose product code is a version in `mod/versions/`); never
-copied here. Decrypted; the name says "modified", so it may differ from
-the original. Product code CTR-P-BPJP, program 000400000018A500.
+Found by itself (`mod/paths.py` and the kit's `settings.game_file`: the
+file found last time, else the recent games of RetroArch and Azahar,
+RetroArch's playlists, the emulators' game folders; any .3ds or .cci whose
+product code is a version in `mod/versions/`); never copied here. Not
+found: the mod says once "start the game in RetroArch or Azahar" and waits.
+Decrypted; the name says "modified", so it may differ from the original.
+Product code CTR-P-BPJP, program 000400000018A500. For Azahar: the copy
+"(Azahar).cci" (Decisions, above).
 
-## Where we stopped (2026-11-27, evening)
+## Where we stopped (2026-11-28, night)
 
-- Fixed, for the user to hear: Yes/No questions (`question.py`) and the game
-  list after a game (waits until it is in hand, +200). See docs/to-test.md.
-- Results: the score is said (game/results.py, a "picture" in the general
-  reader). Next: NEW and medals on the game list;
-  which talk choice is chosen, when one comes up. Café: later, maybe.
+- Done today and confirmed by the user: towers (rating, high score, no
+  stale game), the endings' skip, the Skill Star beep, the Challenge Train
+  list and its start, Azahar (core and on its own). For the user to hear:
+  docs/to-test.md (ratings on the game list and results, Super Hard!).
+- Open: the StreetPass reward's icons (coins and turnips, our words agreed:
+  run tools/reward_icons.py while a reward shows); the Skill Star in the
+  museum (no beep there); the Feed Goat counts (turnip pictures); which talk
+  choice is chosen.
 - Start the mod in the background only when the user says go. For a new
   screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
   to it (KIND: a screen to look at closely, each of its panes too). It waits
-  quietly for RetroArch; start it once RetroArch answers (probe).
-- Ghidra works (fixed 2026-11-28: the kit's tool dropped indented lines).
-  Run it from the kit (3DS copies don't get it): `python -I run.py ghidra
-  --scripts <this game>\ghidra_scripts run Megamix Look.java d:ADDR
-  --program code.bin`. `Grep.java START END WORD...`: every function in a
-  range whose decompiled C has all the words (the whole code: ~5 minutes).
-- Talk skip built (2026-11-28; the user chose changing the game's state):
-  Start or Select (the game makes them one button, 8; the user chose it)
-  ends the talk the game's way, nothing said, every talk (the opening too), stops at
-  lines whose commands act. Talk box confirmed live (recordings/2026-11-28
-  talk box). To hear: docs/to-test.md.
-- The drum lesson skips too (same keys): its script is sent to its last
-  return (game/tickflow.py; memory map, "Tickflow"). Tested by hand once.
-- Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
+  quietly for the emulator; start it once the probe answers.
+- Ghidra works. Run it from the kit (3DS copies don't get it): `python -I
+  run.py ghidra --scripts <this game>\ghidra_scripts run Megamix Look.java
+  d:ADDR --program code.bin` (r:ADDR: references). `Grep.java START END
+  WORD...`: every function in a range whose decompiled C has all the words
+  (the whole code: ~5 minutes). capstone (Python) for raw instructions.
+- Scripts (Tickflow): `extracted/tickompiler` (lesson, ending, games
+  decompiled); memory map, "Tickflow".
+- Save backups: `recordings/2026-11-24 save backup`, `recordings/2026-11-28
+  save backup before talk skip`.
 
 ## Status
 
@@ -133,8 +143,9 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   script sent to its fade; confirmed by the user 2026-11-28). The song plays
   on until the next music fades it: fine (the user). The last ending works
   the same way, untested.
-- [ ] Pictures without words on the game list: the result (Superb, Perfect,
-  OK) is said (game/medals.py), also in the towers. NEW not wanted (the
+- [x] Pictures without words: a game's result (Superb, Perfect, OK) on the
+  game list and in the towers (game/medals.py; towers confirmed by the
+  user), the rating after a game (results.py); to-test. NEW not wanted (the
   user, 2026-11-28: the game doesn't let you move on past a new game, so
   it says nothing a player needs). Still: question marks.
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
@@ -143,6 +154,13 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [x] Sick Beats: a beep per virus laugh, from its direction (confirmed by
   the user 2026-11-28, every colour). Other rhythm games may want the same: find the dash or cue in
   the scene's Tickflow command handler (memory map, "Sick Beats").
+- [x] Skill Star: a beep when it comes up, every game (confirmed by the user
+  2026-11-28). Not in the museum yet.
+- [x] Challenge Train: the chosen challenge and its description, Super
+  Hard!, quiet after the question (the user: it even reads the goals).
+- [x] Azahar: the core in RetroArch and Azahar on its own (2026-11-28).
+- [ ] StreetPass reward: "You got a reward!, 11, 5": the pictures (coins,
+  turnips) still to name; memory map, "StreetPass reward".
 - [ ] Idea (the user, 2026-11-28): spoken descriptions of what happens on
   screen in the rhythm games, some day (the kit's cutscene way: one line per
   scene, a file the user edits). First find where a game keeps its stage:
