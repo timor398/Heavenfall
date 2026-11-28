@@ -1,0 +1,102 @@
+"""The touch keys (keys.py, game/touch.py) on a made-up game list, with the
+real names from the game file (skipped without it): which icons can be
+tapped, N steps and says, M taps."""
+
+import os
+import sys
+import unittest
+
+MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+sys.path.insert(0, MOD)
+import paths  # noqa: E402
+
+HAVE_GAME = paths.have_game()
+if HAVE_GAME:
+    import system
+    from game import scene, touch
+    from game.language import LANGUAGE
+    from keys import TouchKeys
+    from retroaccess.memory import Memory
+
+HOLDER, SCENE, LOWER, CAFE, CHALLENGE = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
+
+
+class Ctx:
+    def __init__(self):
+        self.said, self.writes = [], []
+
+    def log(self, words):
+        pass
+
+    def say(self, words, interrupt=True):
+        self.said.append(words)
+
+    def write(self, addr, data, why):
+        self.writes.append((addr, bytes(data)))
+
+
+def u32(n):
+    return n.to_bytes(4, "little")
+
+
+def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_in=0, kind=None):
+    data = bytearray(0x3000)
+    at = scene.CURRENT - 0x54D000
+    data[at:at + 4] = u32(HOLDER)
+    holder = bytearray(16)
+    holder[scene.OBJECT:scene.OBJECT + 4] = u32(SCENE)
+    here = bytearray(0x300)
+    here[0:4] = u32(kind or touch.LIST)
+    here[0x200:0x204] = u32(coming_in)
+    here[touch.LIST_PENDING:touch.LIST_PENDING + 4] = u32(pending)
+    here[touch.LIST_LOWER[0]:touch.LIST_LOWER[0] + 4] = u32(LOWER)
+    lower = bytearray(0x80)
+    lower[touch.DRAWN] = 1
+    lower[0x64:0x68], lower[0x68:0x6C] = u32(CAFE), u32(CHALLENGE)
+
+    def button(on, state=0):
+        b = bytearray(0x40)
+        b[0:4] = u32(system.VERSION.TOUCH_ICON)
+        b[touch.ENABLED], b[touch.STATE] = on, state
+        return bytes(b)
+    return Memory([(0x54D000, bytes(data)), (HOLDER, bytes(holder)), (SCENE, bytes(here)),
+                   (LOWER, bytes(lower)), (CAFE, button(cafe_on, cafe_state)),
+                   (CHALLENGE, button(challenge_on))])
+
+
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
+class TouchTest(unittest.TestCase):
+
+    def setUp(self):
+        self.now = LANGUAGE.now
+        LANGUAGE.now = lambda mem: "EN"
+
+    def tearDown(self):
+        LANGUAGE.now = self.now
+
+    def test_the_icons(self):
+        self.assertEqual([n for n, _b in touch.buttons(memory())], ["Café", "Challenges"])
+        self.assertEqual([n for n, _b in touch.buttons(memory(challenge_on=0))], ["Café"])
+
+    def test_none_when_the_list_is_busy(self):
+        self.assertEqual(touch.buttons(memory(pending=0x1D)), [])     # going somewhere already
+        self.assertEqual(touch.buttons(memory(coming_in=0x101)), [])  # a talk playing
+        self.assertEqual(touch.buttons(memory(cafe_state=1, challenge_on=0)), [])  # finger down
+        self.assertEqual(touch.buttons(memory(kind=0x4F05E4)), [])    # another scene
+
+    def test_step_and_tap(self):
+        keys, ctx, mem = TouchKeys(), Ctx(), memory()
+        keys.tap(mem, ctx)                  # nothing chosen yet: says the first, taps nothing
+        self.assertEqual((ctx.said, ctx.writes), (["Café"], []))
+        keys.step(mem, ctx)
+        keys.step(mem, ctx)                 # wraps around
+        self.assertEqual(ctx.said, ["Café", "Challenges", "Café"])
+        keys.tap(mem, ctx)
+        self.assertEqual(ctx.writes, [(CAFE + touch.STATE, bytes([touch.TAPPED]))])
+        keys.step(mem, ctx)
+        keys.tap(mem, ctx)
+        self.assertEqual(ctx.writes[-1], (CHALLENGE + touch.STATE, bytes([touch.TAPPED])))
+
+
+if __name__ == "__main__":
+    unittest.main()

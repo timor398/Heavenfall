@@ -21,4 +21,5 @@ BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8
 SCRIPT_RUNNER = 0x4F9EA0    # kind: runs one Tickflow script (where it is, where to go back)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
+TOUCH_ICON = 0x4F14B4       # kind: the game list's touch icons (Café, Challenge Land)
 RESULT_GAUGE = 0x4FA068    # kind: the results' score, counted up (+DC shown, +E0 final)

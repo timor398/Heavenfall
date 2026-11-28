@@ -40,6 +40,9 @@ General rules: `kit/RULES.md`, loaded by the first line.
   of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
+  N, M: step through and tap the screen's touch buttons (game/touch.py:
+  the shared touch button, and each screen's list; the game list so far).
+  Next: the Café's icons (manual, settings, voice language), the settings.
 - `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
   the kit's `sync.py`; never edit it here. Research tools:
   `python -I kit\run.py TOOL --system mod/system.py`.

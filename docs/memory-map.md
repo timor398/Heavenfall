@@ -156,6 +156,25 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   text) at 3, going back to 406F50 at 2C, then 406ED0 at 2. Writing 464
   into the lesson's place ended the lesson on the next A (2026-11-28).
 
+## Touch buttons (from the code, confirmed by hand 2026-11-28)
+
+- The touch: [0054EFC8] + 8 (the input object's second part): +18 and +24
+  the finger's place (two copies, +69 picks one), +68 finger down, +69 and
+  +0C let go. Screens pass it to their buttons each frame (00255808 on the
+  game list: x minus 160, 120 minus y; -9999 when no touch counts).
+- A touch button (0017B6CC; the game list's icons are kind 004F14B4, made by
+  00255418): +0C its picture (pane), +1C its looks, +20 its sounds, +24
+  switched on, +28/+2C where the finger went down, +30 state (0 idle, 1
+  finger down, 2 slid off, 3 tapped), +31 the state before this frame. Its
+  update is 001BBFB0 (finger down, let go). From 3 back to 0 once its pressed
+  look has played, at once without one. "Just tapped" 001FFDE0, "tap
+  finished" 0024AB7C (+31 is 3, +30 not).
+- The game list (001F26EC): the Café icon (lower screen +64) finished:
+  step 6 (the Café); Challenge Land (+68): step 7; only while +20C is -1 and
+  the map is in hand. Lower screens: scene +234 (drawn now) and +238.
+- A tap by the mod: +30 set to 3. Tried by hand on the Café icon: the
+  scene's +20C began its countdown with +210 = 6 and the Café opened.
+
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
 - The score is kept in hundredths and shown without its decimals: 9362 is
