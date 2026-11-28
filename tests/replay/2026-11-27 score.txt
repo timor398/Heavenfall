@@ -17,6 +17,8 @@
   72.82  SAY Also...you have a good eye for distance.
   76.87  log TEXT T_hiscore score: High Score, 93
   76.87  SAY High Score, 93
+  77.88  log TEXT grade: Superb
+  77.88  SAY Superb
   81.92  log TEXT coin_scoreT: Score
   81.92  SAY Score
   82.93  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
@@ -69,6 +71,8 @@
  187.12  SAY Also...we coordinated our flipper-rolls well!
  189.13  log TEXT T_hiscore score: High Score, 91
  189.13  SAY High Score, 91
+ 190.14  log TEXT grade: Superb
+ 190.14  SAY Superb
  194.17  log TEXT coin_scoreT: Score
  194.17  SAY Score
  195.18  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!

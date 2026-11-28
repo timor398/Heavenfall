@@ -38,6 +38,9 @@ background, only when the user says go; it talks over NVDA).
       played). A replay says "Sneaky Spirits, Superb" (High Score 88). The
       towers too (2026-11-28, built from the code; the game the tower
       stands on is still to be checked live).
+- [ ] Results: the rating after the score ("Superb", "OK", "Try Again"; our
+      words), after "But, just..." when the game says that. A replay says
+      "High Score, 93", then "Superb".
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

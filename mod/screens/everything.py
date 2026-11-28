@@ -37,7 +37,9 @@ NEVER = {"T_icon_you", "T_fin"}
 # game list: game/medals.py).
 PICTURES = {"score": (results.score, None),
             "rating": (lambda mem: medals.rating(mem) and local(mem, medals.rating(mem)),
-                       ("titleT_game1", "titleT"))}     # the game list's name, a tower's
+                       ("titleT_game1", "titleT")),     # the game list's name, a tower's
+            "grade": (lambda mem: results.grade(mem) and local(mem, results.grade(mem)),
+                      ("T_but",))}      # after "But, just..." when it shows
 
 
 class Everything(Screen):

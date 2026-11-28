@@ -350,3 +350,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   scene +1E8 the towers (+204 list, +21C the one open); a tower +114 its
   games, +124 how many; a game +10C its number. The scene's +F8: the game
   the tower stands on (guess from the recording; to check live).
+- The rating after a game (layout epilogue_common): groups N_grading_hi,
+  _ok, _ng are always on; the logo N_logo_hi / _ok / _ng shows only for the
+  rating given (replay of "2026-11-27 score": N_logo_hi with 93 and 91).
+  "But, just..." (T_but) is the game's own line before it.
