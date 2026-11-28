@@ -30,9 +30,6 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 # script -> where a skip sends it: past the talk, the credits and the wait for
 # the music, onto the game's own fade (Lush Tower) or the return (the other).
 ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
-# The endings' songs (play_sfx in those scripts), faded out by the skip: the
-# scripts never stop them, they end with the credits.
-ENDING_SONGS = (0x10011C1, 0x10011C2, 0x10011C3)
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (manual, voice),
