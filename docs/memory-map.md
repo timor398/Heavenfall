@@ -168,7 +168,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (replays: the lesson, then the Café), 406F1C, 406F50 (the lesson itself,
   shared). The lesson ends with a return at 004080E0 (word 464 of it); it
   sets nothing on the way (texts, drums, the star).
-- A script runner (kind 004F9EA0, in the heap; confirmed live in "Play
+- A script runner (kind 004F9EA0, or 004FA5AC in the endings: the same layout,
+  seen live 2026-11-28; in the heap; confirmed live in "Play
   Intro"): +0C the script it runs now, +14 its position in words; +68 on,
   8 bytes each, the places to go back to (script, position after the
   call). In the lesson's first text: now 004CC284 (a helper waiting for the

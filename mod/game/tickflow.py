@@ -2,7 +2,7 @@
 rhythm game and story scene is one; docs/resources.md). Where a script is,
 and where it goes back to. No speech here. docs/memory-map.md, "Tickflow".
 
-A runner object (kind SCRIPT_RUNNER, in the heap) holds the script it runs
+A runner object (kinds SCRIPT_RUNNERS, in the heap) holds the script it runs
 now (+0C start, +14 position in 4-byte words) and the places to go back to,
 one per call made (+68 on, 8 bytes each: start, position after the call).
 Seen live in the drum lesson, 2026-11-28."""
@@ -11,7 +11,7 @@ import struct
 
 import system
 
-KIND = system.VERSION.SCRIPT_RUNNER
+KINDS = system.VERSION.SCRIPT_RUNNERS
 NOW_START, NOW_AT = 0x0C, 0x14
 BACK, BACK_SLOTS = 0x68, 16
 LESSON, LESSON_RETURN = system.VERSION.LESSON, system.VERSION.LESSON_RETURN
@@ -19,15 +19,19 @@ ENDINGS = system.VERSION.ENDINGS
 
 
 def runners(mem):
-    """Addresses of the script runners in the heap. Reads the whole heap
-    (about 16 MB, a few milliseconds): only on a key press."""
+    """Addresses of the script runners in the heap (every kind in KINDS).
+    Reads the whole heap (about 16 MB, a few milliseconds): only on a key
+    press."""
     start, size = system.SYSTEM.regions["heap"]
     heap = mem.bytes(start, size)
-    want, found, at = struct.pack("<I", KIND), [], heap.find(struct.pack("<I", KIND))
-    while at != -1:
-        if at % 4 == 0:
-            found.append(start + at)
-        at = heap.find(want, at + 1)
+    found = []
+    for kind in KINDS:
+        want = struct.pack("<I", kind)
+        at = heap.find(want)
+        while at != -1:
+            if at % 4 == 0:
+                found.append(start + at)
+            at = heap.find(want, at + 1)
     return found
 
 

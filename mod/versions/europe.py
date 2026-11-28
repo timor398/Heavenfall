@@ -21,7 +21,9 @@ RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C
 TALK_BOX = 0x54D044         # pointer to the talk box last started
 BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8 pressed; A 1, B 2, Start or Select 8)
-SCRIPT_RUNNER = 0x4F9EA0    # kind: runs one Tickflow script (where it is, where to go back)
+SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script, the same layout
+                            # (where it is, where to go back): the drum lesson's; the endings'
+                            # (seen live in Lush Tower's ending, 2026-11-28)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
 # The endings with credits (Tickflow; their list at 00342970, scenes 56 hex on):

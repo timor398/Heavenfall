@@ -56,7 +56,7 @@ def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
     """A script runner as seen live in the drum lesson: now in a helper that
     waits for the text, going back into the lesson, then the first-time script."""
     r = bytearray(0x100)
-    r[0:4] = tickflow.KIND.to_bytes(4, "little")
+    r[0:4] = tickflow.KINDS[0].to_bytes(4, "little")
     r[tickflow.NOW_START:tickflow.NOW_START + 4] = now[0].to_bytes(4, "little")
     r[tickflow.NOW_AT:tickflow.NOW_AT + 4] = now[1].to_bytes(4, "little")
     for n, (start, at) in enumerate(back):
@@ -80,7 +80,7 @@ class SkipTest(unittest.TestCase):
     def fake_runners(mem):
         """The made-up runner, if this memory has one (the real search reads the heap)."""
         try:
-            return [RUNNER_AT] if mem.u32(RUNNER_AT) == tickflow.KIND else []
+            return [RUNNER_AT] if mem.u32(RUNNER_AT) in tickflow.KINDS else []
         except KeyError:
             return []
 
