@@ -29,6 +29,8 @@ background, only when the user says go; it talks over NVDA).
       description (first time also the world, the charge and "B Back"),
       instead of the whole list on every move. "Super Hard!" after the name
       on challenges that show it (none in Saffron World to check yet).
+      After "Use 5 coins and challenge?", Yes: the list is not said again,
+      and the sign that comes up says nothing already said.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
