@@ -113,7 +113,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
-- [ ] Sick Beats: a beep per virus laugh, from its direction (to-test). Other rhythm games may want the same: find the dash or cue in
+- [x] Sick Beats: a beep per virus laugh, from its direction (confirmed by
+  the user 2026-11-28; pink and black viruses: to-test). Other rhythm games may want the same: find the dash or cue in
   the scene's Tickflow command handler (memory map, "Sick Beats").
 - [ ] Idea (the user, 2026-11-28): spoken descriptions of what happens on
   screen in the rhythm games, some day (the kit's cutscene way: one line per

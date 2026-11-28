@@ -6,15 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Sick Beats: a short beep with each virus laugh, from where it must be
-      hit a beat later: from the right for right, from the left for left, a
-      high beep in the middle for up, a low one for down. First try
-      (2026-11-28): the beep came with the dash and the hit, a beat late;
-      now it is on the laugh. The laughing animation's number is from the
-      game file, not yet seen live: if nothing beeps, the log lists the
-      animations seen ("Sick Beats: animation ..."). Up to about a tenth of
-      a second after the laugh. Pitches and loudness: cues/sick_beats.py,
-      BEEPS.
+- [ ] Sick Beats, pink and black viruses: they beep too (the user confirmed
+      the beeps on blue viruses, 2026-11-28; the log has only seen blue's
+      laugh, animation 3; pink's and black's are 4 and 5, from the game
+      file). If one doesn't beep, the log lists the animations seen.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
