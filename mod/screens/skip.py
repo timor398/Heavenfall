@@ -69,11 +69,11 @@ class Skip(Screen):
             ctx.write(addr, data, why)
 
     def lesson(self, mem, ctx):
-        if self.from_cafe:
-            ctx.log("START/SELECT: the drum lesson replayed from the Café, not skipped")
-            return
         writes = tickflow.lesson_end_writes(mem)
         if not writes:
             ctx.log("START/SELECT: nothing to skip")
+        elif self.from_cafe:
+            ctx.log("START/SELECT: the drum lesson replayed from the Café, not skipped")
+            return
         for addr, data in writes:
             ctx.write(addr, data, "skip the drum lesson")
