@@ -21,6 +21,9 @@ background, only when the user says go; it talks over NVDA).
       the Gatekeepers', coins, a notice: the line before it shows at once, A
       brings it, a press again ends the rest); the drum lesson skipped during
       the drumming itself.
+      New (2026-11-28): Play Intro from the Café is never skipped. Start or
+      Select there only pauses; Continue and A go on with the lesson as
+      normal. On a new save the skip works as before.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;

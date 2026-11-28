@@ -15,6 +15,10 @@ the lesson's script is sent to its last instruction, a return (game/
 tickflow.py). On the next A (or right away during the drumming) it ends the
 game's own way and the game goes on: the narration the first time.
 Confirmed by hand in "Play Intro", 2026-11-28.
+Not in a replay (the user, 2026-11-28: someone replaying it wants to hear
+it): Play Intro is only in the Café's settings, and the first time comes
+after the file menu, so the last of those two scenes seen says which it is.
+In a replay, Start and Select only pause, as in the game.
 
 Read from the game's own buttons, so a controller works too. The game makes
 Start and Select one button there (both 8, recordings/2026-11-28 select
@@ -25,7 +29,7 @@ game still pauses)."""
 from retroaccess.screen import Screen
 
 import system
-from game import talk, tickflow
+from game import scene, talk, tickflow
 
 BUTTONS, MENU = system.VERSION.BUTTONS, 0x08     # Start or Select, seen live; A 1, B 2
 
@@ -35,11 +39,16 @@ class Skip(Screen):
 
     def __init__(self):
         self.held = True        # held when the mod starts: not a press
+        self.from_cafe = False  # the Café came after the file menu: a replay
 
     def detect(self, mem):
         return False            # never a screen of its own; see watch()
 
     def watch(self, mem, ctx):
+        if scene.current(mem, system.VERSION.CAFE_SCENE):
+            self.from_cafe = True
+        elif scene.current(mem, system.VERSION.TITLE_SCENE):
+            self.from_cafe = False
         buttons = mem.follow(BUTTONS, 4, 4)
         held = bool(buttons and mem.u32(buttons) & MENU)
         pressed, self.held = held and not self.held, held
@@ -60,6 +69,9 @@ class Skip(Screen):
             ctx.write(addr, data, why)
 
     def lesson(self, mem, ctx):
+        if self.from_cafe:
+            ctx.log("START/SELECT: the drum lesson replayed from the Café, not skipped")
+            return
         writes = tickflow.lesson_end_writes(mem)
         if not writes:
             ctx.log("START/SELECT: nothing to skip")

@@ -160,6 +160,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   call). In the lesson's first text: now 004CC284 (a helper waiting for the
   text) at 3, going back to 406F50 at 2C, then 406ED0 at 2. Writing 464
   into the lesson's place ended the lesson on the next A (2026-11-28).
+  A replay (Play Intro) is told from the first time by the scene before it:
+  the Café, not the file menu (the mod skips only the first time).
 
 ## Sick Beats (scene 40 hex; from the code, 2026-11-28)
 
