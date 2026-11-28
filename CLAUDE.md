@@ -58,8 +58,13 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
   screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
   to it (KIND: a screen to look at closely, each of its panes too). It waits
   quietly for RetroArch; start it once RetroArch answers (probe).
-- Ghidra's decompiler gave empty function bodies on 2026-11-27 (even for
-  0018EE78, which worked before); not looked into. Recordings did the job.
+- Ghidra works (fixed 2026-11-28: the kit's tool dropped indented lines).
+  Run it from the kit (3DS copies don't get it): `python -I run.py ghidra
+  --scripts <this game>\ghidra_scripts run Megamix Look.java d:ADDR
+  --program code.bin`.
+- Next, the user's choice (2026-11-28): skip the story talk by changing the
+  game's state (not the intro). Find in the code how a talk event starts and
+  ends, and what it sets (progress, unlocks), before touching memory.
 - Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
 
 ## Status
