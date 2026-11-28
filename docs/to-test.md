@@ -12,7 +12,10 @@ background, only when the user says go; it talks over NVDA).
       "Control Guide, Buttons, Change", "Sending Play Data, Yes, Change",
       "Timing Display, On, Change", "Play Intro", "Return to Title", "Close"
       (StreetPass is switched off by the game). After a "Change": that
-      setting's page with its choices and back (not yet heard by anyone).
+      setting's page with its choices and Cancel (heard: "Buttons", "Simple
+      Tap", "Cancel"). Fixed 2026-11-28: after a choice (or after closing the
+      settings) the mod offered nothing, or only "Settings": a closed page
+      fades out but leaves its touch areas; now a button's picture must show.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.

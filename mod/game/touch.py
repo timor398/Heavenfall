@@ -63,7 +63,10 @@ NEVER = ("btn_manual",)     # the 3DS manual crashes the game without the 3DS sy
 
 
 def listed(mem, screen):
-    """The buttons in a screen's list that can be tapped and are in view."""
+    """The buttons in a screen's list that can be tapped and are in view:
+    the touch area within the screen and the picture showing. (A page that
+    was closed is either shrunk to nothing, or faded out with its touch
+    areas left in place: the control type page after a choice, 2026-11-28.)"""
     out, button = [], mem.pointer(screen + FIRST)
     while button and len(out) < 32 and mem.pointer(button) is not None:
         if mem.u32(button) != system.VERSION.TOUCH_ICON:
@@ -72,6 +75,7 @@ def listed(mem, screen):
         if (can_tap(mem, button) and mem.pointer(button + PANE) is not None
                 and layers.in_view(mem, mem.u32(button + PANE), mem.u8(screen + DISPLAY))
                 and panes.named(mem, picture, panes.name(mem, picture))
+                and layers.shows(mem, picture)
                 and panes.name(mem, picture) not in NEVER):
             out.append(button)
         button = mem.pointer(button + NEXT)
@@ -131,7 +135,8 @@ def cafe(mem):
         if front in pages:
             shown = pages[front] + (pages.get(v.CAFE_SETTINGS_ICON, []) if with_icon else [])
             pairs = [pair for screen, found in shown for pair in named(mem, screen, found)]
-            return sorted(pairs, key=lambda pair: reading_order(mem, pair[1]))
+            if pairs:           # a page with no named button doesn't hide the ones behind
+                return sorted(pairs, key=lambda pair: reading_order(mem, pair[1]))
     return []
 
 
