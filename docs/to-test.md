@@ -6,30 +6,22 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Drum lesson skip: Start or Select during the lesson (first time on a
-      new save, or "Play Intro"): the lesson ends on the next A (at once
-      during the drumming), and the game goes on: the narration the first
-      time, the Café or the menu after "Play Intro". Done by hand once and it
-      worked (2026-11-28); now in the mod. In mod.log: "write ... (skip the
-      drum lesson)".
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
 - [ ] "You" (the marker over your character in Blue Birds, Flipper-Flop and
       other group games) is never said; the rest of the screen still is.
 - [ ] "Fin." at the end of Blue Birds is never said.
-- [ ] Talk skip (2026-11-28; save backed up in "recordings/2026-11-28 save
-      backup before talk skip"): in a story talk, Start or Select while a line shows (the game makes them one button).
-      Nothing is said by the mod; the talk ends at once the game's way (its
-      jingle, then the game list or what comes next). If a line ahead does
-      something (a question, coins, a notice), it stops
-      there instead: the line before it shows at once, A brings that line,
-      a press again ends the rest. The opening talk too (test it on a new
-      save; the drum lesson is a scene of its own). In mod.log:
-      "write ... (skip LABEL: end)" or "(... to line N of M)", or "SELECT:
-      nothing to skip". It goes past lines that start music (the game list starts its own). Check after the talk: the lock opens after an All Clear, the
-      next game unlocks, the game saves; and Start or Select outside talks
-      does what it did before (pause in a rhythm game).
+- [ ] Skip, what is left to hear (confirmed by the user on a new save,
+      2026-11-28: the narrations, the drum lesson, the opening talk and the
+      first stage's talk each end in one press of Start or Select; a talk
+      after a game too; the game goes on and saves). Still to check: a talk
+      that stops early at a line that does something (a question such as the
+      Gatekeepers', coins, a notice: the line before it shows at once, A
+      brings it, a press again ends the rest); after an All Clear the lock
+      still opens; a new stage's games still appear with their sounds and the
+      tower opens; the drum lesson skipped during the drumming itself.
+      Save backup: "recordings/2026-11-28 save backup before talk skip".
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
