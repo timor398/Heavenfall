@@ -8,8 +8,12 @@ the end (the lock after an All Clear opens after the talk). If a line ahead
 has commands that act on the game (a question, coins, a notice:
 game/talk.py), the skip stops there instead: the count of lines shown is
 set so that line comes on A, through the game's own way; a press again ends
-the rest. Every talk, the opening too, but not a cutscene's (the endings:
-their script runs the lines itself, and skipping crashed the game).
+the rest. Every talk, the opening too, but not a cutscene's (their script
+runs the lines itself; ending the box under it crashed the game).
+
+The endings with credits (Lush Tower's, the last one): their script is sent
+on past the talk and the credits to its fade (game/tickflow.py, ENDINGS),
+as with the drum lesson. The user's wish, 2026-11-28.
 
 The drum lesson (the first time, and "Play Intro"): when no talk line shows,
 the lesson's script is sent to its last instruction, a return (game/
@@ -54,6 +58,11 @@ class Skip(Screen):
         held = bool(buttons and mem.u32(buttons) & MENU)
         pressed, self.held = held and not self.held, held
         if not pressed:
+            return
+        ending = tickflow.ending_writes(mem)
+        if ending:
+            for addr, data in ending:
+                ctx.write(addr, data, "skip the ending")
             return
         at = talk.box(mem)
         if at is None:

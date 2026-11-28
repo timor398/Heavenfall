@@ -120,7 +120,14 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Cutscene talks (labels map_demo_..., the endings and their credits): run
   by a Tickflow script (the label is in the script data, 00406084), lines in
   time without A. Ending the box there (lines shown = all, step 4) crashed
-  the game (Lush ending, 2026-11-28), so the mod doesn't skip them.
+  the game (Lush ending, 2026-11-28), so the mod doesn't skip them that way.
+- The endings' scripts (from the code; their list at 00342970, scenes 56 hex
+  on, handler 00342610): 406020 Lush Tower (103: the talk box, 0 start, 1
+  hold, 2 next line; 104 the credits' texts; then a loop waiting on 101<1>,
+  the fade 7C 7,1,A0 at 004062B0, return), 4062BC the last ending (staff
+  credits, same loop, return at 00406794). Nothing saved on the way. The
+  mod's skip sends the script to the fade / the return (ENDINGS).
+  Decompiled in extracted/tickompiler/ending.
 - Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B, 8 Start or Select (one bit; seen live),

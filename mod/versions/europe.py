@@ -24,6 +24,10 @@ BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8
 SCRIPT_RUNNER = 0x4F9EA0    # kind: runs one Tickflow script (where it is, where to go back)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
+# The endings with credits (Tickflow; their list at 00342970, scenes 56 hex on):
+# script -> where a skip sends it: past the talk, the credits and the wait for
+# the music, onto the game's own fade (Lush Tower) or the return (the other).
+ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (manual, voice),

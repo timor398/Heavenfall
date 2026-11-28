@@ -15,6 +15,7 @@ KIND = system.VERSION.SCRIPT_RUNNER
 NOW_START, NOW_AT = 0x0C, 0x14
 BACK, BACK_SLOTS = 0x68, 16
 LESSON, LESSON_RETURN = system.VERSION.LESSON, system.VERSION.LESSON_RETURN
+ENDINGS = system.VERSION.ENDINGS
 
 
 def runners(mem):
@@ -43,9 +44,23 @@ def places(mem, runner, script):
     return out
 
 
+def end_writes(mem, script, end):
+    """(address, bytes) that send a script to the instruction at end, in
+    every runner running it or going back to it. Empty when it isn't
+    running (or is there already)."""
+    word = (end - script) // 4
+    return [(at, word.to_bytes(4, "little")) for runner in runners(mem)
+            for at in places(mem, runner, script) if mem.u32(at) < word]
+
+
 def lesson_end_writes(mem):
-    """(address, bytes) that send the drum lesson to its last instruction (a
-    return): it then ends the game's own way. Empty when it isn't running."""
-    end = ((LESSON_RETURN - LESSON) // 4).to_bytes(4, "little")
-    return [(at, end) for runner in runners(mem) for at in places(mem, runner, LESSON)
-            if mem.u32(at) != (LESSON_RETURN - LESSON) // 4]
+    """Send the drum lesson to its last instruction (a return): it then ends
+    the game's own way."""
+    return end_writes(mem, LESSON, LESSON_RETURN)
+
+
+def ending_writes(mem):
+    """Send an ending with credits (ENDINGS) on to its fade or return, past
+    the talk and the credits. Its script shows those itself (no A), so
+    nothing waits for them."""
+    return [w for script, end in ENDINGS.items() for w in end_writes(mem, script, end)]

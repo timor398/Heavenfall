@@ -127,6 +127,18 @@ class SkipTest(unittest.TestCase):
         # the Lush ending's good-bye: its script shows the lines; skipping crashed
         self.assertEqual(self.press("map_demo_LED", 11, 1), [])
 
+    def test_ends_the_ending(self):
+        # Lush Tower's ending, in its talk: on to the fade (word A4), box untouched
+        lush = runner(now=(0x406020, 0x20), back=())
+        writes = self.press("map_demo_LED", 11, 1, runner=lush)
+        self.assertEqual([(a, d) for a, d, _why in writes],
+                         [(RUNNER_AT + tickflow.NOW_AT, (0xA4).to_bytes(4, "little"))])
+        # in the credits (no talk line): the same; at the fade already: nothing
+        self.assertEqual(len(self.press("map_demo_LED", 11, 0, step=0,
+                                        runner=runner(now=(0x406020, 0x80), back=()))), 1)
+        self.assertEqual(self.press("map_demo_LED", 11, 0, step=0,
+                                    runner=runner(now=(0x406020, 0xA4), back=())), [])
+
     def test_ends_the_lesson(self):
         # no talk line (step 0), the lesson in the runner's places to go back to
         end = ((tickflow.LESSON_RETURN - tickflow.LESSON) // 4).to_bytes(4, "little")
