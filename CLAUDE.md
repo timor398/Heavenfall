@@ -110,6 +110,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   comes in (SCENE_READY in the version file). Keep box names out of it
   unless they are general: the user dislikes hacks.
 - [x] The results' score: said (game/results.py); to-test.
+- [x] Towers: the cleared game isn't said before the next (scene +FC;
+  confirmed by the user 2026-11-28).
 - [ ] Pictures without words: NEW, medals, question marks on the game list (the
   selected game's number is known).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user

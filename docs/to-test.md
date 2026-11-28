@@ -25,9 +25,6 @@ background, only when the user says go; it talks over NVDA).
       Select there only pauses; Continue and A go on with the lesson as
       normal. On a new save the skip works as before.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
-- [ ] Towers: after clearing a game, back on the tower, only the next game
-      is said (not the cleared one first). Also going into a tower from the
-      map: its game is still said.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.
