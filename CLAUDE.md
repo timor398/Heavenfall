@@ -1,9 +1,11 @@
+@kit/RULES.md
+
 # Rhythm Heaven Megamix Access
 
 Speech for Rhythm Heaven Megamix / Rhythm Paradise Megamix (3DS): menus and
 text (the rhythm games are played by ear; few or no cues expected). The name
 may change: it is only in `data/words.tsv`, this file and the folder name.
-General rules: `..\CLAUDE.md`.
+General rules: `kit/RULES.md`, loaded by the first line.
 
 ## Decisions (the user, 2026-11-24)
 
@@ -34,8 +36,6 @@ General rules: `..\CLAUDE.md`.
   question), `talk_choice.py` (answers at the end of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
-- The keyboard keys for giving the user sequences: see
-  `..\WarioAccess\CLAUDE.md`.
 - `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
   the kit's `sync.py`; never edit it here. Research tools:
   `python -I kit\run.py TOOL --system mod/system.py`.
