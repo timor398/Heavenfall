@@ -16,13 +16,12 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - Citra core in RetroArch. Mii faces don't draw on the Citra core (a plain square).
   Also the Azahar core and Azahar on its own (2026-11-28, for players who
   only have Azahar; read straight from azahar.exe, New 3DS memory layout
-  found by the kit). Azahar refused the "Decrypted_modified" file (its
-  other parts are still encrypted, every header says encrypted); the copy
-  "(Azahar).cci" next to it holds only the decrypted game part, marked not
-  encrypted, and loads (the Azahar core in RetroArch too). The user's US
-  file is fully decrypted. The Azahar core: confirmed by the user
-  (2026-11-28; it keeps its own save). Standalone Azahar: works (the user
-  and the log, 2026-11-28).
+  found by the kit). Azahar refuses a game file whose other parts are
+  still encrypted (the headers say so), even if the game part is
+  decrypted; a copy holding only the decrypted game part, marked not
+  encrypted, loads (the Azahar core in RetroArch too). The Azahar core:
+  confirmed by the user (2026-11-28; it keeps its own save). Standalone
+  Azahar: works (the user and the log, 2026-11-28).
 - The game file is found without being played (the kit: recent games,
   RetroArch's playlists, the emulators' game folders; .3ds or .cci by
   product code). Nowhere: the mod says once "start the game..." and waits.
@@ -84,9 +83,8 @@ file found last time, else the recent games of RetroArch and Azahar,
 RetroArch's playlists, the emulators' game folders; any .3ds or .cci whose
 product code is a version in `mod/versions/`); never copied here. Not
 found: the mod says once "start the game in RetroArch or Azahar" and waits.
-Decrypted; the name says "modified", so it may differ from the original.
-Product code CTR-P-BPJP, program 000400000018A500. For Azahar: the copy
-"(Azahar).cci" (Decisions, above).
+Decrypted. Product code CTR-P-BPJP, program 000400000018A500. For Azahar:
+a fully decrypted file (Decisions, above).
 
 ## Where we stopped (2026-11-28, night)
 

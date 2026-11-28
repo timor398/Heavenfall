@@ -14,3 +14,13 @@ extracted/
 *.3ds
 *.cci
 kit.old*/
+# Other 3DS game files
+*.cia
+*.3dsx
+*.cxi
+# Release builds: made for GitHub's Releases, never committed
+dist/
+build/
+*.zip
+*.exe
+*.spec
