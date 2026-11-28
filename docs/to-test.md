@@ -45,11 +45,11 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Results: the rating after the score ("Superb", "OK", "Try Again"; our
       words), after "But, just..." when the game says that. A replay says
       "High Score, 93", then "Superb".
-- [ ] Skill Star: a short rising beep (two notes, middle) the moment the
+- [x] Skill Star: a short rising beep (two notes, middle) the moment the
       corner star starts to pulse, just before the press; the log says
       "Skill Star chance". First version beeped at the star command: way too
-      early (the user, Karate Man). In the museum it didn't beep at all
-      (to look into).
+      early (the user, Karate Man). Confirmed by the user 2026-11-28: works
+      well. In the museum it didn't beep at all (to look into).
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

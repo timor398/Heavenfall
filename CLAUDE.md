@@ -44,7 +44,8 @@ General rules: `kit/RULES.md`, loaded by the first line.
   they never take a poll from the screens. `sick_beats.py`: a beep per
   virus laugh (a beat before the press), panned by direction (game/sick_beats.py; the user, 2026-11-28).
   `skill_star.py`: a rising beep when the Skill Star chance comes up, every
-  game (game/skill_star.py; the user chose a tone, 2026-11-28).
+  game (game/skill_star.py; the user chose a tone, 2026-11-28). Confirmed
+  by the user: on time. Not yet in the museum.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
   N, M: step through and tap the screen's touch buttons (game/touch.py:
