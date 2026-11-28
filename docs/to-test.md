@@ -37,7 +37,9 @@ background, only when the user says go; it talks over NVDA).
       "OK" (our words, in the game's language; nothing for Try Again or not
       played). A replay says "Sneaky Spirits, Superb" (High Score 88). The
       towers too (the tower's games and floor confirmed live in Lush Tower:
-      Spaceball, then Up, Dog Ninja; to hear after a restart).
+      Spaceball, then Up, Dog Ninja; heard by the user 2026-11-28). Fixed
+      then: the high score is said with each game even when it is the same
+      as the last one's; "Superb" alone when entering a tower is gone.
 - [ ] Results: the rating after the score ("Superb", "OK", "Try Again"; our
       words), after "But, just..." when the game says that. A replay says
       "High Score, 93", then "Superb".

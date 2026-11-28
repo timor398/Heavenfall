@@ -197,6 +197,18 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(said, [("Karate Man, Superb, Karate Man!", True),
                                 ("Fillbots, Superb, Fillbots!", True)])
 
+    def test_a_games_high_score_comes_again_with_its_name(self):
+        # two games in a tower with the same high score: said with each
+        t, h = (1, "titleT"), (1, "record_scoreT")
+        self.assertEqual(self.play({t: "Spaceball", h: "High Score: 93"},
+                                   {t: "Dog Ninja", h: "High Score: 93"}),
+                         [("Spaceball, High Score: 93", True), ("Dog Ninja, High Score: 93", True)])
+
+    def test_a_picture_without_its_box_is_not_said(self):
+        from screens import everything
+        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT")}
+        self.assertEqual(self.play({(1, "towerT"): "Lush Tower"}), [("Lush Tower", True)])
+
     def test_typed_dialogue_says_only_what_is_new(self):
         w = (1, "T_window")
         self.assertEqual(self.play({w: "Oh!"}, {w: "Oh! Hello!"}, {w: "Bye."}),

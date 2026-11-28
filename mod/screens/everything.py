@@ -31,6 +31,10 @@ ON_CHANGE = {"moneyT": "coins"}
 # to find their character, by ear it says nothing. Blue Birds' end card
 # ("Fin.", only in that game's layout): the end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
+# A game's name on the game list and in a tower: when it changes, the boxes that
+# belong to that game are said again even if their words are the same (two
+# games with "High Score: 93").
+SAID_WITH = {"titleT_game1": ("record_scoreT", "practiceT"), "titleT": ("record_scoreT", "practiceT")}
 # Pictures without words: name -> (function giving our words for them or None,
 # the box (or boxes) they belong to, or None). One that belongs to a box is said right
 # after it, each time that box is said (a game's result after its name on the
@@ -39,7 +43,7 @@ PICTURES = {"score": (results.score, None),
             "rating": (lambda mem: medals.rating(mem) and local(mem, medals.rating(mem)),
                        ("titleT_game1", "titleT")),     # the game list's name, a tower's
             "grade": (lambda mem: results.grade(mem) and local(mem, results.grade(mem)),
-                      ("T_but",))}      # after "But, just..." when it shows
+                      ("T_but", "score"))}      # after "But, just..." or the score
 
 
 class Everything(Screen):
@@ -74,10 +78,12 @@ class Everything(Screen):
     def add_picture(self, now, key, words, after):
         """now with the picture's words, right after the box it belongs to
         (said again whenever that box changes), else at the end."""
-        after = (after,) if isinstance(after, str) else after or ()
+        if not after:
+            return {**now, key: words}
+        after = (after,) if isinstance(after, str) else after
         box = next((k for k in now if k[1] in after), None)
         if box is None:
-            return {**now, key: words}
+            return now          # its box isn't there: neither is the picture
         if self.said.get(box) != now[box]:
             self.said.pop(key, None)
         out = {}
@@ -101,6 +107,10 @@ class Everything(Screen):
             del self.seen[key]
             if self.said.pop(key, None):        # said again when it comes back
                 self.gone = True
+        for key, words in now.items():
+            if key[1] in SAID_WITH and self.said.get(key) not in (None, words):
+                for other in [k for k in self.said if k[0] == key[0] and k[1] in SAID_WITH[key[1]]]:
+                    del self.said[other]
         talking = {key[0] for key in now if key[1] == DIALOGUE}
         if talking:
             now = {k: w for k, w in now.items() if k[0] in talking}
