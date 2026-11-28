@@ -13,7 +13,14 @@ General rules: `kit/RULES.md`, loaded by the first line.
   is read from the game in the language being played. Our own words need a
   version per language. The US version maybe, just in case: a new file in
   `mod/versions/`, nothing else.
-- Citra core in RetroArch; it fails on the Azahar core. Mii faces don't draw on the Citra core (a plain square).
+- Citra core in RetroArch. Mii faces don't draw on the Citra core (a plain square).
+  Also the Azahar core and Azahar on its own (2026-11-28, for players who
+  only have Azahar; read straight from azahar.exe, New 3DS memory layout
+  found by the kit). Azahar refused the "Decrypted_modified" file (its
+  other parts are still encrypted, every header says encrypted); the copy
+  "(Azahar).cci" next to it holds only the decrypted game part, marked not
+  encrypted, and loads (the Azahar core in RetroArch too). The user's US
+  file is fully decrypted. Standalone Azahar: to be heard live.
 
 - Our own words (no clean text in the game): `data/words.tsv`, one line per
   language, name_EN / _FR / _GE / _IT / _SP, said with `words.local`. So far:
