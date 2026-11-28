@@ -281,3 +281,19 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 
 - Text: /EU{EN,FR,GE,IT,SP}message/pajama.zlib: 4 bytes of size, zlib, SARC
   archive of MSBT files, UTF-16. 5715 texts in each language, same order.
+
+## StreetPass reward (from the code, 2026-11-28; not yet seen live)
+
+- "You got a reward!" after a won duel: two numbers (T_value00, T_value01),
+  each after a picture and "×". The picture is one of four (the layout's
+  pattern_icon animation, muscleDuel layout): frame 0 coin, 1 copper
+  turnip, 2 gold turnip, 3 silver turnip. The game has no names for them.
+- Set up by 001743C0(screen, reward): reward +4 and +5 the two types (-1:
+  none), +8 and +C the counts. Type 0 copper (frame 1), 1 silver (3), 2
+  gold (2), 3 coins (0). Its caller 0016EED0 adds them: types 0-2 to the
+  turnips (00253430, kind 0 normal, 1 silver, 2 gold), 3 to the coins
+  (00258424). The reward itself is on the stack: only the screen's
+  animations keep the picture. The screen object: +10 a list of its
+  animations (00283294), 1 and 2 the icons. Function table near 004F5280.
+- tools/reward_icons.py: run while the screen shows, to find where an
+  animation keeps its frame.
