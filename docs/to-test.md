@@ -6,10 +6,6 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Sick Beats, pink and black viruses: they beep too (the user confirmed
-      the beeps on blue viruses, 2026-11-28; the log has only seen blue's
-      laugh, animation 3; pink's and black's are 4 and 5, from the game
-      file). If one doesn't beep, the log lists the animations seen.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.

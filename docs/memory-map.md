@@ -167,8 +167,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   changing. But the dash (below) is not the cue the player goes by.
 - The cue is the laugh, a beat before each press: command 103 (003565F8)
   sets the virus's picture to VirusUp0/1/2 (by colour; animations 3, 4, 5
-  in the order of cellanim/agbVirus_v0, virus.bccad; 3 confirmed live with
-  the beep, 2026-11-28; 4 and 5 not seen yet), tells the input code which direction (place 1 right,
+  in the order of cellanim/agbVirus_v0, virus.bccad; 3, 4 and 5 confirmed
+  live with the beep, 2026-11-28, as were VirusMove0 to 2 as 0 to 2), tells the input code which direction (place 1 right,
   2 up, 3 left, 4 down, at that moment), and plays SE_AGB_VIRUS_USHISHI
   (01000B43) in the middle. A hit (00206C20) takes one off +18 (the hits
   left: blue 1, pink 2, black 3) and moves +1C on by one.
