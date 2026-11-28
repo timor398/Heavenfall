@@ -117,6 +117,10 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - +44 number of lines, +48 lines shown so far (goes up as each line comes:
   in step 3, line +48 minus 1 is on screen).
 - +58 letters typed so far; +5A paused (no update).
+- Cutscene talks (labels map_demo_..., the endings and their credits): run
+  by a Tickflow script (the label is in the script data, 00406084), lines in
+  time without A. Ending the box there (lines shown = all, step 4) crashed
+  the game (Lush ending, 2026-11-28), so the mod doesn't skip them.
 - Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B, 8 Start or Select (one bit; seen live),

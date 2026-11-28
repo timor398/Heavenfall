@@ -54,6 +54,15 @@ def label(mem, at):
 
 
 END = "end"
+CUTSCENE = "map_demo_"      # the game's own name for talks run by a cutscene's script
+
+
+def in_cutscene(mem, at):
+    """Is this talk run by a cutscene (the endings: map_demo_LED...)? Its
+    script (Tickflow, label in the script data at 00406084) shows the lines
+    in time itself, without A; ending the box under it crashed the game
+    (Lush ending, "It's time for us to say good-bye", 2026-11-28)."""
+    return label(mem, at).startswith(CUTSCENE)
 
 
 def skip_target(mem, at):

@@ -8,7 +8,8 @@ the end (the lock after an All Clear opens after the talk). If a line ahead
 has commands that act on the game (a question, coins, a notice:
 game/talk.py), the skip stops there instead: the count of lines shown is
 set so that line comes on A, through the game's own way; a press again ends
-the rest. Every talk, the opening too.
+the rest. Every talk, the opening too, but not a cutscene's (the endings:
+their script runs the lines itself, and skipping crashed the game).
 
 The drum lesson (the first time, and "Play Intro"): when no talk line shows,
 the lesson's script is sent to its last instruction, a return (game/
@@ -57,6 +58,9 @@ class Skip(Screen):
         at = talk.box(mem)
         if at is None:
             self.lesson(mem, ctx)
+            return
+        if talk.in_cutscene(mem, at):
+            ctx.log("START/SELECT: %s is a cutscene, not skipped" % talk.label(mem, at))
             return
         target = talk.skip_target(mem, at)
         if target is None:

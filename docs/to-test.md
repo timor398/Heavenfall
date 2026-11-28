@@ -25,6 +25,9 @@ background, only when the user says go; it talks over NVDA).
       Select there only pauses; Continue and A go on with the lesson as
       normal. On a new save the skip works as before.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
+- [ ] Cutscene talks (the endings, such as Tibby's good-bye after Lush
+      Tower) are not skipped: Start or Select does nothing there, and the
+      game no longer crashes. Their lines go on by themselves.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

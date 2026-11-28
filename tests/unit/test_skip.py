@@ -123,6 +123,10 @@ class SkipTest(unittest.TestCase):
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file
         self.assertEqual(self.press("map_stage_gr05_intro", 42, 2, step=2), [])  # no line on screen
 
+    def test_not_in_a_cutscene(self):
+        # the Lush ending's good-bye: its script shows the lines; skipping crashed
+        self.assertEqual(self.press("map_demo_LED", 11, 1), [])
+
     def test_ends_the_lesson(self):
         # no talk line (step 0), the lesson in the runner's places to go back to
         end = ((tickflow.LESSON_RETURN - tickflow.LESSON) // 4).to_bytes(4, "little")
