@@ -40,6 +40,8 @@ background, only when the user says go; it talks over NVDA).
       Spaceball, then Up, Dog Ninja; heard by the user 2026-11-28). Fixed
       then: the high score is said with each game even when it is the same
       as the last one's; "Superb" alone when entering a tower is gone.
+      Confirmed by the user (2026-11-28): the towers with ratings and high
+      scores.
 - [ ] Results: the rating after the score ("Superb", "OK", "Try Again"; our
       words), after "But, just..." when the game says that. A replay says
       "High Score, 93", then "Superb".
