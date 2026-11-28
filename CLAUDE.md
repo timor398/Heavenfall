@@ -112,6 +112,10 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [x] The results' score: said (game/results.py); to-test.
 - [x] Towers: the cleared game isn't said before the next (scene +FC;
   confirmed by the user 2026-11-28).
+- [x] Endings: Start/Select skips Lush Tower's good-bye and credits (its
+  script sent to its fade; confirmed by the user 2026-11-28). The song plays
+  on until the next music fades it: fine (the user). The last ending works
+  the same way, untested.
 - [ ] Pictures without words: NEW, medals, question marks on the game list (the
   selected game's number is known).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
