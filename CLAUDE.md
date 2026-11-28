@@ -34,7 +34,7 @@ General rules: `kit/RULES.md`, loaded by the first line.
   `panes.py` (boxes and their words), `language.py` (also `game_text`: a
   game text by label in the language played), `messages.py` (every game
   text, from the game file), `results.py` (the score). No speech there.
-- `mod/screens/`: `talk_skip.py` (Start/Select ends a story talk: sets the talk
+- `mod/screens/`: `skip.py` (Start/Select ends a story talk, or the drum lesson: sets the talk
   box to its end, or stops at a line that acts; game/talk.py says which), `file_menu.py`, `pause.py`,
   `question.py` (every Yes/No question), `talk_choice.py` (answers at the end
   of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
@@ -71,6 +71,8 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
   ends the talk the game's way, nothing said, every talk (the opening too), stops at
   lines whose commands act. Talk box confirmed live (recordings/2026-11-28
   talk box). To hear: docs/to-test.md.
+- The drum lesson skips too (same keys): its script is sent to its last
+  return (game/tickflow.py; memory map, "Tickflow"). Tested by hand once.
 - Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
 
 ## Status

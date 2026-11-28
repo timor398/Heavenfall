@@ -1,6 +1,6 @@
-"""The talk skip (screens/talk_skip.py) on made-up memory, with the real talk
-lines from the game file (skipped without it): where Select jumps to, and
-when it does nothing."""
+"""The skip (screens/skip.py) on made-up memory, with the real talk lines
+from the game file (skipped without it): where Start/Select jumps to in a
+talk, the drum lesson's end, and when it does nothing."""
 
 import os
 import sys
@@ -13,12 +13,12 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import talk
+    from game import talk, tickflow
     from game.language import LANGUAGE
     from retroaccess.memory import Memory
-    from screens.talk_skip import MENU, TalkSkip
+    from screens.skip import MENU, Skip
 
-BOX_AT, INPUT_AT, HELD_AT = 0x08100000, 0x08200000, 0x08300000
+BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000
 
 
 class Ctx:
@@ -32,7 +32,7 @@ class Ctx:
         self.writes.append((addr, bytes(data), why))
 
 
-def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0):
+def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0, runner=None):
     box = bytearray(0x200)
     box[talk.STEP] = step
     box[talk.LABEL:talk.LABEL + len(label)] = label.encode()
@@ -45,23 +45,48 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
     inp[4:8] = HELD_AT.to_bytes(4, "little")
     buttons = bytearray(16)
     buttons[4:8] = held.to_bytes(4, "little")
-    return Memory([(0x54D000, bytes(data)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
-                   (HELD_AT, bytes(buttons))])
+    blocks = [(0x54D000, bytes(data)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
+              (HELD_AT, bytes(buttons))]
+    if runner is not None:
+        blocks.append((RUNNER_AT, bytes(runner)))
+    return Memory(blocks)
+
+
+def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
+    """A script runner as seen live in the drum lesson: now in a helper that
+    waits for the text, going back into the lesson, then the first-time script."""
+    r = bytearray(0x100)
+    r[0:4] = tickflow.KIND.to_bytes(4, "little")
+    r[tickflow.NOW_START:tickflow.NOW_START + 4] = now[0].to_bytes(4, "little")
+    r[tickflow.NOW_AT:tickflow.NOW_AT + 4] = now[1].to_bytes(4, "little")
+    for n, (start, at) in enumerate(back):
+        o = tickflow.BACK + 8 * n
+        r[o:o + 8] = start.to_bytes(4, "little") + at.to_bytes(4, "little")
+    return r
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
-class TalkSkipTest(unittest.TestCase):
+class SkipTest(unittest.TestCase):
 
     def setUp(self):
-        self.now = LANGUAGE.now
+        self.now, self.runners = LANGUAGE.now, tickflow.runners
         LANGUAGE.now = lambda mem: "EN"
+        tickflow.runners = self.fake_runners
 
     def tearDown(self):
-        LANGUAGE.now = self.now
+        LANGUAGE.now, tickflow.runners = self.now, self.runners
+
+    @staticmethod
+    def fake_runners(mem):
+        """The made-up runner, if this memory has one (the real search reads the heap)."""
+        try:
+            return [RUNNER_AT] if mem.u32(RUNNER_AT) == tickflow.KIND else []
+        except KeyError:
+            return []
 
     def press(self, *args, **kw):
         """Start/Select let go, then pressed: what was written."""
-        skip, ctx = TalkSkip(), Ctx()
+        skip, ctx = Skip(), Ctx()
         skip.watch(memory(*args, held=0, **kw), ctx)
         skip.watch(memory(*args, held=MENU, **kw), ctx)
         return ctx.writes
@@ -98,12 +123,30 @@ class TalkSkipTest(unittest.TestCase):
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file
         self.assertEqual(self.press("map_stage_gr05_intro", 42, 2, step=2), [])  # no line on screen
 
+    def test_ends_the_lesson(self):
+        # no talk line (step 0), the lesson in the runner's places to go back to
+        end = ((tickflow.LESSON_RETURN - tickflow.LESSON) // 4).to_bytes(4, "little")
+        writes = self.press("map_gr_opening", 41, 0, step=0, runner=runner())
+        self.assertEqual([(a, d) for a, d, _why in writes],
+                         [(RUNNER_AT + tickflow.BACK + 8 + 4, end)])
+        # the lesson running itself (between two texts): its position now
+        writes = self.press("map_gr_opening", 41, 0, step=0,
+                            runner=runner(now=(0x406F50, 0x100), back=((0x406ED0, 2),)))
+        self.assertEqual([(a, d) for a, d, _why in writes], [(RUNNER_AT + tickflow.NOW_AT, end)])
+
+    def test_no_lesson(self):
+        self.assertEqual(self.press("map_gr_opening", 41, 0, step=0), [])     # no runner
+        other = runner(back=((0x406ED0, 2), (0x123456, 4)))
+        self.assertEqual(self.press("map_gr_opening", 41, 0, step=0, runner=other), [])
+        done = runner(back=((0x406ED0, 2), (0x406F50, 0x464)))           # already at its end
+        self.assertEqual(self.press("map_gr_opening", 41, 0, step=0, runner=done), [])
+
     def test_only_on_a_new_press(self):
-        skip, ctx = TalkSkip(), Ctx()
+        skip, ctx = Skip(), Ctx()
         for held in (0, MENU, MENU, MENU):     # held down: one skip
             skip.watch(memory("map_stage_gr05_intro", 42, 2, held=held), ctx)
         self.assertEqual(ctx.writes, self.press("map_stage_gr05_intro", 42, 2))   # one skip
-        skip = TalkSkip()
+        skip = Skip()
         skip.watch(memory("map_stage_gr05_intro", 42, 2, held=MENU), Ctx())
         self.assertEqual(skip.held, True)       # held at the start: not a press
 

@@ -6,6 +6,12 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Drum lesson skip: Start or Select during the lesson (first time on a
+      new save, or "Play Intro"): the lesson ends on the next A (at once
+      during the drumming), and the game goes on: the narration the first
+      time, the Café or the menu after "Play Intro". Done by hand once and it
+      worked (2026-11-28); now in the mod. In mod.log: "write ... (skip the
+      drum lesson)".
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.

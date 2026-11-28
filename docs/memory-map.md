@@ -134,6 +134,28 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   than 3 and 4, so it still runs); one A
   then shows that line, and after the next A the game closes the talk. Not the opening (map_gr_opening).
 
+## Tickflow, the game's scripts (2026-11-28)
+
+- Read with the community's Tickompiler (docs/resources.md; in
+  extracted/tickompiler, not in git): `java --add-opens
+  java.base/java.lang=ALL-UNNAMED -jar tickompiler.jar g -d ../code.bin
+  ADDRESS out.bin` reads one script. Its list of game scripts (extract)
+  stops at ntrShooting on our version: the US tables match at 0052B498
+  (games) and 0052E488 (gates), but not everything else.
+- An instruction: one word (number in the low 10 bits, how many words of
+  arguments in the next 4, a variant above), then the arguments.
+- The drum lesson (scene 4F): its parts are listed at 00337F68: 406ECC
+  (unused), 406ED0 (first time: the lesson, then the narration), 406EE8
+  (replays: the lesson, then the Café), 406F1C, 406F50 (the lesson itself,
+  shared). The lesson ends with a return at 004080E0 (word 464 of it); it
+  sets nothing on the way (texts, drums, the star).
+- A script runner (kind 004F9EA0, in the heap; confirmed live in "Play
+  Intro"): +0C the script it runs now, +14 its position in words; +68 on,
+  8 bytes each, the places to go back to (script, position after the
+  call). In the lesson's first text: now 004CC284 (a helper waiting for the
+  text) at 3, going back to 406F50 at 2C, then 406ED0 at 2. Writing 464
+  into the lesson's place ended the lesson on the next A (2026-11-28).
+
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
 - The score is kept in hundredths and shown without its decimals: 9362 is
