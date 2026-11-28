@@ -37,7 +37,7 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `mod/screens/`: `skip.py` (Start/Select ends a story talk, or the drum lesson: sets the talk
   box to its end, or stops at a line that acts; game/talk.py says which), `file_menu.py`, `pause.py`,
   `question.py` (every Yes/No question), `talk_choice.py` (answers at the end
-  of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
+  of a line), `challenge_list.py` (the Challenge Train: the chosen one only), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/cues/`: sounds in the rhythm games (the kit's tone), run in watch() so
   they never take a poll from the screens. `sick_beats.py`: a beep per
   virus laugh (a beat before the press), panned by direction (game/sick_beats.py; the user, 2026-11-28).

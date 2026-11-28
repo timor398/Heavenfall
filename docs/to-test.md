@@ -25,6 +25,9 @@ background, only when the user says go; it talks over NVDA).
       Select there only pauses; Continue and A go on with the lesson as
       normal. On a new save the skip works as before.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
+- [ ] Challenge Train list: one challenge at a time, the chosen one and its
+      description (first time also the world, the charge and "B Back"),
+      instead of the whole list on every move.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

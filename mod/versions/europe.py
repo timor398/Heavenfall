@@ -11,6 +11,7 @@ PAUSE = 0x52F4F0            # pointer to the pause menu's screen object
 PAUSE_KIND = 0x4F04C4
 TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
 LIST_SCENE = 0x4F2B20       # kind: the game list
+CHALLENGE_SCENE = 0x4F1DAC  # kind: the Challenge Train (seen live 2026-11-28)
 TOWER_SCENE = 0x4EFD10      # kind: a tower's game list (recordings/2026-11-28 back to the tower)
 # kind -> (offset, size, value) while the player has it in hand. Game list +200
 # (word): 1 while it comes in, 101 (hex) while an event plays (talk after a game),
