@@ -21,7 +21,8 @@ General rules: `kit/RULES.md`, loaded by the first line.
   "(Azahar).cci" next to it holds only the decrypted game part, marked not
   encrypted, and loads (the Azahar core in RetroArch too). The user's US
   file is fully decrypted. The Azahar core: confirmed by the user
-  (2026-11-28; it keeps its own save). Standalone Azahar: not yet in a log.
+  (2026-11-28; it keeps its own save). Standalone Azahar: works (the user
+  and the log, 2026-11-28).
 - The game file is found without being played (the kit: recent games,
   RetroArch's playlists, the emulators' game folders; .3ds or .cci by
   product code). Nowhere: the mod says once "start the game..." and waits.

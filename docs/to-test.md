@@ -52,9 +52,11 @@ background, only when the user says go; it talks over NVDA).
       well. In the museum it didn't beep at all (to look into).
 - [ ] Azahar: the Azahar core in RetroArch confirmed by the user
       (2026-11-28: works; the log shows the file menu read, with its own
-      save, Flow 0). Azahar on its own: not yet in a log (the mod's log
-      says "connected: GET_STATUS PLAYING (azahar.exe)" there): "ready",
-      texts, keys C, N, M.
+      save, Flow 0). Azahar on its own: works (the user and the log,
+      2026-11-28: "connected: GET_STATUS PLAYING (azahar.exe)", the file
+      menu, the story, the game list, pause). Open: three times the game was
+      lost about 15 s into Karate Man after Pause, Skip, then back at the
+      title screen (an Azahar crash, or restarted on purpose?).
       The game file is found without being played first: in Azahar's or
       RetroArch's game folders too; .cci files count. If it is nowhere, the
       mod says once "start the game in RetroArch or Azahar" and waits.
