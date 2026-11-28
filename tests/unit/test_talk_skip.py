@@ -16,7 +16,7 @@ if HAVE_GAME:
     from game import talk
     from game.language import LANGUAGE
     from retroaccess.memory import Memory
-    from screens.talk_skip import SELECT, TalkSkip
+    from screens.talk_skip import MENU, TalkSkip
 
 BOX_AT, INPUT_AT, HELD_AT = 0x08100000, 0x08200000, 0x08300000
 
@@ -60,10 +60,10 @@ class TalkSkipTest(unittest.TestCase):
         LANGUAGE.now = self.now
 
     def press(self, *args, **kw):
-        """Select let go, then pressed: what was written."""
+        """Start/Select let go, then pressed: what was written."""
         skip, ctx = TalkSkip(), Ctx()
         skip.watch(memory(*args, held=0, **kw), ctx)
-        skip.watch(memory(*args, held=SELECT, **kw), ctx)
+        skip.watch(memory(*args, held=MENU, **kw), ctx)
         return ctx.writes
 
     def target(self, writes):
@@ -102,11 +102,11 @@ class TalkSkipTest(unittest.TestCase):
 
     def test_only_on_a_new_press(self):
         skip, ctx = TalkSkip(), Ctx()
-        for held in (0, SELECT, SELECT, SELECT):     # held down: one skip
+        for held in (0, MENU, MENU, MENU):     # held down: one skip
             skip.watch(memory("map_stage_gr05_intro", 42, 2, held=held), ctx)
         self.assertEqual(ctx.writes, self.press("map_stage_gr05_intro", 42, 2))   # one skip
         skip = TalkSkip()
-        skip.watch(memory("map_stage_gr05_intro", 42, 2, held=SELECT), Ctx())
+        skip.watch(memory("map_stage_gr05_intro", 42, 2, held=MENU), Ctx())
         self.assertEqual(skip.held, True)       # held at the start: not a press
 
 

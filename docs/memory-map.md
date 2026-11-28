@@ -111,7 +111,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - +58 letters typed so far; +5A paused (no update).
 - Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
   the cursor), +108 the answer taken (99 cancel).
-- Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B,
+- Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B, 8 Start or Select (one bit; seen live),
   40 up, 80 down), +10 repeat.
 - Commands inside a line (code group 2, run by 0029BEA4 as the line is
   typed): kind 0 go on with another talk, 1 a talk choice, 2 a branch, 3 and

@@ -4,6 +4,7 @@
   16.78  SAY Rhythm Rally, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   22.69  log TEXT logo_00: Rhythm Rally
   22.69  SAY Rhythm Rally
+  27.25  log START/SELECT: nothing to skip
   27.25  log PAUSE cursor 0: Pause!, Continue
   27.25  SAY Pause!, Continue
   69.78  log TEXT T_comment_00: Reward

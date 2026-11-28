@@ -17,5 +17,5 @@ SCENE_READY = {LIST_SCENE: (0x200, 0)}
 RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C
 TALK_BOX = 0x54D044         # pointer to the talk box last started
-BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8 pressed)
+BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8 pressed; A 1, B 2, Start or Select 8)
 RESULT_GAUGE = 0x4FA068    # kind: the results' score, counted up (+DC shown, +E0 final)
