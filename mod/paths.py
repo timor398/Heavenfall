@@ -39,14 +39,14 @@ EXTRACTED = os.path.join(ROOT, "extracted")
 
 def _known_version(path):
     import versions
-    return path.lower().endswith(".3ds") and versions.of(path) is not None
+    return path.lower().endswith((".3ds", ".cci")) and versions.of(path) is not None
 
 
 @functools.lru_cache(maxsize=None)
 def game():
     """The game file's path (a decrypted .3ds of a known version)."""
     return settings.game_file("Megamix", _known_version,
-                              "a decrypted Rhythm Heaven Megamix .3ds file of a supported version")
+                              "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
 
 
 def have_game():
@@ -55,3 +55,21 @@ def have_game():
         return True
     except settings.Missing:
         return False
+
+
+def wait_for_game(say, log, every=2.0):
+    """Until the game file is found: say once that the game should be played,
+    then look again every few seconds (RetroArch and Azahar note a game in
+    their recent games once it is started). For someone who never played it
+    in either."""
+    import time
+    told = False
+    while True:
+        try:
+            return game()
+        except settings.Missing as e:
+            if not told:
+                log(str(e).splitlines()[0])
+                say()
+                told = True
+            time.sleep(every)

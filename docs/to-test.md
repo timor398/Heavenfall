@@ -53,6 +53,9 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Azahar: the mod with the Azahar core in RetroArch (found and read
       live, New 3DS layout, 2026-11-28), and with Azahar on its own (not
       yet tried with the game running): "ready", texts, keys C, N, M.
+      The game file is found without being played first: in Azahar's or
+      RetroArch's game folders too; .cci files count. If it is nowhere, the
+      mod says once "start the game in RetroArch or Azahar" and waits.
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
       nothing from behind the box.

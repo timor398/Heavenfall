@@ -3,6 +3,9 @@
 # mod_name is what the mod calls itself ("... ready").
 mod_name	Rhythm Heaven Megamix Access
 unsupported	unsupported game or version
+# Said once when the game file isn't known yet (never played in RetroArch or
+# Azahar): English only, the game's language isn't known yet.
+waiting_for_game	start the game in RetroArch or Azahar, then I will find it
 # The game's button pictures inside texts (the 3DS's own symbols).
 glyph_e000	A
 glyph_e001	B

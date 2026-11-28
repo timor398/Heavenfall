@@ -1,11 +1,19 @@
 """Speech for Rhythm Heaven Megamix / Rhythm Paradise Megamix (3DS).
-Runs next to RetroArch (Citra core). Run: python -I main.py (Ctrl+C stops)."""
+Runs next to RetroArch (Citra or Azahar core) or Azahar. Run: python -I main.py (Ctrl+C stops)."""
 
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
 import paths  # noqa: E402,F401  (says how to install the kit if it is missing)
+
+if __name__ == "__main__":
+    # Never played in RetroArch or Azahar: wait for the game, and say so.
+    from retroaccess.speech import Speech
+    from retroaccess.words import Words
+    _words = Words(paths.WORDS)
+    paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game"]),
+                        print)
 
 from retroaccess.runner import run  # noqa: E402
 from keys import KEYS  # noqa: E402
