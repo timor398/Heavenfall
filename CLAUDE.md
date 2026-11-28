@@ -24,6 +24,8 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `mod/system.py`: console and version; the research tools take
   `--system mod/system.py`. `mod/versions/`: one file per game version.
 - `docs/memory-map.md`: what we know about memory and the game file.
+- `docs/resources.md`: the modding community's documents (Tickflow, scene
+  numbers, sound names). Look there before researching something new.
 - `tools/watch_scene.py`: logs what changes in the current scene while the user
   makes known presses; `tools/panes.py`: lists panes.
 - `extracted/` (not in git): the game's files unpacked for research.
@@ -103,6 +105,7 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [ ] "... ready" (said by the kit) is still English.
 - [ ] Idea (the user, 2026-11-28): spoken descriptions of what happens on
   screen in the rhythm games, some day (the kit's cutscene way: one line per
-  scene, a file the user edits). First find where a game keeps its stage.
+  scene, a file the user edits). First find where a game keeps its stage:
+  Tickflow (docs/resources.md) is the likely way.
 
 After every change: `python -I tools/replay_all.py`.
