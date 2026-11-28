@@ -117,7 +117,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   typed): kind 0 go on with another talk, 1 a talk choice, 2 a branch, 3 and
   4 the speaker's face and pose, 5 pay coins, 6 and 7 flags on the map
   scene, 8 a map call, 9 a notice (Café, Challenge Land open). Group 3
-  (0029BD78 and the typing): 1 box style, 2 a pause, 3 and 4 not known.
+  (0029BD78 and the typing): 1 box style, 2 a pause, 3 the typing sound
+  (002259E4 sets the box's +50), 4 starts or stops a sound or music
+  (002AB8E0, 002AB960).
 - The lock after an All Clear ("I'll open the lock now"): not in the line.
   The map's event code (00166E24) waits for the talk to end, then plays
   map_keyBreak01 itself.

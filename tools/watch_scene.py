@@ -25,6 +25,7 @@ from retroaccess.memory import LiveMemory  # noqa: E402
 from retroaccess.retroarch import RetroArchError  # noqa: E402
 
 NOISY = 60
+TALK = 0x0054D044   # pointer to the talk box last started (docs/memory-map.md)
 SCREEN_BYTES = 0x80
 MOST = 0x1000       # bytes of a scene object
 CLOSE_BYTES = 0x400     # of a screen looked at closely
@@ -52,6 +53,14 @@ def main():
                     data = mem.bytes(here, size)
                     for o in range(4, size, 4):
                         now["scene %X +%X" % (kind, o)] = data[o:o + 4][::-1].hex()
+                talk = mem.u32(TALK) if mem.u32(TALK) else None     # docs: the talk box
+                if talk:
+                    now["talk at"] = "%X" % talk
+                    now["talk label"] = mem.bytes(talk + 0x18, 0x21).split(b"\0")[0].decode("ascii", "replace")
+                    for name, o, size in (("step", 4, 1), ("step before", 5, 1), ("lines", 0x44, 4),
+                                          ("shown", 0x48, 4), ("letters", 0x58, 2), ("paused", 0x5A, 1),
+                                          ("choice taken", 0x108, 4)):
+                        now["talk " + name] = mem.uint(talk + o, size)
                 for screen in layers.screens(mem):
                     kind = mem.u32(screen)
                     data = mem.bytes(screen, CLOSE_BYTES if kind in close else SCREEN_BYTES)

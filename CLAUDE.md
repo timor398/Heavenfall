@@ -32,8 +32,10 @@ General rules: `kit/RULES.md`, loaded by the first line.
   `panes.py` (boxes and their words), `language.py` (also `game_text`: a
   game text by label in the language played), `messages.py` (every game
   text, from the game file), `results.py` (the score). No speech there.
-- `mod/screens/`: `file_menu.py`, `pause.py`, `question.py` (every Yes/No
-  question), `talk_choice.py` (answers at the end of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
+- `mod/screens/`: `talk_skip.py` (Select skips a story talk: writes the talk
+  box's line count; game/talk.py says where to), `file_menu.py`, `pause.py`,
+  `question.py` (every Yes/No question), `talk_choice.py` (answers at the end
+  of a line), `everything.py` (the general reader, last). `mod/words.py`: our words per language.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
 - `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
@@ -62,9 +64,11 @@ the original. Product code CTR-P-BPJP, program 000400000018A500.
   Run it from the kit (3DS copies don't get it): `python -I run.py ghidra
   --scripts <this game>\ghidra_scripts run Megamix Look.java d:ADDR
   --program code.bin`.
-- Next, the user's choice (2026-11-28): skip the story talk by changing the
-  game's state (not the intro). Find in the code how a talk event starts and
-  ends, and what it sets (progress, unlocks), before touching memory.
+- Talk skip built (2026-11-28; the user chose changing the game's state):
+  Select, nothing said, never the opening, stops at lines whose commands
+  act. Talk box confirmed live (recordings/2026-11-28 talk box). To hear:
+  docs/to-test.md. Select's button bit (4) is from the 3DS's usual order,
+  not yet seen live.
 - Save backup of 2026-11-24 20:14 in `recordings/2026-11-24 save backup`.
 
 ## Status

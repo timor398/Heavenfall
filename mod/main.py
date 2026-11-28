@@ -14,11 +14,12 @@ from screens.file_menu import FileMenu  # noqa: E402
 from screens.pause import Pause  # noqa: E402
 from screens.question import Question  # noqa: E402
 from screens.talk_choice import TalkChoice  # noqa: E402
+from screens.talk_skip import TalkSkip  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from words import WORDS  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
-SCREENS = [FileMenu(), Pause(), Question(), TalkChoice(), Everything()]     # Everything last: what the others don't handle
+SCREENS = [TalkSkip(), FileMenu(), Pause(), Question(), TalkChoice(), Everything()]     # Everything last: what the others don't handle
 
 if __name__ == "__main__":
     run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM,

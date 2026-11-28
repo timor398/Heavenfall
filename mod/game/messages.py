@@ -35,6 +35,18 @@ def raw(language, part, label):
     return all_texts().get((language, part, label))
 
 
+_by_label = None
+
+
+def by_label(language, label):
+    """The text's UTF-16 bytes, whichever part holds it (for labels that are
+    in one part only, such as talk lines), None if there is none."""
+    global _by_label
+    if _by_label is None:
+        _by_label = {(lang, name): words for (lang, p, name), words in all_texts().items()}
+    return _by_label.get((language, label))
+
+
 def every_language(part, label):
     """{language: UTF-16 bytes} of one text."""
     return {lang: words for (lang, p, name), words in all_texts().items()

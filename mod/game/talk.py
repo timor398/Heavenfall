@@ -1,0 +1,73 @@
+"""The talk box: story talks, one line at a time (docs/memory-map.md, "The
+talk box"). Where a skip may jump to. No speech here.
+
+A talk is named by a label ("map_stage_gr05_intro"); its lines are the game
+texts label_00, label_01... Some lines carry commands the game runs as the
+line is typed (pay coins, a question, a notice); a skip never jumps over
+those, it stops on them so they still run."""
+
+import struct
+
+import system
+from game import messages
+from game.language import LANGUAGE
+
+BOX = system.VERSION.TALK_BOX
+STEP, LABEL, LINES, SHOWN, PAUSED = 0x04, 0x18, 0x44, 0x48, 0x5A
+LINE_SHOWN, A_HELD = 3, 4       # steps where a line is on screen
+NEVER = ("map_gr_opening",)     # the game introducing itself: never skipped (the user)
+CODE = 0x0E
+
+
+def harmless(group, kind):
+    """Commands that only change the look: colour and size (group 0), a
+    number or name put in (1), the speaker's face and pose (2: 3, 4), the
+    box's style, pauses and typing sound (3: 1, 2, 3), credits (4). Not
+    harmless: 3, 4 starts or stops a sound or music (002AB8E0), and the
+    rest of group 2 acts on the game."""
+    return group in (0, 1, 4) or (group, kind) in ((2, 3), (2, 4), (3, 1), (3, 2), (3, 3))
+
+
+def commands(words):
+    """(group, kind) of each command in a line's UTF-16 bytes."""
+    units = struct.unpack("<%dH" % (len(words) // 2), words[:len(words) // 2 * 2])
+    found, i = [], 0
+    while i < len(units):
+        if units[i] == CODE and i + 3 < len(units):
+            found.append((units[i + 1], units[i + 2]))
+            i += 4 + (units[i + 3] + 1) // 2
+        else:
+            i += 1
+    return found
+
+
+def box(mem):
+    """The talk box's address while one of its lines is on screen, else None."""
+    at = mem.pointer(BOX)
+    if at and mem.u8(at + STEP) in (LINE_SHOWN, A_HELD) and not mem.u8(at + PAUSED):
+        return at
+    return None
+
+
+def label(mem, at):
+    return mem.bytes(at + LABEL, 0x21).split(b"\0")[0].decode("ascii", "replace")
+
+
+def skip_target(mem, at):
+    """The line a skip jumps to: the first line ahead with a command that
+    acts, else the last line. None when there is nothing to skip (the last
+    line is next, the opening, or a line the game file doesn't have)."""
+    name = label(mem, at)
+    if name in NEVER:
+        return None
+    lines, shown = mem.u32(at + LINES), mem.u32(at + SHOWN)
+    language = LANGUAGE.now(mem) or "EN"
+    target = lines - 1
+    for n in range(shown, lines):
+        words = messages.by_label(language, "%s_%02d" % (name, n))
+        if words is None:
+            return None
+        if not all(harmless(*c) for c in commands(words)):
+            target = n
+            break
+    return target if target > shown else None
