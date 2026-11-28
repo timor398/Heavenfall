@@ -94,8 +94,11 @@ Product code CTR-P-BPJP, program 000400000018A500. For Azahar: the copy
   stale game), the endings' skip, the Skill Star beep, the Challenge Train
   list and its start, Azahar (core and on its own). For the user to hear:
   docs/to-test.md (ratings on the game list and results, Super Hard!).
-- Next (the user, 2026-11-28): release on GitHub for people to test, in a
-  new session. Push only when the user says so then. Before it: a player's
+- Next (the user, 2026-11-28): a real GitHub release for people to test, in
+  a new session: the repository pushed and a Release with a download
+  (version number, notes, a zip players can unpack and run; the kit's plan
+  item 7, an exe with Python inside, is the easiest for players). Push and
+  publish only when the user says so then. Before it: a player's
   README (what it does, RetroArch with Citra or Azahar core, or Azahar;
   Python and how to start it; the keys; the .cci copy for Azahar if the
   dump is partly encrypted; how to report: mod.log), check no ROM, save,
