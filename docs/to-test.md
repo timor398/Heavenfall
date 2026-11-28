@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Touch keys: the Café's voice icon switches with one M each time
+      (Japanese, then English again), without N in between. Was: M once,
+      then twice more (the user, 2026-11-28). The buttons' own sounds are
+      still missing (the mod's tap skips the finger; being looked into).
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
