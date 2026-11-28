@@ -343,8 +343,8 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   ("Medal"): gold frame and medal = Superb, platinum and P = Perfect.
 - "NEW" (icon_new) shows when +301C is 2, or +2DF8 or +2EFC is 3, or two
   more checks (0024D5E0, 0024D518). Live, +301C is 2 on nearly every game
-  played: not understood yet, so the mod doesn't say NEW. Check with a
-  screenshot of the game list.
+  played: not understood. Not needed: the user doesn't want NEW said
+  (2026-11-28; the game won't let you move past a new game anyway).
 - The rating is said after the name on the game list (titleT_game1) and in
   a tower (titleT). A tower (scene 4EFD10; confirmed live in Lush Tower,
   2026-11-28): +A5 on, one byte per floor, the games' numbers (0F Spaceball,

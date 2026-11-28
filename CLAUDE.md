@@ -122,8 +122,9 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   on until the next music fades it: fine (the user). The last ending works
   the same way, untested.
 - [ ] Pictures without words on the game list: the result (Superb, Perfect,
-  OK) is said (game/medals.py; to-test). Still NEW (not understood, memory
-  map "Results per game"), question marks, and the towers.
+  OK) is said (game/medals.py), also in the towers. NEW not wanted (the
+  user, 2026-11-28: the game doesn't let you move on past a new game, so
+  it says nothing a player needs). Still: question marks.
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
