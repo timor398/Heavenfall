@@ -109,7 +109,8 @@ class Everything(Screen):
                 self.gone = True
         for key, words in now.items():
             if key[1] in SAID_WITH and self.said.get(key) not in (None, words):
-                for other in [k for k in self.said if k[0] == key[0] and k[1] in SAID_WITH[key[1]]]:
+                # on any screen: in a tower the high score is on another screen than the name
+                for other in [k for k in self.said if k[1] in SAID_WITH[key[1]]]:
                     del self.said[other]
         talking = {key[0] for key in now if key[1] == DIALOGUE}
         if talking:

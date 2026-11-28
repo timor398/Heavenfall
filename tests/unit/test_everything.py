@@ -199,7 +199,7 @@ class SayingTests(unittest.TestCase):
 
     def test_a_games_high_score_comes_again_with_its_name(self):
         # two games in a tower with the same high score: said with each
-        t, h = (1, "titleT"), (1, "record_scoreT")
+        t, h = (1, "titleT"), (2, "record_scoreT")     # on two screens, as in a tower
         self.assertEqual(self.play({t: "Spaceball", h: "High Score: 93"},
                                    {t: "Dog Ninja", h: "High Score: 93"}),
                          [("Spaceball, High Score: 93", True), ("Dog Ninja, High Score: 93", True)])
