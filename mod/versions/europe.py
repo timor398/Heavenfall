@@ -11,9 +11,12 @@ PAUSE = 0x52F4F0            # pointer to the pause menu's screen object
 PAUSE_KIND = 0x4F04C4
 TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
 LIST_SCENE = 0x4F2B20       # kind: the game list
-# kind -> (offset, value) while the player has it in hand. Game list +200: 1 while
-# it comes in, 101 (hex) while an event plays (talk after a game), 0 in hand.
-SCENE_READY = {LIST_SCENE: (0x200, 0)}
+TOWER_SCENE = 0x4EFD10      # kind: a tower's game list (recordings/2026-11-28 back to the tower)
+# kind -> (offset, size, value) while the player has it in hand. Game list +200
+# (word): 1 while it comes in, 101 (hex) while an event plays (talk after a game),
+# 0 in hand. A tower's +FC (half word, the same way; 100 while it moves on to
+# the next game; the byte above is 1).
+SCENE_READY = {LIST_SCENE: (0x200, 4, 0), TOWER_SCENE: (0xFC, 2, 0)}
 RODATA = range(0x39A000, 0x521000)     # every kind (vtable) is in here
 TEXT_BOX = 0x4F820C
 TALK_BOX = 0x54D044         # pointer to the talk box last started

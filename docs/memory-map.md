@@ -76,7 +76,10 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   it comes in, 101 while an event plays, such as the talk after a game; the
   name shows only then; confirmed in "2026-11-27 yes no and back from a
   game"; +220 frames since the last move), 4F1B90 after choosing a game (X play, A practice),
-  4F22FC the tutorial / game.
+  4F22FC the tutorial / game. 4EFD10 a tower's game list: +FC (half word)
+  1 while it comes in, 101 while an event plays (the new high score), 100
+  while it moves on to the next game, 0 in hand; +114 frames since the last
+  move (recording "2026-11-28 back to the tower", watch.log).
 - Yes/No questions: one shared layout, cmn_dialog_wdw in EUlayout/common.zlib
   (confirmT the question, confirmUT the upper answer, confirmDT the lower,
   menuU_arrow the arrow; wdwT a plain message, then without the arrow). On

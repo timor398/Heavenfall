@@ -19,4 +19,4 @@ def ready(mem):
     (True for scenes we don't know that about.)"""
     scene = mem.follow(CURRENT, OBJECT, 0)
     known = READY.get(mem.u32(scene)) if scene else None
-    return known is None or mem.u32(scene + known[0]) == known[1]
+    return known is None or mem.uint(scene + known[0], known[1]) == known[2]
