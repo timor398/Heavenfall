@@ -3,8 +3,8 @@ name boxes (T_c_stage_00 on), all rewritten on every move, so the general
 reader read them all. The chosen challenge is always in the middle box
 (T_c_stage_02): its description (explainT) is the chosen one's, seen in
 the log 2026-11-28 (Simplicity Is Best: "Let's start out simple", Bringing
-Topknots Back: "your inner samurai"). Says the chosen one and its
-description, and the world, the charge and the help when they change. All
+Topknots Back: "your inner samurai"). Says the chosen one, "Super Hard!"
+when it shows on it, its description, and the world, the charge and the help when they change. All
 words are the game's."""
 
 import system
@@ -15,6 +15,8 @@ from game import layers, panes, scene
 
 KIND = system.VERSION.CHALLENGE_SCENE
 CHOSEN, EXPLAIN = "T_c_stage_02", "explainT"
+HARD = "T_Hard_08"      # "Super Hard!" of the middle box (under N_c_stage_02;
+                        # hidden through its icon, icon_c_hard_02, when not hard)
 AROUND = ("c_nameT", "money_T", "operationT")     # the world, the charge, the help
 
 
@@ -53,7 +55,7 @@ class ChallengeList(Screen):
         screen, found = self.boxes(mem)
         if screen is None:
             return
-        now = {name: self.words(mem, name) for name in (CHOSEN, EXPLAIN) + AROUND}
+        now = {name: self.words(mem, name) for name in (CHOSEN, HARD, EXPLAIN) + AROUND}
         if not now.get(CHOSEN):
             return
         now = self.settled.update(tuple(sorted(now.items())))
@@ -62,7 +64,7 @@ class ChallengeList(Screen):
         now = dict(now)
         if now.get(CHOSEN) == self.said.get(CHOSEN) and now.get(EXPLAIN) == self.said.get(EXPLAIN):
             return
-        parts = [now.get(CHOSEN), now.get(EXPLAIN)]
+        parts = [now.get(CHOSEN), now.get(HARD), now.get(EXPLAIN)]
         parts += [now[n] for n in AROUND if now.get(n) and now.get(n) != self.said.get(n)]
         self.said = now
         ctx.announce([p for p in parts if p], "CHALLENGE: {}")

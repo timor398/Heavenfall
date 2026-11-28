@@ -82,7 +82,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   move (recording "2026-11-28 back to the tower", watch.log). 4F1DAC the
   Challenge Train: its list is a wheel of name boxes T_c_stage_00 to 05,
   all rewritten on a move; the chosen one is always T_c_stage_02 (its
-  description, explainT, on another screen; seen live 2026-11-28).
+  description, explainT, on another screen; seen live 2026-11-28). Each
+  box's "Super Hard!" (T_Hard_06 to 11 for boxes 00 to 05) is hidden through
+  its icon (icon_c_hard_00..05, flag bit 1 off) when the challenge isn't.
 - Yes/No questions: one shared layout, cmn_dialog_wdw in EUlayout/common.zlib
   (confirmT the question, confirmUT the upper answer, confirmDT the lower,
   menuU_arrow the arrow; wdwT a plain message, then without the arrow). On
