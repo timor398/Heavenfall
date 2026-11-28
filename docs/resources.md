@@ -38,10 +38,24 @@ check against our European version before using it.
   https://github.com/rhmodding/Tickompiler
 - Rupert Tools (Python tools for Megamix): https://github.com/rhmodding/rupert-tools
 
-## Others on the list
-
-- Beginner's Modding Guide:
+- Beginner's Modding Guide, section "How to Make Text Mods":
   https://docs.google.com/document/d/1FvCB0bL-Zt17wuOThXy-P8lObFSMogl_kftN87PyLaI/edit
+  (read as text: the same address with /export?format=txt instead of /edit).
+  Editing the texts: the message file (US: USmessage/pajama.zlib; ours:
+  EUENmessage and the other languages) opened with Karameru, its .msbt
+  files edited with Kuriimu. What each .msbt holds (matches what we found):
+  common (common texts), game_info (lands, towers, shops, game names and
+  descriptions, characters, badges, mascots), layout (texts of the screens'
+  layouts), map (all the story), coffee (the Café), bonus (rhythm items,
+  music titles), treasure (Challenge Land), agb, ntr, rvl, ctr (the GBA,
+  DS, Wii and 3DS games: practice texts, pop-ups), remix (remix titles and
+  artists), and the *_result files. No list of the commands inside the
+  texts (ours: docs/memory-map.md, the talk box). Playing mods needs the US
+  version, so the guide's paths are US ones.
+- Tox's docs (Google Drive folder, not read yet):
+  https://drive.google.com/open?id=1gfrX1GJZhQfz4vR8HyQBV56OqO_rYHGG
+
+## Others on the list
 - Cue modding on Citra:
   https://docs.google.com/document/d/1mgOLuh2a0SLVNQYjxSVR8O8zkWz83eUgotgjY67ZaAc/edit
 - toast and Bread (animation editors), RHMPatch (runs Tickflow mods),
