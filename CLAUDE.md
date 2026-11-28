@@ -46,7 +46,8 @@ General rules: `kit/RULES.md`, loaded by the first line.
   N, M: step through and tap the screen's touch buttons (game/touch.py:
   the shared touch button, and each screen's list; the game list so far).
   The Café and its settings too (a page's buttons from its list, named by
-  their words). Not wanted (the user, 2026-11-28): the map icon, the museum's
+  their words). A tap has no button sound of its own (no finger; memory
+  map, "Touch buttons"): fine as is (the user, 2026-11-28). Not wanted (the user, 2026-11-28): the map icon, the museum's
   ending cards slideshow.
 - `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
   the kit's `sync.py`; never edit it here. Research tools:

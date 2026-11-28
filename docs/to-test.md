@@ -6,11 +6,6 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Touch keys, sounds: the game list's Café and Challenge Land icons make
-      their sound (the user, 2026-11-28); the Café's own buttons (voice,
-      settings) may not: the mod's tap skips the finger, and a button plays
-      its press and release sounds only for a finger (001BBFB0). One M per
-      voice switch: confirmed by the user, 2026-11-28.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
