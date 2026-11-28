@@ -101,5 +101,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
+- [ ] Idea (the user, 2026-11-28): spoken descriptions of what happens on
+  screen in the rhythm games, some day (the kit's cutscene way: one line per
+  scene, a file the user edits). First find where a game keeps its stage.
 
 After every change: `python -I tools/replay_all.py`.
