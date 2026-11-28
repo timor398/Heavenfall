@@ -117,9 +117,15 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   typed): kind 0 go on with another talk, 1 a talk choice, 2 a branch, 3 and
   4 the speaker's face and pose, 5 pay coins, 6 and 7 flags on the map
   scene, 8 a map call, 9 a notice (Café, Challenge Land open). Group 3
-  (0029BD78 and the typing): 1 box style, 2 a pause, 3 the typing sound
-  (002259E4 sets the box's +50), 4 starts or stops a sound or music
-  (002AB8E0, 002AB960).
+  (0029BD78 and the typing): 1 box style, 2 a pause, 3 the speaker's voice
+  (002259E4 sets the box's +50 from a list at 00225AEC: SE_MAP_VOICE_TEBIRI,
+  _BEE, _BIRD_ANGRY, _GATE_ALL...), 4 starts or stops the talk's music
+  (002AB8E0, 002AB960; the list is at 0054D030 + 2C, filled while the game
+  runs: 0 STRM_KAIWA_1, 1 and 2 KAIWA_MAMA, 3, 4, 6 KAIWA_2 to 4, 5 none
+  (stop), 7 SE_MAP_TALK_ENV_CLOUDY_SKY, 8 SE_MAP_TALK_MAMA_PUHA, 9
+  STRM_KAIWA_GATE, 10 STRM_AISATU, 11 SE_KETTEI_SMALL; read live
+  2026-11-28). Sound names: the string table and name tree of
+  sound/ctr_tengoku.bcsar (sections 2000, then 2400 and 2401).
 - The lock after an All Clear ("I'll open the lock now"): not in the line.
   The map's event code (00166E24) waits for the talk to end, then plays
   map_keyBreak01 itself.
