@@ -15,12 +15,12 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Skip, what is left to hear (confirmed by the user on a new save,
       2026-11-28: the narrations, the drum lesson, the opening talk and the
       first stage's talk each end in one press of Start or Select; a talk
-      after a game too; the game goes on and saves). Still to check: a talk
-      that stops early at a line that does something (a question such as the
-      Gatekeepers', coins, a notice: the line before it shows at once, A
-      brings it, a press again ends the rest); after an All Clear the lock
-      still opens; a new stage's games still appear with their sounds and the
-      tower opens; the drum lesson skipped during the drumming itself.
+      after a game too; the game goes on and saves; everything up to clearing
+      a stage, the lock and the new games too). Still to check: the gates (a
+      talk that stops early at a line that does something: a question such as
+      the Gatekeepers', coins, a notice: the line before it shows at once, A
+      brings it, a press again ends the rest); the drum lesson skipped during
+      the drumming itself.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
 - [ ] Dialogue: coloured words no longer cut the line ("The Café is open
       now!"); typed lines come in pieces, each once; the name before the line;
