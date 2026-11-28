@@ -156,6 +156,27 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   text) at 3, going back to 406F50 at 2C, then 406ED0 at 2. Writing 464
   into the lesson's place ended the lesson on the next A (2026-11-28).
 
+## Sick Beats (scene 40 hex; from the code, 2026-11-28, not yet live)
+
+- Scene kind 004F1974 (its vtable holds the scene's own code, 001C41FC to
+  001C5294). Its Tickflow commands (100 to 10C, docs/resources.md) are
+  handled by 003567B0, in a script runner of kind 004FAE5C whose +108 is
+  the scene and +10C the virus being set up.
+- The scene: +A4 on, 8 pointers, one per virus (00206D80). A virus: +04 its
+  picture, +18 its colour (0 blue, 1 pink, 2 black; below -3B (hex): free,
+  taken by 001C3FAC), +1C its step: 0, then 1 in the pipe (command 101,
+  00356564), then one step per dash (command 102, 00206828): 2 right, 3
+  up, 4 left, 5 down (the picture moves that way), 6 it goes in
+  (SE_AGB_VIRUS_IN).
+- Each dash plays SE_AGB_VIRUS_DASH (01000B3F) with 002860FC(player, sound,
+  handle), the game's usual way to play a sound, with no left/right: the
+  sound is in the middle whatever the step. Panning the game's own sound
+  would mean changing its code (Citra's JIT keeps old code, so not while it
+  runs); the mod beeps instead (cues/sick_beats.py).
+- Sound numbers: the sound archive's name tree (sound/ctr_tengoku.bcsar,
+  section 2401): leaves give string number and item number (01 sounds, 02
+  wave sets, 03 banks, 06 groups).
+
 ## Touch buttons (from the code, confirmed by hand 2026-11-28)
 
 - The touch: [0054EFC8] + 8 (the input object's second part): +18 and +24

@@ -27,4 +27,5 @@ CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (m
 CAFE_SETTINGS_ICON = 0x4F9DA8   # the Settings / Close icon,
 CAFE_SETTINGS = 0x4F9DCC    # the settings page,
 CAFE_SETTING = 0x4F9E14     # one setting's page (control type, StreetPass, play log, timing)
+SICK_BEATS_SCENE = 0x4F1974    # kind (from the code; its viruses at +A4)
 RESULT_GAUGE = 0x4FA068    # kind: the results' score, counted up (+DC shown, +E0 final)

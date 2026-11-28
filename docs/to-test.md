@@ -6,6 +6,14 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Sick Beats (2026-11-28, new): a short beep each time a virus
+      dashes: from the right for right, from the left for left, a high beep
+      in the middle for up, a low one for down. Nothing when it goes in. Not
+      tried live yet: the scene and the viruses' places are from the code
+      only. If nothing beeps, the log says whether the scene was found (a
+      line "Sick Beats: viruses at steps ..."). Up to about a tenth of a
+      second after the game's own dash sound. Pitches and loudness:
+      cues/sick_beats.py, BEEPS.
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
