@@ -6,6 +6,14 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Sick Beats: key L switches between the beep and the game's own laugh
+      (each press plays the chosen one, from the right; the choice is kept
+      for next time). With the laugh: right and left from that side, up
+      higher, down lower, all in the middle as the beep. Is it on time, or
+      does it sound like an echo of the game's laugh? Loud enough
+      (LAUGH_VOLUME in cues/sick_beats.py)? (2026-11-29, the user's friend's
+      wish.)
+
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.

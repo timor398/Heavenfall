@@ -318,6 +318,18 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - tools/reward_icons.py: run while the screen shows, to find where an
   animation keeps its frame.
 
+## Sounds in the game file (2026-11-29)
+
+- romfs sound/group: one .bcgrp per game (375), holding its sequence
+  (CSEQ: labels such as se_agb_virus_ushishi, and their notes), its bank
+  (CBNK: instruments) and its wave archive (CWAR: waves, DSP-ADPCM). Read
+  by the kit's systems/n3ds_sound.py; game/sounds.py finds a group.
+- Sick Beats' laugh (GROUP_AGB_VIRUS.bcgrp, se_agb_virus_ushishi): picks
+  key 59 or 57 at random, program 7 (wave 6: 32000 a second, 0.28 s,
+  original key 60), half a beat long at tempo 150; the game pans it
+  itself while it plays (40, 88, then the middle). Our copy: key 59.
+- 63 groups use sequence commands the kit doesn't know yet (A3 to A5, 90).
+
 ## Sounds playing (from the code, 2026-11-28)
 
 - 0027BA08(player, what, value, handle) changes a sound (what: 0 volume, s0

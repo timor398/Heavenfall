@@ -21,6 +21,8 @@ PICTURE, COLOUR, PLACE = 0x04, 0x18, 0x1C
 ANIMATION = 0x0E        # in the picture: which animation plays (u16)
 LAUGH = (3, 4, 5)       # VirusUp0, 1, 2
 RIGHT, UP, LEFT, DOWN = 1, 2, 3, 4
+# the laugh in the game file (game/sounds.py): its sound group and label
+LAUGH_SOUND = ("GROUP_AGB_VIRUS.bcgrp", "se_agb_virus_ushishi")
 
 
 def viruses(mem, scene):
