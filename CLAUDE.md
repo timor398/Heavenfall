@@ -46,7 +46,7 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `extracted/` (not in git): the game's files unpacked for research.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
-  `panes.py` (boxes and their words), `sounds.py` (the game's own sounds, from the game file), `language.py` (also `game_text`: a
+  `panes.py` (boxes and their words), `language.py` (also `game_text`: a
   game text by label in the language played), `messages.py` (every game
   text, from the game file), `results.py` (the score, the rating after a
   game), `medals.py` (a game's result on the game list and in a tower, from
@@ -61,15 +61,11 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `mod/cues/`: sounds in the rhythm games (the kit's tone), run in watch() so
   they never take a poll from the screens. `sick_beats.py`: a beep per
   virus laugh (a beat before the press), panned by direction (game/sick_beats.py; the user, 2026-11-28).
-  Or the game's own laugh, panned (key L; game/sounds.py reads it from the
-  game file; the choice in the settings file, [megamix] virus_sound; the
-  user's friend's wish, 2026-11-29; to-test).
   `skill_star.py`: a rising beep when the Skill Star chance comes up, every
   game (game/skill_star.py; the user chose a tone, 2026-11-28). Confirmed
   by the user: on time. Not yet in the museum.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
-  L: Sick Beats' sound, beep or laugh.
   N, M: step through and tap the screen's touch buttons (game/touch.py:
   the shared touch button, and each screen's list; the game list so far).
   The Café and its settings too (a page's buttons from its list, named by

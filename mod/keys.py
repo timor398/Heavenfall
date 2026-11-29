@@ -4,11 +4,8 @@ C: the coins, where the game shows them.
 N, M: the touch buttons of the screen showing (game/touch.py): N steps to
 the next and says its name in the game's words, M taps the one N last
 said (or says the first, if N wasn't pressed on this screen). The tap says
-nothing: the game's own sound and what comes next tell.
-L: Sick Beats' sound, the beep or the game's laugh (cues/sick_beats.py);
-plays the one chosen, no words."""
+nothing: the game's own sound and what comes next tell."""
 
-from cues.sick_beats import SICK_BEATS
 from game import layers, touch
 from words import local
 
@@ -59,4 +56,4 @@ class TouchKeys:
 
 
 TOUCH = TouchKeys()
-KEYS = {"c": say_coins, "n": TOUCH.step, "m": TOUCH.tap, "l": SICK_BEATS.switch}
+KEYS = {"c": say_coins, "n": TOUCH.step, "m": TOUCH.tap}

@@ -28,9 +28,8 @@ below). Reports are very welcome.
 
 Sounds the mod adds in the rhythm games:
 
-- Sick Beats: a sound for each virus, just before you press, from where it
-  comes: left or right, higher for up, lower for down. A short beep, or the
-  game's own virus laugh (key L switches).
+- Sick Beats: a short beep for each virus, panned left or right by where it
+  comes from, just before you press.
 - The Skill Star: a short rising beep when the Skill Star chance comes up,
   in every game.
 
@@ -99,8 +98,6 @@ press too, so these keys should not be set to anything in your emulator.
 - N: steps through the touch-screen buttons on the screen (the game list,
   the Café and its settings), and says each one's name.
 - M: taps the touch button that N said last.
-- L: switches Sick Beats' sound between the beep and the game's own laugh,
-  and plays the one chosen. The choice is remembered.
 
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
