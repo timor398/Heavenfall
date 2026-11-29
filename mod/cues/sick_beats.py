@@ -12,7 +12,7 @@ comes up to about a tenth of a second after the game's laugh."""
 from game import scene, sick_beats
 from retroaccess.screen import Screen
 
-VOLUME = 0.3
+VOLUME = 0.6
 LENGTH = 0.08   # seconds
 BEEPS = {
     sick_beats.RIGHT: {"freq": 660, "pan": 1.0},

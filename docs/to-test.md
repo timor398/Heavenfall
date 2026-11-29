@@ -6,6 +6,9 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Sick Beats: the beep is twice as loud (VOLUME 0.6, was 0.3, in
+      cues/sick_beats.py). Loud enough now, or too loud? (2026-11-29)
+
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.
