@@ -39,14 +39,24 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `docs/memory-map.md`: what we know about memory and the game file.
 - `docs/resources.md`: the modding community's documents (Tickflow, scene
   numbers, sound names). Look there before researching something new.
-- The dev server's views (the kit README, "The dev server"): `dev view texts`
-  (every text showing), `dev view panes` (every pane tree in the heap with
-  its text boxes; about 75 ms, the mod waits that long once: not during a
-  rhythm game). Both in mod/game, named in main.py's VIEWS.
-- `tools/watch_scene.py`: logs what changes in the current scene while the user
-  makes known presses. Research, once each:
-  `watch_star.py` (the Skill Star), `scripts_running.py` (script runners),
-  `reward_icons.py` (the StreetPass reward, to run while it shows).
+- Research is done through the dev server (the kit README, "The dev
+  server"), with the mod running: `dev view NAME` once, `dev record NAME
+  --folder "<date> <what>"` over time, `dev press` for the presses. The
+  views (in mod/game, named in main.py's VIEWS; they replaced the tools
+  watch_scene, watch_star, scripts_running, reward_icons and panes on
+  2026-12-05):
+  - `scene` (game/scene.py): the current scene object, the talk box, every
+    screen drawn, the texts; `close=4F3BC8` for more of a screen and its
+    panes. Record it for a new screen (one line of changes per poll).
+  - `texts` (game/layers.py): every text showing.
+  - `star` (game/skill_star.py): the Skill Star panes and manager; record
+    with `--whole`.
+  - `scripts` (game/tickflow.py): the script runners; `scripts=406020`
+    also finds who holds a script (reads the heap: record `--whole --every
+    10`).
+  - `reward` (game/reward.py) and `panes` (game/panes.py): read the whole
+    heap (about 75 to 160 ms, the mod waits that long): only when asked,
+    not during a rhythm game.
 - `extracted/` (not in git): the game's files unpacked for research.
 
 - `mod/game/scene.py` (the game's current scene), `layers.py` (what is drawn),
@@ -120,13 +130,13 @@ a fully decrypted file (Decisions, above).
 - README claims to check: Network Commands needed for RetroArch (not tested
   with them off); Python 3.12 or newer (only 3.12 tested).
 - Open: the StreetPass reward's icons (coins and turnips, our words agreed:
-  run tools/reward_icons.py while a reward shows); the Skill Star in the
+  `dev view reward` while a reward shows); the Skill Star in the
   museum (no beep there); the Feed Goat counts (turnip pictures); which talk
   choice is chosen.
-- Start the mod in the background only when the user says go. For a new
-  screen, run `tools/watch_scene.py "recordings/<date> <what>" [KIND]` next
-  to it (KIND: a screen to look at closely, each of its panes too). It waits
-  quietly for the emulator; start it once the probe answers.
+- Start the mod in the background only when the user says go (2026-12-05:
+  "just restart yourself" when a kit change needs a restart). For a new
+  screen, `dev record scene --folder "<date> <what>"` (close=KIND for a
+  screen looked at closely), then `dev press` the known sequence.
 - Ghidra works. Run it from the kit (3DS copies don't get it): `python -I
   run.py ghidra --scripts <this game>\ghidra_scripts run Megamix Look.java
   d:ADDR --program code.bin` (r:ADDR: references). `Grep.java START END

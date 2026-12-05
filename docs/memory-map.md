@@ -315,8 +315,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (00258424). The reward itself is on the stack: only the screen's
   animations keep the picture. The screen object: +10 a list of its
   animations (00283294), 1 and 2 the icons. Function table near 004F5280.
-- tools/reward_icons.py: run while the screen shows, to find where an
-  animation keeps its frame.
+- `dev view reward` (game/reward.py): run while the screen shows, to find
+  where an animation keeps its frame. Seen on the map too (2026-12-05): one
+  object of kind 4F5270 exists there, with no animations list.
 
 ## Sounds playing (from the code, 2026-11-28)
 
