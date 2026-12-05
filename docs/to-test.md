@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] The sound cues on the new sound engine (Loadstar, since 2026-12-05,
+      about 20 ms to the ear instead of 60): play Sick Beats and a Skill
+      Star. Same sound, timing as good or better? Once the user says yes,
+      the kit's first engine (WinmmTone in tone.py) is removed.
 - [ ] Sick Beats: the beep is twice as loud (VOLUME 0.6, was 0.3, in
       cues/sick_beats.py). Loud enough now, or too loud? (2026-11-29)
 
