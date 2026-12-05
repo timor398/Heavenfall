@@ -68,3 +68,32 @@ def ending_writes(mem):
     the talk and the credits. Its script shows those itself (no A), so
     nothing waits for them."""
     return [w for script, end in ENDINGS.items() for w in end_writes(mem, script, end)]
+
+
+def view(mem, ctx, args):
+    """The dev server's "scripts" view (was tools/scripts_running.py): every
+    script runner (the script it runs now and its position, the places to go
+    back to) and every heap word holding one of the scripts asked for
+    (scripts=406020,...). Reads the whole heap when scripts are asked for
+    (16 MB, tens of ms): record it every 10 polls (twice a second, as the
+    script did): `dev record scripts --whole --every 10 --folder "<date>
+    <what>" scripts=406020`."""
+    lines = []
+    for runner in runners(mem):
+        now = (mem.u32(runner + NOW_START), mem.u32(runner + NOW_AT))
+        back = [(mem.u32(runner + BACK + 8 * n), mem.u32(runner + BACK + 8 * n + 4))
+                for n in range(BACK_SLOTS)]
+        back = ["%X@%X" % b for b in back if b[0]]
+        lines.append("runner %08X now %X@%X back %s" % (runner, now[0], now[1], " ".join(back)))
+    scripts = [int(a, 16) for a in args.get("scripts", "").split(",") if a.strip()]
+    if scripts:
+        start, size = system.SYSTEM.regions["heap"]
+        heap = mem.bytes(start, size)
+        for script in scripts:
+            want = struct.pack("<I", script)
+            at = heap.find(want)
+            while at != -1:
+                if at % 4 == 0:
+                    lines.append("word %08X holds %X" % (start + at, script))
+                at = heap.find(want, at + 1)
+    return "\n".join(lines)

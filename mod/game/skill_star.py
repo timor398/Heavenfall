@@ -27,3 +27,35 @@ def chance(mem):
         return None
     countdown = struct.unpack("<f", mem.bytes(manager + COUNTDOWN, 4))[0]
     return mem.u8(manager + PHASE) != WAITING and countdown > 0
+
+
+_view_texts = None
+
+
+def view(mem, ctx, args):
+    """The dev server's "star" view (was tools/watch_star.py): every star pane
+    that shows (in every screen drawn whose layout has panes with "star" in
+    their name: the shared star, cmn_star), with place, scale and opacity;
+    the manager's fields; the texts that show, for timing. For recording:
+    `dev record star --whole --folder "<date> <what>"`."""
+    global _view_texts
+    from game import layers, panes
+    if _view_texts is None:
+        _view_texts = layers.Texts()
+    now = []
+    for screen in layers.screens(mem):
+        found = panes.tree(mem, screen)
+        for name in sorted(n for n in found if "star" in n.lower()):
+            pane = found[name]
+            if layers.shows(mem, pane):
+                x, y = layers.place(mem, pane)
+                m = struct.unpack("<8f", mem.bytes(pane + layers.MATRIX, 32))
+                now.append("screen %X %s at (%d, %d) scale %.2f alpha %d" % (
+                    mem.u32(screen), name, x, y, m[0], mem.bytes(pane + layers.FLAGS, 2)[1]))
+    star = mem.pointer(MANAGER)
+    if star:
+        now.append("manager +10 %d +14 %.1f, screen +38 %s" % (
+            mem.u8(star + PHASE), struct.unpack("<f", mem.bytes(star + COUNTDOWN, 4))[0],
+            mem.u8(mem.u32(star + 4) + 0x38) if mem.pointer(star + 4) else "-"))
+    words = sorted("%s: %s" % (k[1], w) for k, w in _view_texts.read(mem).items())
+    return "\n".join(now + words)
