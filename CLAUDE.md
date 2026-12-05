@@ -39,8 +39,12 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `docs/memory-map.md`: what we know about memory and the game file.
 - `docs/resources.md`: the modding community's documents (Tickflow, scene
   numbers, sound names). Look there before researching something new.
+- The dev server's views (the kit README, "The dev server"): `dev view texts`
+  (every text showing), `dev view panes` (every pane tree in the heap with
+  its text boxes; about 75 ms, the mod waits that long once: not during a
+  rhythm game). Both in mod/game, named in main.py's VIEWS.
 - `tools/watch_scene.py`: logs what changes in the current scene while the user
-  makes known presses; `tools/panes.py`: lists panes. Research, once each:
+  makes known presses. Research, once each:
   `watch_star.py` (the Skill Star), `scripts_running.py` (script runners),
   `reward_icons.py` (the StreetPass reward, to run while it shows).
 - `extracted/` (not in git): the game's files unpacked for research.

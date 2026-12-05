@@ -2,6 +2,9 @@
 in memory by name (docs/memory-map.md). Names repeat between screens, so
 they are looked up inside one screen's own tree. No speech here."""
 
+import re
+import struct
+
 import system
 from words import WORDS
 
@@ -116,3 +119,40 @@ def speakable(units):
             out.append(chr(u))
         i += 1
     return " ".join("".join(out).split())
+
+
+PARENT, FLAGS, PLACE = 0x0C, 0x44, 0x20     # in a pane
+PANE_NAME = re.compile(rb"[TPNWBLR][A-Za-z0-9_]{2,15}\0")
+
+
+def view(mem, ctx, args):
+    """The dev server's "panes" view (was tools/panes.py): every layout pane
+    tree in the heap, with each text box's name, flags, place and words.
+    Reads the whole heap at once (16 MB, about 70 ms with the search): only
+    when asked. `dev view panes`."""
+    start, size = system.SYSTEM.regions["heap"]
+    heap = mem.bytes(start, size)
+    found = {}
+    for match in PANE_NAME.finditer(heap):
+        pane = start + match.start() - NAME
+        if pane % 4 == 0 and pane >= start and mem.u32(pane) in RODATA:
+            found[pane] = mem.u32(pane)
+    roots = {}
+    for pane in found:
+        top = pane
+        for _ in range(30):
+            parent = mem.u32(top + PARENT)
+            if parent not in found:
+                break
+            top = parent
+        roots.setdefault(top, []).append(pane)
+    lines = ["%d panes in %d trees" % (len(found), len(roots))]
+    for root, members in roots.items():
+        lines.append("ROOT %08X %s vt %X flags %08X panes %d" % (
+            root, name(mem, root), found[root], mem.u32(root + FLAGS), len(members)))
+        for pane in sorted(members):
+            if found[pane] == TEXT_BOX:
+                x, y = struct.unpack("<2f", mem.bytes(pane + PLACE, 8))
+                lines.append("   %08X %-18s flags %08X at %.0f,%.0f %r" % (
+                    pane, name(mem, pane), mem.u32(pane + FLAGS), x, y, text(mem, pane)))
+    return "\n".join(lines)
