@@ -371,3 +371,12 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - The old recording "2026-11-27 score" shows no change of the manager (its
   heap was recorded once a second): the beep can't be checked by replay.
   recordings/2026-11-28 skill star 2/star.log has the live timeline.
+
+## The map's towers (confirmed live, 2026-12-05)
+
+- Screen object 4F4F34 (drawn on the map, scene 4F2B20): +70 is the tower
+  cursor, 1 Machine Tower, 3 Donut Tower, 5 Songbird Tower (the text box
+  towerT shows the name). Right at Songbird Tower does nothing: the cursor
+  stays 5 and nothing is said. Recording "2026-12-05 map right right left
+  left/scene.log": the first recording made by Claude alone, with the dev
+  server (dev record scene, dev press).
