@@ -28,11 +28,14 @@ from screens.talk_choice import TalkChoice  # noqa: E402
 from screens.skip import Skip  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from words import WORDS  # noqa: E402
+from game import layers  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
 SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), ChallengeList(), Everything(),     # Question before Pause: the quit question opens over the pause menu     # Everything last of those that speak: what the others don't handle
            SickBeats(), SkillStar()]     # a sound only, in watch(): never takes a poll from the others
+# The dev server's views of this game (dev view NAME): reports from the game's code
+VIEWS = {"texts": layers.view}
 
 if __name__ == "__main__":
     run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM,
-        keys=KEYS)
+        keys=KEYS, views=VIEWS)
