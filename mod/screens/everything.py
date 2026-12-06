@@ -21,6 +21,7 @@ from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
 from game import layers, medals, results, scene
+from game.language import LANGUAGE, label_text
 from words import local
 
 DIALOGUE = "T_window"       # the box of a talking character
@@ -31,6 +32,25 @@ ON_CHANGE = {"moneyT": "coins"}
 # to find their character, by ear it says nothing. Blue Birds' end card
 # ("Fin.", only in that game's layout): the end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
+# Game lines never said, by the game's label (data/not_said.tsv, the user
+# edits it): lines the game already says out loud (Flipper-Flop's counts).
+
+
+class NotSaid:
+    """The words of data/not_said.tsv's labels, in the language played."""
+
+    def __init__(self):
+        import paths
+        from retroaccess.tsv import rows
+        self.labels = [row[0].strip() for row in rows(paths.NOT_SAID, 2)]
+        self.language, self.words = None, set()
+
+    def get(self, mem):
+        language = LANGUAGE.now(mem)
+        if language != self.language or not self.words:
+            self.language = language
+            self.words = {label_text(mem, label) for label in self.labels} - {""}
+        return self.words
 # A game's name on the game list and in a tower: when it changes, the boxes that
 # belong to that game are said again even if their words are the same (two
 # games with "High Score: 93").
@@ -54,6 +74,7 @@ class Everything(Screen):
         self.texts = layers.Texts()
         self.counts = {}    # ON_CHANGE box name -> its last words, kept over screens
         self.keep = False   # left for a box over the screen: keep what was said
+        self.not_said = NotSaid()
         self.reset()
 
     def reset(self):
@@ -102,7 +123,8 @@ class Everything(Screen):
                     now = self.add_picture(now, ("picture", name), words, after)
         except RetroArchError:
             return          # a screen is being built or torn down
-        now = {k: w for k, w in now.items() if k[1] not in NEVER}
+        quiet = self.not_said.get(mem)
+        now = {k: w for k, w in now.items() if k[1] not in NEVER and w not in quiet}
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
             if self.said.pop(key, None):        # said again when it comes back

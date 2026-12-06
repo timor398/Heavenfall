@@ -45,24 +45,6 @@
  120.07  SAY Attention! Expedition team, fall in!
  120.58  log PAUSE cursor 0: Pause!, Continue
  120.58  SAY Pause!, Continue
- 137.04  log TEXT window_T: One flipper-roll!
- 137.04  SAY One flipper-roll!
- 144.11  log TEXT window_T: One flipper-roll!
- 144.11  SAY One flipper-roll!
- 152.22  log TEXT window_T: Two flipper-rolls!
- 152.22  SAY Two flipper-rolls!
- 159.05  log TEXT window_T: Two flipper-rolls!
- 159.05  SAY Two flipper-rolls!
- 164.09  log TEXT window_T: One flipper-roll!
- 164.09  SAY One flipper-roll!
- 167.11  log TEXT window_T: Two flipper-rolls!
- 167.11  SAY Two flipper-rolls!
- 171.14  log TEXT window_T: One flipper-roll!
- 171.14  SAY One flipper-roll!
- 175.18  log TEXT window_T: Two flipper-rolls!
- 175.18  SAY Two flipper-rolls!
- 178.21  log TEXT window_T: Two flipper-rolls!
- 178.21  SAY Two flipper-rolls!
  185.10  log TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
  185.10  SAY Seals of Approval, Reward
  186.10  log TEXT T_comment_01: We had fun rolling!

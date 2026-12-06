@@ -22,6 +22,7 @@ if KIT not in sys.path:
 from retroaccess import settings  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 WORDS = os.path.join(DATA, "words.tsv")
+NOT_SAID = os.path.join(DATA, "not_said.tsv")
 LOG = os.path.join(MOD, "mod.log")
 
 

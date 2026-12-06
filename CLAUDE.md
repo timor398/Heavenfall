@@ -31,6 +31,10 @@ General rules: `kit/RULES.md`, loaded by the first line.
   coins (the user agreed; only said when they change); a game's result on the
   game list (Superb, OK, Perfect: the user agreed 2026-11-28; from the game's
   own longer lines). Not native-checked.
+- Game lines never read (the game says them out loud): `data/not_said.tsv`,
+  by the game's label, so every language works; the general reader skips
+  a text box holding exactly those words. Flipper-Flop's counts so far (the
+  user, 2026-12-06). Add a line there rather than a box name in the code.
 
 ## Layout
 

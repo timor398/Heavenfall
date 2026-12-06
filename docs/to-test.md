@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Flipper-Flop (and Flipper-Flop 2): the flipper-roll counts are no
+      longer read (the captain says them), practice too; "All right,
+      team... Attention!" still is. The list is data/not_said.tsv
+      (2026-12-06).
 - [ ] The sound cues on the new sound engine (Loadstar, since 2026-12-05,
       about 20 ms to the ear instead of 60): play Sick Beats and a Skill
       Star. Same sound, timing as good or better? Once the user says yes,

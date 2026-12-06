@@ -51,8 +51,18 @@ LANGUAGE = Language()
 def game_text(mem, part, label):
     """A text of the game's by label, in the language being played (English
     until that is known), as plain words."""
+    return plain(messages.raw(LANGUAGE.now(mem) or "EN", part, label))
+
+
+def label_text(mem, label):
+    """The same, whichever part of the game's texts holds the label."""
+    return plain(messages.by_label(LANGUAGE.now(mem) or "EN", label))
+
+
+def plain(words):
+    """A text's UTF-16 bytes as the words said, the way a text box's are."""
     from game import panes
-    words = messages.raw(LANGUAGE.now(mem) or "EN", part, label) or b""
+    words = words or b""
     units = [words[k] | words[k + 1] << 8 for k in range(0, len(words) - 1, 2)]
     end = panes.text_end(units + [0])
     return panes.speakable(units[:end])
