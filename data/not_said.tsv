@@ -20,3 +20,8 @@ rvlGoma_tutorial_talk_00	One flipper-roll! (practice)
 rvlGoma_tutorial_talk_01	Two flipper-rolls! (practice)
 rvlGoma_tutorial_game_00	One flipper-roll! (practice)
 rvlGoma_tutorial_game_01	Two flipper-rolls! (practice)
+#
+# Challenge Land: the Download Play button, read after every game there
+# (the user, 2026-12-06: not read for now; delete this line to have it back,
+# for instance to try multiplayer in Azahar).
+treasure_entrance_dlp_provide	Sharing (Download Play)
