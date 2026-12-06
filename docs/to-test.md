@@ -6,12 +6,12 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] After a tower's remix is beaten the first time: the remix's page
+- [x] After a tower's remix is beaten the first time: the remix's page
       (name, high score) is no longer read in the second it shows before
       the tower's talk ("You've fixed Barbershop Tower's flow!"). The rule
       is the game's own (all five games beaten, flow not fixed yet:
-      game/medals.py), checked in save states 95 and 97 (2026-12-06); not
-      yet heard. Next tower's first remix, or replay slot 95.
+      game/medals.py), checked in save states 95 and 97 (2026-12-06); heard
+      right by the user (2026-12-06, replayed from slot 95).
 - [ ] Perfect Campaign games: "Go for Perfect!" once as the game starts,
       not again each time the banner blinks (seen in the log 2026-12-06,
       from save state 93). Any text that blinks off and on within a
