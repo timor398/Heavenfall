@@ -36,6 +36,33 @@ TOWER = system.VERSION.TOWER_SCENE
 # 25 Dog Ninja, 34 Hole in One, 4A Sumo Brothers, 5E Lush Remix); +F8 the
 # floor it stands on (0 at the start; 2 to 3 as it moved on from Hole in One).
 TOWER_GAMES, TOWER_AT, FLOORS = 0xA5, 0xF8, 6
+# +A4 the tower's number (8 Lush Tower, 4 Barbershop Tower, 1 and 2 seen;
+# recordings 2026-11-28 back to the tower, 2026-12-06 remix clear and tower
+# talk). Each tower's progress in the save file: one byte per tower from
+# +2C74 (the code: 002538E4 reads it, 0022CB74 writes it): 1 or 2 while its
+# flow isn't fixed, 3 once it is. The map (001F2E44) starts a tower's ending
+# talk ("You've fixed Barbershop Tower's flow!") once all its five games are
+# OK or better (state 4 on) while its byte is 1 or 2, then sets it to 3.
+TOWER_NUMBER, TOWER_PROGRESS, TOWER_DONE, TOWER_GAME_COUNT, CLEARED = 0xA4, 0x2C74, 3, 5, 4
+
+
+def tower_ending_coming(mem):
+    """In a tower whose ending talk the game is about to start: all its games
+    beaten just now, its flow not fixed yet (it shows the last game's page for
+    a second, then leaves for the talk)."""
+    here = scene.current(mem, TOWER)
+    save = mem.pointer(SAVE)
+    if here is None or not save:
+        return False
+    played = mem.u32(save + FILE)
+    if played > 3:
+        return False
+    tower = mem.u8(here + TOWER_NUMBER)
+    progress = mem.u8(save + played * FILE_SIZE + TOWER_PROGRESS + tower)
+    if progress not in (1, 2):
+        return False
+    games = mem.bytes(here + TOWER_GAMES, TOWER_GAME_COUNT)
+    return all((state(mem, game) or 0) >= CLEARED for game in games)
 
 
 def in_tower(mem):

@@ -79,7 +79,13 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   4F22FC the tutorial / game. 4EFD10 a tower's game list: +FC (half word)
   1 while it comes in, 101 while an event plays (the new high score), 100
   while it moves on to the next game, 0 in hand; +114 frames since the last
-  move (recording "2026-11-28 back to the tower", watch.log). 4F1DAC the
+  move (recording "2026-11-28 back to the tower", watch.log); +A4 the
+  tower's number (8 Lush, 4 Barbershop), +A5 its five games. Each tower's
+  progress in the save file: a byte per tower at +2C74 (1 or 2 flow not
+  fixed, 3 fixed); the map (001F2E44) starts a tower's ending talk once all
+  its games are OK or better, then sets 3. After the remix that does it, the
+  tower shows the remix's page for a second with +FC at 0, then leaves
+  ("2026-12-06 remix clear and tower talk", screenshots). 4F1DAC the
   Challenge Train: its list is a wheel of name boxes T_c_stage_00 to 05,
   all rewritten on a move; the chosen one is always T_c_stage_02 (its
   description, explainT, on another screen; seen live 2026-11-28). Each

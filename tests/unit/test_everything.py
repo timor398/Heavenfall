@@ -143,6 +143,10 @@ class SayingTests(unittest.TestCase):
         box_name = talk.box_name
         talk.box_name = lambda mem: None
         self.addCleanup(lambda: setattr(talk, "box_name", box_name))
+        from game import medals
+        coming = medals.tower_ending_coming
+        medals.tower_ending_coming = lambda mem: False
+        self.addCleanup(lambda: setattr(medals, "tower_ending_coming", coming))
         from screens import everything
         pictures = everything.PICTURES
         everything.PICTURES = {}
@@ -178,6 +182,14 @@ class SayingTests(unittest.TestCase):
         notice = {(3, "campaignT"): "Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!"}
         self.assertEqual(self.play({**tower, **notice}),
                          [("Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!", True)])
+
+    def test_nothing_while_a_towers_ending_is_coming(self):
+        # the remix's page shows for a second before the tower's ending talk
+        # (2026-12-06): not read
+        from game import medals
+        medals.tower_ending_coming = lambda mem: True
+        page = {(2, "titleT"): "Barbershop Remix", (2, "record_scoreT"): "High Score: 94"}
+        self.assertEqual(self.play(page), [])
 
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
         from screens import everything

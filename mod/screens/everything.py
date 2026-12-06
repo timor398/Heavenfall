@@ -125,6 +125,9 @@ class Everything(Screen):
         try:
             now = self.texts.read(mem)
             typing = talk.box_name(mem)
+            # the game is about to leave for an event (a tower's ending
+            # talk): what shows meanwhile is not the player's
+            leaving = medals.tower_ending_coming(mem)
             for name, (read, after) in PICTURES.items():
                 words = read(mem)
                 if words:
@@ -166,7 +169,7 @@ class Everything(Screen):
                 old = self.seen[key] = [words, 1]
             moving = moving or (old[1] < self.SETTLE and self.said.get(key) != words)
         # ready for a moment first: a box may come in just after (the list's name)
-        self.ready = self.ready + 1 if scene.ready(mem) else 0
+        self.ready = self.ready + 1 if scene.ready(mem) and not leaving else 0
         if moving or not (talking or self.ready >= self.SETTLE):
             return          # wait for the others that appeared with it
         parts, names = [], []
