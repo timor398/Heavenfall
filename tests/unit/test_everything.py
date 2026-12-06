@@ -236,9 +236,23 @@ class SayingTests(unittest.TestCase):
 
     def test_coins_only_when_they_change(self):
         m, a = (1, "moneyT"), (1, "explain")
+        # (the coins gone for 8 polls only blinked: "Punch." isn't cut off)
         self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
                                    {m: "12", a: "Punch."}),
-                         [("Punch.", True), ("12 coins", True)])
+                         [("Punch.", True), ("12 coins", False)])
+
+    def test_a_text_that_blinks_is_said_once(self):
+        # "Go for Perfect!" off for a third of a second, twice (2026-12-06)
+        b, w = (1, "TextBox_00"), (2, "T_window")
+        self.assertEqual(self.play({b: "Go for Perfect!"}, {}, {b: "Go for Perfect!"}, {},
+                                   {b: "Go for Perfect!"}),
+                         [("Go for Perfect!", True)])
+        # gone for longer than a blink: said again when it comes back
+        self.assertEqual(self.play({b: "Go for Perfect!"}, {}, {}, {}, {b: "Go for Perfect!"}),
+                         [("Go for Perfect!", True), ("Go for Perfect!", True)])
+        # something new while a text is away still cuts off
+        self.assertEqual(self.play({b: "Go for Perfect!"}, {w: "Hi."}),
+                         [("Go for Perfect!", True), ("Hi.", True)])
 
     def test_the_rest_waits_while_someone_talks(self):
         w, a = (1, "T_window"), (2, "explain")

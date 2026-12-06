@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Perfect Campaign games: "Go for Perfect!" once as the game starts,
+      not again each time the banner blinks (seen in the log 2026-12-06,
+      from save state 93). Any text that blinks off and on within a
+      second is said once.
 - [ ] Talk choices ("Do you dare?": "I'll do it!", "Not right now..."):
       the answers when they appear, then the chosen one as you move up
       and down (seen in the log 2026-12-06, from save state 92).

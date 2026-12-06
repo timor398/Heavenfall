@@ -70,6 +70,11 @@ PICTURES = {"score": (results.score, None),
 class Everything(Screen):
     name = "general reader"
     SETTLE = 5      # polls a text must stay the same (a quarter second)
+    # A text said, gone and back with the same words within this many polls
+    # (a second) only blinked: not said again. The Perfect Campaign's "Go for
+    # Perfect!" blinks off for a third of a second twice as a game starts
+    # (recordings/2026-12-06 go for perfect repeats).
+    BLINK = 20
 
     def __init__(self):
         self.texts = layers.Texts()
@@ -81,6 +86,7 @@ class Everything(Screen):
     def reset(self):
         self.seen = {}      # (screen, box) -> [words, polls it was the same]
         self.said = {}      # (screen, box) -> words said
+        self.away = {}      # (screen, box) -> [words said, polls left]: gone, may blink back
         self.gone = True    # something said is no longer there: cut it off
         self.ready = 0      # polls the scene has been ready
 
@@ -129,8 +135,18 @@ class Everything(Screen):
         now = {k: w for k, w in now.items() if k[1] not in NEVER and w not in quiet}
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
-            if self.said.pop(key, None):        # said again when it comes back
+            words = self.said.pop(key, None)
+            if words:       # said again when it comes back, unless it only blinked
+                self.away[key] = [words, self.BLINK]
+        for key in list(self.away):
+            if key in now and now[key] == self.away[key][0]:
+                self.said[key] = now[key]       # blinked: still said
+                del self.away[key]
+            elif key in now or self.away[key][1] <= 1:
+                del self.away[key]              # back changed, or gone for good
                 self.gone = True
+            else:
+                self.away[key][1] -= 1
         for key, words in now.items():
             if key[1] in SAID_WITH and self.said.get(key) not in (None, words):
                 # on any screen: in a tower the high score is on another screen than the name
@@ -175,5 +191,6 @@ class Everything(Screen):
         if parts:
             said = ", ".join(parts)
             ctx.log("TEXT %s: %s" % (" ".join(names), said))
-            ctx.say(said, interrupt=self.gone)
+            # something said is no longer there (or not yet back): cut it off
+            ctx.say(said, interrupt=self.gone or bool(self.away))
             self.gone = False
