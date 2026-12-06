@@ -185,7 +185,10 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   game list and in the towers (game/medals.py; towers confirmed by the
   user), the rating after a game (results.py); to-test. NEW not wanted (the
   user, 2026-11-28: the game doesn't let you move on past a new game, so
-  it says nothing a player needs). Still: question marks.
+  it says nothing a player needs). Still: question marks. A remix's
+  prologue (scene 4F1B90) is a picture only ("REMIX" and the remix's
+  things, no name; screenshots in recordings/2026-12-06 remix prologue):
+  left silent (the user, 2026-12-06: the name was on the page before).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
 - [ ] "... ready" (said by the kit) is still English.
