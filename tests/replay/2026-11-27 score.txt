@@ -45,6 +45,9 @@
  120.07  SAY Attention! Expedition team, fall in!
  120.58  log PAUSE cursor 0: Pause!, Continue
  120.58  SAY Pause!, Continue
+ 159.55  log TONE on
+ 159.55  log TONE plan skill star beep
+ 159.55  log Skill Star chance
  185.10  log TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
  185.10  SAY Seals of Approval, Reward
  186.10  log TEXT T_comment_01: We had fun rolling!

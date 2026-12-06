@@ -385,6 +385,16 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   (+38 on while a game runs). The star picture shows in the top-left corner
   the whole game (grows in at the start). Its animations (0054F07C):
   star_non, star_get, star_miss, star_ready.
+- Not every game uses the countdown (2026-12-06): in Frog Hop the
+  manager never leaves 7 (its whole first 64 bytes watched), yet the
+  corner star pulses all the same. Ringside the same, by the user's ear.
+  So the beep follows the picture: P_star_00 (on the manager's +4 screen)
+  rests at scale 0.90 (its matrix's first float) and jumps to about 1.95
+  as it pulses; in Karate Man that is the very poll the countdown ends.
+  Recordings: 2026-12-06 frog hop star (star.log, star2.log); save state
+  94 is Frog Hop's start. The game's code for Frog Hop's own way: not
+  found (the star command 001E78D8 has one caller, the command handler
+  0025C3A0).
 - The old recording "2026-11-27 score" shows no change of the manager (its
   heap was recorded once a second): the beep can't be checked by replay.
   recordings/2026-11-28 skill star 2/star.log has the live timeline.

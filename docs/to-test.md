@@ -79,6 +79,13 @@ background, only when the user says go; it talks over NVDA).
       "Skill Star chance". First version beeped at the star command: way too
       early (the user, Karate Man). Confirmed by the user 2026-11-28: works
       well. In the museum it didn't beep at all (to look into).
+- [ ] Skill Star in Frog Hop and Ringside (the user, 2026-12-06: no beep).
+      Those games bring the star up without the countdown the beep
+      listened to; the beep now follows the corner star's pulse itself,
+      in every game. Heard in the log in Frog Hop (once, 18 ms polls).
+      Listen: Frog Hop, Ringside, and one that worked before (Tap Trial
+      or Karate Man), the beep at the same moment as before. The museum
+      may beep now too.
 - [x] Azahar: the Azahar core in RetroArch confirmed by the user
       (2026-11-28: works; the log shows the file menu read, with its own
       save, Flow 0). Azahar on its own: works (the user and the log,

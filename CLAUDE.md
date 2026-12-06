@@ -50,7 +50,7 @@ General rules: `kit/RULES.md`, loaded by the first line.
   press`, `dev record NAME --folder "<date> <what>"`; load the state as
   often as needed, muted, and give the user their game back after. Save
   states, pause and frame steps work on the Citra core (save 1.7 s, load
-  2.3 s). Save states made today: 91 the Perfect Campaign notice, 92 a
+  2.3 s). Save states made today: 94 the start of Frog Hop, 91 the Perfect Campaign notice, 92 a
   talk choice in Challenge Land, 93 Rhythm Tweezers' practice talk, 95 the
   start of Barbershop Remix (before the tower's flow was fixed), 96 and
   97 Hairold's tower talk. The views (in mod/game, named in main.py's VIEWS; they replaced the tools
@@ -88,7 +88,9 @@ General rules: `kit/RULES.md`, loaded by the first line.
   virus laugh (a beat before the press), panned by direction (game/sick_beats.py; the user, 2026-11-28).
   `skill_star.py`: a rising beep when the Skill Star chance comes up, every
   game (game/skill_star.py; the user chose a tone, 2026-11-28). Confirmed
-  by the user: on time. Not yet in the museum.
+  by the user: on time. Since 2026-12-06 it follows the corner star's
+  pulse, not the star manager's countdown (Frog Hop and Ringside have
+  none); to-test. Museum: not checked.
 - `mod/keys.py`: the mod's keys. C: the coins, where the game shows them
   (sighted players see them all the time; the user's wish).
   N, M: step through and tap the screen's touch buttons (game/touch.py:
