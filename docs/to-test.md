@@ -6,6 +6,12 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Open, to catch next time: after a tower's remix is beaten the first
+      time, the remix's page (name, high score) is read about 4 seconds
+      before the tower's talk ("You've fixed Barbershop Tower's flow!",
+      2026-12-06, mod.log 11:43:20). Is the page really showing then? Only
+      happens once per tower: tell Claude before the next tower's first
+      remix, so it records the scene and takes a screenshot at that moment.
 - [ ] Perfect Campaign games: "Go for Perfect!" once as the game starts,
       not again each time the banner blinks (seen in the log 2026-12-06,
       from save state 93). Any text that blinks off and on within a
