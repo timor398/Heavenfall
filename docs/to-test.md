@@ -27,10 +27,11 @@ background, only when the user says go; it talks over NVDA).
       longer read (the captain says them), practice too; "All right,
       team... Attention!" still is. The list is data/not_said.tsv
       (2026-12-06).
-- [ ] The sound cues on the new sound engine (Loadstar, since 2026-12-05,
-      about 20 ms to the ear instead of 60): play Sick Beats and a Skill
-      Star. Same sound, timing as good or better? Once the user says yes,
-      the kit's first engine (WinmmTone in tone.py) is removed.
+- [ ] Every sound cue now sounds through the kit's head model (2026-12-06,
+      Darkvision's panning, the user's request in WarioWare): full left or
+      right is no longer all in one ear (the far ear at most 12 dB down,
+      with a tiny delay). Do Sick Beats and the Skill Star still sound
+      right, still easy to place?
 - [ ] Sick Beats: the beep is twice as loud (VOLUME 0.6, was 0.3, in
       cues/sick_beats.py). Loud enough now, or too loud? (2026-11-29)
 

@@ -43,10 +43,17 @@ General rules: `kit/RULES.md`, loaded by the first line.
 - `docs/memory-map.md`: what we know about memory and the game file.
 - `docs/resources.md`: the modding community's documents (Tickflow, scene
   numbers, sound names). Look there before researching something new.
-- Research is done through the dev server (the kit README, "The dev
-  server"), with the mod running: `dev view NAME` once, `dev record NAME
-  --folder "<date> <what>"` over time, `dev press` for the presses. The
-  views (in mod/game, named in main.py's VIEWS; they replaced the tools
+- Research is done through the dev server, the kit's method (kit README,
+  "The method"; worked out here 2026-12-06): the mod runs with it all the
+  time; when the user reports something, `dev savestate` at once (slots
+  90 to 99; the user's own is slot 0), then `dev view`, `dev py`, `dev
+  press`, `dev record NAME --folder "<date> <what>"`; load the state as
+  often as needed, muted, and give the user their game back after. Save
+  states, pause and frame steps work on the Citra core (save 1.7 s, load
+  2.3 s). Save states made today: 91 the Perfect Campaign notice, 92 a
+  talk choice in Challenge Land, 93 Rhythm Tweezers' practice talk, 95 the
+  start of Barbershop Remix (before the tower's flow was fixed), 96 and
+  97 Hairold's tower talk. The views (in mod/game, named in main.py's VIEWS; they replaced the tools
   watch_scene, watch_star, scripts_running, reward_icons and panes on
   2026-12-05):
   - `scene` (game/scene.py): the current scene object, the talk box, every
