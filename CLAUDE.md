@@ -135,8 +135,7 @@ a fully decrypted file (Decisions, above).
   with them off); Python 3.12 or newer (only 3.12 tested).
 - Open: the StreetPass reward's icons (coins and turnips, our words agreed:
   `dev view reward` while a reward shows); the Skill Star in the
-  museum (no beep there); the Feed Goat counts (turnip pictures); which talk
-  choice is chosen.
+  museum (no beep there); the Feed Goat counts (turnip pictures).
 - Start the mod in the background only when the user says go (2026-12-05:
   "just restart yourself" when a kit change needs a restart). For a new
   screen, `dev record scene --folder "<date> <what>"` (close=KIND for a
@@ -167,8 +166,8 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   from its panes. Test going in, out and back.
 - [x] Pause menu: right in the log (Continue, Quit); the user's ears: to-test.
 - [ ] Yes/No questions (one shared box, cursor = the arrow's height): to-test.
-- [ ] Talk choices: the answers are said; which is chosen not yet (record
-  with KIND 4F3500 next time one shows: the next gate, the coin helper).
+- [ ] Talk choices: the answers are said, then the chosen one as the
+  player moves (2026-12-06, seen live); to-test.
 - [x] C says the coins; our words per language.
 - [ ] General reader (`mod/screens/everything.py`, last in SCREENS): every text
   that appears or changes on screens without their own file. The user: mostly

@@ -61,9 +61,8 @@ class QuestionTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class TalkChoiceTests(unittest.TestCase):
-    def test_the_answers_in_order_once(self):
+    def play(self, shown):
         from screens import talk_choice
-        shown = [("You know it!", "Nope!")] * 5 + [()]
         screen = talk_choice.TalkChoice()
         screen.answers = lambda mem: shown[0]
         said = []
@@ -73,4 +72,21 @@ class TalkChoiceTests(unittest.TestCase):
             step([screen], None, ctx)
             shown.pop(0)
         self.assertEqual(ctx.errors_reported, set())
-        self.assertEqual(said, ["You know it!, Nope!"])
+        return said
+
+    def test_the_answers_in_order_once(self):
+        answers = ("You know it!", "Nope!")
+        self.assertEqual(self.play([(answers, "You know it!")] * 5 + [((), None)]),
+                         ["You know it!, Nope!"])
+
+    def test_the_chosen_answer_as_it_moves(self):
+        answers = ("I'll do it!", "Not right now...")
+        shown = ([(answers, "I'll do it!")] * 5 + [(answers, "Not right now...")] * 5
+                 + [(answers, "I'll do it!")] * 5 + [((), None)])
+        self.assertEqual(self.play(shown),
+                         ["I'll do it!, Not right now...", "Not right now...", "I'll do it!"])
+
+    def test_not_on_the_first_answer_says_where_it_is(self):
+        answers = ("I'll do it!", "Not right now...")
+        self.assertEqual(self.play([(answers, "Not right now...")] * 5),
+                         ["I'll do it!, Not right now..., Not right now..."])

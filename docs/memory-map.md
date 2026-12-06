@@ -96,7 +96,9 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   "cancel"; cursor_00P..02P). Seen live after the Gatekeeper Trio's "ARE YOU
   PREPARED FOR THIS CHALLENGE?" (recording "2026-11-27 yes no and back from a
   game", 248 s): screen kind 4F3500 on the top screen, byte +46: 1 opening,
-  2 waiting, 3 closing. Which answer is chosen: not recorded yet. In the text,
+  2 waiting, 3 closing. Which answer is chosen: the answers' screen's +48,
+  0 the first (the talk's +104 points at that screen; seen live 2026-12-06
+  in Challenge Land's "Do you dare?", save state 92). In the text,
   a line offering them holds code group 2 kind 1 with the answers' labels:
   the gates (map_gate_0N_branch), the coin helper (map_retry_help), the
   museum (museum_talk_branch), the Challenges (treasure_talk_branch,

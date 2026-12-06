@@ -6,6 +6,9 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Talk choices ("Do you dare?": "I'll do it!", "Not right now..."):
+      the answers when they appear, then the chosen one as you move up
+      and down (seen in the log 2026-12-06, from save state 92).
 - [ ] Perfect Campaign notice: "Right now, Challenge Land is hosting the
       Perfect Campaign, ...!" is read when it shows, then the game list
       once it is closed (seen in the log 2026-12-06, from save state 91).
