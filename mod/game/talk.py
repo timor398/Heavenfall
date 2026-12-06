@@ -14,6 +14,8 @@ from game.language import LANGUAGE
 
 BOX = system.VERSION.TALK_BOX
 STEP, LABEL, LINES, SHOWN, PAUSED = 0x04, 0x18, 0x44, 0x48, 0x5A
+PANE = 0x08     # the text box it types into (every talk, its maker 00242E3C): T_window
+                # for story talks, campaignT for the Perfect Campaign notice
 LINE_SHOWN, A_HELD = 3, 4       # steps where a line is on screen
 CODE = 0x0E
 
@@ -47,6 +49,15 @@ def box(mem):
     if at and mem.u8(at + STEP) in (LINE_SHOWN, A_HELD) and not mem.u8(at + PAUSED):
         return at
     return None
+
+
+def box_name(mem):
+    """The name of the text box a talk is typing into while one of its lines
+    is on screen, else None."""
+    from game import panes
+    at = box(mem)
+    pane = at and mem.pointer(at + PANE)
+    return panes.name(mem, pane) if pane else None
 
 
 def label(mem, at):

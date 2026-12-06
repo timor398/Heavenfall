@@ -117,6 +117,14 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - +04 step: 1 opening, 2 next line coming, 3 line shown (A goes to 4),
   4 waiting for A to be let go (then: last line? close through vtable +14,
   else step 2), 6 closing, 0 done, 7 a talk choice. +05 the step last poll.
+- +08 the text box it types into (its maker 00242E3C stores it there, for
+  all six places that make one): T_window for story talks, campaignT for
+  the Perfect Campaign notice (seen live 2026-12-06).
+- The Perfect Campaign notice ("Right now, Challenge Land is hosting the
+  Perfect Campaign, ...!", talk map_campaign2, started by 0025A36C) is such
+  a talk in a box of its own, campaignT, in the screen made by 001E6A34
+  (kind 4F2518, the talk at its +50). Meanwhile a tower's +FC is 101 (an
+  event playing). Save state 91 holds it on screen (Barbershop Tower).
 - +18 the talk's label (map_stage_gr00_intro...); lines are label_00,
   label_01... (counted by 0022564C, up to 100). +3C, +40 which message file.
 - +44 number of lines, +48 lines shown so far (goes up as each line comes:

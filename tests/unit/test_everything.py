@@ -139,6 +139,10 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
+        from game import talk
+        box_name = talk.box_name
+        talk.box_name = lambda mem: None
+        self.addCleanup(lambda: setattr(talk, "box_name", box_name))
         from screens import everything
         pictures = everything.PICTURES
         everything.PICTURES = {}
@@ -163,6 +167,17 @@ class SayingTests(unittest.TestCase):
         list_texts = {(2, "explainT_game"): "Chameleons...", (2, "stageT"): "Donut Land"}
         self.assertEqual(self.play(list_texts, {**list_texts, **talk}, list_texts),
                          [("Donna, Whoa!", True)])
+
+    def test_a_talk_in_a_box_of_its_own_is_said_during_an_event(self):
+        # the Perfect Campaign notice: the game's talk types into campaignT
+        # while the tower counts as an event playing (seen live 2026-12-06)
+        from game import talk
+        scene.ready = lambda mem: False
+        talk.box_name = lambda mem: "campaignT"
+        tower = {(2, "titleT"): "Barbershop Remix", (2, "stageT"): "Barbershop Tower"}
+        notice = {(3, "campaignT"): "Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!"}
+        self.assertEqual(self.play({**tower, **notice}),
+                         [("Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!", True)])
 
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
         from screens import everything

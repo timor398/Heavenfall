@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Perfect Campaign notice: "Right now, Challenge Land is hosting the
+      Perfect Campaign, ...!" is read when it shows, then the game list
+      once it is closed (seen in the log 2026-12-06, from save state 91).
+      Any other talk typed into a box of its own is read the same way.
 - [ ] Flipper-Flop (and Flipper-Flop 2): the flipper-roll counts are no
       longer read (the captain says them), practice too; "All right,
       team... Attention!" still is. The list is data/not_said.tsv

@@ -9,7 +9,8 @@ that has no file of its own. Comes last in SCREENS.
 - Texts that only came in addition wait for the ones before; when something
   said earlier changed or went away, they cut it off.
 - While the scene isn't in the player's hands yet (scene.ready: coming in,
-  an event playing), only someone talking is said.
+  an event playing), only someone talking is said: the story talk box, or
+  any box the game's current talk types into (game/talk.py).
 - While someone talks, the rest of the screen waits.
 - After a box laid over the screen (pause menu, question, talk choice),
   what is still there is not said again (Blue Birds' "You" after every
@@ -20,7 +21,7 @@ that has no file of its own. Comes last in SCREENS.
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers, medals, results, scene
+from game import layers, medals, results, scene, talk
 from game.language import LANGUAGE, label_text
 from words import local
 
@@ -117,6 +118,7 @@ class Everything(Screen):
     def update(self, mem, ctx):
         try:
             now = self.texts.read(mem)
+            typing = talk.box_name(mem)
             for name, (read, after) in PICTURES.items():
                 words = read(mem)
                 if words:
@@ -134,7 +136,9 @@ class Everything(Screen):
                 # on any screen: in a tower the high score is on another screen than the name
                 for other in [k for k in self.said if k[1] in SAID_WITH[key[1]]]:
                     del self.said[other]
-        talking = {key[0] for key in now if key[1] == DIALOGUE}
+        # Someone talking: the story talk box, or whatever box the game's
+        # current talk types into (the Perfect Campaign notice, campaignT).
+        talking = {key[0] for key in now if key[1] in (DIALOGUE, typing)}
         if talking:
             now = {k: w for k, w in now.items() if k[0] in talking}
         moving = False
