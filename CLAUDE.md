@@ -209,9 +209,9 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   +70 and the place's +128, tower +F8, Café pages). First record a few moves
   (dev record, dev press; ask the user first) to see whether the game writes
   the new name at once or only after its slide. If only after: the name from
-  the game's text by the game's number, or as a last resort a fast-forward
-  while the menu slides (the user's P3R mod Arcana runs menus up to 16 times
-  faster while they animate). Also: polls of 100 to 130 ms in the log; every
+  the game's text by the game's number. No speeding up the game (the user,
+  2026-12-15). The wait for settled text came from a Switch mod without
+  checking that it fits here; the slot menu shows it isn't needed. Also: polls of 100 to 130 ms in the log; every
   ProcessReader.read does a second read to check the memory (kit
   process.py `_ok`), and `panes.tree` makes thousands of small reads.
 - [ ] "... ready" (said by the kit) is still English.
