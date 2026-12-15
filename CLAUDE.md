@@ -200,6 +200,20 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   left silent (the user, 2026-12-06: the name was on the page before).
 - [ ] Find scenes and screens in the code and the labelled texts, so the user
   needn't visit every screen; own files only where needed.
+- [ ] NEXT (the user, 2026-12-15): speech comes late on the game list, the
+  towers and the Café; the slot menu is instant. Why, from the code: they go
+  through the general reader, which waits for a text to be shown and in view
+  (slides), then 5 polls unchanged, and for every text that came with it.
+  Plan: a screen file each that speaks on the cursor's change, like the slot
+  menu and WarioAccess (cursors in the memory map: game list screen 4F4EF0
+  +70 and the place's +128, tower +F8, Café pages). First record a few moves
+  (dev record, dev press; ask the user first) to see whether the game writes
+  the new name at once or only after its slide. If only after: the name from
+  the game's text by the game's number, or as a last resort a fast-forward
+  while the menu slides (the user's P3R mod Arcana runs menus up to 16 times
+  faster while they animate). Also: polls of 100 to 130 ms in the log; every
+  ProcessReader.read does a second read to check the memory (kit
+  process.py `_ok`), and `panes.tree` makes thousands of small reads.
 - [ ] "... ready" (said by the kit) is still English.
 - [x] Sick Beats: a beep per virus laugh, from its direction (confirmed by
   the user 2026-11-28, every colour). Other rhythm games may want the same: find the dash or cue in
