@@ -211,7 +211,10 @@ The user's log of what was said: `mod/mod.log` (fresh each run).
   the new name at once or only after its slide. If only after: the name from
   the game's text by the game's number. No speeding up the game (the user,
   2026-12-15). The wait for settled text came from a Switch mod without
-  checking that it fits here; the slot menu shows it isn't needed. Also: polls of 100 to 130 ms in the log; every
+  checking that it fits here; the slot menu shows it isn't needed. No settle
+  wait in the new screens: read the cursor, then the words, then the cursor
+  again; the same cursor = a consistent read, said on that first poll (a
+  changed one: read again next poll). Also: polls of 100 to 130 ms in the log; every
   ProcessReader.read does a second read to check the memory (kit
   process.py `_ok`), and `panes.tree` makes thousands of small reads.
 - [ ] "... ready" (said by the kit) is still English.
