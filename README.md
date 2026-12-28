@@ -132,8 +132,8 @@ and attach mod.log from that run. Open an issue on this GitHub page.
 
 ## For developers
 
-The mod is Python, built on RetroAccessKit, an installed package (its README,
-"Setup"; `kit_version.txt` here names the kit version the mod was last
+The mod is Python, built on RetroAccessKit, an installed package (its README
+says how to install it; `kit_version.txt` here names the kit version the mod was last
 tested with). The game's facts are in
 `mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
 about the game's memory in `docs/memory-map.md`. Run the tests with
