@@ -11,6 +11,7 @@ MENUS = {0x47, 0x48,            # the game list, a tower
          0x51, 0x52, 0x53,      # the Café, the shop, the museum
          0x54, 0x55, 0x56,      # badges, memories, mascots
          0x59, 0x5A}            # Challenge Land, the Challenge Train between two games
+RESULTS = 0x4A      # after a game: the comments, the score, the coins, the closing line
 
 
 def current(mem, kind):
@@ -38,6 +39,11 @@ def is_menu(mem):
     """Is the current scene one where a move swaps the texts at once? Only
     someone talking is typed there (game/talk.py)."""
     return number(mem) in MENUS
+
+
+def is_results(mem):
+    """Do the results of a game show? The game goes through them by itself."""
+    return number(mem) == RESULTS
 
 
 def names_slide(mem):

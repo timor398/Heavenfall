@@ -12,6 +12,13 @@ background, only when the user says go; it talks over NVDA).
       ..." when a part makes a mistake, and "lost the game" when the game
       closes, in the game's language (2026-12-28).
 
+- [ ] After a game: "Score", "Skill Star Bonus!", "No-Miss Bonus!", the total
+      and the coins are each said in full, one after the other, and so is the
+      closing line. Does it take too long when you go on quickly? A move on
+      the game list cuts it off (2026-12-28).
+- [ ] Talk choices: the line that asks ("Are you going solo or with
+      friends?") is said in full, then the answers. The sign after choosing a
+      challenge waits for the description (2026-12-28).
 - [ ] Challenge Train: after clearing a game, only "Clear!" and then the next
       game's page, not the page of the game just cleared. Also after losing a
       life, and at the very first game (2026-12-28).

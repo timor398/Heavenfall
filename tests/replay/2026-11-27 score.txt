@@ -7,7 +7,7 @@
   27.25  log START/SELECT: nothing to skip
   27.25  log PAUSE cursor 0: Pause!, Continue, 1 of 3
   27.25  SAY Pause!, Continue, 1 of 3
-  69.78  log TEXT T_comment_00: Reward
+  69.78  log queued TEXT T_comment_00: Reward
   69.78  SAY Reward
   70.80  log queued TEXT T_comment_00: Ref's Call
   70.80  SAY Ref's Call
@@ -21,17 +21,17 @@
   77.88  SAY Superb
   81.92  log queued TEXT coin_scoreT: Score
   81.92  SAY Score
-  82.93  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+  82.93  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
   82.93  SAY Skill Star Bonus!, First Skill Star!
-  83.94  log TEXT coin_perfectT: No-Miss Bonus!
+  83.94  log queued TEXT coin_perfectT: No-Miss Bonus!
   83.94  SAY No-Miss Bonus!
-  84.95  log TEXT resultT resultT_s01 sub_star_T sub_perfect_T moneyT: 6, Collected!, Skill Star, No Miss, 56 coins
+  84.95  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T moneyT: 6, Collected!, Skill Star, No Miss, 56 coins
   84.95  SAY 6, Collected!, Skill Star, No Miss, 56 coins
   85.96  log queued TEXT moneyT: 61 coins
   85.96  SAY 61 coins
-  87.98  log TEXT T_message_00: Nothing beats a good rally!
+  87.98  log queued TEXT T_message_00: Nothing beats a good rally!
   87.98  SAY Nothing beats a good rally!
-  99.88  log TEXT T_name T_window: Hairold, Aw, yeah! What's up, stylin' tools?!
+  99.88  log queued TEXT T_name T_window: Hairold, Aw, yeah! What's up, stylin' tools?!
   99.88  SAY Hairold, Aw, yeah! What's up, stylin' tools?!
  101.91  log TEXT T_window: You know what I got in common with those tools? We're BOTH stylin'!
  101.91  SAY You know what I got in common with those tools? We're BOTH stylin'!
@@ -64,7 +64,7 @@
  171.14  SAY One flipper-roll!
  175.18  log TEXT window_T: Two flipper-rolls!
  175.18  SAY Two flipper-rolls!
- 185.10  log TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
+ 185.10  log queued TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
  185.10  SAY Seals of Approval, Reward
  186.10  log queued TEXT T_comment_01: We had fun rolling!
  186.10  SAY We had fun rolling!
@@ -76,17 +76,17 @@
  190.14  SAY Superb
  194.17  log queued TEXT coin_scoreT: Score
  194.17  SAY Score
- 195.18  log TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+ 195.18  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
  195.18  SAY Skill Star Bonus!, First Skill Star!
- 196.18  log TEXT coin_perfectT: No-Miss Bonus!
+ 196.18  log queued TEXT coin_perfectT: No-Miss Bonus!
  196.18  SAY No-Miss Bonus!
- 197.19  log TEXT resultT resultT_s01 sub_star_T sub_perfect_T: 6, Collected!, Skill Star, No Miss
+ 197.19  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T: 6, Collected!, Skill Star, No Miss
  197.19  SAY 6, Collected!, Skill Star, No Miss
  198.21  log queued TEXT moneyT: 67 coins
  198.21  SAY 67 coins
- 200.22  log TEXT T_message_00: Let's roll!
+ 200.22  log queued TEXT T_message_00: Let's roll!
  200.22  SAY Let's roll!
- 212.33  log TEXT T_name T_window: Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
+ 212.33  log queued TEXT T_name T_window: Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
  212.33  SAY Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
  214.13  log TEXT T_name T_window: Tibby, I hoped you'd like it.
  214.13  SAY Tibby, I hoped you'd like it.

@@ -142,7 +142,7 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
-        for name in ("is_menu", "names_slide"):
+        for name in ("is_menu", "names_slide", "is_results"):
             self.addCleanup(setattr, scene, name, getattr(scene, name))
             setattr(scene, name, lambda mem: False)
         from game import talk
@@ -425,6 +425,17 @@ class SayingTests(unittest.TestCase):
         a, b = (1, "explain"), (1, "title")
         self.assertEqual(self.play({a: "Punch."}, {a: "Punch.", b: "Karate Man"}, {a: "Fill."}),
                          [("Punch.", True), ("Karate Man", False), ("Fill.", True)])
+
+    def test_after_a_game_the_results_and_the_next_text_wait(self):
+        # as in the recording "2026-11-27 score": each line takes the place of the one before
+        a = (1, "text")
+        polls = []
+        scene.ready = lambda mem: polls.append(mem) or True     # asked once every poll
+        scene.is_results = lambda mem: len(polls) <= 24         # the first three of the texts
+        self.assertEqual(self.play({a: "Skill Star Bonus!"}, {a: "No-Miss Bonus!"}, {a: "Let's roll!"},
+                                   {a: "LumBEARjack"}, {a: "Flipper-Flop"}),
+                         [("Skill Star Bonus!", False), ("No-Miss Bonus!", False), ("Let's roll!", False),
+                          ("LumBEARjack", False), ("Flipper-Flop", True)])
 
     def test_coins_only_when_they_change(self):
         m, a = (1, "moneyT"), (1, "explain")

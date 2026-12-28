@@ -99,5 +99,5 @@ class ChallengeList(Screen):
         said = set(self.said.values())
         new = [w for w in shown if w and w not in said]
         if new:
-            ctx.announce(new, "CHALLENGE SIGN: {}")
+            ctx.announce(new, "CHALLENGE SIGN: {}", interrupt=False)    # after the description
         self.said.update({("sign", w): w for w in new})

@@ -359,6 +359,8 @@ Read by `mod/game/cursor.py`. All count from 0, in the scene object unless it sa
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
+- One scene, number 4A (kind 4F0794), from the first comment to the closing
+  line ("Let's roll!"), after a remix too.
 - The score is kept in hundredths and shown without its decimals: 9362 is
   93, 9190 is 91 (the user heard 91: dropped, not rounded).
 - Screen kind 4FA068 counts it up: +DC the number shown (FFFFFFFF before),

@@ -7,6 +7,8 @@ that has no file of its own. Comes last in SCREENS.
   to bottom (so a speaker's name comes before the line).
 - Texts that only came in addition wait for the ones before; when something
   said earlier changed or went away, they cut it off.
+- In the results of a game everything waits, and so does the first text after
+  them: the game goes on by itself there, faster than the words.
 - While the scene isn't in the player's hands yet (scene.ready: coming in,
   an event playing), only someone talking is said.
 - While someone talks, the rest of the screen waits.
@@ -101,6 +103,7 @@ class Everything(Screen):
         self.away = {}
         self.gone = True    # something said is no longer there: cut it off
         self.ready = 0      # polls the scene has been ready
+        self.results = False    # in a game's results, or nothing said since: the next text waits
 
     def detect(self, mem):
         return True
@@ -119,6 +122,7 @@ class Everything(Screen):
             typing = talk.box_name(mem)
             # leaving for a tower's ending talk: what shows meanwhile is not the player's
             ready = scene.ready(mem) and not medals.tower_ending_coming(mem)
+            self.results = self.results or scene.is_results(mem)
         except RetroArchError as e:
             self.failed_read(ctx, e)
             return
@@ -271,8 +275,9 @@ class Everything(Screen):
     def speak(self, ctx, names, parts):
         # something said is no longer there (or not yet back): cut it off
         cut_off = self.gone or any(silence for _words, _left, silence in self.away.values())
-        if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names), interrupt=cut_off):
+        if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names),
+                            interrupt=cut_off and not self.results):
             return
-        self.gone = False
+        self.gone = self.results = False
         for known in self.away.values():
             known[2] = False
