@@ -142,13 +142,13 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
-        for name in ("is_menu", "is_results"):
-            self.addCleanup(setattr, scene, name, getattr(scene, name))
-            setattr(scene, name, lambda mem: False)
+        self.addCleanup(setattr, scene, "is_results", scene.is_results)
+        scene.is_results = lambda mem: False
         from game import talk
-        box_name = talk.box_name
-        talk.box_name = lambda mem: None
-        self.addCleanup(lambda: setattr(talk, "box_name", box_name))
+        self.addCleanup(setattr, talk, "boxes", talk.boxes)
+        talk.boxes = lambda mem: set()
+        from screens.after_results import AFTER_RESULTS
+        self.addCleanup(setattr, AFTER_RESULTS, "waiting", False)
         from game import medals
         coming = medals.tower_ending_coming
         medals.tower_ending_coming = lambda mem: False
@@ -175,23 +175,9 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(ctx.errors, {})
         return said
 
-    def test_while_an_event_plays_only_talk_is_said(self):
+    def test_nothing_while_an_event_plays(self):
         scene.ready = lambda mem: False
-        talk = {(1, "T_name"): "Donna", (1, "T_window"): "Whoa!"}
-        list_texts = {(2, "explainT_game"): "Chameleons...", (2, "stageT"): "Donut Land"}
-        self.assertEqual(self.play(list_texts, {**list_texts, **talk}, list_texts),
-                         [("Donna, Whoa!", True)])
-
-    def test_a_talk_in_a_box_of_its_own_is_said_during_an_event(self):
-        # the Perfect Campaign notice: the game's talk types into campaignT
-        # while the tower counts as an event playing
-        from game import talk
-        scene.ready = lambda mem: False
-        talk.box_name = lambda mem: "campaignT"
-        tower = {(2, "titleT"): "Barbershop Remix", (2, "stageT"): "Barbershop Tower"}
-        notice = {(3, "campaignT"): "Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!"}
-        self.assertEqual(self.play({**tower, **notice}),
-                         [("Right now, Challenge Land is hosting the Perfect Campaign, Rhythm Tweezers!", True)])
+        self.assertEqual(self.play({(2, "explainT_game"): "Chameleons...", (2, "stageT"): "Donut Land"}), [])
 
     def test_nothing_while_a_towers_ending_is_coming(self):
         # the remix's page shows for a second before the tower's ending talk
@@ -301,18 +287,13 @@ class SayingTests(unittest.TestCase):
         return polls
 
     def test_a_part_that_comes_later_does_not_cut_off_the_name(self):
-        # in the menus the name is said after two polls: what shows only
-        # then is added to it
+        # the name is said after two polls: what shows only then is added to it
         badge, museum, about = {(1, "nameT"): "Badge"}, {(1, "titleT"): "Mascot"}, {(1, "explainT"): "Cute."}
         self.assertEqual(self.play(badge, museum, {**museum, **about}),
                          [("Badge", True), ("Mascot", True), ("Cute.", False)])
 
-    def test_a_menus_texts_come_sooner_but_talk_does_not(self):
-        name, talk = {(1, "titleT"): "Dog Ninja"}, {(1, "T_window"): "Whoa!"}
-        self.assertEqual(self.polls_until_said(name), 5)
-        scene.is_menu = lambda mem: True
-        self.assertEqual(self.polls_until_said(name), 2)
-        self.assertEqual(self.polls_until_said(talk), 5)
+    def test_a_text_is_said_at_the_second_poll(self):
+        self.assertEqual(self.polls_until_said({(1, "titleT"): "Dog Ninja"}), 2)
 
     def test_a_picture_without_its_box_is_not_said(self):
         from screens import everything
@@ -373,11 +354,6 @@ class SayingTests(unittest.TestCase):
                 step([reader], None, ctx)
             self.assertEqual(len([line for line in log if "can't be read yet" in line]), 1)
             self.assertEqual(len(ctx.errors), errors)
-
-    def test_the_rest_waits_while_someone_talks(self):
-        w, a = (1, "T_window"), (2, "explain")
-        self.assertEqual(self.play({w: "Hi."}, {w: "Hi.", a: "Badminton."}, {a: "Badminton."}),
-                         [("Hi.", True), ("Badminton.", True)])
 
 
 if __name__ == "__main__":

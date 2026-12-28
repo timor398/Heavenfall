@@ -221,7 +221,28 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   info_goatT_01, 02 and 03 normal, silver and gold turnips
   (coffee_goat_food_num_normal, _silver, _gold).
 
-## The talk box (from the code, Ghidra 2026-11-28; not yet seen live)
+## The talk box (from the code, Ghidra 2026-11-28; seen live 2026-12-28)
+
+- Reading a line: at the end of step 2 the game writes the whole line, goes
+  to step 3 and adds one to +48. When +4C is 1 the box types: it is emptied,
+  and the next frame (6 to 16 ms) the whole line is back with a code that
+  hides what isn't typed yet, +58 being 1 by then. So the line is there from
+  its first letter: step 3 or 4, not paused, and +4C not 1 or +58 over 0.
+- Between two lines (step 2) the box is empty for 0.15 to 0.2 s.
+- A while a line is typed sets +58 to 999: all of it shows.
+- The practice of a rhythm game uses this box as well, but its script writes
+  the lines itself: +5A is 1 and the step stays 1 (rvlGoma_tutorial_a, in the
+  recording "2026-11-27 score"). `talk.boxes` leaves those to the general
+  reader.
+- Boxes seen: T_window (story), masterT (Café), talkT (Challenge Land),
+  campaignT (the notice). The speaker is in T_name on the same screen.
+- The name is right when the line is ready. The command for the speaker runs
+  as the whole line is written, at +58 = 0 (live, state 97). For another
+  speaker the story screen (kind 4F3B60, update 002AB630) first slides the
+  picture, writes the name when that ends (00223408), and doesn't run the
+  talk box until the slide is over, so +58 stays 0. From the code; a change of
+  speaker was only seen in the recording "2026-11-27 score". On that screen
+  +50 is the talk box and +54 the speaker's number (names at 0052AFBC).
 
 - [0054D044]: the talk box last started (set by 003577F4, which starts a
   talk). Its update is 00357A50; 003572CC types the line out.

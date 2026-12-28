@@ -4,100 +4,100 @@
   15.27  SAY Café, Challenges, Open Map
   16.28  log GAME LIST: Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   16.28  SAY Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
-  22.69  log TEXT logo_00: Rhythm Rally
-  22.69  SAY Rhythm Rally
+  22.19  log TEXT logo_00: Rhythm Rally
+  22.19  SAY Rhythm Rally
   27.25  log START/SELECT: nothing to skip
   27.25  log PAUSE cursor 0: Pause!, Continue, 1 of 3
   27.25  SAY Pause!, Continue, 1 of 3
-  69.78  log queued TEXT T_comment_00: Reward
-  69.78  SAY Reward
-  70.80  log queued TEXT T_comment_00: Ref's Call
-  70.80  SAY Ref's Call
-  71.81  log queued TEXT T_comment_01: You've nailed the fundamentals!
-  71.81  SAY You've nailed the fundamentals!
-  72.82  log queued TEXT T_comment_03: Also...you have a good eye for distance.
-  72.82  SAY Also...you have a good eye for distance.
-  76.87  log queued TEXT T_hiscore score: High Score, 93
-  76.87  SAY High Score, 93
-  77.88  log queued TEXT grade: Superb
-  77.88  SAY Superb
-  81.92  log queued TEXT coin_scoreT: Score
-  81.92  SAY Score
-  82.93  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
-  82.93  SAY Skill Star Bonus!, First Skill Star!
-  83.94  log queued TEXT coin_perfectT: No-Miss Bonus!
-  83.94  SAY No-Miss Bonus!
-  84.95  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T moneyT: 6, Collected!, Skill Star, No Miss, 56 coins
-  84.95  SAY 6, Collected!, Skill Star, No Miss, 56 coins
-  85.96  log queued TEXT moneyT: 61 coins
-  85.96  SAY 61 coins
-  87.98  log queued TEXT T_message_00: Nothing beats a good rally!
-  87.98  SAY Nothing beats a good rally!
-  99.88  log queued TEXT T_name T_window: Hairold, Aw, yeah! What's up, stylin' tools?!
-  99.88  SAY Hairold, Aw, yeah! What's up, stylin' tools?!
- 101.91  log TEXT T_window: You know what I got in common with those tools? We're BOTH stylin'!
- 101.91  SAY You know what I got in common with those tools? We're BOTH stylin'!
- 103.92  log TEXT T_name T_window: Tibby, I'm just...SO proud of you.
- 103.92  SAY Tibby, I'm just...SO proud of you.
+  69.28  log queued TEXT T_comment_00: Reward
+  69.28  SAY Reward
+  70.29  log queued TEXT T_comment_00: Ref's Call
+  70.29  SAY Ref's Call
+  71.30  log queued TEXT T_comment_01: You've nailed the fundamentals!
+  71.30  SAY You've nailed the fundamentals!
+  72.31  log queued TEXT T_comment_03: Also...you have a good eye for distance.
+  72.31  SAY Also...you have a good eye for distance.
+  76.36  log queued TEXT T_hiscore score: High Score, 93
+  76.36  SAY High Score, 93
+  77.37  log queued TEXT grade: Superb
+  77.37  SAY Superb
+  81.41  log queued TEXT coin_scoreT: Score
+  81.41  SAY Score
+  82.42  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+  82.42  SAY Skill Star Bonus!, First Skill Star!
+  83.43  log queued TEXT coin_perfectT: No-Miss Bonus!
+  83.43  SAY No-Miss Bonus!
+  84.44  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T moneyT: 6, Collected!, Skill Star, No Miss, 56 coins
+  84.44  SAY 6, Collected!, Skill Star, No Miss, 56 coins
+  85.46  log queued TEXT moneyT: 61 coins
+  85.46  SAY 61 coins
+  87.48  log queued TEXT T_message_00: Nothing beats a good rally!
+  87.48  SAY Nothing beats a good rally!
+  99.38  log queued TEXT T_name T_window: Hairold, Aw, yeah! What's up, stylin' tools?!
+  99.38  SAY Hairold, Aw, yeah! What's up, stylin' tools?!
+ 101.41  log TEXT T_window: You know what I got in common with those tools? We're BOTH stylin'!
+ 101.41  SAY You know what I got in common with those tools? We're BOTH stylin'!
+ 103.42  log TEXT T_name T_window: Tibby, I'm just...SO proud of you.
+ 103.42  SAY Tibby, I'm just...SO proud of you.
  106.44  log GAME LIST: Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
  106.44  SAY Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
  106.44  log queued TEXT T_save T_to_shop T_to_treasure T_to_map: Saving..., Café, Challenges, Open Map
  106.44  SAY Saving..., Café, Challenges, Open Map
- 112.00  log TEXT logo_00: Flipper-Flop
- 112.00  SAY Flipper-Flop
- 120.07  log TEXT window_T: Attention! Expedition team, fall in!
- 120.07  SAY Attention! Expedition team, fall in!
+ 111.49  log TEXT logo_00: Flipper-Flop
+ 111.49  SAY Flipper-Flop
+ 119.57  log TEXT window_T: Attention! Expedition team, fall in!
+ 119.57  SAY Attention! Expedition team, fall in!
  120.58  log PAUSE cursor 0: Pause!, Continue, 1 of 3
  120.58  SAY Pause!, Continue, 1 of 3
- 137.04  log TEXT window_T: One flipper-roll!
- 137.04  SAY One flipper-roll!
- 144.11  log TEXT window_T: One flipper-roll!
- 144.11  SAY One flipper-roll!
- 152.22  log TEXT window_T: Two flipper-rolls!
- 152.22  SAY Two flipper-rolls!
- 159.05  log TEXT window_T: Two flipper-rolls!
- 159.05  SAY Two flipper-rolls!
+ 136.53  log TEXT window_T: One flipper-roll!
+ 136.53  SAY One flipper-roll!
+ 143.61  log TEXT window_T: One flipper-roll!
+ 143.61  SAY One flipper-roll!
+ 151.71  log TEXT window_T: Two flipper-rolls!
+ 151.71  SAY Two flipper-rolls!
+ 158.55  log TEXT window_T: Two flipper-rolls!
+ 158.55  SAY Two flipper-rolls!
  159.55  log TONE on
  159.55  log TONE plan skill star beep
  159.55  log Skill Star chance
- 164.09  log TEXT window_T: One flipper-roll!
- 164.09  SAY One flipper-roll!
- 167.11  log TEXT window_T: Two flipper-rolls!
- 167.11  SAY Two flipper-rolls!
- 171.14  log TEXT window_T: One flipper-roll!
- 171.14  SAY One flipper-roll!
- 175.18  log TEXT window_T: Two flipper-rolls!
- 175.18  SAY Two flipper-rolls!
- 185.10  log queued TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
- 185.10  SAY Seals of Approval, Reward
- 186.10  log queued TEXT T_comment_01: We had fun rolling!
- 186.10  SAY We had fun rolling!
- 187.12  log queued TEXT T_comment_03: Also...we coordinated our flipper-rolls well!
- 187.12  SAY Also...we coordinated our flipper-rolls well!
- 189.13  log queued TEXT T_hiscore score: High Score, 91
- 189.13  SAY High Score, 91
- 190.14  log queued TEXT grade: Superb
- 190.14  SAY Superb
- 194.17  log queued TEXT coin_scoreT: Score
- 194.17  SAY Score
- 195.18  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
- 195.18  SAY Skill Star Bonus!, First Skill Star!
- 196.18  log queued TEXT coin_perfectT: No-Miss Bonus!
- 196.18  SAY No-Miss Bonus!
- 197.19  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T: 6, Collected!, Skill Star, No Miss
- 197.19  SAY 6, Collected!, Skill Star, No Miss
- 198.21  log queued TEXT moneyT: 67 coins
- 198.21  SAY 67 coins
- 200.22  log queued TEXT T_message_00: Let's roll!
- 200.22  SAY Let's roll!
- 212.33  log queued TEXT T_name T_window: Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
- 212.33  SAY Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
- 214.13  log TEXT T_name T_window: Tibby, I hoped you'd like it.
- 214.13  SAY Tibby, I hoped you'd like it.
- 216.17  log TEXT T_name T_window: Hairold, It's the best! It's like candy that ROTATES!
- 216.17  SAY Hairold, It's the best! It's like candy that ROTATES!
- 218.19  log TEXT T_name T_window: Tibby, ...I hadn't considered it that way. Ever.
- 218.19  SAY Tibby, ...I hadn't considered it that way. Ever.
+ 163.58  log TEXT window_T: One flipper-roll!
+ 163.58  SAY One flipper-roll!
+ 166.61  log TEXT window_T: Two flipper-rolls!
+ 166.61  SAY Two flipper-rolls!
+ 170.64  log TEXT window_T: One flipper-roll!
+ 170.64  SAY One flipper-roll!
+ 174.68  log TEXT window_T: Two flipper-rolls!
+ 174.68  SAY Two flipper-rolls!
+ 184.59  log queued TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
+ 184.59  SAY Seals of Approval, Reward
+ 185.60  log queued TEXT T_comment_01: We had fun rolling!
+ 185.60  SAY We had fun rolling!
+ 186.61  log queued TEXT T_comment_03: Also...we coordinated our flipper-rolls well!
+ 186.61  SAY Also...we coordinated our flipper-rolls well!
+ 188.63  log queued TEXT T_hiscore score: High Score, 91
+ 188.63  SAY High Score, 91
+ 189.63  log queued TEXT grade: Superb
+ 189.63  SAY Superb
+ 193.67  log queued TEXT coin_scoreT: Score
+ 193.67  SAY Score
+ 194.68  log queued TEXT coin_starT get_starT: Skill Star Bonus!, First Skill Star!
+ 194.68  SAY Skill Star Bonus!, First Skill Star!
+ 195.68  log queued TEXT coin_perfectT: No-Miss Bonus!
+ 195.68  SAY No-Miss Bonus!
+ 196.69  log queued TEXT resultT resultT_s01 sub_star_T sub_perfect_T: 6, Collected!, Skill Star, No Miss
+ 196.69  SAY 6, Collected!, Skill Star, No Miss
+ 197.70  log queued TEXT moneyT: 67 coins
+ 197.70  SAY 67 coins
+ 199.72  log queued TEXT T_message_00: Let's roll!
+ 199.72  SAY Let's roll!
+ 211.83  log queued TEXT T_name T_window: Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
+ 211.83  SAY Hairold, That's RIGHT! Can't be cuttin' hair without my spinny pole!
+ 213.62  log TEXT T_name T_window: Tibby, I hoped you'd like it.
+ 213.62  SAY Tibby, I hoped you'd like it.
+ 215.66  log TEXT T_name T_window: Hairold, It's the best! It's like candy that ROTATES!
+ 215.66  SAY Hairold, It's the best! It's like candy that ROTATES!
+ 217.69  log TEXT T_name T_window: Tibby, ...I hadn't considered it that way. Ever.
+ 217.69  SAY Tibby, ...I hadn't considered it that way. Ever.
  222.73  log GAME LIST: LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
  222.73  SAY LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
  222.73  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map

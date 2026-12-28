@@ -10,8 +10,8 @@ that has no file of its own. Comes last in SCREENS.
 - In the results of a game everything waits, and so does the first text after
   them: the game goes on by itself there, faster than the words.
 - While the scene isn't in the player's hands yet (scene.ready: coming in,
-  an event playing), only someone talking is said.
-- While someone talks, the rest of the screen waits.
+  an event playing), nothing is said.
+- Someone talking is said by talk_line.py, and the rest waits meanwhile.
 - After a box laid over the screen (pause menu, question, talk choice),
   what is still there is not said again.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
@@ -25,9 +25,9 @@ from retroaccess.screen import Screen
 
 from game import layers, medals, results, rhythm, scene, talk
 from game.language import Lines
+from screens.after_results import AFTER_RESULTS
 from words import local
 
-DIALOGUE = "T_window"       # the box of a talking character
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
 # Never said: "You", the marker over the player's character in group games,
@@ -55,8 +55,9 @@ PICTURES = {"score": (results.score, None),
 
 class Everything(Screen):
     name = "general reader"
-    SETTLE = 5      # polls a text must stay the same (a quarter second)
-    MENU_SETTLE = 2     # in the menus, where a move writes all its texts at once
+    # Polls a text must stay the same (0.1 s). The game writes every text whole,
+    # but the boxes of one page a few frames apart, and it counts numbers up.
+    SETTLE = 2
     # A text said, gone and back with the same words within this many polls (a
     # second) only blinked, like "Go for Perfect!" as a game starts: not said
     # again. Not a blink if something else was said in between: that is the
@@ -70,10 +71,9 @@ class Everything(Screen):
 
     def __init__(self, without=(), waits=False):
         """without: names of boxes that a menu says itself (screens/menu.py).
-        waits: only talk cuts off speech, the rest waits for the menu's words."""
+        waits: never cuts off speech, but waits for the menu's words."""
         self.texts = layers.Texts()
         self.without, self.waits = frozenset(without), waits
-        self.talking = False    # someone talks on the screen
         self.keep = False  # left for a box over the screen: keep what was said
         self.not_said = Lines(paths.NOT_SAID)
         self.said_aloud = Lines(paths.SAID_ALOUD)
@@ -87,10 +87,12 @@ class Everything(Screen):
         self.away = {}
         self.gone = True    # something said is no longer there: cut it off
         self.ready = 0      # polls the scene has been ready
-        self.results = False    # in a game's results, or nothing said since: the next text waits
 
     def detect(self, mem):
         return True
+
+    def watch(self, mem, ctx):
+        AFTER_RESULTS.watch(mem)
 
     def on_enter(self, ctx):
         if not self.keep:
@@ -99,30 +101,22 @@ class Everything(Screen):
 
     def on_exit(self, ctx):
         self.keep = getattr(ctx.active, "overlay", False)
+        self.gone = self.gone or getattr(ctx.active, "talks", False)    # what comes after a talk cuts it off
 
     def update(self, mem, ctx):
         try:
             now = self.showing(mem, ctx)
-            typing = talk.box_name(mem)
             # leaving for a tower's ending talk: what shows meanwhile is not the player's
             ready = scene.ready(mem) and not medals.tower_ending_coming(mem)
-            self.results = self.results or scene.is_results(mem)
         except RetroArchError as e:
             self.failed_read(ctx, e)
             return
         self.unread = 0
         self.compare(now)
-        # Someone talking: the story talk box, or whatever box the game's
-        # current talk types into (the Perfect Campaign notice).
-        talking = {key[0] for key in now if key[1] in (DIALOGUE, typing)}
-        self.talking = bool(talking)
-        if talking:
-            now = {k: w for k, w in now.items() if k[0] in talking}
-        settle = self.MENU_SETTLE if scene.is_menu(mem) and not talking else self.SETTLE
-        settled = self.settled(now, settle)
+        settled = self.settled(now, self.SETTLE)
         # ready for a moment first: a box may come in just after (the list's name)
         self.ready = self.ready + 1 if ready else 0
-        if settled and (talking or self.ready >= settle):
+        if settled and self.ready >= self.SETTLE:
             self.speak(ctx, *self.news(mem, now))
 
     def failed_read(self, ctx, error):
@@ -147,7 +141,7 @@ class Everything(Screen):
 
     def left_out(self, mem):
         """The boxes and the lines not said now."""
-        boxes, lines = set(NEVER), self.not_said.get(mem)
+        boxes, lines = NEVER | talk.boxes(mem), self.not_said.get(mem)
         if not SAY_BUBBLES.value:
             lines = lines | self.said_aloud.get(mem)
             if rhythm.playing(mem):
@@ -243,9 +237,9 @@ class Everything(Screen):
     def speak(self, ctx, names, parts):
         # something said is no longer there (or not yet back): cut it off
         cut_off = self.gone or any(silence for _words, _left, silence in self.away.values())
-        waits = self.results or (self.waits and not self.talking)
+        waits = AFTER_RESULTS.waiting or self.waits
         if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names), interrupt=cut_off and not waits):
             return
-        self.gone = self.results = False
+        self.gone = AFTER_RESULTS.waiting = False
         for known in self.away.values():
             known[2] = False

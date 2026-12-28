@@ -6,6 +6,16 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Talk is said as soon as a line starts, about 0.2 s sooner: story talks,
+      the Café, Challenge Land, the Perfect Campaign notice. The speaker's
+      name still comes first when it is someone else. Listen for a wrong or
+      missing name, a line said twice or left out, and whether an ending with
+      its credits is still read (an ending was only checked by a test)
+      (2026-12-28).
+- [ ] All other text is said 0.15 s sooner too: bubbles in the rhythm games,
+      practice, results, notices. Is anything now said in two pieces, or cut
+      off, that was one before? (2026-12-28)
+
 - [ ] Game list and towers, now from their own cursor: the name at the press,
       also when going to another land. After it the result, "Skill Star" if
       you have it, the place, the land when it changed, then the page. Checked

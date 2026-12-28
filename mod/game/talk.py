@@ -7,6 +7,7 @@ line is typed (pay coins, a question, a notice); a skip never jumps over
 those, it stops on them so they still run."""
 
 import struct
+from collections import namedtuple
 
 import system
 from game import messages, panes
@@ -16,7 +17,11 @@ BOX = system.VERSION.TALK_BOX
 STEP, LABEL, LINES, SHOWN, PAUSED = 0x04, 0x18, 0x44, 0x48, 0x5A
 PANE = 0x08     # the text box it types into (every talk, its maker 00242E3C): T_window
                 # for story talks, campaignT for the Perfect Campaign notice
+TYPES, TYPED = 0x4C, 0x58       # does it type its lines; letters typed so far
+NAME = "T_name"                 # the box with who speaks, beside the line
 LINE_SHOWN, A_HELD = 3, 4       # steps where a line is on screen
+BETWEEN = {1, 2, 6}             # the box opens, the next line comes, the box closes
+Line = namedtuple("Line", "key pane box words")     # key: tells this line from any other
 CODE = 0x0E
 
 
@@ -55,12 +60,44 @@ def is_open(mem):
     return mem.pointer(BOX) is not None
 
 
-def box_name(mem):
-    """The name of the text box a talk is typing into while one of its lines
-    is on screen, else None."""
+def text_box(mem, at):
+    """The text box a talk types into, or None."""
+    pane = mem.pointer(at + PANE)
+    return pane if pane and panes.is_pane(mem, pane) else None
+
+
+def going_on(mem):
+    """Is a line on screen, on its way, or the box closing? Between the lines
+    of a cutscene the answer is no: other texts come there."""
+    at = mem.pointer(BOX)
+    if at is None or mem.u8(at + PAUSED) or text_box(mem, at) is None:
+        return False
+    step = mem.u8(at + STEP)
+    return step in (LINE_SHOWN, A_HELD) or step in BETWEEN and not in_cutscene(mem, at)
+
+
+def line(mem):
+    """The Line on screen, None while there is none. The game writes the whole
+    line with its first letter, and hides what isn't typed yet (003572CC)."""
     at = box(mem)
-    pane = at and mem.pointer(at + PANE)
-    return panes.name(mem, pane) if pane else None
+    pane = text_box(mem, at) if at else None
+    if pane is None or mem.u8(at + TYPES) == 1 and not mem.uint(at + TYPED, 2):
+        return None
+    words = panes.text(mem, pane)
+    if not words:
+        return None
+    return Line((at, label(mem, at), mem.u32(at + SHOWN)), pane, panes.name(mem, pane), words)
+
+
+def boxes(mem):
+    """The names of the boxes with someone's line and name. None for the
+    practice of a rhythm game: its script uses this box too, but writes the
+    lines itself and never starts the printer."""
+    at = mem.pointer(BOX)
+    pane = text_box(mem, at) if at else None
+    if pane is None or mem.u8(at + PAUSED) and mem.u8(at + STEP) not in (LINE_SHOWN, A_HELD):
+        return set()
+    return {NAME, panes.name(mem, pane)}
 
 
 def label(mem, at):

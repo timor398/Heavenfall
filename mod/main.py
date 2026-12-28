@@ -35,6 +35,7 @@ from screens.pause import Pause  # noqa: E402
 from screens.question import Question  # noqa: E402
 from screens.shop import Shop  # noqa: E402
 from screens.talk_choice import TalkChoice  # noqa: E402
+from screens.talk_line import TalkLine  # noqa: E402
 from screens.skip import Skip  # noqa: E402
 from screens.tower import Tower  # noqa: E402
 from system import SYSTEM  # noqa: E402
@@ -44,9 +45,10 @@ from game import layers, panes, reward, scene, skill_star, tickflow  # noqa: E40
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
 # - Question before Pause: the quit question opens over the pause menu.
+# - TalkLine before the menus: while someone talks, only that is said.
 # - Everything last of those that speak: what the others don't handle.
 # - After it only sounds, in watch().
-SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), ChallengeList(),
+SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Badges(), Mascots(), Memories(), Everything(),
            SickBeats(), SkillStar()]

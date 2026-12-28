@@ -7,10 +7,6 @@ from game import layers, panes
 CURRENT, OBJECT = system.VERSION.CURRENT_SCENE, 4
 READY = system.VERSION.SCENE_READY
 NUMBER = 0x98       # in every scene object: its number (docs/resources.md, "Scene numbers")
-MENUS = {0x47, 0x48,            # the game list, a tower
-         0x51, 0x52, 0x53,      # the Café, the shop, the museum
-         0x54, 0x55, 0x56,      # badges, memories, mascots
-         0x59, 0x5A}            # Challenge Land, the Challenge Train between two games
 RESULTS = 0x4A      # after a game: the comments, the score, the coins, the closing line
 
 
@@ -33,12 +29,6 @@ def ready(mem):
     scene = mem.follow(CURRENT, OBJECT, 0)
     known = READY.get(mem.u32(scene)) if scene else None
     return known is None or mem.uint(scene + known[0], known[1]) == known[2]
-
-
-def is_menu(mem):
-    """Is the current scene one where a move swaps the texts at once? Only
-    someone talking is typed there (game/talk.py)."""
-    return number(mem) in MENUS
 
 
 def is_results(mem):

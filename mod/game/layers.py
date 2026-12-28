@@ -132,6 +132,17 @@ def box_words(mem, names):
     return {name: found[name] for name in names if found.get(name)}
 
 
+def beside(mem, pane, name):
+    """The words of the box with this name on the same screen as this text
+    box, "" if it isn't there or doesn't show."""
+    for screen in screens(mem):
+        found, boxes = TREES.get(mem, screen, (name,))
+        if any(box == pane for _name, box in boxes):
+            box = found.get(name)
+            return panes.text(mem, box) if box and shows(mem, box) else ""
+    return ""
+
+
 class Layouts:
     """Finds the screen that has certain panes by name (a shared layout, such
     as the Yes/No box, can belong to different screens)."""

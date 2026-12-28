@@ -2,13 +2,14 @@
 at the press and not once the screen has slid and written its texts.
 
 A menu's file gives KIND (its scene), BOXES (the text boxes it says itself),
-at(mem) and parts(mem, ctx, at). All else on its screen (talk, notices,
+at(mem) and parts(mem, ctx, at). All else on its screen (notices,
 "Saving...") is said by a general reader of its own, after the menu's words."""
 
 from retroaccess.memory import Settled
 from retroaccess.screen import Screen
 
-from game import scene, talk
+from game import scene
+from screens.after_results import AFTER_RESULTS
 from screens.everything import Everything
 
 
@@ -52,7 +53,6 @@ class Menu(Screen):
         self.settled = Settled()
         self.last = None            # where the cursor was when last said
         self.keep = False           # left for a box over the menu: what was said stands
-        self.after_results = False  # a game's results showed, and are still being said
 
     def at(self, mem):
         """Where the cursor is, None while the menu isn't in the player's hands."""
@@ -66,7 +66,7 @@ class Menu(Screen):
         return scene.current(mem, self.KIND) is not None
 
     def watch(self, mem, ctx):
-        self.after_results = self.after_results or scene.is_results(mem)
+        AFTER_RESULTS.watch(mem)
 
     def on_enter(self, ctx):
         if not self.keep:
@@ -74,11 +74,9 @@ class Menu(Screen):
             self.settled.reset()
         self.keep = False
         self.rest.on_enter(ctx)
-        self.rest.results = self.rest.results or self.after_results
-        self.after_results = False
 
     def on_exit(self, ctx):
-        self.keep = getattr(ctx.active, "overlay", False)
+        self.keep = getattr(ctx.active, "overlay", False) and not getattr(ctx.active, "talks", False)
         self.rest.on_exit(ctx)
 
     def update(self, mem, ctx):
@@ -89,9 +87,6 @@ class Menu(Screen):
         """Say the chosen place when it changes. The first one after the menu
         opened, or after a talk, has to stay the same for two polls, because
         the game may still be building the menu."""
-        if talk.box_name(mem):
-            self.last = None
-            return
         at = self.at(mem)
         if at is None:
             self.settled.reset()
@@ -105,5 +100,5 @@ class Menu(Screen):
         if not parts:
             ctx.log("%s: no words for %s" % (self.name, at))
             return
-        ctx.announce(parts, "%s: {}" % self.name.upper(), interrupt=not self.rest.results)
-        self.rest.results = False
+        ctx.announce(parts, "%s: {}" % self.name.upper(), interrupt=not AFTER_RESULTS.waiting)
+        AFTER_RESULTS.waiting = False
