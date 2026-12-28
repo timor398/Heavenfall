@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
-import paths  # noqa: E402,F401  (says how to install the kit if it is missing)
+import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
     # Never played in RetroArch or Azahar: wait for the game, and say so.

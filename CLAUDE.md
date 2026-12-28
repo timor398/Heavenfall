@@ -1,11 +1,11 @@
-@kit/RULES.md
+@../RetroAccessKit/RULES.md
 
 # Rhythm Heaven Megamix Access
 
 Speech for Rhythm Heaven Megamix / Rhythm Paradise Megamix (3DS): menus and
 text (the rhythm games are played by ear; few or no cues expected). The name
 may change: it is only in `data/words.tsv`, this file and the folder name.
-General rules: `kit/RULES.md`, loaded by the first line.
+General rules: the kit's `RULES.md`, loaded by the first line.
 
 ## Decisions (the user, 2026-11-24)
 
@@ -99,9 +99,9 @@ General rules: `kit/RULES.md`, loaded by the first line.
   their words). A tap has no button sound of its own (no finger; memory
   map, "Touch buttons"): fine as is (the user, 2026-11-28). Not wanted (the user, 2026-11-28): the map icon, the museum's
   ending cards slideshow.
-- `kit/`: this game's copy of RetroAccessKit (3DS parts only), made by
-  the kit's `sync.py`; never edit it here. Research tools:
-  `python -I kit\run.py TOOL --system mod/system.py`.
+- The kit is the installed `retroaccess` package (RetroAccessKit, next to
+  this folder). `kit_version.txt`: the kit commit last tested with.
+  Research tools: `python -I -m retroaccess TOOL --system mod/system.py`.
 
 ## Game file
 
@@ -131,10 +131,12 @@ a fully decrypted file (Decisions, above).
   the same way before pushing them.
 - Next: the exe for players (the user said yes). Plan: PyInstaller (not
   installed yet: the user stopped before it, ask again) builds a small
-  launcher exe holding Python; the release zip has it next to mod/, kit/,
-  data/ and README.md in their usual layout, so paths, pkgutil and
-  prism.dll work unchanged (the launcher runs mod/main.py; hidden imports:
-  every stdlib module mod/ and kit/ import). Console window kept (Control+C
+  launcher exe holding Python; the release zip has it next to mod/, data/
+  and README.md in their usual layout, and the kit's `retroaccess` package
+  with its DLLs, taken from the installed kit (since 2026-12-28 there is no
+  kit/ folder here; the zip in dist/ is older and still has one). The
+  launcher runs mod/main.py; hidden imports: every stdlib module mod/ and
+  the kit import. Console window kept (Control+C
   stops). A version number; a build script in tools/. Then change the
   README: players use the exe, Python only for developers; mention
   antivirus warnings. The user tests the exe once with the game. Then push
@@ -149,8 +151,7 @@ a fully decrypted file (Decisions, above).
   "just restart yourself" when a kit change needs a restart). For a new
   screen, `dev record scene --folder "<date> <what>"` (close=KIND for a
   screen looked at closely), then `dev press` the known sequence.
-- Ghidra works. Run it from the kit (3DS copies don't get it): `python -I
-  run.py ghidra --scripts <this game>\ghidra_scripts run Megamix Look.java
+- Ghidra works: `python -I -m retroaccess ghidra --scripts <this game>\ghidra_scripts run Megamix Look.java
   d:ADDR --program code.bin` (r:ADDR: references). `Grep.java START END
   WORD...`: every function in a range whose decompiled C has all the words
   (the whole code: ~5 minutes). capstone (Python) for raw instructions.

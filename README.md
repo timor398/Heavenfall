@@ -43,8 +43,9 @@ Sounds the mod adds in the rhythm games:
 - One of these emulators:
   - RetroArch with the Citra core or the Azahar core.
   - Azahar on its own.
-- Python 3 (3.12 or newer), 64-bit, from python.org. No other packages are
-  needed.
+- Python 3 (3.12 or newer), 64-bit, from python.org.
+- RetroAccessKit, the part all RetroAccess mods share (see "Getting the
+  mod"). No other packages are needed.
 
 ### For RetroArch
 
@@ -66,6 +67,11 @@ On this page, open Code, then Download ZIP, and unpack it anywhere. Or, with
 git:
 
     git clone https://github.com/timor398/RhythmHeavenMegamixAccess
+
+Get RetroAccessKit the same way. Then open a command prompt in the
+RetroAccessKit folder and install it, once:
+
+    python -I -m pip install .
 
 ## Starting it
 
@@ -126,14 +132,16 @@ and attach mod.log from that run. Open an issue on this GitHub page.
 
 ## For developers
 
-The mod is Python, built on RetroAccessKit (the `kit` folder, a copy made by
-the kit's sync tool: don't edit it here). The game's facts are in
+The mod is Python, built on RetroAccessKit, an installed package (its README,
+"Setup"; `kit_version.txt` here names the kit version the mod was last
+tested with). The game's facts are in
 `mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
 about the game's memory in `docs/memory-map.md`. Run the tests with
 `python -I tools/replay_all.py`.
 
 ## Thanks
 
-Speech by Prism (`kit/lib/prism`; its licences are in that folder). The
+Speech by Prism, sound by Loadstar (both in RetroAccessKit's
+`retroaccess/lib`, with their licences). The
 Rhythm Heaven modding community's documents on Tickflow and the game's
 scenes helped a lot (see `docs/resources.md`).

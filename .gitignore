@@ -13,7 +13,6 @@ __pycache__/
 extracted/
 *.3ds
 *.cci
-kit.old*/
 # Other 3DS game files
 *.cia
 *.3dsx
