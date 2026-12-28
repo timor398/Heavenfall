@@ -22,6 +22,13 @@ def ready(mem):
     return known is None or mem.uint(scene + known[0], known[1]) == known[2]
 
 
+def has_cursor(mem):
+    """Is the current scene one where moving a cursor swaps the texts, and
+    none is typed (the game list, a tower, the Café)?"""
+    scene = mem.follow(CURRENT, OBJECT, 0)
+    return bool(scene) and mem.u32(scene) in system.VERSION.CURSOR_SCENES
+
+
 # The dev server's "scene" view (was tools/watch_scene.py), for recording
 # while the player makes known presses: `dev record scene --folder "<date>
 # <what>"`, optionally close=4F3BC8,... (screens looked at closely: more of

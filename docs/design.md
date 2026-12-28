@@ -17,6 +17,9 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Skipping an ending with Start or Select: the song plays on until the next music. Fine.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
+- Speed on the game list, in the towers and in the Café (2026-12-28). These three wait 2 polls instead of 5, because a cursor swaps their texts and none is typed (`CURSOR_SCENES`). Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
+- Where the game slides, speech comes after the slide, because the game only shows the name then (on the list its cursor also changes only then): about 0.3 s in the Café, 0.7 to 1.3 s to another land on the list.
+- On those screens a score or price waits for the name it belongs to: during a slide it is still the old place's. The plan was a file per screen that follows the cursor. It wasn't needed: the wait was the general reader's, not the reading.
 
 ## Decided against
 
@@ -25,20 +28,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Describing a remix's prologue (scene 4F1B90): only a picture, and the name was on the page before (2026-12-06).
 - Speeding up the game (2026-12-15).
 
-## Next: faster speech on three screens
-
-The user, 2026-12-15: speech comes late on the game list, the towers and the Café. The slot menu is instant.
-
-Why, from the code: these three go through the general reader. It waits until a text is shown and in view, then for 5 polls without a change, and for every text that came with it. That wait came from a Switch mod, and nobody checked that it fits here. The slot menu shows it isn't needed.
-
-1. Record a few moves first (`dev record`, `dev press`; ask the user first). Does the game write the new name at once, or only after its slide?
-2. Give each a screen file that speaks when the cursor changes, like the slot menu. The cursors are in the memory map: the game list's screen 4F4EF0 +70 and the place's +128, the tower's +F8, the Café's pages.
-3. No waiting: read the cursor, then the words, then the cursor again. The same cursor means a good read, said at once. A changed one is read again at the next poll.
-4. If the name only comes after the slide, take it from the game's text by the game's number.
-
-Also slow: some polls take 100 to 130 ms in the log. Every direct read does a second read to check the memory (the kit's `process.py`, `_ok`), and `panes.tree` makes thousands of small reads.
-
-## Then: an exe for players
+## Next: an exe for players
 
 The user said yes. PyInstaller is not installed: the user stopped before it, so ask again.
 

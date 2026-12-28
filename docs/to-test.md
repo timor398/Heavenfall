@@ -6,6 +6,11 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Game list, towers and Café: the name comes sooner after a move (about
+      90 ms after the game shows it, was 230). Move fast, too: is any name
+      cut short or left out? Going to another land still waits for the
+      game's own slide. In the Café, the shop's price and coins come with
+      "Shop" every time (2026-12-28).
 - [x] After a tower's remix is beaten the first time: the remix's page
       (name, high score) is no longer read in the second it shows before
       the tower's talk ("You've fixed Barbershop Tower's flow!"). The rule

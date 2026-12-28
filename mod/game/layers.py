@@ -59,36 +59,62 @@ def in_view(mem, pane, display):
             and abs(m[7]) - height / 2 < HALF_HEIGHT)
 
 
-class Texts:
-    """Reads all showing texts. Which text boxes a screen has is remembered
-    and looked up again when its layout changes, and now and then."""
+class Trees:
+    """Each screen's panes, remembered: read again when its layout changes,
+    and now and then. One for all readers, so that a screen that opens is
+    read once and not by each of them."""
 
     AGAIN = 40      # polls
 
     def __init__(self):
-        self.known = {}     # screen -> (layout, polls left, [(name, pane)])
+        self.source = self.mem = None
+        self.known = {}     # screen -> [layout, polls left, {name: pane}, [(name, pane) of the text boxes]]
 
-    def boxes(self, mem, screen):
+    def get(self, mem, screen, names=()):
+        """({name: pane}, [(name, pane)] of the text boxes). names: panes that
+        must still be there under their name, else it is read again."""
+        if mem.read != self.source:         # another game or memory copy
+            self.source, self.known = mem.read, {}
+        if mem is not self.mem:             # a new poll
+            self.mem = mem
+            for known in self.known.values():
+                known[1] -= 1
         layout = mem.u32(screen + panes.LAYOUT)
         known = self.known.get(screen)
-        if known and known[0] == layout and known[1] > 0:
-            self.known[screen] = (layout, known[1] - 1, known[2])
-            return known[2]
-        boxes = [(name, pane) for name, pane in panes.tree(mem, screen).items()
-                 if mem.u32(pane) == panes.TEXT_BOX]
-        # screens don't all get looked up on the same poll
-        self.known[screen] = (layout, self.AGAIN + len(self.known) % 20, boxes)
-        return boxes
+        if (known and known[0] == layout and known[1] > 0
+                and all(panes.named(mem, known[2][n], n) for n in names if n in known[2])):
+            return known[2], known[3]
+        nodes = panes.nodes(mem, screen)
+        found = panes.by_name(nodes)
+        kinds = {pane: kind for _name, pane, kind in nodes}
+        boxes = [(name, pane) for name, pane in found.items() if kinds[pane] == panes.TEXT_BOX]
+        if found:           # empty: being built; look again next time
+            # screens don't all get looked up on the same poll
+            self.known[screen] = [layout, self.AGAIN + len(self.known) % 20, found, boxes]
+        else:
+            self.known.pop(screen, None)
+        return found, boxes
+
+    def only(self, on):
+        """Forget the screens that are not on any more."""
+        self.known = {s: k for s, k in self.known.items() if s in on}
+
+
+TREES = Trees()
+
+
+class Texts:
+    """Reads all showing texts."""
 
     def read(self, mem):
         """{(screen, box name): words} of every text that shows: top screen
         first, from top to bottom, left to right."""
         out = []
         on = screens(mem)
-        self.known = {s: k for s, k in self.known.items() if s in on}
+        TREES.only(on)
         for screen in on:
             display = mem.u8(screen + DISPLAY)
-            for name, pane in self.boxes(mem, screen):
+            for name, pane in TREES.get(mem, screen)[1]:
                 words = panes.text(mem, pane)
                 if words and shows(mem, pane) and in_view(mem, pane, display):
                     x, y = place(mem, pane)
@@ -98,34 +124,15 @@ class Texts:
 
 class Layouts:
     """Finds the screen that has certain panes by name (a shared layout, such
-    as the Yes/No box, can belong to different screens). Each screen's panes
-    are remembered and looked up again when its layout changes, and now and
-    then."""
-
-    AGAIN = 40      # polls
-
-    def __init__(self):
-        self.known = {}     # screen -> (layout, polls left, {name: pane})
-
-    def tree(self, mem, screen, names=()):
-        layout = mem.u32(screen + panes.LAYOUT)
-        known = self.known.get(screen)
-        if (known and known[0] == layout and known[1] > 0
-                and all(panes.named(mem, known[2][n], n) for n in names if n in known[2])):
-            self.known[screen] = (layout, known[1] - 1, known[2])
-            return known[2]
-        found = panes.tree(mem, screen)
-        if found:           # empty: being built; look again next time
-            self.known[screen] = (layout, self.AGAIN + len(self.known) % 20, found)
-        return found
+    as the Yes/No box, can belong to different screens)."""
 
     def find(self, mem, names):
         """(screen, {name: pane}) of the first screen drawn whose layout has
         all these panes, or (None, {})."""
         on = screens(mem)
-        self.known = {s: k for s, k in self.known.items() if s in on}
+        TREES.only(on)
         for screen in on:
-            found = self.tree(mem, screen, names)
+            found = TREES.get(mem, screen, names)[0]
             if all(name in found for name in names):
                 return screen, found
         return None, {}

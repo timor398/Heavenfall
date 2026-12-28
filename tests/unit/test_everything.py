@@ -139,6 +139,9 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
+        has_cursor = scene.has_cursor
+        scene.has_cursor = lambda mem: False
+        self.addCleanup(lambda: setattr(scene, "has_cursor", has_cursor))
         from game import talk
         box_name = talk.box_name
         talk.box_name = lambda mem: None
@@ -230,6 +233,38 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.play({t: "Spaceball", h: "High Score: 93"},
                                    {t: "Dog Ninja", h: "High Score: 93"}),
                          [("Spaceball, High Score: 93", True), ("Dog Ninja, High Score: 93", True)])
+
+    def test_the_shops_coins_come_again_after_a_quick_look_beside_it(self):
+        # the name is hidden while the places slide (seen live 2026-12-28)
+        n, c = (1, "titleT_game1"), (1, "info_coinT_02")
+        shop, museum = {n: "Shop", c: "372"}, {n: "To Museum"}
+        self.assertEqual(self.play(shop, {c: "372"}, museum, {}, shop),
+                         [("Shop, 372", True), ("To Museum", True), ("Shop, 372", True)])
+
+    def test_a_price_is_not_said_while_its_name_slides(self):
+        scene.has_cursor = lambda mem: True
+        n, c = (1, "titleT_game1"), (1, "info_coinT_02")
+        self.assertEqual(self.play({n: "To Museum"}, {c: "372"}, {n: "To Museum"}, {n: "Shop", c: "372"}),
+                         [("To Museum", True), ("Shop, 372", True)])
+
+    def polls_until_said(self, texts):
+        said = []
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        ctx = Context(speech, lambda text: None, None)
+        reader = Everything()
+        reader.texts = FakeTexts(texts)
+        polls = 0
+        while not said and polls < 20:
+            step([reader], None, ctx)
+            polls += 1
+        return polls
+
+    def test_a_cursors_texts_come_sooner_but_talk_does_not(self):
+        name, talk = {(1, "titleT"): "Dog Ninja"}, {(1, "T_window"): "Whoa!"}
+        self.assertEqual(self.polls_until_said(name), 5)
+        scene.has_cursor = lambda mem: True
+        self.assertEqual(self.polls_until_said(name), 2)
+        self.assertEqual(self.polls_until_said(talk), 5)
 
     def test_a_picture_without_its_box_is_not_said(self):
         from screens import everything

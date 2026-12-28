@@ -15,26 +15,45 @@ LAYOUT, ROOT = 0x0C, 0x10       # in a screen object, in a layout
 MAX_PANES, MAX_TEXT = 1000, 512
 
 
-def tree(mem, screen):
-    """{name: address} of every pane of a screen object (an empty one if the
-    screen isn't there)."""
-    found = {}
+def nodes(mem, screen):
+    """[(name, address, kind)] of every pane of a screen object, parents
+    before children (empty if the screen isn't there, or is being built or
+    torn down). One read per pane: it holds its kind, its name, its first
+    child and the next pane beside it. A screen can have 80, and all of them
+    are read as one opens."""
+    def read(pane):
+        data = mem.bytes(pane, NAME + NAME_SIZE)
+        kind, beside = struct.unpack_from("<2I", data)
+        child = struct.unpack_from("<I", data, CHILDREN)[0]
+        return pane, kind, beside, child, data[NAME:].split(b"\0")[0].decode("latin-1")
+
     layout = mem.pointer(screen + LAYOUT)
     root = layout and mem.pointer(layout + ROOT)
-    todo = [root] if root else []
-    while todo and len(found) < MAX_PANES:
-        pane = todo.pop()
-        if mem.u32(pane) not in RODATA:
-            return {}           # being built or torn down
-        name = mem.bytes(pane + NAME, NAME_SIZE).split(b"\0")[0].decode("latin-1")
-        found.setdefault(name, pane)
-        link, end = mem.u32(pane + CHILDREN), pane + CHILDREN
+    out, todo = [], [read(root)] if root else []
+    while todo and len(out) < MAX_PANES:
+        pane, kind, _beside, link, name = todo.pop()
+        if kind not in RODATA:
+            return []
+        out.append((name, pane, kind))
         children = []
-        while link != end and len(children) < MAX_PANES:
-            children.append(link - 4)
-            link = mem.u32(link)
+        while link != pane + CHILDREN and len(children) < MAX_PANES:
+            children.append(read(link - 4))
+            link = children[-1][2]
         todo += reversed(children)
+    return out
+
+
+def by_name(nodes):
+    """{name: address} of those panes, in order, the first of each name."""
+    found = {}
+    for name, pane, _kind in nodes:
+        found.setdefault(name, pane)
     return found
+
+
+def tree(mem, screen):
+    """{name: address} of every pane of a screen object."""
+    return by_name(nodes(mem, screen))
 
 
 def words_in(mem, pane, shown=None):

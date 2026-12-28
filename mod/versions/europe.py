@@ -36,6 +36,7 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
+CURSOR_SCENES = (LIST_SCENE, TOWER_SCENE, CAFE_SCENE)   # moving a cursor swaps the texts, none is typed
 CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (manual, voice),
 CAFE_SETTINGS_ICON = 0x4F9DA8   # the Settings / Close icon,
 CAFE_SETTINGS = 0x4F9DCC    # the settings page,
