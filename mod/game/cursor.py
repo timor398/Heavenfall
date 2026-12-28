@@ -95,13 +95,17 @@ def museum(mem, here):
 
 
 def grid(size, column, row):
-    """The badges (001811D4) and mascots (0019692C): counted along each row.
-    size: where the game has the columns and the rows. column, row: offsets."""
+    """A menu of rows and columns, counted along each row. size: where the
+    game has how many columns, then how many rows. column, row: where the
+    cursor is, in the scene."""
     def read(mem, here):
         columns, rows = mem.u32(size), mem.u32(size + 4)
         return mem.u32(here + row) * columns + mem.u32(here + column) + 1, columns * rows
     return read
 
+
+badges = grid(V.BADGE_GRID, 0x104, 0x108)       # 001811D4
+mascots = grid(V.MASCOT_GRID, 0x100, 0x104)     # 0019692C
 
 MEMORY, MEMORIES = 0xB0, 3
 
@@ -123,9 +127,8 @@ def challenge_land(mem, here):
 
 
 MENUS = {V.LIST_SCENE: game_list, V.TOWER_SCENE: tower, V.CAFE_SCENE: cafe, V.SHOP_SCENE: shop_menu,
-         V.MUSEUM_SCENE: museum, V.BADGE_SCENE: grid(V.BADGE_GRID, 0x104, 0x108),
-         V.MASCOT_SCENE: grid(V.MASCOT_GRID, 0x100, 0x104), V.MEMORIES_SCENE: memories,
-         V.CHALLENGE_SCENE: challenge_land}
+         V.MUSEUM_SCENE: museum, V.BADGE_SCENE: badges, V.MASCOT_SCENE: mascots,
+         V.MEMORIES_SCENE: memories, V.CHALLENGE_SCENE: challenge_land}
 
 
 WHEEL = 0x310                                       # pointer to the wheel of challenges

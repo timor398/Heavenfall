@@ -1,16 +1,16 @@
-"""Where things are: one place for the mod, the tools and the tests. The
-game file is never copied into this folder.
+"""Where things are: one place for the mod, the tools and the tests.
 
-Nothing personal is written here. The game file is found by the kit's
-settings.py: the most recent game in RetroArch's recent games whose product
-code is a version this mod knows (mod/versions), or the person's settings
-file. The mod needs it while playing too (the game's code and texts).
-"""
+The game file is never copied into this folder. The kit's gamefile.py finds
+it: a file whose product code is a version this mod knows (mod/versions). The
+mod needs it while playing too, for the game's code and texts."""
 
 import functools
 import os
+import time
 
+import versions
 from retroaccess import settings
+from retroaccess.gamefile import game_file
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
@@ -23,16 +23,15 @@ RECORDINGS = os.path.join(ROOT, "recordings")
 EXTRACTED = os.path.join(ROOT, "extracted")
 
 
-def _known_version(path):
-    import versions
+def known_version(path):
     return path.lower().endswith((".3ds", ".cci")) and versions.of(path) is not None
 
 
 @functools.lru_cache(maxsize=None)
 def game():
     """The game file's path (a decrypted .3ds of a known version)."""
-    return settings.game_file("Megamix", _known_version,
-                              "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
+    return game_file("Megamix", known_version,
+                     "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
 
 
 def have_game():
@@ -45,10 +44,8 @@ def have_game():
 
 def wait_for_game(say, log, every=2.0):
     """Until the game file is found: say once that the game should be played,
-    then look again every few seconds (RetroArch and Azahar note a game in
-    their recent games once it is started). For someone who never played it
-    in either."""
-    import time
+    then look again every few seconds. For someone who never played it in
+    RetroArch or Azahar: both note a game once it is started."""
     told = False
     while True:
         try:

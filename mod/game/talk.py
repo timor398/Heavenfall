@@ -9,7 +9,7 @@ those, it stops on them so they still run."""
 import struct
 
 import system
-from game import messages
+from game import messages, panes
 from game.language import LANGUAGE
 
 BOX = system.VERSION.TALK_BOX
@@ -21,12 +21,11 @@ CODE = 0x0E
 
 
 def harmless(group, kind):
-    """Commands that only change the look: colour and size (group 0), a
-    number or name put in (1), the speaker's face and pose (2: 3, 4), the
-    box's style, pauses, the speaker's voice and the talk's music (group 3:
-    the game list starts its own music once a talk ends, the user,
-    2026-11-28), and group 4 (variants of a line, credits). The rest of
-    group 2 acts on the game."""
+    """Commands that only change the look or the sound: colour and size (group
+    0), a number or name put in (1), the speaker's face and pose (2: 3, 4),
+    the box's style, pauses, the voice and the talk's music (3; the game list
+    starts its own once a talk ends), variants of a line and credits (4). The
+    rest of group 2 acts on the game."""
     return group in (0, 1, 3, 4) or (group, kind) in ((2, 3), (2, 4))
 
 
@@ -54,7 +53,6 @@ def box(mem):
 def box_name(mem):
     """The name of the text box a talk is typing into while one of its lines
     is on screen, else None."""
-    from game import panes
     at = box(mem)
     pane = at and mem.pointer(at + PANE)
     return panes.name(mem, pane) if pane else None
@@ -69,10 +67,9 @@ CUTSCENE = "map_demo_"      # the game's own name for talks run by a cutscene's 
 
 
 def in_cutscene(mem, at):
-    """Is this talk run by a cutscene (the endings: map_demo_LED...)? Its
-    script (Tickflow, label in the script data at 00406084) shows the lines
-    in time itself, without A; ending the box under it crashed the game
-    (Lush ending, "It's time for us to say good-bye", 2026-11-28)."""
+    """Is this talk run by a cutscene, like the endings? Its script shows the
+    lines itself, without A, and the game crashes when the box is ended under
+    it."""
     return label(mem, at).startswith(CUTSCENE)
 
 
@@ -80,8 +77,7 @@ def skip_target(mem, at):
     """Where a skip goes: the first line ahead with a command that acts (its
     number), or END when none is ahead: the talk ends. None when there is
     nothing to skip (that line is next, or a line the game file doesn't
-    have). Every talk can be skipped, the opening too (the user, 2026-11-28:
-    its 41 lines carry no command that acts)."""
+    have)."""
     name = label(mem, at)
     lines, shown = mem.u32(at + LINES), mem.u32(at + SHOWN)
     language = LANGUAGE.now(mem) or "EN"

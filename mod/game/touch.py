@@ -1,19 +1,11 @@
 """The game's touch buttons, and the screens' lists of them (docs/memory-map.md,
 "Touch buttons"). No speech here.
 
-A touch button (made by 0017B6CC; the game list's icons are a variant, kind
-TOUCH_ICON, made by 00255418) keeps a state: 0 idle, 1 finger down on it, 2
-finger slid off, 3 tapped (let go on it). Each frame its screen passes it
-the touch; the button copies its state to +31 first, then moves on. From 3
-it goes back to 0 once its pressed look has played (at once if it has
-none). The screen acts when a tap has finished: the state was 3 and is not
-any more (0024AB7C).
-
-A tap by the mod: the state set to 3. On its next frame the game's own code
-returns the button to idle, and for that whole frame the screen sees "tap
-finished" and does what a finger would have done, with its own sound and
-fade. Nothing races the game's frames: the state stays put between them.
-Confirmed by hand on the game list's Café icon, 2026-11-28."""
+A touch button keeps a state: 0 idle, 1 finger down on it, 2 finger slid off,
+3 tapped. The screen acts when a tap has finished: the state was 3 and is not
+any more (0024AB7C). So the mod taps by setting it to 3: on the next frame the
+game's own code returns the button to idle, and the screen does what a finger
+would have done, with its own sound and fade."""
 
 import system
 from game import layers, panes, scene
@@ -64,9 +56,8 @@ NEVER = ("btn_manual",)     # the 3DS manual crashes the game without the 3DS sy
 
 def listed(mem, screen):
     """The buttons in a screen's list that can be tapped and are in view:
-    the touch area within the screen and the picture showing. (A page that
-    was closed is either shrunk to nothing, or faded out with its touch
-    areas left in place: the control type page after a choice, 2026-11-28.)"""
+    the touch area within the screen and the picture showing. (A closed page
+    is shrunk to nothing, or faded out with its touch areas left in place.)"""
     out, button = [], mem.pointer(screen + FIRST)
     while button and len(out) < 32 and mem.pointer(button) is not None:
         if mem.u32(button) != system.VERSION.TOUCH_ICON:
@@ -74,7 +65,7 @@ def listed(mem, screen):
         picture = mem.u32(button + PICTURE)
         if (can_tap(mem, button) and mem.pointer(button + PANE) is not None
                 and layers.in_view(mem, mem.u32(button + PANE), mem.u8(screen + DISPLAY))
-                and panes.named(mem, picture, panes.name(mem, picture))
+                and panes.is_pane(mem, picture)
                 and layers.shows(mem, picture)
                 and panes.name(mem, picture) not in NEVER):
             out.append(button)
@@ -131,8 +122,7 @@ def texts(mem, screen):
 def cafe(mem):
     """The Café's touch buttons, front page first: a setting's page if one is
     open, else the settings with Close, else the Café's own icons (the voice;
-    never the manual) with Settings. Pages behind are ignored by the game
-    (tried: the voice icon while the settings were open, 2026-11-28)."""
+    never the manual) with Settings. The game ignores the pages behind."""
     if not scene.current(mem, system.VERSION.CAFE_SCENE):
         return []
     pages = {}

@@ -81,12 +81,14 @@ def name(mem, pane):
     return mem.bytes(pane + NAME, NAME_SIZE).split(b"\0")[0].decode("latin-1")
 
 
-def named(mem, pane, name):
+def is_pane(mem, address):
+    return mem.u32(address) in RODATA
+
+
+def named(mem, pane, wanted):
     """Is this still the pane of that name? (A screen's panes are rebuilt now
     and then, at the same places.)"""
-    if mem.u32(pane) not in RODATA:
-        return False
-    return mem.bytes(pane + NAME, NAME_SIZE).split(b"\0")[0].decode("latin-1") == name
+    return is_pane(mem, pane) and name(mem, pane) == wanted
 
 
 def text(mem, pane):
@@ -145,10 +147,9 @@ PANE_NAME = re.compile(rb"[TPNWBLR][A-Za-z0-9_]{2,15}\0")
 
 
 def view(mem, ctx, args):
-    """The dev server's "panes" view (was tools/panes.py): every layout pane
-    tree in the heap, with each text box's name, flags, place and words.
-    Reads the whole heap at once (16 MB, about 70 ms with the search): only
-    when asked. `dev view panes`."""
+    """The dev server's "panes" view: every pane tree in the heap, with each
+    text box's name, flags, place and words. Reads the whole heap (16 MB,
+    about 70 ms with the search)."""
     start, size = system.SYSTEM.regions["heap"]
     heap = mem.bytes(start, size)
     found = {}

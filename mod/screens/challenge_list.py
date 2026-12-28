@@ -1,12 +1,8 @@
-"""The Challenge Train's list of challenges. The list is a wheel: five or six
-name boxes (T_c_stage_00 on), all rewritten on every move, so the general
-reader read them all. The chosen challenge is always in the middle box
-(T_c_stage_02): its description (explainT) is the chosen one's, seen in
-the log 2026-11-28 (Simplicity Is Best: "Let's start out simple", Bringing
-Topknots Back: "your inner samurai"). Says the chosen one, "Super Hard!"
-when it shows on it, its description, and the world, the charge and the
-help when they change. All
-words are the game's.
+"""The Challenge Train's list of challenges. The list is a wheel: every move
+rewrites all its name boxes (T_c_stage_00 on), and the chosen challenge is
+always in the middle one. Says that one, "Super Hard!" when it shows on it,
+its place, its description, and the world, the charge and the help when they
+change. All words are the game's.
 
 Once a challenge is chosen, its sign shows the same name, description and
 charge: only what wasn't said already is said there. After the Yes/No
@@ -20,10 +16,9 @@ from game import cursor, layers, panes, scene
 
 KIND = system.VERSION.CHALLENGE_SCENE
 CHOSEN, EXPLAIN = "T_c_stage_02", "explainT"
-HARD = "T_Hard_08"      # "Super Hard!" of the middle box (under N_c_stage_02;
-                        # hidden through its icon, icon_c_hard_02, when not hard)
+HARD = "T_Hard_08"      # "Super Hard!" of the middle box
 AROUND = ("c_nameT", "money_T", "operationT")     # the world, the charge, the help
-SIGN = "T_signboard"    # the sign once a challenge is chosen (seen in the log 2026-11-28)
+SIGN = "T_signboard"    # the sign once a challenge is chosen
 
 
 class ChallengeList(Screen):
@@ -89,7 +84,7 @@ class ChallengeList(Screen):
         if place:
             parts += ctx.position(*place)
         parts.append(now.get(EXPLAIN))
-        parts +=[now[n] for n in AROUND if now.get(n) and now.get(n) != self.said.get(n)]
+        parts += [now[n] for n in AROUND if now.get(n) and now.get(n) != self.said.get(n)]
         self.said = now
         ctx.announce([p for p in parts if p], "CHALLENGE: {}")
 

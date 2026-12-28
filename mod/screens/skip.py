@@ -1,42 +1,28 @@
-"""Start or Select skips a story talk, or the drum lesson (the user's wish:
-the story is filler on later playthroughs). Says nothing: the game's own
-jingle and what comes next tell.
+"""Start or Select skips a story talk, an ending with credits, or the drum
+lesson. Says nothing: the game's own jingle and what comes next tell.
 
-How: while a line is on screen, the talk box is set to "every line shown, A
-just let go" and the game ends the talk itself, with everything it does at
-the end (the lock after an All Clear opens after the talk). If a line ahead
-has commands that act on the game (a question, coins, a notice:
-game/talk.py), the skip stops there instead: the count of lines shown is
-set so that line comes on A, through the game's own way; a press again ends
-the rest. Every talk, the opening too, but not a cutscene's (their script
-runs the lines itself; ending the box under it crashed the game).
+- A story talk: the talk box is set to "every line shown, A just let go", and
+  the game ends the talk itself, with everything it does at the end. If a
+  line ahead has commands that act on the game (a question, coins, a notice),
+  the skip stops there: that line comes on A, and a press again ends the rest.
+  Never the box of a cutscene: its script runs the lines, and the game
+  crashes when the box ends under it.
+- An ending with credits: its script is sent on to its fade.
+- The drum lesson: its script is sent to its last instruction, a return. Not
+  when it is played again from the Café ("Play Intro"): then someone wants to
+  hear it. The first time comes after the file menu, so the last of those two
+  scenes seen tells which it is.
 
-The endings with credits (Lush Tower's, the last one): their script is sent
-on past the talk and the credits to its fade (game/tickflow.py, ENDINGS),
-as with the drum lesson. The user's wish, 2026-11-28.
-
-The drum lesson (the first time, and "Play Intro"): when no talk line shows,
-the lesson's script is sent to its last instruction, a return (game/
-tickflow.py). On the next A (or right away during the drumming) it ends the
-game's own way and the game goes on: the narration the first time.
-Confirmed by hand in "Play Intro", 2026-11-28.
-Not in a replay (the user, 2026-11-28: someone replaying it wants to hear
-it): Play Intro is only in the Café's settings, and the first time comes
-after the file menu, so the last of those two scenes seen says which it is.
-In a replay, Start and Select only pause, as in the game.
-
-Read from the game's own buttons, so a controller works too. The game makes
-Start and Select one button there (both 8, recordings/2026-11-28 select
-button), so either skips; the user chose that. The game gets it as well: a
-story talk doesn't use it, and outside talks nothing is skipped (a rhythm
-game still pauses)."""
+Read from the game's own buttons, so a controller works too. The game has
+Start and Select as one button there. It gets the press as well: a story talk
+doesn't use it, and a rhythm game still pauses."""
 
 from retroaccess.screen import Screen
 
 import system
 from game import scene, talk, tickflow
 
-BUTTONS, MENU = system.VERSION.BUTTONS, 0x08     # Start or Select, seen live; A 1, B 2
+BUTTONS, MENU = system.VERSION.BUTTONS, 0x08     # Start or Select
 
 
 class Skip(Screen):

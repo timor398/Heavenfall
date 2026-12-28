@@ -3,7 +3,7 @@ in every language; the one that is in memory is the game's. No speech here."""
 
 import system
 from game import messages
-from retroaccess.retroarch import RetroArchError
+from retroaccess.tsv import rows
 
 PART, LABEL = "game_info.msbt", "mascot_info_07"    # a text that differs in every language
 
@@ -24,20 +24,17 @@ class Language:
 
     def now(self, mem):
         """The language ("EN", ...), None if it can't be told yet."""
-        try:
-            if self.found and mem.bytes(self.found[1], len(self.found[2])) == self.found[2]:
-                return self.found[0]
-            self.found = None
-            if self.wait:
-                self.wait -= 1
-                return None
-            self.wait = self.AGAIN
-            if self.texts is None:
-                self.texts = texts()
-            start, size = system.SYSTEM.regions["heap"]
-            heap = mem.bytes(start, size)
-        except RetroArchError:
+        if self.found and mem.bytes(self.found[1], len(self.found[2])) == self.found[2]:
+            return self.found[0]
+        self.found = None
+        if self.wait:
+            self.wait -= 1
             return None
+        self.wait = self.AGAIN
+        if self.texts is None:
+            self.texts = texts()
+        start, size = system.SYSTEM.regions["heap"]
+        heap = mem.bytes(start, size)
         for language, data in self.texts.items():
             at = heap.find(data)
             if at >= 0:
@@ -63,8 +60,24 @@ def label_text(mem, label):
 
 def plain(words):
     """A text's UTF-16 bytes as the words said, the way a text box's are."""
-    from game import panes
+    from game import panes      # here, because panes needs the words, which need this file
     words = words or b""
     units = [words[k] | words[k + 1] << 8 for k in range(0, len(words) - 1, 2)]
     end = panes.text_end(units + [0])
     return panes.speakable(units[:end])
+
+
+class Lines:
+    """The game's words for the labels in a file of ours (data/not_said.tsv,
+    data/said_aloud.tsv), in the language being played."""
+
+    def __init__(self, path):
+        self.labels = [row[0].strip() for row in rows(path, 2)]
+        self.language, self.words = None, set()
+
+    def get(self, mem):
+        language = LANGUAGE.now(mem)
+        if language != self.language or not self.words:
+            self.language = language
+            self.words = {label_text(mem, label) for label in self.labels} - {""}
+        return self.words

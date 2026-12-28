@@ -6,6 +6,12 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] After the big clean-up of the code: everything should sound as before.
+      The recorded game says the same words at the same moments; the shop, the
+      Café, talk and the skip are only checked by tests. New: "Mod error in
+      ..." when a part makes a mistake, and "lost the game" when the game
+      closes, in the game's language (2026-12-28).
+
 - [ ] Challenge Train: after clearing a game, only "Clear!" and then the next
       game's page, not the page of the game just cleared. Also after losing a
       life, and at the very first game (2026-12-28).

@@ -53,7 +53,7 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
 
 
 def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
-    """A script runner as seen live in the drum lesson: now in a helper that
+    """A script runner as in the drum lesson: now in a helper that
     waits for the text, going back into the lesson, then the first-time script."""
     r = bytearray(0x100)
     r[0:4] = tickflow.KINDS[0].to_bytes(4, "little")

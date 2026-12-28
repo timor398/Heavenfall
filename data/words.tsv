@@ -2,10 +2,36 @@
 # name the mod uses, a tab, the words. You may change the words.
 # mod_name is what the mod calls itself ("... ready").
 mod_name	Rhythm Heaven Megamix Access
-unsupported	unsupported game or version
 # Said once when the game file isn't known yet (never played in RetroArch or
 # Azahar): English only, the game's language isn't known yet.
 waiting_for_game	start the game in RetroArch or Azahar, then I will find it
+# About the mod itself; {} is the mod's name, for mod_error the part of it. In
+# English until the game's language is known. Not checked by a native speaker.
+mod_ready_EN	{} ready
+mod_ready_FR	{} est prêt
+mod_ready_GE	{} bereit
+mod_ready_IT	{} pronto
+mod_ready_SP	{} listo
+mod_lost_EN	{} lost the game
+mod_lost_FR	{} ne trouve plus le jeu
+mod_lost_GE	{} findet das Spiel nicht mehr
+mod_lost_IT	{} non trova più il gioco
+mod_lost_SP	{} ya no encuentra el juego
+mod_unsupported_EN	{}, unsupported game or version
+mod_unsupported_FR	{}, jeu ou version non pris en charge
+mod_unsupported_GE	{}, Spiel oder Version nicht unterstützt
+mod_unsupported_IT	{}, gioco o versione non supportati
+mod_unsupported_SP	{}, juego o versión no compatibles
+mod_error_EN	Mod error in {}
+mod_error_FR	Erreur du mod dans {}
+mod_error_GE	Mod-Fehler in {}
+mod_error_IT	Errore della mod in {}
+mod_error_SP	Error del mod en {}
+mod_stopped_EN	{} stopped by a mistake, see its log
+mod_stopped_FR	{} s'est arrêté à cause d'une erreur, voir son journal
+mod_stopped_GE	{} durch einen Fehler beendet, siehe Protokoll
+mod_stopped_IT	{} si è fermata per un errore, vedi il suo log
+mod_stopped_SP	{} se detuvo por un error, mira su registro
 # The game's button pictures inside texts (the 3DS's own symbols).
 glyph_e000	A
 glyph_e001	B

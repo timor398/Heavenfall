@@ -1,8 +1,9 @@
-"""paths.wait_for_game: someone who never played the game in RetroArch or
+"""Finding the game file. Someone who never played the game in RetroArch or
 Azahar hears one line, and the mod goes on once the game is found."""
 
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod")))
@@ -21,18 +22,23 @@ class WaitForGameTest(unittest.TestCase):
                 raise got
             return got
 
-        real = settings.game_file
-        settings.game_file = game_file
+        self.addCleanup(paths.game.cache_clear)
+        self.addCleanup(setattr, paths, "game_file", paths.game_file)
+        paths.game_file = game_file
         paths.game.cache_clear()
         said, logged = [], []
-        try:
-            found = paths.wait_for_game(lambda: said.append(1), logged.append, every=0)
-        finally:
-            settings.game_file = real
-            paths.game.cache_clear()
+        found = paths.wait_for_game(lambda: said.append(1), logged.append, every=0)
         self.assertEqual(found, "D:/game.cci")
         self.assertEqual(said, [1])
         self.assertEqual(logged, ["not found"])
+
+    def test_another_game_is_not_ours(self):
+        with tempfile.TemporaryDirectory() as folder:
+            other = os.path.join(folder, "other.3ds")
+            with open(other, "wb") as f:
+                f.write(bytes(0x150) + b"CTR-P-XXXX".ljust(0x100, b"\0"))
+            self.assertFalse(paths.known_version(other))
+            self.assertFalse(paths.known_version(os.path.join(folder, "notes.txt")))
 
 
 if __name__ == "__main__":

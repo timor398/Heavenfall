@@ -17,8 +17,9 @@ from screens import everything  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
 
 LANGUAGES = list(messages.FOLDERS.values())
+ABOUT_THE_MOD = {name for name in WORDS.kit if name.startswith("mod_")}
 # Said with words.local, or by the kit through WORDS
-LOCAL = (set(everything.ON_CHANGE.values()) | set(medals.RATINGS.values())
+LOCAL = (ABOUT_THE_MOD | set(everything.ON_CHANGE.values()) | set(medals.RATINGS.values())
          | {name for _pane, name in results.GRADES}
          | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf"}
          | set(words_for(main.KEYS)) | set(main.MENU.words()))
@@ -40,6 +41,7 @@ class WordsFile(unittest.TestCase):
             LANGUAGE.last = language
             self.assertEqual(WORDS["setting_on"], on)
             self.assertEqual(WORDS["setting_percent"], "{}%")
+        self.assertEqual(WORDS["mod_error"], "Mod-Fehler in {}")
 
 
 if __name__ == "__main__":

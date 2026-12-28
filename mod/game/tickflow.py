@@ -2,14 +2,12 @@
 rhythm game and story scene is one; docs/resources.md). Where a script is,
 and where it goes back to. No speech here. docs/memory-map.md, "Tickflow".
 
-A runner object (kinds SCRIPT_RUNNERS, in the heap) holds the script it runs
-now (+0C start, +14 position in 4-byte words) and the places to go back to,
-one per call made (+68 on, 8 bytes each: start, position after the call).
-Seen live in the drum lesson, 2026-11-28."""
-
-import struct
+A runner object in the heap holds the script it runs now (its start, and the
+position in 4-byte words) and the places to go back to, one per call made
+(8 bytes each: start, position after the call)."""
 
 import system
+from game import heap
 
 KINDS = system.VERSION.SCRIPT_RUNNERS
 NOW_START, NOW_AT = 0x0C, 0x14
@@ -19,20 +17,9 @@ ENDINGS = system.VERSION.ENDINGS
 
 
 def runners(mem):
-    """Addresses of the script runners in the heap (every kind in KINDS).
-    Reads the whole heap (about 16 MB, a few milliseconds): only on a key
+    """Addresses of the script runners. Reads the whole heap: only on a key
     press."""
-    start, size = system.SYSTEM.regions["heap"]
-    heap = mem.bytes(start, size)
-    found = []
-    for kind in KINDS:
-        want = struct.pack("<I", kind)
-        at = heap.find(want)
-        while at != -1:
-            if at % 4 == 0:
-                found.append(start + at)
-            at = heap.find(want, at + 1)
-    return found
+    return [address for _kind, address in heap.holding(mem, KINDS)]
 
 
 def places(mem, runner, script):
@@ -71,13 +58,10 @@ def ending_writes(mem):
 
 
 def view(mem, ctx, args):
-    """The dev server's "scripts" view (was tools/scripts_running.py): every
-    script runner (the script it runs now and its position, the places to go
-    back to) and every heap word holding one of the scripts asked for
-    (scripts=406020,...). Reads the whole heap when scripts are asked for
-    (16 MB, tens of ms): record it every 10 polls (twice a second, as the
-    script did): `dev record scripts --whole --every 10 --folder "<date>
-    <what>" scripts=406020`."""
+    """The dev server's "scripts" view: every script runner, with its position
+    and the places to go back to, and every heap word that holds one of the
+    scripts asked for (scripts=406020,...). Reads the whole heap (16 MB, tens
+    of ms), so record it with --every 10."""
     lines = []
     for runner in runners(mem):
         now = (mem.u32(runner + NOW_START), mem.u32(runner + NOW_AT))
@@ -87,13 +71,6 @@ def view(mem, ctx, args):
         lines.append("runner %08X now %X@%X back %s" % (runner, now[0], now[1], " ".join(back)))
     scripts = [int(a, 16) for a in args.get("scripts", "").split(",") if a.strip()]
     if scripts:
-        start, size = system.SYSTEM.regions["heap"]
-        heap = mem.bytes(start, size)
-        for script in scripts:
-            want = struct.pack("<I", script)
-            at = heap.find(want)
-            while at != -1:
-                if at % 4 == 0:
-                    lines.append("word %08X holds %X" % (start + at, script))
-                at = heap.find(want, at + 1)
+        lines += ["word %08X holds %X" % (address, script)
+                  for script, address in heap.holding(mem, scripts)]
     return "\n".join(lines)

@@ -243,10 +243,10 @@ Read by `mod/game/cursor.py`. All count from 0, in the scene object unless it sa
 - The lock after an All Clear ("I'll open the lock now"): not in the line.
   The map's event code (00166E24) waits for the talk to end, then plays
   map_keyBreak01 itself.
-- Skip idea (the user's choice): in step 3, set +48 to the last line's
-  number (+44 minus 1; or the first line ahead with a group 2 command other
-  than 3 and 4, so it still runs); one A
-  then shows that line, and after the next A the game closes the talk. Not the opening (map_gr_opening).
+- The mod's skip (screens/skip.py): in step 3, all lines count as shown and
+  the step goes to 4, so the game closes the talk itself. With a line ahead
+  that has a group 2 command other than 3 and 4, +48 goes to that line's
+  number instead: the next A shows it, so the command still runs.
 
 ## Tickflow, the game's scripts (2026-11-28)
 

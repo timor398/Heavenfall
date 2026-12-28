@@ -12,7 +12,8 @@ import paths  # noqa: E402
 
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
-    from retroaccess.runner import Context, step
+    from retroaccess.context import Context
+    from retroaccess.step import step
     from screens import question
 
 UPPER, LOWER = -26.0, -56.0     # the answers' heights (No, Yes)
@@ -47,7 +48,7 @@ class QuestionTests(unittest.TestCase):
             state["arrow"] = height
             for _ in range(polls):
                 step([screen], None, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         return said
 
     def test_question_then_each_answer_once(self):
@@ -71,7 +72,7 @@ class TalkChoiceTests(unittest.TestCase):
         while shown:
             step([screen], None, ctx)
             shown.pop(0)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         return said
 
     def test_the_answers_in_order_once(self):

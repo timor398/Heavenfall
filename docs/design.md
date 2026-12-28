@@ -18,9 +18,12 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change.
 - A tap on a touch button makes no button sound (no finger; memory map, "Touch buttons"). Fine as it is.
 - Sick Beats: a beep per virus laugh, a beat before the press, from its direction. Confirmed for every colour.
-- Skill Star: a short rising beep when the corner star starts to pulse, in every game. Since 2026-12-06 it follows the star's own pulse, because Frog Hop and Ringside have no countdown.
+- Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early.
 - Skipping an ending with Start or Select: the song plays on until the next music. Fine.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
+- Start and Select both skip, because the game has them as one button. Every story talk, the opening too, because on a second playthrough the story is filler. Not the drum lesson from the Café: whoever plays it again wants to hear it.
+- Never said: "You", the marker over the player's character in group games, and "Fin." after Blue Birds. Both only help the eye.
+- A screen that can't be read for a moment, while the game builds it, is only noted in the log. After a second it counts as a mistake and is spoken.
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
 - Speed in the menus (2026-12-28): the game list, towers, Café, shop, museum, badges, memories, mascots, Challenge Land and the Challenge Train (`scene.MENUS`) wait 2 polls instead of 5, because a move swaps their texts at once. Someone talking keeps 5 there, because talk is typed. Measured on the game list only. Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
 - Where the game slides, speech comes after the slide, because the game only shows the name then (on the list its cursor also changes only then): about 0.3 s in the Café, 0.7 to 1.3 s to another land on the list.
@@ -61,5 +64,5 @@ To check in the README: that RetroArch needs Network Commands (not tested with t
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
 - The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
 - No positions yet: a stop of the Challenge Train with several games, the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
-- "ready", said by the kit, is always English.
+- "ready" is in English: the mod only knows the game's language once a menu has been read. What it says about itself later (a mistake, the game lost) is in the game's language.
 - Mii faces don't draw on the Citra core: a plain square.

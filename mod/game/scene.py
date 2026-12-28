@@ -2,6 +2,7 @@
 which screen is open and where the cursor is. No speech here."""
 
 import system
+from game import layers, panes
 
 CURRENT, OBJECT = system.VERSION.CURRENT_SCENE, 4
 READY = system.VERSION.SCENE_READY
@@ -46,22 +47,17 @@ def names_slide(mem):
     return bool(scene) and mem.u32(scene) in system.VERSION.SLIDING_SCENES
 
 
-# The dev server's "scene" view (was tools/watch_scene.py), for recording
-# while the player makes known presses: `dev record scene --folder "<date>
-# <what>"`, optionally close=4F3BC8,... (screens looked at closely: more of
-# their object, and each of their panes). One "key: value" line per value.
 TALK_BOX = system.VERSION.TALK_BOX
 MOST = 0x1000           # bytes of a scene object
 SCREEN_BYTES, CLOSE_BYTES = 0x80, 0x400
 PANE_FROM, PANE_TO = 0x1C, 0x48     # in a pane: place, turn, scale, size, flags, opacity
-_view_texts = None
 
 
 def view(mem, ctx, args):
-    global _view_texts
-    from game import layers, panes
-    if _view_texts is None:
-        _view_texts = layers.Texts()
+    """The dev server's "scene" view, to record while someone makes known
+    presses: the scene object, the talk box, every screen drawn and its texts.
+    close=4F3BC8,...: the kinds of screens to look at closely (more of their
+    object, and each of their panes)."""
     close = {int(kind, 16) for kind in args.get("close", "").split(",") if kind.strip()}
     lines = []
     here = mem.follow(CURRENT, OBJECT, 0)
@@ -90,6 +86,6 @@ def view(mem, ctx, args):
         if kind in close:
             for box, pane in panes.tree(mem, screen).items():
                 lines.append("pane %X %s: %s" % (kind, box, mem.bytes(pane + PANE_FROM, PANE_TO - PANE_FROM).hex()))
-    for (screen, box), words in _view_texts.read(mem).items():
+    for (screen, box), words in layers.Texts().read(mem).items():
         lines.append("text %s: %s" % (box, words))
     return "\n".join(lines)

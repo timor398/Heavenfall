@@ -37,13 +37,13 @@ BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
 # - Question before Pause: the quit question opens over the pause menu.
 # - Everything last of those that speak: what the others don't handle.
-# - After it, sounds only, in watch(): they never take a poll from the others.
+# - After it only sounds, in watch().
 SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), ChallengeList(), Cafe(), Shop(),
            Everything(),
            SickBeats(), SkillStar()]
 MENU = Menu([SAY_BUBBLES])      # the player's settings (the kit's options.py)
 KEYS = keys.groups(MENU)
-# The dev server's views of this game (dev view NAME): reports from the game's code
+# The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,
          "scripts": tickflow.view, "reward": reward.view}
 

@@ -4,9 +4,9 @@ time the arrow moves. All words are the game's.
 
 Every such question in the game is one shared layout (cmn_dialog_wdw): the
 question, an upper and a lower answer, and an arrow beside the chosen one.
-The game keeps no number for the choice that was found; the arrow's height
-is it (recording "2026-11-27 yes no up and down"). The same box without the
-arrow is a plain message: the general reader has it."""
+Where the game keeps the choice as a number isn't known, so the arrow's
+height tells it. The same box without the arrow is a plain message, for the
+general reader."""
 
 from retroaccess.memory import Settled
 from retroaccess.screen import Screen
@@ -14,7 +14,7 @@ from retroaccess.screen import Screen
 from game import layers, panes
 
 QUESTION, ANSWERS, ARROW = "confirmT", ("confirmUT", "confirmDT"), "menuU_arrow"
-NEAR = 6        # the arrow is level with its answer (seen: exactly)
+NEAR = 6        # the arrow is level with its answer (the answers are 30 apart)
 
 
 def chosen(arrow_y, answers):

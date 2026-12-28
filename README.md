@@ -147,12 +147,17 @@ A change is saved at once.
   said. In the Café they are.
 - Games installed into Azahar (rather than opened as a file) are not found
   yet.
-- "... ready" is said in English, whatever the game's language.
+- What the mod says before it knows the game's language ("... ready") is in
+  English.
 - The mod's own words (coins, the result names, the settings and the key
   help) are not checked by native speakers. They are in
   data\words.tsv, one line per language, and you can change them there.
 
 ## Reporting a problem
+
+When a part of the mod makes a mistake, you hear it once ("Mod error in
+shop"), and the rest of the mod goes on. The mod also says when it loses the
+game, and when the game that runs is one it doesn't know.
 
 Everything the mod says is written to mod\mod.log, fresh each time it
 starts. The two runs before are kept as mod.1.log and mod.2.log. When you

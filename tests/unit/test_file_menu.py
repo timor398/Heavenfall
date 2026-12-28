@@ -16,8 +16,9 @@ READY = os.path.exists(STATE_FILE) and paths.have_game()
 if READY:
     import system
     from retroaccess import systems
+    from retroaccess.context import Context
     from retroaccess.memory import LiveMemory
-    from retroaccess.runner import Context, step
+    from retroaccess.step import step
     from screens.file_menu import BUTTON, SLOT, STATE, FileMenu
 
 SCENE = 0x892AB00   # in that copy
@@ -50,7 +51,7 @@ class FileMenuTests(unittest.TestCase):
         for mem in memories:
             for _ in range(3):
                 step(screens, mem, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         return said
 
     def test_slots(self):

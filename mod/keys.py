@@ -3,10 +3,10 @@
 F1: the keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
-N, M: the touch buttons of the screen showing (game/touch.py): N steps to
-the next and says its name in the game's words, M taps the one N last
-said (or says the first, if N wasn't pressed on this screen). The tap says
-nothing: the game's own sound and what comes next tell."""
+N, M: the touch buttons of the screen showing. N steps to the next and says
+its name in the game's words, M taps the one N last said (or says the first,
+if N wasn't pressed on this screen). The tap says nothing: the game's own
+sound and what comes next tell."""
 
 from game import layers, touch
 from retroaccess.actions import Action, Group, say_keys
@@ -23,6 +23,7 @@ def say_coins(mem, ctx):
             ctx.log("KEY coins: " + said)
             ctx.say(said)
             return
+    ctx.log("KEY coins: not shown here")
 
 
 class TouchKeys:

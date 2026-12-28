@@ -41,10 +41,8 @@ class Score:
 score = Score()
 
 
-# The rating after a game, a picture (layout epilogue_common): each rating's
-# group (N_grading_hi, _ok, _ng) is always on; its logo (N_logo_hi...) shows
-# only for the rating given (seen replaying "2026-11-27 score": N_logo_hi
-# with Superb scores). Names of our words (data/words.tsv).
+# The rating after a game, a picture (layout epilogue_common): the logo of the
+# rating given shows, the others don't. -> names of our words (data/words.tsv).
 GRADES = (("N_logo_hi", "rating_superb"), ("N_logo_ok", "rating_ok"),
           ("N_logo_ng", "rating_try_again"))
 

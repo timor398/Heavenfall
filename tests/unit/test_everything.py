@@ -18,9 +18,11 @@ if HAVE_GAME:
     import words
     from game import panes, scene
     from retroaccess import systems
+    from retroaccess.context import Context
     from retroaccess.memory import LiveMemory
     from retroaccess.options import Menu
-    from retroaccess.runner import Context, step
+    from retroaccess.retroarch import RetroArchError
+    from retroaccess.step import step
     from screens.everything import Everything
 
 LINEAR, HEAP = 0x30000000, 0x8000000
@@ -47,7 +49,7 @@ class CopyTests(unittest.TestCase):
         ctx = Context(speech, lambda text: None, None)
         for _ in range(polls):
             step(self.screens, mem, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         return said
 
     def setUp(self):
@@ -174,7 +176,7 @@ class SayingTests(unittest.TestCase):
             reader.texts = FakeTexts(texts)
             for _ in range(8):
                 step([reader], None, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         return said
 
     def test_while_an_event_plays_only_talk_is_said(self):
@@ -186,7 +188,7 @@ class SayingTests(unittest.TestCase):
 
     def test_a_talk_in_a_box_of_its_own_is_said_during_an_event(self):
         # the Perfect Campaign notice: the game's talk types into campaignT
-        # while the tower counts as an event playing (seen live 2026-12-06)
+        # while the tower counts as an event playing
         from game import talk
         scene.ready = lambda mem: False
         talk.box_name = lambda mem: "campaignT"
@@ -197,7 +199,6 @@ class SayingTests(unittest.TestCase):
 
     def test_nothing_while_a_towers_ending_is_coming(self):
         # the remix's page shows for a second before the tower's ending talk
-        # (2026-12-06): not read
         from game import medals
         medals.tower_ending_coming = lambda mem: True
         page = {(2, "titleT"): "Barbershop Remix", (2, "record_scoreT"): "High Score: 94"}
@@ -216,8 +217,7 @@ class SayingTests(unittest.TestCase):
             self.assertEqual(self.play(shown), [(said, True)])
 
     def test_a_place_come_back_to_quickly_is_said_again(self):
-        # Challenge Land: from the entrance to the campaign and back within a
-        # second, the entrance wasn't said (the user, 2026-12-28)
+        # Challenge Land: from the entrance to the campaign and back within a second
         entrance, campaign = {(1, "titleT_game2"): "Entrance"}, {(1, "titleT_game1"): "Campaign"}
         self.assertEqual(self.play(entrance, campaign, entrance, campaign),
                          [("Entrance", True), ("Campaign", True), ("Entrance", True), ("Campaign", True)])
@@ -232,8 +232,7 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.play({(1, "window_T"): "Very nice."}), [("Very nice.", True)])
 
     def test_the_challenge_trains_page_waits_for_the_next_game(self):
-        # after "Clear!" the page of the game just played was read, and the
-        # next one's 8 seconds later (the user, 2026-12-28)
+        # after "Clear!" the page is still the one of the game just played
         from game import challenge
         page = {(1, "titleT_game1"): "Karate Man", (2, "ruleT"): "Score Goal"}
         reader, said = Everything(), []
@@ -245,7 +244,7 @@ class SayingTests(unittest.TestCase):
             reader.texts = FakeTexts(texts)
             for _ in range(8):
                 step([reader], None, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         self.assertEqual(said, ["Goal!", "Spaceball, Score Goal"])
 
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
@@ -304,7 +303,7 @@ class SayingTests(unittest.TestCase):
                 reader.texts = FakeTexts(texts)
                 for _ in range(8):
                     step([reader], None, ctx)
-            self.assertEqual(ctx.errors_reported, set())
+            self.assertEqual(ctx.errors, {})
             self.assertEqual(said, said_wanted)
 
     def test_a_games_high_score_comes_again_with_its_name(self):
@@ -315,7 +314,7 @@ class SayingTests(unittest.TestCase):
                          [("Spaceball, High Score: 93", True), ("Dog Ninja, High Score: 93", True)])
 
     def test_the_shops_coins_come_again_after_a_quick_look_beside_it(self):
-        # the name is hidden while the places slide (seen live 2026-12-28)
+        # the name is hidden while the places slide
         n, c = (1, "titleT_game1"), (1, "info_coinT_02")
         shop, museum = {n: "Shop", c: "372"}, {n: "To Museum"}
         self.assertEqual(self.play(shop, {c: "372"}, museum, {}, shop),
@@ -340,8 +339,6 @@ class SayingTests(unittest.TestCase):
         return polls
 
     def test_the_cafe_says_what_its_numbers_are(self):
-        # before: "Shop, ×3, 522", and "Feed Goat, LV 1, ×19, ×0, 522" with
-        # the second ×0 left out as a repeat (mod.log 2026-12-28)
         from screens.cafe import Cafe
         name = (1, "titleT_game1")
         shop = {name: "Shop", (1, "info_coinT_01"): "×3", (1, "info_coinT_02"): "522"}
@@ -355,15 +352,14 @@ class SayingTests(unittest.TestCase):
             reader.texts = FakeTexts(texts)
             for _ in range(8):
                 step([reader], None, ctx)
-        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(ctx.errors, {})
         self.assertEqual(said, [
             "Shop, you have 3 Flow Balls, 522 coins",
             "Feed Goat, LV 1, you have 19 turnips, 0 silver turnips, 1 gold turnip, 522 coins",
             "To Museum", "Shop, you have 3 Flow Balls, 522 coins"])
 
     def test_the_shop_says_what_its_numbers_are(self):
-        # as seen in the shop (recordings/2026-12-28 shop); before: "Bouncy
-        # Road, 5, 1 / 6, ×3", and a shelf's number a second before its name
+        # texts as in the recording "2026-12-28 shop"
         from game import shop
         from screens.shop import Shop
         self.addCleanup(setattr, shop, "shelf", shop.shelf)
@@ -398,7 +394,7 @@ class SayingTests(unittest.TestCase):
                 reader.texts = FakeTexts(texts)
                 for _ in range(8):
                     step([reader], None, ctx)
-            self.assertEqual(ctx.errors_reported, set())
+            self.assertEqual(ctx.errors, {})
             self.assertEqual(said, said_wanted)
 
     def test_a_part_that_comes_later_does_not_cut_off_the_name(self):
@@ -438,7 +434,7 @@ class SayingTests(unittest.TestCase):
                          [("Punch.", True), ("12 coins", False)])
 
     def test_a_text_that_blinks_is_said_once(self):
-        # "Go for Perfect!" off for a third of a second, twice (2026-12-06)
+        # "Go for Perfect!" goes off for a third of a second, twice
         b, w = (1, "TextBox_00"), (2, "T_window")
         self.assertEqual(self.play({b: "Go for Perfect!"}, {}, {b: "Go for Perfect!"}, {},
                                    {b: "Go for Perfect!"}),
@@ -449,6 +445,20 @@ class SayingTests(unittest.TestCase):
         # something new while a text is away still cuts off
         self.assertEqual(self.play({b: "Go for Perfect!"}, {w: "Hi."}),
                          [("Go for Perfect!", True), ("Hi.", True)])
+
+    def test_a_screen_that_cannot_be_read(self):
+        # for a moment, while the game builds it: a log line; for longer: a mistake
+        def fail(mem):
+            raise RetroArchError("read 08001234 failed")
+        for polls, errors in ((Everything.BUILDING, 0), (Everything.BUILDING + 5, 1)):
+            log = []
+            reader = Everything()
+            reader.texts = types.SimpleNamespace(read=fail)
+            ctx = Context(types.SimpleNamespace(say=lambda words, interrupt=True: None), log.append, None)
+            for _ in range(polls):
+                step([reader], None, ctx)
+            self.assertEqual(len([line for line in log if "can't be read yet" in line]), 1)
+            self.assertEqual(len(ctx.errors), errors)
 
     def test_the_rest_waits_while_someone_talks(self):
         w, a = (1, "T_window"), (2, "explain")

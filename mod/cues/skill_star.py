@@ -1,13 +1,9 @@
-"""The Skill Star: a short rising beep, in the middle, the moment the star
-comes up in a rhythm game (game/skill_star.py): when the corner star starts
-to pulse, just before the press (every game: Frog Hop and Ringside have no
-countdown, 2026-12-06). At the command itself it came far too early (the user, Karate Man,
-2026-11-28). Sighted players
-see the star in the corner; the game's own sound only comes once it is
-got. The user chose a tone over speech (2026-11-28), so it never covers
-the beat. Change the beep in BEEP below.
+"""The Skill Star: a short rising beep, in the middle, when the star in the
+corner starts to pulse, just before the press that earns it. Sighted players
+see that; the game's own sound only comes once it is got. A beep and no
+speech, which would cover the beat. Change it in BEEP below.
 
-A sound only, in watch(): it never takes a poll from the screens."""
+It runs in watch(), so it never takes a poll from the screens."""
 
 from game import skill_star
 from retroaccess.screen import Screen

@@ -33,7 +33,7 @@ class SickBeats(Screen):
 
     def __init__(self):
         self.last = None    # each virus on the last poll; None: not in the scene
-        self.seen = set()   # animation numbers logged (to check LAUGH live)
+        self.seen = set()   # animation numbers logged
 
     def watch(self, mem, ctx):
         here = scene.current(mem, sick_beats.KIND)
