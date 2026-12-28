@@ -51,10 +51,7 @@ Sounds the mod adds in the rhythm games:
 
 ### For RetroArch
 
-Turn on Network Commands: in RetroArch, Settings, Network, Network Commands,
-set to On. (Or, with RetroArch closed, set `network_cmd_enable = "true"` in
-retroarch.cfg.) The mod reads the game's memory straight from RetroArch's
-process, and uses Network Commands to ask RetroArch what it is playing.
+Use the Citra or the Azahar core. No settings are needed.
 
 ### For Azahar
 

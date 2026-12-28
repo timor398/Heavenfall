@@ -26,7 +26,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - A screen that can't be read for a moment, while the game builds it, is only noted in the log. After a second it counts as a mistake and is spoken.
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
 - What cuts off speech (2026-12-28): a move in a menu, the next line of a talk, a Yes/No question (it answers A: waiting would mean hearing the whole description first), and the bubbles in the rhythm games, which come too late when they wait. What waits: everything in the results of a game (scene 4A) and the first text after them, the answers of a talk choice, and the sign of a chosen challenge.
-- The mod reads the game 60 times a second, the game's own pace (`POLL` in `main.py`; the user, 2026-12-28). It was 20, from the days when every read went over the network. Measured: 4 to 9 ms a poll, 12 at most, and the game keeps its 60 frames.
+- The mod reads the game 60 times a second, the game's own pace (the kit's default; the user, 2026-12-28). It was 20, from the days when every read went over the network. Measured: 4 to 9 ms a poll, 12 at most, and the game keeps its 60 frames.
 - No timers (the user, 2026-12-28): what the mod waits for is something the game does. The only wait left before speaking is one more frame: a value must be the same on two polls, so that one caught halfway through a change isn't said. A blinking text is told from one that is gone by the screen's animations (`game/animations.py`), a chance at the Skill Star by its animation "star_ready", and a menu's other texts wait for its name by the game's own step for coming in. Three counts are left, none before speech: how long a screen may be unreadable before it counts as a mistake, how often a screen's boxes are looked up again, and how often the language is looked for when it wasn't found.
 - Texts are written whole; only the talk printer shows one bit by bit, and talk has its own file. Not checked live: the endings' credits, a StreetPass reward, and the badges, mascots and memories at 60 polls.
 - In the Café a counter says its numbers with its name. Stay there, and only a number that changed is said, once it is counted up: picking turnips says "No Turnips", then "27 turnips".
@@ -59,7 +59,7 @@ The user said yes. PyInstaller is not installed: the user stopped before it, so 
 
 Done for this (2026-11-28): git checked clean of ROM, saves, recordings, logs and personal paths; its history rewritten to timor398 and the GitHub noreply address (backup in `recordings/2026-11-28 git backup before email rewrite`); the replay works in a fresh clone; the README is written, for the user to read through.
 
-To check in the README: that RetroArch needs Network Commands (not tested with them off), and Python 3.12 or newer (only 3.12 tested).
+To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs no settings since 2026-12-28.
 
 ## Later
 

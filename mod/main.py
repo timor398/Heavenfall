@@ -43,7 +43,6 @@ from words import WORDS  # noqa: E402
 from game import layers, panes, reward, scene, skill_star, tickflow  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
-POLL = 1 / 60   # seconds between two polls: the game's own pace
 # The first one showing speaks.
 # - Question before Pause: the quit question opens over the pause menu.
 # - TalkLine before the menus: while someone talks, only that is said.
@@ -60,5 +59,5 @@ VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star":
          "scripts": tickflow.view, "reward": reward.view}
 
 if __name__ == "__main__":
-    run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, poll=POLL, words=WORDS, system=SYSTEM,
+    run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM,
         keys=KEYS, views=VIEWS, menu=MENU)
