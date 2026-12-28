@@ -32,7 +32,7 @@ class WordsFile(unittest.TestCase):
         self.assertEqual(problems(paths.WORDS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
 
     def test_what_the_game_counts_has_words(self):
-        used = {money for _step, money in shop.CATEGORIES} | set(cafe.COUNTERS.values())
+        used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values())
         self.assertEqual(used, set(COUNTED))
 
     def test_the_kits_words_follow_the_language(self):

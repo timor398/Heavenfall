@@ -47,10 +47,10 @@ class Language:
 LANGUAGE = Language()
 
 
-def game_text(mem, part, label):
+def game_text(mem, part, label, numbers=None):
     """A text of the game's by label, in the language being played (English
-    until that is known), as plain words."""
-    return plain(messages.raw(LANGUAGE.now(mem) or "EN", part, label))
+    until that is known), as plain words. numbers: see panes.speakable."""
+    return plain(messages.raw(LANGUAGE.now(mem) or "EN", part, label), numbers)
 
 
 def label_text(mem, label):
@@ -58,13 +58,13 @@ def label_text(mem, label):
     return plain(messages.by_label(LANGUAGE.now(mem) or "EN", label))
 
 
-def plain(words):
+def plain(words, numbers=None):
     """A text's UTF-16 bytes as the words said, the way a text box's are."""
     from game import panes      # here, because panes needs the words, which need this file
     words = words or b""
     units = [words[k] | words[k + 1] << 8 for k in range(0, len(words) - 1, 2)]
     end = panes.text_end(units + [0])
-    return panes.speakable(units[:end])
+    return panes.speakable(units[:end], numbers)
 
 
 class Lines:

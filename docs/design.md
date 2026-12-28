@@ -27,9 +27,14 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
 - What cuts off speech (2026-12-28): a move in a menu, the next line of a talk, a Yes/No question (it answers A: waiting would mean hearing the whole description first), and the bubbles in the rhythm games, which come too late when they wait. What waits: everything in the results of a game (scene 4A) and the first text after them, the answers of a talk choice, and the sign of a chosen challenge.
 - Speed in the menus (2026-12-28): the game list, towers, Café, shop, museum, badges, memories, mascots, Challenge Land and the Challenge Train (`scene.MENUS`) wait 2 polls instead of 5, because a move swaps their texts at once. Someone talking keeps 5 there, because talk is typed. Measured on the game list only. Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
-- Where the game slides, speech comes after the slide, because the game only shows the name then (on the list its cursor also changes only then): about 0.3 s in the Café, 0.7 to 1.3 s to another land on the list.
-- On those screens a score or price waits for the name it belongs to: during a slide it is still the old place's. 
-- Every menu gets its own file that follows its cursor, so that a move is said at once and not after the slide (the user, 2026-12-28; not done yet). The general reader is not split, and stays for what is no menu.
+- In the Café a counter says its numbers with its name. Stay there, and only a number that changed is said, once it is counted up: picking turnips says "No Turnips", then "27 turnips".
+- Every menu has its own file that follows its cursor, so that a move is said at once and not after the slide (the user, 2026-12-28). The general reader is not split, and stays for what is no menu.
+- The Challenge Train is the one exception: its file is a general reader, because only what shows tells which texts of the page count. The game writes the page at the press, so it is as fast.
+- The signs "Sold Out" over the shop's shelf are not said: each thing says it itself.
+- A menu reads its cursor again just before it speaks: a move can be read halfway, with the shelf changed and the place not yet (heard in the shop, a wrong name for a moment).
+- Such a menu is built on `screens/menu.py`. It says the chosen place itself, with words looked up by number in the game's tables. All else on its screen ("Saving...", talk, notices, the touch buttons) is said by a general reader of its own, after the menu's words, so that nothing goes silent. Measured in the game: the name comes 0.1 s after the press, also to another land.
+- "Skill Star" is said after the result of a game whose star is won: a picture, but the game has its own word for it (the user, 2026-12-28).
+- On the game list the land comes right after the place in the row, before the long description, and only when it changed. It came last before: a quick walk through the lands never got to it.
 
 ## Decided against
 
@@ -64,6 +69,7 @@ To check in the README: that RetroArch needs Network Commands (not tested with t
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
 - The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
-- No positions yet: a stop of the Challenge Train with several games, the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
+- Only checked by tests, not seen live: a "???" in the shop, and the position at a stop of the Challenge Train with several games.
+- No positions yet: the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
 - "ready" is in English: the mod only knows the game's language once a menu has been read. What it says about itself later (a mistake, the game lost) is in the game's language.
 - Mii faces don't draw on the Citra core: a plain square.

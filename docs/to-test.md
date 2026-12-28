@@ -6,6 +6,23 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Game list and towers, now from their own cursor: the name at the press,
+      also when going to another land. After it the result, "Skill Star" if
+      you have it, the place, the land when it changed, then the page. Checked
+      live by pressing through both worlds, a tower and the signs. Still to
+      hear: does it feel right, and does it wait well after a game's results
+      and after the pause menu? "Café, Challenges, Open Map" and "Saving..."
+      wait behind it (2026-12-28).
+
+- [ ] All other menus, now from their own cursor too: Café, Challenge Land's
+      entrance, Challenge Train, shop, museum, badges, mascots, memories. The
+      name at the press, 0.1 s, also to another shelf or row. Checked live by
+      pressing through each. New to hear: the shelf's name for items and music
+      ("Honeybee Land"), and no more "Sold Out" for the signs on the shelf.
+      Picking turnips says "No Turnips", then the new number. Back from a
+      game's page in the museum its name is said again. Is anything wrong,
+      too long, or left out? (2026-12-28)
+
 - [ ] After the big clean-up of the code: everything should sound as before.
       The recorded game says the same words at the same moments; the shop, the
       Café, talk and the skip are only checked by tests. New: "Mod error in
@@ -37,9 +54,6 @@ background, only when the user says go; it talks over NVDA).
       and "you have 3 Flow Balls" on entering. Items and music in coins. On
       a new shelf the name first. Two "???" next to each other are both
       said. After buying: "Thank you!" and what is left (2026-12-28).
-- [ ] Challenge Land, the Challenge Train, shop, museum, badges, memories and
-      mascots: as fast as the game list now. Is anything cut short, said in
-      pieces or left out? (2026-12-28)
 - [ ] Control+M: the settings open, say "text bubbles in games, on", and
       arrows, Enter and Escape don't reach the game. F1 says the mod's keys.
       Still set after a restart of the mod (2026-12-28).
@@ -47,11 +61,6 @@ background, only when the user says go; it talks over NVDA).
       read. Any bubble that still comes through: which game? (2026-12-28)
 - [ ] Frog Hop: "Spin it, boys" is read with bubbles on, not with them off
       (2026-12-28).
-- [ ] Game list, towers and Café: the name comes sooner after a move (about
-      90 ms after the game shows it, was 230). Move fast, too: is any name
-      cut short or left out? Going to another land still waits for the
-      game's own slide. In the Café, the shop's price and coins come with
-      "Shop" every time (2026-12-28).
 - [x] After a tower's remix is beaten the first time: the remix's page
       (name, high score) is no longer read in the second it shows before
       the tower's talk ("You've fixed Barbershop Tower's flow!"). The rule

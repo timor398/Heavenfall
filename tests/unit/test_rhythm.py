@@ -15,7 +15,7 @@ if HAVE_GAME:
     from retroaccess import systems
     from retroaccess.memory import LiveMemory
 
-DATA, HOLDER, SCENE, SCRIPTS = 0x54E000, 0x8000000, 0x8001000, 0x8002000
+DATA, HOLDER, SCENE, SCRIPTS, PLAYED = 0x54E000, 0x8000000, 0x8001000, 0x8002000, 0x8003000
 
 
 def memory(kind=0, number=0, skip=0, step=2, back=0, stop=0, scripts=SCRIPTS):
@@ -26,6 +26,8 @@ def memory(kind=0, number=0, skip=0, step=2, back=0, stop=0, scripts=SCRIPTS):
         area[addr - start:addr - start + size] = value.to_bytes(size, "little")
     put(data, DATA, v.CURRENT_SCENE, HOLDER)
     put(data, DATA, v.SCRIPT_MANAGER, scripts)
+    put(data, DATA, v.CHALLENGE, PLAYED)
+    put(heap, HOLDER, PLAYED + challenge.GAMES_AT_STOP, 3, 1)
     put(heap, HOLDER, HOLDER + 4, SCENE)
     put(heap, HOLDER, SCENE, kind)
     put(heap, HOLDER, SCENE + 0x98, number)
@@ -44,12 +46,12 @@ class Rhythm(unittest.TestCase):
         self.assertFalse(rhythm.playing(memory(number=0x47)))           # the game list
         self.assertFalse(rhythm.playing(memory(number=0x14, scripts=0)))    # can't be told
 
-    def test_the_trains_page(self):
+    def test_the_trains_stop(self):
         train = system.VERSION.CHALLENGE_TRAIN_SCENE
-        self.assertFalse(challenge.page_is_old(memory(kind=train)))     # in the player's hands
+        self.assertEqual(challenge.stop(memory(kind=train)), (0, 0, 3))     # in the player's hands
         for old in ({"step": 8}, {"step": 5}, {"back": 1}, {"stop": 0xFF}):
-            self.assertTrue(challenge.page_is_old(memory(kind=train, **old)), old)
-        self.assertFalse(challenge.page_is_old(memory(step=8)))         # another scene
+            self.assertIsNone(challenge.stop(memory(kind=train, **old)), old)
+        self.assertIsNone(challenge.stop(memory()))                         # another scene
 
 
 if __name__ == "__main__":

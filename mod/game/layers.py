@@ -122,6 +122,16 @@ class Texts:
         return {key[3]: words for key, words in sorted(out)}
 
 
+def box_words(mem, names):
+    """{box name: words} of these boxes on the screens that are on, also of
+    those that don't show at this moment, because their page still slides."""
+    on = screens(mem)
+    TREES.only(on)
+    found = {name: panes.text(mem, pane) for screen in on
+             for name, pane in TREES.get(mem, screen, names)[1] if name in names}
+    return {name: found[name] for name in names if found.get(name)}
+
+
 class Layouts:
     """Finds the screen that has certain panes by name (a shared layout, such
     as the Yes/No box, can belong to different screens)."""

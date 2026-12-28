@@ -2,7 +2,6 @@
 memory laid out as the game's code says, and on a real copy of the game list."""
 
 import os
-import struct
 import sys
 import unittest
 
@@ -13,7 +12,7 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import cursor, medals, shop
+    from game import collection, cursor, medals, shop
     from retroaccess import systems
     from retroaccess.memory import LiveMemory
     from test_everything import STATES, copy
@@ -73,22 +72,27 @@ class CursorTests(unittest.TestCase):
                          [(n, 6) for n in range(1, 7)])
         self.assertEqual((cafe(0, 0, 1), cafe(4, 1, 1)), ((1, 7), (7, 7)))
         self.assertIsNone(cafe(4, 1))
+        self.assertEqual(cafe(2, 1), (4, 6))    # the half is left over from the turnips
 
     def test_the_shop(self):
         def at(step, category):
             return memory(V.SHOP_SCENE, [
-                (SCENE + shop.CATEGORY, category), (SCENE + shop.SHELVES + 4 * category, A),
+                (V.SAVE, SAVE), (SCENE + shop.CATEGORY, category), (SCENE + shop.SHELVES + 4 * category, A),
                 (A + shop.PAGE, 5), (A + shop.PLACE, 1), (A + shop.ON_SHELF, B), (B + shop.COUNT, 3)],
-                [(SCENE + shop.STEP, step)])
+                [(SCENE + shop.STEP, step), (V.SHOP_SHELVES + 3 * 5 + 1, 16)])
         choosing, shelves = at(2, 1), at(0xB, 2)
-        self.assertEqual((cursor.position(choosing), shop.shelf(choosing)), ((2, 3), None))
-        self.assertEqual((cursor.position(shelves), shop.shelf(shelves)), (None, ("flow_balls", 5, 1, 3)))
+        self.assertEqual(shop.at(choosing), (shop.MUSIC, None, None, None, None, None))
+        self.assertEqual(shop.at(shelves), (shop.GAMES, 5, 1, 3, 16, shop.SECRET))
+        self.assertIsNone(shop.at(at(6, 2)))
 
     def test_the_museum(self):
         def museum(row, at, step=1):
-            return self.at(V.MUSEUM_SCENE, [(SCENE + 0xB0, row), (SCENE + 0xBC, at)], [(SCENE + 0xAC, step)])
+            found = collection.museum(memory(
+                V.MUSEUM_SCENE, [(SCENE + 0xB0, row), (SCENE + 0xBC, at)], [(SCENE + 0xAC, step)]))
+            return found and (found.place + 1, found.count)
         # the rows are the game file's own: four games, a gate, five games
         self.assertEqual((museum(0, 3), museum(2, 0), museum(9, 4)), ((4, 4), (1, 1), (5, 5)))
+        self.assertEqual(museum(2, 3), (1, 1))  # from a longer row
         self.assertIsNone(museum(0, 3, 4))      # a game is open
         self.assertIsNone(museum(0x1D, 0))
 

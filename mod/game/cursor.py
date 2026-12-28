@@ -1,19 +1,16 @@
 """Where the player is in the game's menus: which place, of how many. No
 speech here. From each menu's own code (docs/memory-map.md, "Where the cursor
 is"): the numbers its up, down, left and right change, and the ones they stop
-at. A menu that isn't here has no position known, and none is said.
+at. The shop, the museum and the Challenge Train have theirs in their own file.
 
 Each function gets the scene object (here) and returns (place from 1, how
 many) or None. The offsets above it are in that object, unless they say
 otherwise."""
 
 import system
-from game import medals, scene, shop
+from game import medals, scene
 
 V = system.VERSION
-# The boxes with the name of the chosen thing in these menus (the badges and
-# the memories have only its description). The position is said after them.
-NAMES = ("titleT_game1", "titleT_game2", "titleT_gateU", "titleT", "nameT", "badgeT", "movieT")
 
 
 def position(mem):
@@ -33,18 +30,24 @@ ROW_KIND, ROW_ORDER, PLACE_COUNT, PLACE_CHOSEN = 0xC, 0x11C, 0x124, 0x128   # in
 WITH_ORDER = 1      # the kind of row whose places have an order of their own
 
 
+def row(mem, rows):
+    """The row of the game list the cursor is on, or None. rows: what ROWS
+    points to."""
+    if mem.u32(rows + ROW_CHOSEN) >= mem.u32(rows + ROW_COUNT):
+        return None
+    return mem.pointer(mem.u32(rows + ROW_LIST) + 4 * mem.u32(rows + ROW_CHOSEN))
+
+
 def game_list(mem, here):
     """The place in its row: a land's games, a gate's, or the row at the top,
     which has its order in a list of its own (00166B60, 001679A4, 00253C50)."""
     rows = mem.pointer(here + ROWS)
-    if rows is None or mem.u32(rows + ROW_CHOSEN) >= mem.u32(rows + ROW_COUNT):
+    on = row(mem, rows) if rows else None
+    if on is None:
         return None
-    row = mem.pointer(mem.u32(rows + ROW_LIST) + 4 * mem.u32(rows + ROW_CHOSEN))
-    if row is None:
-        return None
-    count, at = mem.u32(row + PLACE_COUNT), mem.u32(row + PLACE_CHOSEN)
-    if mem.u8(row + ROW_KIND) == WITH_ORDER:
-        order = mem.pointer(row + ROW_ORDER)
+    count, at = mem.u32(on + PLACE_COUNT), mem.u32(on + PLACE_CHOSEN)
+    if mem.u8(on + ROW_KIND) == WITH_ORDER:
+        order = mem.pointer(on + ROW_ORDER)
         places = [mem.u32(order + 4 * n) for n in range(min(count, medals.GAMES))] if order else []
         if at not in places:
             return None
@@ -58,40 +61,28 @@ def tower(mem, here):
 
 
 COUNTER, HALF = 0xD4, 0xD8
+IN_HALVES = {1, 4}          # the counters with two places: the goat, the museum
 LAST_IS_OPEN = 0x2D98       # in the file played: is the last place there (0038B8A0)
+
+
+def cafe_place(mem, here):
+    """(counter, half). The half of the counter before stays behind at one
+    that has no halves."""
+    counter = mem.u8(here + COUNTER)
+    return counter, mem.u32(here + HALF) if counter in IN_HALVES else 0
 
 
 def cafe(mem, here):
     """Its places from left to right: a counter, and at two of them a left
     and a right half (001929EC)."""
     places = [(0, 0), (1, 0), (1, 1), (2, 0), (3, 0), (4, 0)]
-    save = mem.pointer(medals.SAVE)
-    if save is None:
+    played = medals.file(mem)
+    if played is None:
         return None
-    if mem.u8(save + mem.u32(save + medals.FILE) * medals.FILE_SIZE + LAST_IS_OPEN):
+    if mem.u8(played + LAST_IS_OPEN):
         places.append((4, 1))
-    at = mem.u8(here + COUNTER), mem.u32(here + HALF)
+    at = cafe_place(mem, here)
     return (places.index(at) + 1, len(places)) if at in places else None
-
-
-def shop_menu(mem, here):
-    """What to buy: items, music or games. The shelves are in shop.py."""
-    if mem.u8(here + shop.STEP) != shop.CHOOSING:
-        return None
-    return mem.u32(here + shop.CATEGORY) + 1, len(shop.CATEGORIES)
-
-
-MUSEUM_STEP, MUSEUM_ROW, MUSEUM_PLACE = 0xAC, 0xB0, 0xBC
-CHOOSING_UP_TO = 1                      # the steps after it: a game is open
-MUSEUM_ROW_COUNT, MUSEUM_ROW_SIZE = 0x1D, 0x1C
-
-
-def museum(mem, here):
-    """The place in its row; a table has how many each row holds (00198094)."""
-    row = mem.u32(here + MUSEUM_ROW)
-    if mem.u8(here + MUSEUM_STEP) > CHOOSING_UP_TO or row >= MUSEUM_ROW_COUNT:
-        return None
-    return mem.u32(here + MUSEUM_PLACE) + 1, mem.u32(V.MUSEUM_ROWS + MUSEUM_ROW_SIZE * row)
 
 
 def grid(size, column, row):
@@ -126,9 +117,8 @@ def challenge_land(mem, here):
     return (1 if mem.u8(here + AT_CAMPAIGN) else 2), 2
 
 
-MENUS = {V.LIST_SCENE: game_list, V.TOWER_SCENE: tower, V.CAFE_SCENE: cafe, V.SHOP_SCENE: shop_menu,
-         V.MUSEUM_SCENE: museum, V.BADGE_SCENE: badges, V.MASCOT_SCENE: mascots,
-         V.MEMORIES_SCENE: memories, V.CHALLENGE_SCENE: challenge_land}
+MENUS = {V.LIST_SCENE: game_list, V.TOWER_SCENE: tower, V.CAFE_SCENE: cafe, V.BADGE_SCENE: badges,
+         V.MASCOT_SCENE: mascots, V.MEMORIES_SCENE: memories, V.CHALLENGE_SCENE: challenge_land}
 
 
 WHEEL = 0x310                                       # pointer to the wheel of challenges

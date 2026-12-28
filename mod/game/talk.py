@@ -50,6 +50,11 @@ def box(mem):
     return None
 
 
+def is_open(mem):
+    """Is there a talk box, also between two lines and while it asks to choose?"""
+    return mem.pointer(BOX) is not None
+
+
 def box_name(mem):
     """The name of the text box a talk is typing into while one of its lines
     is on screen, else None."""

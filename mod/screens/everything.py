@@ -15,7 +15,6 @@ that has no file of its own. Comes last in SCREENS.
 - After a box laid over the screen (pause menu, question, talk choice),
   what is still there is not said again.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
-  So is the place in a menu ("3 of 4").
 - A setting (SAY_BUBBLES) turns off what a rhythm game writes while it is
   played for real, and the practice lines the game says out loud."""
 
@@ -24,7 +23,7 @@ from retroaccess.options import Switch
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import challenge, cursor, layers, medals, results, rhythm, scene, talk
+from game import layers, medals, results, rhythm, scene, talk
 from game.language import Lines
 from words import local
 
@@ -36,24 +35,6 @@ ON_CHANGE = {"moneyT": "coins"}
 # end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
 SAY_BUBBLES = Switch("bubbles", True)   # the player's setting, in main.py's MENU
-
-# A game's name on the game list and in a tower, and a place's in the Café: when
-# it changes, the boxes that belong to it are said again even if their words are
-# the same (two games with "High Score: 93").
-SAID_WITH = {"titleT_game1": ("explainT_game", "explainT_gate", "record_scoreT", "practiceT",
-                              "info_coinT_01", "info_coinT_02"),
-             "titleT": ("record_scoreT", "practiceT")}
-
-
-def without_name(now):
-    """The boxes that belong to a name that isn't there: while the names slide
-    they still show the place just left."""
-    shown = {k[1] for k in now}
-    owned = {}
-    for name, boxes in SAID_WITH.items():
-        for box in boxes:
-            owned.setdefault(box, set()).add(name)
-    return {k for k in now if k[1] in owned and not owned[k[1]] & shown}
 
 
 def in_our_words(read):
@@ -68,8 +49,6 @@ def in_our_words(read):
 # the boxes it belongs to: said right after the one that shows, each time that
 # is said. None: a text by itself).
 PICTURES = {"score": (results.score, None),
-            "rating": (in_our_words(medals.rating),
-                       ("titleT_game1", "titleT")),     # the game list's name, a tower's
             "grade": (in_our_words(results.grade),
                       ("T_but", "score"))}      # after "But, just..." or the score
 
@@ -87,10 +66,15 @@ class Everything(Screen):
     # takes it down (a second). Longer is a mistake in the mod.
     BUILDING = 20
 
-    def __init__(self):
+    counts = {}     # ON_CHANGE box name -> its last words, one for all readers: kept over screens
+
+    def __init__(self, without=(), waits=False):
+        """without: names of boxes that a menu says itself (screens/menu.py).
+        waits: only talk cuts off speech, the rest waits for the menu's words."""
         self.texts = layers.Texts()
-        self.counts = {}    # ON_CHANGE box name -> its last words, kept over screens
-        self.keep = False   # left for a box over the screen: keep what was said
+        self.without, self.waits = frozenset(without), waits
+        self.talking = False    # someone talks on the screen
+        self.keep = False  # left for a box over the screen: keep what was said
         self.not_said = Lines(paths.NOT_SAID)
         self.said_aloud = Lines(paths.SAID_ALOUD)
         self.unread = 0     # polls in a row that reading failed
@@ -131,6 +115,7 @@ class Everything(Screen):
         # Someone talking: the story talk box, or whatever box the game's
         # current talk types into (the Perfect Campaign notice).
         talking = {key[0] for key in now if key[1] in (DIALOGUE, typing)}
+        self.talking = bool(talking)
         if talking:
             now = {k: w for k, w in now.items() if k[0] in talking}
         settle = self.MENU_SETTLE if scene.is_menu(mem) and not talking else self.SETTLE
@@ -153,25 +138,16 @@ class Everything(Screen):
 
     def showing(self, mem, ctx):
         """{(screen, box): words} of what is to be said, in order."""
-        now = self.texts.read(mem)
-        place = cursor.position(mem)
-        if place:
-            now = self.add(now, "position", "".join(ctx.position(*place)), cursor.NAMES)
+        now = {key: words for key, words in self.texts.read(mem).items() if key[1] not in self.without}
         for name, (read, after) in PICTURES.items():
             now = self.add(now, name, read(mem), after)
         now = self.dress(mem, now, ctx)
         boxes, lines = self.left_out(mem)
-        now = {k: w for k, w in now.items() if k[1] not in boxes and w not in lines}
-        if scene.names_slide(mem):
-            sliding = without_name(now)
-            now = {k: w for k, w in now.items() if k not in sliding}
-        return now
+        return {k: w for k, w in now.items() if k[1] not in boxes and w not in lines}
 
     def left_out(self, mem):
         """The boxes and the lines not said now."""
         boxes, lines = set(NEVER), self.not_said.get(mem)
-        if challenge.page_is_old(mem):
-            boxes |= challenge.PAGE
         if not SAY_BUBBLES.value:
             lines = lines | self.said_aloud.get(mem)
             if rhythm.playing(mem):
@@ -179,9 +155,9 @@ class Everything(Screen):
         return boxes, lines
 
     def add(self, now, name, words, after):
-        """now with words that are in no box of the game (a picture's, the
-        place in a menu), right after the box they belong to (one of after),
-        and said again whenever that box changes; at the end if after is None."""
+        """now with a picture's words, right after the box they belong to (one
+        of after), and said again whenever that box changes; at the end if
+        after is None."""
         if not words:
             return now
         key = ("no box", name)
@@ -202,8 +178,8 @@ class Everything(Screen):
         return out
 
     def dress(self, mem, now, ctx):
-        """For a screen that is read like this but needs other words or
-        another order (shop.py): the texts showing, as they are to be said."""
+        """For a menu whose other texts need our words (cafe.py, shop.py):
+        the texts showing, as they are to be said."""
         return now
 
     # What was said
@@ -213,15 +189,12 @@ class Everything(Screen):
         return self.said.get(key) or self.away.get(key, [None])[0]
 
     def compare(self, now):
-        """Keep what was said in step with what shows: gone, only blinked, or
-        to be said again with a new name."""
+        """Keep what was said in step with what shows: gone, or only blinked."""
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
             words = self.said.pop(key, None)
             if words:
                 self.away[key] = [words, self.BLINK, True]
-        # names that changed, at once or after a slide that hid them
-        renamed = [k[1] for k in now if k[1] in SAID_WITH and self.last_said(k) not in (None, now[k])]
         for key, (words, left, silence) in list(self.away.items()):
             if silence and now.get(key) == words:
                 self.said[key] = words          # blinked: still said
@@ -231,11 +204,6 @@ class Everything(Screen):
                 del self.away[key]
             else:
                 self.away[key][1] -= 1
-        for name in renamed:
-            # on any screen: in a tower the high score is on another screen than the name
-            for known in (self.said, self.away):
-                for key in [k for k in known if k[1] in SAID_WITH[name]]:
-                    del known[key]
 
     def settled(self, now, polls):
         """Has every text not said yet stayed the same for so many polls?"""
@@ -275,8 +243,8 @@ class Everything(Screen):
     def speak(self, ctx, names, parts):
         # something said is no longer there (or not yet back): cut it off
         cut_off = self.gone or any(silence for _words, _left, silence in self.away.values())
-        if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names),
-                            interrupt=cut_off and not self.results):
+        waits = self.results or (self.waits and not self.talking)
+        if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names), interrupt=cut_off and not waits):
             return
         self.gone = self.results = False
         for known in self.away.values():

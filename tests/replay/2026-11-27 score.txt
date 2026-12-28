@@ -1,6 +1,8 @@
-  15.27  log TEXT titleT_game1 rating position explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Sneaky Spirits, Superb, 1 of 4, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
-  15.27  SAY Sneaky Spirits, Superb, 1 of 4, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88, Café, Barbershop Land, Challenges, Open Map
-  16.28  log TEXT titleT_game1 position explainT_game record_scoreT: Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
+  15.27  log GAME LIST: Sneaky Spirits, Superb, Skill Star, 1 of 4, Barbershop Land, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
+  15.27  SAY Sneaky Spirits, Superb, Skill Star, 1 of 4, Barbershop Land, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
+  15.27  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map
+  15.27  SAY Café, Challenges, Open Map
+  16.28  log GAME LIST: Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   16.28  SAY Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
   22.69  log TEXT logo_00: Rhythm Rally
   22.69  SAY Rhythm Rally
@@ -37,8 +39,10 @@
  101.91  SAY You know what I got in common with those tools? We're BOTH stylin'!
  103.92  log TEXT T_name T_window: Tibby, I'm just...SO proud of you.
  103.92  SAY Tibby, I'm just...SO proud of you.
- 106.44  log TEXT titleT_game1 position T_save explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: Flipper-Flop, 3 of 4, Saving..., We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---, Café, Barbershop Land, Challenges, Open Map
- 106.44  SAY Flipper-Flop, 3 of 4, Saving..., We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---, Café, Barbershop Land, Challenges, Open Map
+ 106.44  log GAME LIST: Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
+ 106.44  SAY Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
+ 106.44  log queued TEXT T_save T_to_shop T_to_treasure T_to_map: Saving..., Café, Challenges, Open Map
+ 106.44  SAY Saving..., Café, Challenges, Open Map
  112.00  log TEXT logo_00: Flipper-Flop
  112.00  SAY Flipper-Flop
  120.07  log TEXT window_T: Attention! Expedition team, fall in!
@@ -94,5 +98,7 @@
  216.17  SAY Hairold, It's the best! It's like candy that ROTATES!
  218.19  log TEXT T_name T_window: Tibby, ...I hadn't considered it that way. Ever.
  218.19  SAY Tibby, ...I hadn't considered it that way. Ever.
- 222.73  log TEXT titleT_game1 position explainT_game record_scoreT T_to_shop stageT T_to_treasure T_to_map: LumBEARjack, 4 of 4, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---, Café, Barbershop Land, Challenges, Open Map
- 222.73  SAY LumBEARjack, 4 of 4, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---, Café, Barbershop Land, Challenges, Open Map
+ 222.73  log GAME LIST: LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
+ 222.73  SAY LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
+ 222.73  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map
+ 222.73  SAY Café, Challenges, Open Map

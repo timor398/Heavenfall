@@ -142,7 +142,7 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
-        for name in ("is_menu", "names_slide", "is_results"):
+        for name in ("is_menu", "is_results"):
             self.addCleanup(setattr, scene, name, getattr(scene, name))
             setattr(scene, name, lambda mem: False)
         from game import talk
@@ -153,11 +153,7 @@ class SayingTests(unittest.TestCase):
         coming = medals.tower_ending_coming
         medals.tower_ending_coming = lambda mem: False
         self.addCleanup(lambda: setattr(medals, "tower_ending_coming", coming))
-        from game import challenge, cursor, rhythm
-        self.addCleanup(setattr, challenge, "page_is_old", challenge.page_is_old)
-        challenge.page_is_old = lambda mem: False
-        self.addCleanup(setattr, cursor, "position", cursor.position)
-        cursor.position = lambda mem: None
+        from game import rhythm
         self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
         rhythm.playing = lambda mem: False
         from screens import everything
@@ -233,19 +229,31 @@ class SayingTests(unittest.TestCase):
 
     def test_the_challenge_trains_page_waits_for_the_next_game(self):
         # after "Clear!" the page is still the one of the game just played
+        # and the page of each game is said whole, also with the same words
         from game import challenge
-        page = {(1, "titleT_game1"): "Karate Man", (2, "ruleT"): "Score Goal"}
-        reader, said = Everything(), []
-        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        from screens.challenge_train import ChallengeTrain
+        self.addCleanup(setattr, challenge, "stop", challenge.stop)
+        name = (1, "titleT_game1")
+        page = {name: "Karate Man", (2, "ruleT"): "Score Goal"}
+        reader, said = ChallengeTrain(), []
+        reader.detect = lambda mem: True
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        for old, texts in ((True, page), (True, {**page, (1, "goalT"): "Goal!"}),
-                           (False, {**page, (1, "titleT_game1"): "Spaceball"})):
-            challenge.page_is_old = lambda mem, old=old: old
+        ctx.words, ctx.menu = words.WORDS, Menu([])
+        ctx.menu.positions.value = True
+        two = challenge.Stop(1, 0, 2)
+        for stop, texts in ((None, page), (None, {**page, (1, "goalT"): "Goal!"}),
+                            (two, {**page, name: "Spaceball"}), (two._replace(which=1), {**page, name: "Marchers"}),
+                            (challenge.Stop(2, 0, 1), {**page, name: "Marchers"})):
+            challenge.stop = lambda mem, stop=stop: stop
             reader.texts = FakeTexts(texts)
             for _ in range(8):
                 step([reader], None, ctx)
         self.assertEqual(ctx.errors, {})
-        self.assertEqual(said, ["Goal!", "Spaceball, Score Goal"])
+        self.assertEqual([words for words, _ in said],
+                         ["Goal!", "Spaceball, 1 of 2, Score Goal", "Marchers, 2 of 2, Score Goal",
+                          "Marchers, Score Goal"])
+        self.assertTrue(said[2][1] and said[3][1])
 
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
         from screens import everything
@@ -280,52 +288,6 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(said, [("Karate Man, Superb, Karate Man!", True),
                                 ("Fillbots, Superb, Fillbots!", True)])
 
-    def test_the_place_in_a_menu_comes_after_the_name(self):
-        # also when the next name has the same place (another row of the game
-        # list), with the names hidden in between while they slide
-        from game import cursor
-        from screens import everything
-        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT_game1")}
-        name, about = (1, "titleT_game1"), (1, "explainT_game")
-        for on, said_wanted in (
-                (True, ["Karate Man, Superb, 1 of 4, Punch!", "Fillbots, Superb, 1 of 4, Fill!",
-                        "Rhythm Rally, Superb, 2 of 4, Hit!"]),
-                (False, ["Karate Man, Superb, Punch!", "Fillbots, Superb, Fill!", "Rhythm Rally, Superb, Hit!"])):
-            reader, said = Everything(), []
-            speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
-            ctx = Context(speech, lambda text: None, None)
-            ctx.words, ctx.menu = words.WORDS, Menu([])
-            ctx.menu.positions.value = on
-            for at, texts in (((1, 4), {name: "Karate Man", about: "Punch!"}), ((1, 4), {}),
-                              ((1, 4), {name: "Fillbots", about: "Fill!"}),
-                              ((2, 4), {name: "Rhythm Rally", about: "Hit!"})):
-                cursor.position = lambda mem, at=at: at
-                reader.texts = FakeTexts(texts)
-                for _ in range(8):
-                    step([reader], None, ctx)
-            self.assertEqual(ctx.errors, {})
-            self.assertEqual(said, said_wanted)
-
-    def test_a_games_high_score_comes_again_with_its_name(self):
-        # two games in a tower with the same high score: said with each
-        t, h = (1, "titleT"), (2, "record_scoreT")     # on two screens, as in a tower
-        self.assertEqual(self.play({t: "Spaceball", h: "High Score: 93"},
-                                   {t: "Dog Ninja", h: "High Score: 93"}),
-                         [("Spaceball, High Score: 93", True), ("Dog Ninja, High Score: 93", True)])
-
-    def test_the_shops_coins_come_again_after_a_quick_look_beside_it(self):
-        # the name is hidden while the places slide
-        n, c = (1, "titleT_game1"), (1, "info_coinT_02")
-        shop, museum = {n: "Shop", c: "372"}, {n: "To Museum"}
-        self.assertEqual(self.play(shop, {c: "372"}, museum, {}, shop),
-                         [("Shop, 372", True), ("To Museum", True), ("Shop, 372", True)])
-
-    def test_a_price_is_not_said_while_its_name_slides(self):
-        scene.names_slide = lambda mem: True
-        n, c = (1, "titleT_game1"), (1, "info_coinT_02")
-        self.assertEqual(self.play({n: "To Museum"}, {c: "372"}, {n: "To Museum"}, {n: "Shop", c: "372"}),
-                         [("To Museum", True), ("Shop, 372", True)])
-
     def polls_until_said(self, texts):
         said = []
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
@@ -337,65 +299,6 @@ class SayingTests(unittest.TestCase):
             step([reader], None, ctx)
             polls += 1
         return polls
-
-    def test_the_cafe_says_what_its_numbers_are(self):
-        from screens.cafe import Cafe
-        name = (1, "titleT_game1")
-        shop = {name: "Shop", (1, "info_coinT_01"): "×3", (1, "info_coinT_02"): "522"}
-        goat = {name: "Feed Goat", (1, "info_goatT_00"): "LV 1", (1, "info_goatT_01"): "×19",
-                (1, "info_goatT_02"): "×0", (1, "info_goatT_03"): "×1", (1, "info_coinT_00"): "522"}
-        reader, said = Cafe(), []
-        reader.detect = lambda mem: True
-        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
-        ctx = Context(speech, lambda text: None, None)
-        for texts in (shop, goat, {name: "To Museum"}, shop):
-            reader.texts = FakeTexts(texts)
-            for _ in range(8):
-                step([reader], None, ctx)
-        self.assertEqual(ctx.errors, {})
-        self.assertEqual(said, [
-            "Shop, you have 3 Flow Balls, 522 coins",
-            "Feed Goat, LV 1, you have 19 turnips, 0 silver turnips, 1 gold turnip, 522 coins",
-            "To Museum", "Shop, you have 3 Flow Balls, 522 coins"])
-
-    def test_the_shop_says_what_its_numbers_are(self):
-        # texts as in the recording "2026-12-28 shop"
-        from game import shop
-        from screens.shop import Shop
-        self.addCleanup(setattr, shop, "shelf", shop.shelf)
-        name, price, about = (1, "titleT_gateU"), (1, "titleT_gateL"), (2, "itemT")
-        shelf, have = (3, "coutT"), (4, "noriT")
-        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
-        secret = {name: "???", price: "8", about: "This one is still a secret."}
-        for positions, said_wanted in (
-                (True, ["Bouncy Road, 5 Flow Balls, 1 of 3, See?, shelf 1 of 6, you have 3 Flow Balls",
-                        "???, 8 Flow Balls, 2 of 3, This one is still a secret.",
-                        "???, 8 Flow Balls, 3 of 3, This one is still a secret.",
-                        "Karate, 1 Flow Ball, 1 of 3, Punch!, shelf 2 of 6",
-                        "Sold out., Thank you., you have 2 Flow Balls"]),
-                (False, ["Bouncy Road, 5 Flow Balls, See?, you have 3 Flow Balls",      # no shelf either
-                         "???, 8 Flow Balls, This one is still a secret.",
-                         "???, 8 Flow Balls, This one is still a secret.",
-                         "Karate, 1 Flow Ball, Punch!",
-                         "Sold out., Thank you., you have 2 Flow Balls"])):
-            reader, said = Shop(), []
-            reader.detect = lambda mem: True
-            ctx = Context(speech, lambda text: None, None)
-            ctx.words, ctx.menu = words.WORDS, Menu([])
-            ctx.menu.positions.value = positions
-            for at, texts in (
-                    ((0, 0), {name: "Bouncy Road", price: "5", shelf: "1 / 6", have: "×3", about: "See?"}),
-                    ((0, 1), {**secret, shelf: "1 / 6", have: "×3"}),
-                    ((0, 2), {**secret, shelf: "1 / 6", have: "×3"}),
-                    ((1, 0), {shelf: "2 / 6", have: "×3"}),       # sliding
-                    ((1, 0), {name: "Karate", price: "1", shelf: "2 / 6", have: "×3", about: "Punch!"}),
-                    ((1, 0), {name: "Sold out.", shelf: "2 / 6", have: "×2", about: "Thank you."})):
-                shop.shelf = lambda mem, at=at: ("flow_balls", *at, 3)
-                reader.texts = FakeTexts(texts)
-                for _ in range(8):
-                    step([reader], None, ctx)
-            self.assertEqual(ctx.errors, {})
-            self.assertEqual(said, said_wanted)
 
     def test_a_part_that_comes_later_does_not_cut_off_the_name(self):
         # in the menus the name is said after two polls: what shows only

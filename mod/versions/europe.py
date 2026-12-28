@@ -12,7 +12,6 @@ PAUSE = 0x52F4F0            # pointer to the pause menu's screen object
 PAUSE_KIND = 0x4F04C4
 TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
 LIST_SCENE = 0x4F2B20       # kind: the game list
-LIST_SCREEN = 0x4F4EF0      # kind: the game list's screen; +70 low byte the selected game
 SAVE = 0x54D448             # pointer to the save data (0024DB14)
 CHALLENGE_SCENE = 0x4F1DAC  # kind: Challenge Land, with the list of challenges
 CHALLENGE_TRAIN_SCENE = 0x4F3410    # kind: the Challenge Train between two games (0029BABC)
@@ -28,6 +27,8 @@ BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8
 SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script: the drum lesson's, the endings'
 SCRIPT_MANAGER = 0x54F024   # pointer to the object that runs the scripts (game/rhythm.py)
 STAR_MANAGER = 0x54F018     # pointer to the Skill Star manager (game/skill_star.py)
+JUDGES = 0x54F034           # pointer to what judges a game; +5 which of a game's marks is the star's
+STAR_MARK = 0x54D2D0        # the mark from which on the Skill Star is won (0024DF44)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
 # The endings with credits (Tickflow; their list at 00342970, scenes 56 hex on):
@@ -41,11 +42,32 @@ MUSEUM_SCENE = 0x4F0728
 BADGE_SCENE = 0x4F0124
 MEMORIES_SCENE = 0x4F0268
 MASCOT_SCENE = 0x4F06BC
-MUSEUM_ROWS = 0x4C920C      # the museum's rows, 1C hex bytes each; first how many games
+# Tables of the labels of names and descriptions (game/places.py says what is where in them)
+GAME_TABLE = 0x52B498       # the rhythm games
+GATE_TABLE = 0x52E488       # the gates' trials
+GATE_GAMES = 0x52E6C8       # the names of the gates' four games
+TOWER_TABLE = 0x52E708
+LAND_TABLE = 0x52EF80       # the rows of the game list, by world
+MUSEUM_ROWS = 0x4C920C      # the museum's rows (game/collection.py)
 BADGE_GRID = 0x543F5C       # columns, then rows
 MASCOT_GRID = 0x5482E0
 CHALLENGE_LISTS = 0x54F048  # pointer to the object with each world's challenges
-SLIDING_SCENES = (LIST_SCENE, TOWER_SCENE, CAFE_SCENE)  # a move slides the next name in (scene.names_slide)
+CHALLENGE = 0x54F028        # pointer to the challenge being played; +108 how many games each stop has
+# The numbers of the badges and mascots in their grids, and tables of their
+# labels and the memories' by number (game/collection.py)
+BADGE_NUMBERS = 0x4C747C
+BADGE_NAMES = 0x52B01C
+BADGE_HINTS = 0x52B06C
+MASCOT_NUMBERS = 0x4C8BA0
+MASCOT_NAMES = 0x52B0BC
+MASCOT_ABOUTS = 0x52B10C
+MEMORY_NAMES = 0x548304
+MEMORY_ABOUTS = 0x548310
+# The shop's tables (game/shop.py)
+SHOP_SHELVES = 0x54C528     # the rhythm games on each shelf
+SHOP_GAMES = 0x5296E4
+SHOP_ITEMS = 0x528CC4
+SHOP_MUSIC = 0x5297BC
 CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (manual, voice),
 CAFE_SETTINGS_ICON = 0x4F9DA8   # the Settings / Close icon,
 CAFE_SETTINGS = 0x4F9DCC    # the settings page,

@@ -124,14 +124,16 @@ def text_end(units):
     return None
 
 
-def speakable(units):
+def speakable(units, numbers=None):
     """UTF-16 units as plain words: the game's formatting codes left out,
-    its button pictures named (data/words.tsv), lines joined."""
+    its button pictures named (data/words.tsv), lines joined. numbers: words
+    for the codes the game puts a number in, {(group, kind): words}."""
     out, i = [], 0
     while i < len(units):
         u = units[i]
         skip = code_length(units, i)
         if skip:
+            out.append((numbers or {}).get(tuple(units[i + 1:i + 3]), ""))
             i += skip
             continue
         if 0xE000 <= u <= 0xF8FF:

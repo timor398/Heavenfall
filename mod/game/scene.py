@@ -46,13 +46,6 @@ def is_results(mem):
     return number(mem) == RESULTS
 
 
-def names_slide(mem):
-    """Is the current scene one where a place's name slides in after a move,
-    while its other texts still show the place before?"""
-    scene = mem.follow(CURRENT, OBJECT, 0)
-    return bool(scene) and mem.u32(scene) in system.VERSION.SLIDING_SCENES
-
-
 TALK_BOX = system.VERSION.TALK_BOX
 MOST = 0x1000           # bytes of a scene object
 SCREEN_BYTES, CLOSE_BYTES = 0x80, 0x400

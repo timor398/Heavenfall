@@ -133,7 +133,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Frog Hop's bubble in the song is ntrFrogL_voice_turn, in window_T: the same
   box as the practice talk.
 
-## The Challenge Train between two games (from the code, 2026-12-28; not yet seen live)
+## The Challenge Train between two games (from the code, 2026-12-28; seen live before the first game)
 
 - Scene kind 4F3410, number 5A (made at 0029BABC, update 00298E4C). Before it
   comes Challenge Land with the list of challenges: 4F1DAC, number 59.
@@ -170,7 +170,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 
 ## Where the cursor is (from the code, 2026-12-28)
 
-Read by `mod/game/cursor.py`. All count from 0, in the scene object unless it says otherwise. Checked in a recording: the game list. The fixed tables were read live. The rest is only from the code.
+Read by `mod/game/cursor.py`, the museum by `collection.py`. All count from 0, in the scene object unless it says otherwise. All checked live.
 
 - Game list 4F2B20: +1E8 the rows. There +218 how many, +21C which, +204 a list of pointers to them. In a row: +0C its kind, +124 how many places, +128 which. In a row of kind 1, +11C is a list with the order, and +128 is a number in that list (00166B60, 00253C50, 001679A4).
 - Tower 4EFD10: +F8 the floor, 0 the lowest, five floors (002590E0).
@@ -181,6 +181,37 @@ Read by `mod/game/cursor.py`. All count from 0, in the scene object unless it sa
 - Memories 4F0268: +B0, three of them (001829C4).
 - Challenge Land 4F1DAC: +F4 the step (3 at the entrance), +F7 0 the challenges (right), 1 the Perfect Campaign (left).
 - Its wheel of challenges: +310 the wheel. There +24 the world, +14 + 4 per world the place in it, +26 on a byte per challenge number: is it open. The wheel passes by closed ones (003634E8, 003633EC, 00204874). The challenges of each world: the object at [54F048], +7B28 + 4 per world how many (10, 15 and 15 live), +7B34 + 28 hex per world their numbers.
+
+## The words of the game list and the towers (from the code, 2026-12-28; checked on a copy of the list and in a recording)
+
+Read by `mod/game/places.py`. 00229E94 writes the list's page every frame from the cursor, 00258EF4 a tower's.
+
+- Both cursors of the list change at the press, before the slide: the place by 00166B60, 00253C50 or 001679A4, the row by 00253ED8. A tower's floor too (002590E0).
+- The rows' +22C, what the list is doing: 1 in hand, 2 and 3 to another land, 4 and 5 to another place, 6 chosen, 8 to the sign to the other world, 9 at it, 10 back from it.
+- Scene +1F4: the world, 0 earth, 1 heaven. In a row: +114 pointers to its places, +12C and +130 where its state is in the file: +2C34 + 10 hex per world + the row. 0: can't go there. Below 4: only the name shows. From 4 on: open.
+- In a place: +108 its kind (0 game, 1 tower, 2 gate), +10C its number.
+- Tables of labels (texts in game_info.msbt). Games 52B498, 34 hex each: +14 name, +18 description, +32 0 if it has no practice. Gate trials 52E488, 24 hex each: +10 name, +14 description, +18 how hard, +20 the cost. The gates' four games 52E6C8. Towers 52E708, C hex each. Lands 52EF80, 200 hex per world, 20 hex per row.
+- In a file: +2234 two bytes per game, the high score times a hundred (FFFF: none). +2C84 a byte per gate trial, from 2 on it is free.
+- In a file: +2434 eight marks of two bytes per game (00258558). The Skill Star's is number [[0054F034] + 5] (7), and it is won from [0054D2D0] (9000) on (00255364). Karate Man won: 10000. The game's word for it: epilogue_commonD_sub_star_T in layout.msbt.
+- The sign to the other world: its name map_cursor_to_sky or map_cursor_to_ground (map.msbt), its description warp_info_gr or warp_info_sk. No land shows there.
+- Numbers in a text are codes of group 1, filled in by 0029C4DC: kind E the high score, 17 the gate's cost.
+
+## The words of the other menus (from the code and live, 2026-12-28)
+
+Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cursor changes at the press.
+
+- Café (update 001929EC, names 00243254, coffee.msbt). +DC the step (D hex: the player moves), +EC counts down to a talk, +E4 counts up from coming in (no press before 6), +111 who is at the bar (up to 6 a customer). The step stays D while the curator talks: then there is a talk box at [0054D044]. +D8 keeps the half of the counter before at one without halves. +12C picked turnips still to be added, one every 0.15 s.
+- Café, in the file played: +2D99, +2D95 and +2D96 say if the darts, the goat and the shop are open. +3011 turnips to pick.
+- Shop, rhythm games: 54C528 three numbers per shelf. 5296E4, C hex each: +4 the game's number, +8 the price. Their states are at +2FFC of the file.
+- Shop, items and music: the shelves are the museum's rows. Items 528CC4, 18 hex per game: +4 the label of the name (bonus.msbt), +10 the price, +14 the number of its music. Music 5297BC, 18 hex each: +14 the price. States at +2DF8 (items) and +2EFC (music) of the file.
+- Shop, a state: 0 "???", 1 and 2 for sale, 3 and up sold out (0018C294). A bought game went from 2 to 3. Neither "???" nor a sold one shows a price.
+- Museum (update 00198094, names 00241FC8). +AC the step: 1 choosing, 2 to 5 a game's page, 6 and 8 leaving. Coming to a shorter row, +BC is put right only after the slide.
+- Museum, a row (4C920C): +4 two bytes per game, +10 the label of its name, +14 its world and +18 its land. The numbers 68 to 6B hex are the gates' four games. A game shows its name from state 2 on, a gate when the state of its land is 5 or more.
+- Badges: +100 (on) and +101 (off) while the player chooses. 4C747C the number per place. In the file +2DCC a byte each: 0 hidden, 1 how to get it (labels at 52B06C), from 2 on won (52B01C).
+- Mascots: +FC and +FD the same. 4C8BA0 the numbers, file +2DE0: 0 hidden, else names 52B0BC and descriptions 52B10C.
+- Memories: +B4 and +B5 the same, +B6 a byte per film: is it open. Names 548304, descriptions 548310 (coffee.msbt).
+- Challenge Land's entrance: the box of the name is written at the press.
+- Challenge Train: [54F028] +108 a byte per stop, how many games it has (00226E80).
 
 ## The Café's counters (from the code, 2026-12-28)
 
