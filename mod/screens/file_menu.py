@@ -14,6 +14,7 @@ from game import panes, scene
 KIND = system.VERSION.TITLE_SCENE
 STATE, SLOT, BUTTON, SCREEN = 0xA4, 0xAC, 0xB0, 0xB8    # in the scene object
 SLOTS, LIST = 4, 6      # states; the others are the title and the moves between
+COUNT = {SLOTS: 4, LIST: 3}
 TITLE = "T_file_top"
 NAME, FLOW, SCORE, CHOICE = "T_name_%02d", "T_nori_t_%02d", "T_nori_%02d", "T_button_%02d"
 
@@ -63,9 +64,11 @@ class FileMenu(Screen):
 
         if state == SLOTS:
             parts = [words(TITLE)] if self.title else []
-            parts += [str(now[1] + 1), words(NAME), (words(FLOW) + " " + words(SCORE)).strip()]
+            # the slot's number is its place too: "2 of 4", or only "2"
+            parts += (ctx.position(now[1] + 1, COUNT[SLOTS]) or [str(now[1] + 1)]) + [
+                words(NAME), (words(FLOW) + " " + words(SCORE)).strip()]
             self.title = False
         else:
-            parts = [words(CHOICE)]
+            parts = [words(CHOICE)] + ctx.position(now[1] + 1, COUNT[LIST])
         self.last = now
         ctx.announce([p for p in parts if p], "FILE MENU state %d, cursor %d: {}" % now)

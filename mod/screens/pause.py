@@ -55,5 +55,6 @@ class Pause(Screen):
         if self.last is None and TITLE in found:
             parts.append(panes.text(mem, found[TITLE]))
         parts.append(panes.text(mem, found[ITEM % cursor]))
+        parts += ctx.position(cursor + 1, count)
         self.last = cursor
         ctx.announce([p for p in parts if p], "PAUSE cursor %d: {}" % cursor)

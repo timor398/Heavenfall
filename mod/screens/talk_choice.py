@@ -60,7 +60,9 @@ class TalkChoice(Screen):
             parts = list(answers)
             if chosen and chosen != answers[0]:
                 parts.append(chosen)        # not on the first: say where it is
+                parts += ctx.position(answers.index(chosen) + 1, len(answers))
             ctx.announce(parts, "TALK CHOICE: {}")
         elif chosen:
-            ctx.announce([chosen], "TALK CHOICE chosen: {}")
+            ctx.announce([chosen] + ctx.position(answers.index(chosen) + 1, len(answers)),
+                         "TALK CHOICE chosen: {}")
         self.last = now

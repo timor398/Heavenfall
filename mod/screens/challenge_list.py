@@ -16,7 +16,7 @@ import system
 from retroaccess.memory import Settled
 from retroaccess.screen import Screen
 
-from game import layers, panes, scene
+from game import cursor, layers, panes, scene
 
 KIND = system.VERSION.CHALLENGE_SCENE
 CHOSEN, EXPLAIN = "T_c_stage_02", "explainT"
@@ -84,8 +84,12 @@ class ChallengeList(Screen):
         now = dict(now)
         if now.get(CHOSEN) == self.said.get(CHOSEN) and now.get(EXPLAIN) == self.said.get(EXPLAIN):
             return
-        parts = [now.get(CHOSEN), now.get(HARD), now.get(EXPLAIN)]
-        parts += [now[n] for n in AROUND if now.get(n) and now.get(n) != self.said.get(n)]
+        place = cursor.challenge(mem)
+        parts = [now.get(CHOSEN), now.get(HARD)]
+        if place:
+            parts += ctx.position(*place)
+        parts.append(now.get(EXPLAIN))
+        parts +=[now[n] for n in AROUND if now.get(n) and now.get(n) != self.said.get(n)]
         self.said = now
         ctx.announce([p for p in parts if p], "CHALLENGE: {}")
 

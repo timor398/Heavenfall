@@ -63,5 +63,6 @@ class Question(Screen):
         parts = [now[1]]
         if self.last is None or self.last[0] != now[0]:
             parts.insert(0, now[0])
+        parts += ctx.position(ANSWERS.index(answer) + 1, len(ANSWERS))
         self.last = now
         ctx.announce([p for p in parts if p], "QUESTION %s: {}" % answer)

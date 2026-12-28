@@ -6,10 +6,37 @@ import paths
 from game.language import LANGUAGE
 from retroaccess.words import Words
 
-WORDS = Words(paths.WORDS)
 FALLBACK = "EN"
+
+
+class LanguageWords(Words):
+    """WORDS["setting_on"] gives setting_on_FR in a French game, for the kit
+    (settings, key help), which asks by the plain name. A name with one line
+    for every language works as usual."""
+
+    def __getitem__(self, name):
+        for language in (LANGUAGE.last, FALLBACK):
+            words = self.get("%s_%s" % (name, language))
+            if words is not None:
+                return words
+        return super().__getitem__(name)
+
+
+WORDS = LanguageWords(paths.WORDS)
 
 
 def local(mem, name):
     language = LANGUAGE.now(mem) or FALLBACK
     return WORDS.get("%s_%s" % (name, language)) or WORDS["%s_%s" % (name, FALLBACK)]
+
+
+COUNTED = ("coins", "flow_balls", "turnips", "silver_turnips", "gold_turnips")
+
+
+def amount(mem, counted, number):
+    """A number the game shows ("5", "×3") with what it counts, one of
+    COUNTED; words that are no number as they are."""
+    digits = number.lstrip("×")
+    if not digits.isdigit():
+        return number
+    return local(mem, counted + "_one" if digits == "1" else counted).format(digits)

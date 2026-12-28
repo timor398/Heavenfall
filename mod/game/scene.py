@@ -5,6 +5,11 @@ import system
 
 CURRENT, OBJECT = system.VERSION.CURRENT_SCENE, 4
 READY = system.VERSION.SCENE_READY
+NUMBER = 0x98       # in every scene object: its number (docs/resources.md, "Scene numbers")
+MENUS = {0x47, 0x48,            # the game list, a tower
+         0x51, 0x52, 0x53,      # the Café, the shop, the museum
+         0x54, 0x55, 0x56,      # badges, memories, mascots
+         0x59, 0x5A}            # Challenge Land, the Challenge Train between two games
 
 
 def current(mem, kind):
@@ -12,6 +17,12 @@ def current(mem, kind):
     else None."""
     scene = mem.follow(CURRENT, OBJECT, 0)
     return scene if scene and mem.u32(scene) == kind else None
+
+
+def number(mem):
+    """The current scene's number, or None."""
+    scene = mem.follow(CURRENT, OBJECT, 0)
+    return mem.u32(scene + NUMBER) if scene else None
 
 
 def ready(mem):
@@ -22,11 +33,17 @@ def ready(mem):
     return known is None or mem.uint(scene + known[0], known[1]) == known[2]
 
 
-def has_cursor(mem):
-    """Is the current scene one where moving a cursor swaps the texts, and
-    none is typed (the game list, a tower, the Café)?"""
+def is_menu(mem):
+    """Is the current scene one where a move swaps the texts at once? Only
+    someone talking is typed there (game/talk.py)."""
+    return number(mem) in MENUS
+
+
+def names_slide(mem):
+    """Is the current scene one where a place's name slides in after a move,
+    while its other texts still show the place before?"""
     scene = mem.follow(CURRENT, OBJECT, 0)
-    return bool(scene) and mem.u32(scene) in system.VERSION.CURSOR_SCENES
+    return bool(scene) and mem.u32(scene) in system.VERSION.SLIDING_SCENES
 
 
 # The dev server's "scene" view (was tools/watch_scene.py), for recording

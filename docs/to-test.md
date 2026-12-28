@@ -6,6 +6,34 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Challenge Train: after clearing a game, only "Clear!" and then the next
+      game's page, not the page of the game just cleared. Also after losing a
+      life, and at the very first game (2026-12-28).
+- [x] Challenge Land: walk between Challenges Entrance and Perfect Campaign,
+      fast too: the name is said every time (heard right by the user,
+      2026-12-28).
+- [ ] Café: "Shop, you have 3 Flow Balls, 522 coins"; at Feed Goat and Pick
+      Turnips the three kinds of turnips and the coins (2026-12-28).
+- [ ] Positions: "3 of 4" after the name in the game list, towers, Café, shop,
+      museum, badges, memories, mascots, Challenge Land and its wheel of
+      challenges, the pause menu, Yes/No questions, talk choices, the file menu
+      and N. Is a number ever wrong, said before its name, or left out? Off in
+      Control+M: no positions, and no shelf number in the shop. Seen right in
+      the log: the game list, the pause menu, the first shelf (2026-12-28).
+- [ ] Shop: "Bouncy Road, 5 Flow Balls, 1 of 3", the description, then "shelf 1 of 6"
+      and "you have 3 Flow Balls" on entering. Items and music in coins. On
+      a new shelf the name first. Two "???" next to each other are both
+      said. After buying: "Thank you!" and what is left (2026-12-28).
+- [ ] Challenge Land, the Challenge Train, shop, museum, badges, memories and
+      mascots: as fast as the game list now. Is anything cut short, said in
+      pieces or left out? (2026-12-28)
+- [ ] Control+M: the settings open, say "text bubbles in games, on", and
+      arrows, Enter and Escape don't reach the game. F1 says the mod's keys.
+      Still set after a restart of the mod (2026-12-28).
+- [ ] Text bubbles off: nothing read during a real game, its practice still
+      read. Any bubble that still comes through: which game? (2026-12-28)
+- [ ] Frog Hop: "Spin it, boys" is read with bubbles on, not with them off
+      (2026-12-28).
 - [ ] Game list, towers and Café: the name comes sooner after a move (about
       90 ms after the game shows it, was 230). Move fast, too: is any name
       cut short or left out? Going to another land still waits for the
@@ -28,10 +56,10 @@ background, only when the user says go; it talks over NVDA).
       Perfect Campaign, ...!" is read when it shows, then the game list
       once it is closed (seen in the log 2026-12-06, from save state 91).
       Any other talk typed into a box of its own is read the same way.
-- [ ] Flipper-Flop (and Flipper-Flop 2): the flipper-roll counts are no
-      longer read (the captain says them), practice too; "All right,
-      team... Attention!" still is. The list is data/not_said.tsv
-      (2026-12-06).
+- [ ] Flipper-Flop (and Flipper-Flop 2): the flipper-roll counts are read
+      with bubbles on, not with them off, practice too. The rest of the
+      practice, such as "All right, team... Attention!", is always read
+      (2026-12-28).
 - [ ] Every sound cue now sounds through the kit's head model (2026-12-06,
       Darkvision's panning, the user's request in WarioWare): full left or
       right is no longer all in one ear (the far ear at most 12 dB down,

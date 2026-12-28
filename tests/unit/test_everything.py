@@ -19,6 +19,7 @@ if HAVE_GAME:
     from game import panes, scene
     from retroaccess import systems
     from retroaccess.memory import LiveMemory
+    from retroaccess.options import Menu
     from retroaccess.runner import Context, step
     from screens.everything import Everything
 
@@ -139,9 +140,9 @@ class SayingTests(unittest.TestCase):
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
-        has_cursor = scene.has_cursor
-        scene.has_cursor = lambda mem: False
-        self.addCleanup(lambda: setattr(scene, "has_cursor", has_cursor))
+        for name in ("is_menu", "names_slide"):
+            self.addCleanup(setattr, scene, name, getattr(scene, name))
+            setattr(scene, name, lambda mem: False)
         from game import talk
         box_name = talk.box_name
         talk.box_name = lambda mem: None
@@ -150,7 +151,15 @@ class SayingTests(unittest.TestCase):
         coming = medals.tower_ending_coming
         medals.tower_ending_coming = lambda mem: False
         self.addCleanup(lambda: setattr(medals, "tower_ending_coming", coming))
+        from game import challenge, cursor, rhythm
+        self.addCleanup(setattr, challenge, "page_is_old", challenge.page_is_old)
+        challenge.page_is_old = lambda mem: False
+        self.addCleanup(setattr, cursor, "position", cursor.position)
+        cursor.position = lambda mem: None
+        self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
+        rhythm.playing = lambda mem: False
         from screens import everything
+        self.addCleanup(setattr, everything.SAY_BUBBLES, "value", everything.SAY_BUBBLES.value)
         pictures = everything.PICTURES
         everything.PICTURES = {}
         self.addCleanup(lambda: setattr(everything, "PICTURES", pictures))
@@ -194,6 +203,51 @@ class SayingTests(unittest.TestCase):
         page = {(2, "titleT"): "Barbershop Remix", (2, "record_scoreT"): "High Score: 94"}
         self.assertEqual(self.play(page), [])
 
+    def test_bubbles_in_the_real_game_are_a_setting(self):
+        from game import rhythm
+        from screens.everything import SAY_BUBBLES
+        bubble, banner = (1, "window_T"), (1, "TextBox_00")
+        shown = {bubble: "Yay!", banner: "Go for Perfect!"}
+        for on, playing, said in ((True, True, "Yay!, Go for Perfect!"),
+                                  (False, True, "Go for Perfect!"),     # not the game's own bubble
+                                  (False, False, "Yay!, Go for Perfect!")):     # the practice
+            SAY_BUBBLES.value = on
+            rhythm.playing = lambda mem, playing=playing: playing
+            self.assertEqual(self.play(shown), [(said, True)])
+
+    def test_a_place_come_back_to_quickly_is_said_again(self):
+        # Challenge Land: from the entrance to the campaign and back within a
+        # second, the entrance wasn't said (the user, 2026-12-28)
+        entrance, campaign = {(1, "titleT_game2"): "Entrance"}, {(1, "titleT_game1"): "Campaign"}
+        self.assertEqual(self.play(entrance, campaign, entrance, campaign),
+                         [("Entrance", True), ("Campaign", True), ("Entrance", True), ("Campaign", True)])
+        self.assertEqual(self.play(entrance, {}, entrance), [("Entrance", True)])       # a blink
+
+    def test_practice_lines_the_game_says_itself_follow_the_setting(self):
+        from screens.everything import SAY_BUBBLES
+        count = {(1, "window_T"): "One flipper-roll!"}
+        for on, said in ((True, [("One flipper-roll!", True)]), (False, [])):
+            SAY_BUBBLES.value = on
+            self.assertEqual(self.play(count), said)
+        self.assertEqual(self.play({(1, "window_T"): "Very nice."}), [("Very nice.", True)])
+
+    def test_the_challenge_trains_page_waits_for_the_next_game(self):
+        # after "Clear!" the page of the game just played was read, and the
+        # next one's 8 seconds later (the user, 2026-12-28)
+        from game import challenge
+        page = {(1, "titleT_game1"): "Karate Man", (2, "ruleT"): "Score Goal"}
+        reader, said = Everything(), []
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        ctx = Context(speech, lambda text: None, None)
+        for old, texts in ((True, page), (True, {**page, (1, "goalT"): "Goal!"}),
+                           (False, {**page, (1, "titleT_game1"): "Spaceball"})):
+            challenge.page_is_old = lambda mem, old=old: old
+            reader.texts = FakeTexts(texts)
+            for _ in range(8):
+                step([reader], None, ctx)
+        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(said, ["Goal!", "Spaceball, Score Goal"])
+
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
         from screens import everything
         shown = {"score": None}
@@ -227,6 +281,32 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(said, [("Karate Man, Superb, Karate Man!", True),
                                 ("Fillbots, Superb, Fillbots!", True)])
 
+    def test_the_place_in_a_menu_comes_after_the_name(self):
+        # also when the next name has the same place (another row of the game
+        # list), with the names hidden in between while they slide
+        from game import cursor
+        from screens import everything
+        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT_game1")}
+        name, about = (1, "titleT_game1"), (1, "explainT_game")
+        for on, said_wanted in (
+                (True, ["Karate Man, Superb, 1 of 4, Punch!", "Fillbots, Superb, 1 of 4, Fill!",
+                        "Rhythm Rally, Superb, 2 of 4, Hit!"]),
+                (False, ["Karate Man, Superb, Punch!", "Fillbots, Superb, Fill!", "Rhythm Rally, Superb, Hit!"])):
+            reader, said = Everything(), []
+            speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+            ctx = Context(speech, lambda text: None, None)
+            ctx.words, ctx.menu = words.WORDS, Menu([])
+            ctx.menu.positions.value = on
+            for at, texts in (((1, 4), {name: "Karate Man", about: "Punch!"}), ((1, 4), {}),
+                              ((1, 4), {name: "Fillbots", about: "Fill!"}),
+                              ((2, 4), {name: "Rhythm Rally", about: "Hit!"})):
+                cursor.position = lambda mem, at=at: at
+                reader.texts = FakeTexts(texts)
+                for _ in range(8):
+                    step([reader], None, ctx)
+            self.assertEqual(ctx.errors_reported, set())
+            self.assertEqual(said, said_wanted)
+
     def test_a_games_high_score_comes_again_with_its_name(self):
         # two games in a tower with the same high score: said with each
         t, h = (1, "titleT"), (2, "record_scoreT")     # on two screens, as in a tower
@@ -242,7 +322,7 @@ class SayingTests(unittest.TestCase):
                          [("Shop, 372", True), ("To Museum", True), ("Shop, 372", True)])
 
     def test_a_price_is_not_said_while_its_name_slides(self):
-        scene.has_cursor = lambda mem: True
+        scene.names_slide = lambda mem: True
         n, c = (1, "titleT_game1"), (1, "info_coinT_02")
         self.assertEqual(self.play({n: "To Museum"}, {c: "372"}, {n: "To Museum"}, {n: "Shop", c: "372"}),
                          [("To Museum", True), ("Shop, 372", True)])
@@ -259,10 +339,79 @@ class SayingTests(unittest.TestCase):
             polls += 1
         return polls
 
-    def test_a_cursors_texts_come_sooner_but_talk_does_not(self):
+    def test_the_cafe_says_what_its_numbers_are(self):
+        # before: "Shop, ×3, 522", and "Feed Goat, LV 1, ×19, ×0, 522" with
+        # the second ×0 left out as a repeat (mod.log 2026-12-28)
+        from screens.cafe import Cafe
+        name = (1, "titleT_game1")
+        shop = {name: "Shop", (1, "info_coinT_01"): "×3", (1, "info_coinT_02"): "522"}
+        goat = {name: "Feed Goat", (1, "info_goatT_00"): "LV 1", (1, "info_goatT_01"): "×19",
+                (1, "info_goatT_02"): "×0", (1, "info_goatT_03"): "×1", (1, "info_coinT_00"): "522"}
+        reader, said = Cafe(), []
+        reader.detect = lambda mem: True
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        ctx = Context(speech, lambda text: None, None)
+        for texts in (shop, goat, {name: "To Museum"}, shop):
+            reader.texts = FakeTexts(texts)
+            for _ in range(8):
+                step([reader], None, ctx)
+        self.assertEqual(ctx.errors_reported, set())
+        self.assertEqual(said, [
+            "Shop, you have 3 Flow Balls, 522 coins",
+            "Feed Goat, LV 1, you have 19 turnips, 0 silver turnips, 1 gold turnip, 522 coins",
+            "To Museum", "Shop, you have 3 Flow Balls, 522 coins"])
+
+    def test_the_shop_says_what_its_numbers_are(self):
+        # as seen in the shop (recordings/2026-12-28 shop); before: "Bouncy
+        # Road, 5, 1 / 6, ×3", and a shelf's number a second before its name
+        from game import shop
+        from screens.shop import Shop
+        self.addCleanup(setattr, shop, "shelf", shop.shelf)
+        name, price, about = (1, "titleT_gateU"), (1, "titleT_gateL"), (2, "itemT")
+        shelf, have = (3, "coutT"), (4, "noriT")
+        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
+        secret = {name: "???", price: "8", about: "This one is still a secret."}
+        for positions, said_wanted in (
+                (True, ["Bouncy Road, 5 Flow Balls, 1 of 3, See?, shelf 1 of 6, you have 3 Flow Balls",
+                        "???, 8 Flow Balls, 2 of 3, This one is still a secret.",
+                        "???, 8 Flow Balls, 3 of 3, This one is still a secret.",
+                        "Karate, 1 Flow Ball, 1 of 3, Punch!, shelf 2 of 6",
+                        "Sold out., Thank you., you have 2 Flow Balls"]),
+                (False, ["Bouncy Road, 5 Flow Balls, See?, you have 3 Flow Balls",      # no shelf either
+                         "???, 8 Flow Balls, This one is still a secret.",
+                         "???, 8 Flow Balls, This one is still a secret.",
+                         "Karate, 1 Flow Ball, Punch!",
+                         "Sold out., Thank you., you have 2 Flow Balls"])):
+            reader, said = Shop(), []
+            reader.detect = lambda mem: True
+            ctx = Context(speech, lambda text: None, None)
+            ctx.words, ctx.menu = words.WORDS, Menu([])
+            ctx.menu.positions.value = positions
+            for at, texts in (
+                    ((0, 0), {name: "Bouncy Road", price: "5", shelf: "1 / 6", have: "×3", about: "See?"}),
+                    ((0, 1), {**secret, shelf: "1 / 6", have: "×3"}),
+                    ((0, 2), {**secret, shelf: "1 / 6", have: "×3"}),
+                    ((1, 0), {shelf: "2 / 6", have: "×3"}),       # sliding
+                    ((1, 0), {name: "Karate", price: "1", shelf: "2 / 6", have: "×3", about: "Punch!"}),
+                    ((1, 0), {name: "Sold out.", shelf: "2 / 6", have: "×2", about: "Thank you."})):
+                shop.shelf = lambda mem, at=at: ("flow_balls", *at, 3)
+                reader.texts = FakeTexts(texts)
+                for _ in range(8):
+                    step([reader], None, ctx)
+            self.assertEqual(ctx.errors_reported, set())
+            self.assertEqual(said, said_wanted)
+
+    def test_a_part_that_comes_later_does_not_cut_off_the_name(self):
+        # in the menus the name is said after two polls: what shows only
+        # then is added to it
+        badge, museum, about = {(1, "nameT"): "Badge"}, {(1, "titleT"): "Mascot"}, {(1, "explainT"): "Cute."}
+        self.assertEqual(self.play(badge, museum, {**museum, **about}),
+                         [("Badge", True), ("Mascot", True), ("Cute.", False)])
+
+    def test_a_menus_texts_come_sooner_but_talk_does_not(self):
         name, talk = {(1, "titleT"): "Dog Ninja"}, {(1, "T_window"): "Whoa!"}
         self.assertEqual(self.polls_until_said(name), 5)
-        scene.has_cursor = lambda mem: True
+        scene.is_menu = lambda mem: True
         self.assertEqual(self.polls_until_said(name), 2)
         self.assertEqual(self.polls_until_said(talk), 5)
 

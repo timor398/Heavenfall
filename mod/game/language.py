@@ -19,6 +19,7 @@ class Language:
     def __init__(self):
         self.texts = None
         self.found = None       # (language, address, bytes)
+        self.last = None        # the language last found, for words asked for without the memory
         self.wait = 0
 
     def now(self, mem):
@@ -41,6 +42,7 @@ class Language:
             at = heap.find(data)
             if at >= 0:
                 self.found, self.wait = (language, start + at, data), 0
+                self.last = language
                 return language
         return None
 

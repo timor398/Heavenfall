@@ -1,25 +1,45 @@
 """data/words.tsv against the code: every name has a line in every language
-the game has, every line is used."""
+the game has, or one line for all of them; every line is used. And the kit's
+words (settings, key help) come in the language being played."""
 
 import os
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+import main  # noqa: E402
 import paths  # noqa: E402
-from game import medals, messages, results  # noqa: E402
+from game import cafe, medals, messages, results, shop  # noqa: E402
+from game.language import LANGUAGE  # noqa: E402
+from retroaccess.actions import words_for  # noqa: E402
 from retroaccess.wordcheck import problems  # noqa: E402
 from screens import everything  # noqa: E402
+from words import COUNTED, WORDS  # noqa: E402
 
-# Said with words.local: one line per language
+LANGUAGES = list(messages.FOLDERS.values())
+# Said with words.local, or by the kit through WORDS
 LOCAL = (set(everything.ON_CHANGE.values()) | set(medals.RATINGS.values())
-         | {name for _pane, name in results.GRADES})
-NAMES = ["%s_%s" % (name, language) for name in LOCAL for language in messages.FOLDERS.values()]
+         | {name for _pane, name in results.GRADES}
+         | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf"}
+         | set(words_for(main.KEYS)) | set(main.MENU.words()))
+NAMES = [line for name in LOCAL
+         for line in ([name] if name in WORDS.words else ["%s_%s" % (name, code) for code in LANGUAGES])]
 
 
 class WordsFile(unittest.TestCase):
     def test_words_fit_the_code(self):
         self.assertEqual(problems(paths.WORDS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
+
+    def test_what_the_game_counts_has_words(self):
+        used = {money for _step, money in shop.CATEGORIES} | set(cafe.COUNTERS.values())
+        self.assertEqual(used, set(COUNTED))
+
+    def test_the_kits_words_follow_the_language(self):
+        self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
+        for language, on in ((None, "on"), ("EN", "on"), ("GE", "an")):
+            LANGUAGE.last = language
+            self.assertEqual(WORDS["setting_on"], on)
+            self.assertEqual(WORDS["setting_percent"], "{}%")
 
 
 if __name__ == "__main__":

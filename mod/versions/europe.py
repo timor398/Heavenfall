@@ -13,7 +13,8 @@ TITLE_SCENE = 0x4F02D4      # kind: title screen and file menu
 LIST_SCENE = 0x4F2B20       # kind: the game list
 LIST_SCREEN = 0x4F4EF0      # kind: the game list's screen; +70 low byte the selected game
 SAVE = 0x54D448             # pointer to the save data (from the code: 0024DB14)
-CHALLENGE_SCENE = 0x4F1DAC  # kind: the Challenge Train (seen live 2026-11-28)
+CHALLENGE_SCENE = 0x4F1DAC  # kind: Challenge Land, with the list of challenges (seen live 2026-11-28)
+CHALLENGE_TRAIN_SCENE = 0x4F3410    # kind: the Challenge Train between two games (from the code: 0029BABC)
 TOWER_SCENE = 0x4EFD10      # kind: a tower's game list (recordings/2026-11-28 back to the tower)
 # kind -> (offset, size, value) while the player has it in hand. Game list +200
 # (word): 1 while it comes in, 101 (hex) while an event plays (talk after a game),
@@ -27,6 +28,7 @@ BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8
 SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script, the same layout
                             # (where it is, where to go back): the drum lesson's; the endings'
                             # (seen live in Lush Tower's ending, 2026-11-28)
+SCRIPT_MANAGER = 0x54F024   # pointer to the object that runs the scripts (game/rhythm.py)
 STAR_MANAGER = 0x54F018     # pointer to the Skill Star manager (game/skill_star.py)
 LESSON = 0x406F50           # Tickflow: the drum lesson ("Play Intro"), shared by first time and replays
 LESSON_RETURN = 0x4080E0    # its last instruction: return
@@ -36,7 +38,16 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
-CURSOR_SCENES = (LIST_SCENE, TOWER_SCENE, CAFE_SCENE)   # moving a cursor swaps the texts, none is typed
+SHOP_SCENE = 0x4EFD7C       # kind: the shop (seen live 2026-12-28)
+MUSEUM_SCENE = 0x4F0728     # these four and the four addresses below: from the code (game/cursor.py)
+BADGE_SCENE = 0x4F0124
+MEMORIES_SCENE = 0x4F0268
+MASCOT_SCENE = 0x4F06BC
+MUSEUM_ROWS = 0x4C920C      # the museum's rows, 1C hex bytes each; first how many games
+BADGE_GRID = 0x543F5C       # columns, then rows
+MASCOT_GRID = 0x5482E0
+CHALLENGE_LISTS = 0x54F048  # pointer to the object with each world's challenges
+SLIDING_SCENES = (LIST_SCENE, TOWER_SCENE, CAFE_SCENE)  # a move slides the next name in (scene.names_slide)
 CAFE_LOWER = 0x4F9D60       # kinds of the Café's touch pages: its own icons (manual, voice),
 CAFE_SETTINGS_ICON = 0x4F9DA8   # the Settings / Close icon,
 CAFE_SETTINGS = 0x4F9DCC    # the settings page,

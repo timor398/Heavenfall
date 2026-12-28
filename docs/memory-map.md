@@ -116,6 +116,80 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Game list screen 4F4EF0: +70 low byte, the selected game: 59 (hex) Karate
   Man, 05 Fillbots, 07 Air Rally.
 
+## Practice or real game (from the code and all scripts, 2026-12-28)
+
+- Scene object +98: the scene's number (resources.md). 00 to 43 hex are the
+  rhythm games, remixes and endless games. Seen in the recording "2026-11-27
+  score": 17 Rhythm Rally, 26 Flipper-Flop, 49 prologue, 4A results, 47 list.
+- [0054F024] + A30 (byte): 1 while the pause menu offers Skip. Script command
+  6F sets it (00288D50), the pause menu reads it (002810F8). A practice turns
+  it on before its first line, and the script that ends a practice (004CC894)
+  turns it off.
+- Checked in every game script: all 762 text lines fit (275 of a practice, 468
+  of a real game, the rest rules and advice, which count as practice). In the
+  recording it is 1 in both practices and 0 from the skip on.
+- Not usable: the mode (command 2B, table at 0055084C) stays 0 in Karate Man,
+  Sick Beats, Coin Toss and Clap Trap. +A6 only says a game has a practice.
+- Frog Hop's bubble in the song is ntrFrogL_voice_turn, in window_T: the same
+  box as the practice talk.
+
+## The Challenge Train between two games (from the code, 2026-12-28; not yet seen live)
+
+- Scene kind 4F3410, number 5A (made at 0029BABC, update 00298E4C). Before it
+  comes Challenge Land with the list of challenges: 4F1DAC, number 59.
+- Challenge Land's entrance (update 001D3B64): left and right choose between
+  Perfect Campaign (+F7 is 1, titleT_game1) and Challenges Entrance (+F7 is
+  0, titleT_game2). The name is swapped at once.
+- +A8 (word), the step: 2 the player chooses, 3 and 4 leaving for the game, 5
+  the "Clear!", 6 and 8 the train moves on, 7 a life lost, 9 the goal, 10 and
+  up game over.
+- +34C (byte): not 0 just after a game, until its result is handled
+  (00298C50). The step is 2 at that moment.
+- +344 (byte): the stop the train is at, FF before the first. +345: which game
+  of a stop with several.
+- The page of the next game is titleT_game1, explainT, ruleT, aimT, practiceT
+  and T_tempo. It is written (00226670) at the end of step 8, just before step
+  2. Until then it holds the game just played.
+
+## The shop (from the code and live, 2026-12-28)
+
+- Scene kind 4EFD7C, number 52, update 00164714. +A8 the category: 0 items, 1
+  music, 2 rhythm games. +A4 the step: 2 choosing a category, at the shelves
+  5, 8 or 0B (by category). Seen live: rhythm games.
+- The money that counts: coins for items and music, Flow Balls for games (the
+  update shows one counter or the other as it opens a category, 0025816C).
+- +AC, +B0, +B4: the shelves of each category. There +18 is the shelf and +1C
+  the place on it, both from 0. Seen live: both 0 at shelf 1 of 6, first game.
+  +20 points to the shelf itself, whose +0C is how many things it holds (3 live).
+- A move (001E72C0) changes the place, name and price at once. While the
+  shelves slide, the name's screen is off, but the shelf's number (coutT) is
+  already the new one.
+- Code group 4 kind 2 in a text means "no text": it is all there is in
+  money_unit and coin_unit. So "You want to buy Bouncy Road for 5 ?" is what
+  the game itself shows; no picture is left out.
+
+## Where the cursor is (from the code, 2026-12-28)
+
+Read by `mod/game/cursor.py`. All count from 0, in the scene object unless it says otherwise. Checked in a recording: the game list. The fixed tables were read live. The rest is only from the code.
+
+- Game list 4F2B20: +1E8 the rows. There +218 how many, +21C which, +204 a list of pointers to them. In a row: +0C its kind, +124 how many places, +128 which. In a row of kind 1, +11C is a list with the order, and +128 is a number in that list (00166B60, 00253C50, 001679A4).
+- Tower 4EFD10: +F8 the floor, 0 the lowest, five floors (002590E0).
+- Café 4F05E4: +D4 the counter, 0 to 4 from the left. +D8 its left or right half, only at counters 1 and 4. The right half of 4 needs byte +2D98 of the file played (001929EC, 0038B8A0).
+- Museum 4F0728: +AC the step (1 choosing), +B0 the row, +BC the place in it. The rows are at 4C920C, 1C hex bytes each, first how many games (00198094).
+- Badges 4F0124: +104 the column, +108 the row. 543F5C holds how many of each: 5 and 4 (001811D4).
+- Mascots 4F06BC: +100 the column, +104 the row. 5482E0: 5 and 4 (0019692C).
+- Memories 4F0268: +B0, three of them (001829C4).
+- Challenge Land 4F1DAC: +F4 the step (3 at the entrance), +F7 0 the challenges (right), 1 the Perfect Campaign (left).
+- Its wheel of challenges: +310 the wheel. There +24 the world, +14 + 4 per world the place in it, +26 on a byte per challenge number: is it open. The wheel passes by closed ones (003634E8, 003633EC, 00204874). The challenges of each world: the object at [54F048], +7B28 + 4 per world how many (10, 15 and 15 live), +7B34 + 28 hex per world their numbers.
+
+## The Café's counters (from the code, 2026-12-28)
+
+- Filled by 00335760 and 00244928, by the game's own labels: info_coinT_00 and
+  info_coinT_02 coins (coffee_money), info_coinT_01 Flow Balls
+  (coffee_coin_num), info_goatT_00 the goat's level (coffee_goat_lv),
+  info_goatT_01, 02 and 03 normal, silver and gold turnips
+  (coffee_goat_food_num_normal, _silver, _gold).
+
 ## The talk box (from the code, Ghidra 2026-11-28; not yet seen live)
 
 - [0054D044]: the talk box last started (set by 003577F4, which starts a

@@ -1,5 +1,7 @@
 """The mod's own keys (while RetroArch is in front).
 
+F1: the keys that work now. Control+M: the mod's settings, which have the
+arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
 N, M: the touch buttons of the screen showing (game/touch.py): N steps to
 the next and says its name in the game's words, M taps the one N last
@@ -7,6 +9,7 @@ said (or says the first, if N wasn't pressed on this screen). The tap says
 nothing: the game's own sound and what comes next tell."""
 
 from game import layers, touch
+from retroaccess.actions import Action, Group, say_keys
 from words import local
 
 COINS = "moneyT"
@@ -39,7 +42,7 @@ class TouchKeys:
         at = 0 if not self.chosen or self.chosen[0] != names else (self.chosen[1] + 1) % len(names)
         self.chosen = (names, at, touch.place(mem, found[at][1]))
         ctx.log("KEY touch %d of %d: %s" % (at + 1, len(names), names[at]))
-        ctx.say(names[at])
+        ctx.say(", ".join([names[at]] + ctx.position(at + 1, len(names))))
 
     def tap(self, mem, ctx):
         found = touch.buttons(mem)
@@ -56,4 +59,13 @@ class TouchKeys:
 
 
 TOUCH = TouchKeys()
-KEYS = {"c": say_coins, "n": TOUCH.step, "m": TOUCH.tap}
+
+
+def groups(menu):
+    """All the keys. The settings first: open, they have their keys."""
+    return [menu.keys(),
+            Group("always", [Action("coins", "c", say_coins),
+                             Action("next_touch", "n", TOUCH.step),
+                             Action("tap_touch", "m", TOUCH.tap),
+                             Action("settings", "ctrl_m", menu.toggle),
+                             Action("help", "f1", say_keys)])]

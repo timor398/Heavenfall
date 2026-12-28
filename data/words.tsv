@@ -21,6 +21,65 @@ coins_FR	{} pièces
 coins_GE	{} Münzen
 coins_IT	{} monete
 coins_SP	{} monedas
+# The shop and the Café: the game shows only the number, with a picture or at
+# a fixed place. "Flow Balls" is from the game's own sentences ("You don't
+# have enough Flow Balls for that."), "turnips" and "gold turnips" too. The
+# rest is ours. The lines with _one are for exactly one.
+coins_one_EN	{} coin
+coins_one_FR	{} pièce
+coins_one_GE	{} Münze
+coins_one_IT	{} moneta
+coins_one_SP	{} moneda
+turnips_EN	{} turnips
+turnips_FR	{} navets
+turnips_GE	{} Rüben
+turnips_IT	{} rape
+turnips_SP	{} nabos
+turnips_one_EN	{} turnip
+turnips_one_FR	{} navet
+turnips_one_GE	{} Rübe
+turnips_one_IT	{} rapa
+turnips_one_SP	{} nabo
+silver_turnips_EN	{} silver turnips
+silver_turnips_FR	{} navets argentés
+silver_turnips_GE	{} silberne Rüben
+silver_turnips_IT	{} rape argentate
+silver_turnips_SP	{} nabos plateados
+silver_turnips_one_EN	{} silver turnip
+silver_turnips_one_FR	{} navet argenté
+silver_turnips_one_GE	{} silberne Rübe
+silver_turnips_one_IT	{} rapa argentata
+silver_turnips_one_SP	{} nabo plateado
+gold_turnips_EN	{} gold turnips
+gold_turnips_FR	{} navets dorés
+gold_turnips_GE	{} goldene Rüben
+gold_turnips_IT	{} rape dorate
+gold_turnips_SP	{} nabos dorados
+gold_turnips_one_EN	{} gold turnip
+gold_turnips_one_FR	{} navet doré
+gold_turnips_one_GE	{} goldene Rübe
+gold_turnips_one_IT	{} rapa dorata
+gold_turnips_one_SP	{} nabo dorado
+flow_balls_EN	{} Flow Balls
+flow_balls_FR	{} orbes talent
+flow_balls_GE	{} Rhythmuskugeln
+flow_balls_IT	{} sfere del ritmo
+flow_balls_SP	{} esferas musicales
+flow_balls_one_EN	{} Flow Ball
+flow_balls_one_FR	{} orbe talent
+flow_balls_one_GE	{} Rhythmuskugel
+flow_balls_one_IT	{} sfera del ritmo
+flow_balls_one_SP	{} esfera musical
+you_have_EN	you have {}
+you_have_FR	tu as {}
+you_have_GE	du hast {}
+you_have_IT	hai {}
+you_have_SP	tienes {}
+shelf_EN	shelf {} of {}
+shelf_FR	étagère {} sur {}
+shelf_GE	Regal {} von {}
+shelf_IT	scaffale {} di {}
+shelf_SP	estante {} de {}
 # A game's result on the game list, drawn as a picture on its icon (gold frame:
 # Superb, platinum: Perfect, a mark: OK). The game has these words only inside
 # longer lines; these are taken from them: "Memories of Superb / OK" (the
@@ -46,3 +105,152 @@ rating_try_again_FR	Essayez encore
 rating_try_again_GE	Noch mal
 rating_try_again_IT	Riprova
 rating_try_again_SP	Otra vez
+# The mod's settings (Control+M). Not checked by a native speaker.
+setting_bubbles_EN	text bubbles in games
+setting_bubbles_FR	bulles de texte dans les jeux
+setting_bubbles_GE	Sprechblasen in Spielen
+setting_bubbles_IT	fumetti nei giochi
+setting_bubbles_SP	bocadillos de texto en los juegos
+setting_positions_EN	positions
+setting_positions_FR	positions
+setting_positions_GE	Positionen
+setting_positions_IT	posizioni
+setting_positions_SP	posiciones
+setting_on_EN	on
+setting_on_FR	activé
+setting_on_GE	an
+setting_on_IT	attivo
+setting_on_SP	activado
+setting_off_EN	off
+setting_off_FR	désactivé
+setting_off_GE	aus
+setting_off_IT	disattivato
+setting_off_SP	desactivado
+setting_percent	{}%
+setting_position_EN	{} of {}
+setting_position_FR	{} sur {}
+setting_position_GE	{} von {}
+setting_position_IT	{} di {}
+setting_position_SP	{} de {}
+setting_not_saved_EN	not saved
+setting_not_saved_FR	non enregistré
+setting_not_saved_GE	nicht gespeichert
+setting_not_saved_IT	non salvato
+setting_not_saved_SP	no guardado
+setting_defaults_EN	restore defaults
+setting_defaults_FR	rétablir les réglages par défaut
+setting_defaults_GE	Standardeinstellungen wiederherstellen
+setting_defaults_IT	ripristina impostazioni predefinite
+setting_defaults_SP	restaurar valores predeterminados
+setting_defaults_sure_EN	{} again to restore
+setting_defaults_sure_FR	encore {} pour rétablir
+setting_defaults_sure_GE	noch einmal {} zum Wiederherstellen
+setting_defaults_sure_IT	ancora {} per ripristinare
+setting_defaults_sure_SP	{} otra vez para restaurar
+setting_defaults_done_EN	defaults restored
+setting_defaults_done_FR	réglages par défaut rétablis
+setting_defaults_done_GE	Standardeinstellungen wiederhergestellt
+setting_defaults_done_IT	impostazioni predefinite ripristinate
+setting_defaults_done_SP	valores predeterminados restaurados
+settings_closed_EN	settings closed
+settings_closed_FR	réglages fermés
+settings_closed_GE	Einstellungen geschlossen
+settings_closed_IT	impostazioni chiuse
+settings_closed_SP	ajustes cerrados
+settings_no_keys_EN	settings can't open, the keyboard can't be blocked
+settings_no_keys_FR	impossible d'ouvrir les réglages, le clavier ne peut pas être bloqué
+settings_no_keys_GE	Einstellungen lassen sich nicht öffnen, die Tastatur kann nicht gesperrt werden
+settings_no_keys_IT	impossibile aprire le impostazioni, la tastiera non può essere bloccata
+settings_no_keys_SP	no se pueden abrir los ajustes, no se puede bloquear el teclado
+# F1, the mod's keys that work now: what each does, and the key.
+key_help_line	{}: {}
+key_help_none_EN	no mod keys work here
+key_help_none_FR	aucune touche du mod ne marche ici
+key_help_none_GE	hier geht keine Taste des Mods
+key_help_none_IT	qui non funziona nessun tasto della mod
+key_help_none_SP	aquí no funciona ninguna tecla del mod
+action_coins_EN	coins
+action_coins_FR	pièces
+action_coins_GE	Münzen
+action_coins_IT	monete
+action_coins_SP	monedas
+action_next_touch_EN	next touch button
+action_next_touch_FR	bouton tactile suivant
+action_next_touch_GE	nächste Touch-Schaltfläche
+action_next_touch_IT	pulsante touch successivo
+action_next_touch_SP	siguiente botón táctil
+action_tap_touch_EN	tap touch button
+action_tap_touch_FR	toucher le bouton tactile
+action_tap_touch_GE	Touch-Schaltfläche antippen
+action_tap_touch_IT	tocca il pulsante touch
+action_tap_touch_SP	tocar el botón táctil
+action_settings_EN	mod settings
+action_settings_FR	réglages du mod
+action_settings_GE	Mod-Einstellungen
+action_settings_IT	impostazioni della mod
+action_settings_SP	ajustes del mod
+action_next_setting_EN	next setting
+action_next_setting_FR	réglage suivant
+action_next_setting_GE	nächste Einstellung
+action_next_setting_IT	impostazione successiva
+action_next_setting_SP	ajuste siguiente
+action_previous_setting_EN	previous setting
+action_previous_setting_FR	réglage précédent
+action_previous_setting_GE	vorige Einstellung
+action_previous_setting_IT	impostazione precedente
+action_previous_setting_SP	ajuste anterior
+action_higher_EN	higher
+action_higher_FR	augmenter
+action_higher_GE	höher
+action_higher_IT	aumenta
+action_higher_SP	subir
+action_lower_EN	lower
+action_lower_FR	diminuer
+action_lower_GE	niedriger
+action_lower_IT	diminuisci
+action_lower_SP	bajar
+action_choose_setting_EN	choose
+action_choose_setting_FR	choisir
+action_choose_setting_GE	auswählen
+action_choose_setting_IT	scegli
+action_choose_setting_SP	elegir
+action_close_settings_EN	close settings
+action_close_settings_FR	fermer les réglages
+action_close_settings_GE	Einstellungen schließen
+action_close_settings_IT	chiudi le impostazioni
+action_close_settings_SP	cerrar los ajustes
+key_ctrl_EN	Control {}
+key_ctrl_FR	Contrôle {}
+key_ctrl_GE	Steuerung {}
+key_ctrl_IT	Control {}
+key_ctrl_SP	Control {}
+key_up_EN	Up
+key_up_FR	Haut
+key_up_GE	Pfeil hoch
+key_up_IT	Su
+key_up_SP	Arriba
+key_down_EN	Down
+key_down_FR	Bas
+key_down_GE	Pfeil runter
+key_down_IT	Giù
+key_down_SP	Abajo
+key_left_EN	Left
+key_left_FR	Gauche
+key_left_GE	Pfeil links
+key_left_IT	Sinistra
+key_left_SP	Izquierda
+key_right_EN	Right
+key_right_FR	Droite
+key_right_GE	Pfeil rechts
+key_right_IT	Destra
+key_right_SP	Derecha
+key_enter_EN	Enter
+key_enter_FR	Entrée
+key_enter_GE	Eingabe
+key_enter_IT	Invio
+key_enter_SP	Intro
+key_escape_EN	Escape
+key_escape_FR	Échap
+key_escape_GE	Escape
+key_escape_IT	Esc
+key_escape_SP	Escape

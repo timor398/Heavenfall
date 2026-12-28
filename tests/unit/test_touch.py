@@ -34,6 +34,9 @@ class Ctx:
     def write(self, addr, data, why):
         self.writes.append((addr, bytes(data)))
 
+    def position(self, at, count):
+        return ["%d of %d" % (at, count)]
+
 
 def u32(n):
     return n.to_bytes(4, "little")
@@ -87,10 +90,10 @@ class TouchTest(unittest.TestCase):
     def test_step_and_tap(self):
         keys, ctx, mem = TouchKeys(), Ctx(), memory()
         keys.tap(mem, ctx)                  # nothing chosen yet: says the first, taps nothing
-        self.assertEqual((ctx.said, ctx.writes), (["Café"], []))
+        self.assertEqual((ctx.said, ctx.writes), (["Café, 1 of 2"], []))
         keys.step(mem, ctx)
         keys.step(mem, ctx)                 # wraps around
-        self.assertEqual(ctx.said, ["Café", "Challenges", "Café"])
+        self.assertEqual(ctx.said, ["Café, 1 of 2", "Challenges, 2 of 2", "Café, 1 of 2"])
         keys.tap(mem, ctx)
         self.assertEqual(ctx.writes, [(CAFE + touch.STATE, bytes([touch.TAPPED]))])
         keys.step(mem, ctx)

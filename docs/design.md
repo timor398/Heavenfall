@@ -9,7 +9,12 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Citra core in RetroArch. Since 2026-11-28 also the Azahar core and Azahar on its own, for players who only have that. All three confirmed by the user. The Azahar core keeps its own save.
 - The game file is found without being played first. If it is nowhere, the mod says once "start the game in RetroArch or Azahar" and waits.
 - Our own words, because the game has no clean text for them: the coins, and a game's result (Superb, OK, Perfect; from the game's own longer lines). The user agreed. Not checked by native speakers.
-- Lines the game says out loud are not read: `data/not_said.tsv`. So far Flipper-Flop's counts.
+- Lines the game says out loud (Flipper-Flop's counts, Frog Hop's "Spin it, boys") follow the text bubbles setting (the user, 2026-12-28; before, the counts were never read). Those in a practice are in `data/said_aloud.tsv`, because the rest of a practice is always read. `data/not_said.tsv` is for lines that are never read: only Challenge Land's Download Play button.
+- A settings menu, Control+M, the kit's own (2026-12-28, the user asked). The first setting is text bubbles in games. The descriptions of what happens on screen get theirs there once they exist.
+- Text bubbles in games is on by default, so nobody misses text without knowing it. Off, it leaves out everything a rhythm game writes while it is played for real: bubbles, song words, the song's name and artist. Practices are always read (but for the lines the game says out loud), and so are "Go for Perfect!", the pause menu and the results. It is practice as long as the game offers Skip in the pause menu (memory map, "Practice or real game").
+- On the Challenge Train the next game's page is read once the game has written it, not while the train moves on (2026-12-28).
+- The shop says what its numbers are (the user agreed, 2026-12-28): "Bouncy Road, 5 Flow Balls", the description, "shelf 1 of 6", "you have 3 Flow Balls". Our own words, because the game shows a picture or a bare number. The question before buying stays as the game writes it ("for 5 ?"). The Café the same way: "Shop, you have 3 Flow Balls, 522 coins", and at the goat the turnips, silver turnips and gold turnips.
+- Positions in every menu, on by default, with one setting for all of them (the user, 2026-12-28): "Fillbots, Superb, 2 of 4", then the description. The shop's shelf number follows the same setting. The place comes right after the name (in the shop after the price), before a long description, so a quick move still says it. Both numbers come from the game (`mod/game/cursor.py`); where they aren't known, nothing is said. On the game list it is the place in the row, in a tower the floor from the bottom. On the wheel of challenges only the open ones count. In the file menu "2 of 4" takes the place of the slot's number.
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change.
 - A tap on a touch button makes no button sound (no finger; memory map, "Touch buttons"). Fine as it is.
 - Sick Beats: a beep per virus laugh, a beat before the press, from its direction. Confirmed for every colour.
@@ -17,7 +22,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Skipping an ending with Start or Select: the song plays on until the next music. Fine.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
-- Speed on the game list, in the towers and in the Café (2026-12-28). These three wait 2 polls instead of 5, because a cursor swaps their texts and none is typed (`CURSOR_SCENES`). Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
+- Speed in the menus (2026-12-28): the game list, towers, Café, shop, museum, badges, memories, mascots, Challenge Land and the Challenge Train (`scene.MENUS`) wait 2 polls instead of 5, because a move swaps their texts at once. Someone talking keeps 5 there, because talk is typed. Measured on the game list only. Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
 - Where the game slides, speech comes after the slide, because the game only shows the name then (on the list its cursor also changes only then): about 0.3 s in the Café, 0.7 to 1.3 s to another land on the list.
 - On those screens a score or price waits for the name it belongs to: during a slide it is still the old place's. The plan was a file per screen that follows the cursor. It wasn't needed: the wait was the general reader's, not the reading.
 
@@ -53,6 +58,7 @@ To check in the README: that RetroArch needs Network Commands (not tested with t
 
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
-- The Feed Goat's counts (turnip pictures), and question marks.
+- The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
+- No positions yet: a stop of the Challenge Train with several games, the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
 - "ready", said by the kit, is always English.
 - Mii faces don't draw on the Citra core: a plain square.

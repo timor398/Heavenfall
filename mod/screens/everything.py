@@ -1,8 +1,8 @@
 """The general reader: says every text that appears or changes, on any screen
 that has no file of its own. Comes last in SCREENS.
 
-- A text is said once it has stayed the same for SETTLE polls (fewer on the
-  game list, in the towers and in the Café). If it then
+- A text is said once it has stayed the same for SETTLE polls (fewer in the
+  menus, but for someone talking). If it then
   grows (dialogue is typed, with pauses), only the new part is said, after
   the part before.
 - Texts that appear together are said together, top screen first, from top
@@ -17,12 +17,20 @@ that has no file of its own. Comes last in SCREENS.
   what is still there is not said again (Blue Birds' "You" after every
   pause, 2026-11-28).
 - Numbers the game draws as pictures (PICTURES: the score after a game) are
-  read from memory and taken as one more text."""
+  read from memory and taken as one more text. So is the place in a menu
+  ("3 of 4", game/cursor.py), after the name and its result.
+- A setting (SAY_BUBBLES) turns off what a rhythm game writes while it is
+  played for real: speech bubbles, song words, the song's name. Its practice
+  (but for lines the game says out loud) and what the game lays over it ("Go
+  for Perfect!") are always said.
+- On the Challenge Train the next game's page waits until it is written."""
 
+import paths
+from retroaccess.options import Switch
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers, medals, results, scene, talk
+from game import challenge, cursor, layers, medals, results, rhythm, scene, talk
 from game.language import LANGUAGE, label_text
 from words import local
 
@@ -34,17 +42,18 @@ ON_CHANGE = {"moneyT": "coins"}
 # to find their character, by ear it says nothing. Blue Birds' end card
 # ("Fin.", only in that game's layout): the end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
-# Game lines never said, by the game's label (data/not_said.tsv, the user
-# edits it): lines the game already says out loud (Flipper-Flop's counts).
+SAY_BUBBLES = Switch("bubbles", True)   # the player's setting, in main.py's MENU
 
 
-class NotSaid:
-    """The words of data/not_said.tsv's labels, in the language played."""
+class Lines:
+    """The words of a file's labels, in the language played. The files, which
+    the user edits: data/not_said.tsv, never said; data/said_aloud.tsv,
+    practice lines the game says itself (Flipper-Flop's counts), said only
+    with SAY_BUBBLES on."""
 
-    def __init__(self):
-        import paths
+    def __init__(self, path):
         from retroaccess.tsv import rows
-        self.labels = [row[0].strip() for row in rows(paths.NOT_SAID, 2)]
+        self.labels = [row[0].strip() for row in rows(path, 2)]
         self.language, self.words = None, set()
 
     def get(self, mem):
@@ -96,27 +105,31 @@ PICTURES = {"score": (results.score, None),
 class Everything(Screen):
     name = "general reader"
     SETTLE = 5      # polls a text must stay the same (a quarter second)
-    # The same where a cursor swaps the texts and none is typed: the game
-    # writes the name, description and score of a move within 45 ms of each
-    # other (measured 2026-12-28), less than a poll.
-    CURSOR_SETTLE = 2
+    # The same in the menus (scene.MENUS): on the game list the name,
+    # description and score of a move are written within 45 ms of each other
+    # (measured 2026-12-28), less than a poll.
+    MENU_SETTLE = 2
     # A text said, gone and back with the same words within this many polls
     # (a second) only blinked: not said again. The Perfect Campaign's "Go for
     # Perfect!" blinks off for a third of a second twice as a game starts
-    # (recordings/2026-12-06 go for perfect repeats).
+    # (recordings/2026-12-06 go for perfect repeats). Not a blink if something
+    # else was said in between: walking around Challenge Land, a place's name
+    # is back within a second too.
     BLINK = 20
 
     def __init__(self):
         self.texts = layers.Texts()
         self.counts = {}    # ON_CHANGE box name -> its last words, kept over screens
         self.keep = False   # left for a box over the screen: keep what was said
-        self.not_said = NotSaid()
+        self.not_said = Lines(paths.NOT_SAID)
+        self.said_aloud = Lines(paths.SAID_ALOUD)
         self.reset()
 
     def reset(self):
         self.seen = {}      # (screen, box) -> [words, polls it was the same]
         self.said = {}      # (screen, box) -> words said
-        self.away = {}      # (screen, box) -> [words said, polls left]: gone, may blink back
+        # (screen, box) -> [words said, polls left, nothing else said since]: gone, may blink back
+        self.away = {}
         self.gone = True    # something said is no longer there: cut it off
         self.ready = 0      # polls the scene has been ready
 
@@ -133,23 +146,33 @@ class Everything(Screen):
         # choice: overlay = True): what is still there was said already.
         self.keep = getattr(ctx.active, "overlay", False)
 
-    def add_picture(self, now, key, words, after):
-        """now with the picture's words, right after the box it belongs to
-        (said again whenever that box changes), else at the end."""
+    def add(self, now, name, words, after):
+        """now with words that are in no box of the game (a picture's, the
+        place in a menu), right after the box they belong to (said again
+        whenever that box changes), else at the end. No words: now as it is."""
+        if not words:
+            return now
+        key = ("no box", name)
         if not after:
             return {**now, key: words}
         after = (after,) if isinstance(after, str) else after
         box = next((k for k in now if k[1] in after), None)
         if box is None:
-            return now          # its box isn't there: neither is the picture
-        if self.said.get(box) != now[box]:
+            return now          # their box isn't there: neither are they
+        if (self.said.get(box) or self.away.get(box, [None])[0]) != now[box]:
             self.said.pop(key, None)
+            self.away.pop(key, None)        # not a blink: it comes with another name
         out = {}
         for k, w in now.items():
             out[k] = w
             if k == box:
                 out[key] = words
         return out
+
+    def dress(self, mem, now, ctx):
+        """For a screen that is read like this but needs other words or
+        another order (shop.py): the texts showing, as they are to be said."""
+        return now
 
     def update(self, mem, ctx):
         try:
@@ -158,33 +181,42 @@ class Everything(Screen):
             # the game is about to leave for an event (a tower's ending
             # talk): what shows meanwhile is not the player's
             leaving = medals.tower_ending_coming(mem)
+            left_out = set(NEVER)
+            if challenge.page_is_old(mem):
+                left_out |= challenge.PAGE
+            if not SAY_BUBBLES.value and rhythm.playing(mem):
+                left_out |= rhythm.BUBBLES
+            place = cursor.position(mem)
+            if place:
+                now = self.add(now, "position", "".join(ctx.position(*place)), cursor.NAMES)
             for name, (read, after) in PICTURES.items():
-                words = read(mem)
-                if words:
-                    now = self.add_picture(now, ("picture", name), words, after)
+                now = self.add(now, name, read(mem), after)
+            now = self.dress(mem, now, ctx)
         except RetroArchError:
             return          # a screen is being built or torn down
         quiet = self.not_said.get(mem)
-        now = {k: w for k, w in now.items() if k[1] not in NEVER and w not in quiet}
-        cursor = scene.has_cursor(mem)
-        if cursor:
+        if not SAY_BUBBLES.value:
+            quiet = quiet | self.said_aloud.get(mem)
+        now = {k: w for k, w in now.items() if k[1] not in left_out and w not in quiet}
+        if scene.names_slide(mem):
             sliding = without_name(now)
             now = {k: w for k, w in now.items() if k not in sliding}
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
             words = self.said.pop(key, None)
             if words:       # said again when it comes back, unless it only blinked
-                self.away[key] = [words, self.BLINK]
+                self.away[key] = [words, self.BLINK, True]
         # names that changed, at once or after a slide that hid them
         renamed = [k for k in now if k[1] in SAID_WITH
                    and (self.said.get(k) or self.away.get(k, [None])[0]) not in (None, now[k])]
         for key in list(self.away):
-            if key in now and now[key] == self.away[key][0]:
+            if key in now and now[key] == self.away[key][0] and self.away[key][2]:
                 self.said[key] = now[key]       # blinked: still said
                 del self.away[key]
             elif key in now or self.away[key][1] <= 1:
-                del self.away[key]              # back changed, or gone for good
-                self.gone = True
+                # back changed, or gone for good; what was said since cut it off already
+                self.gone = self.gone or self.away[key][2]
+                del self.away[key]
             else:
                 self.away[key][1] -= 1
         for name in renamed:
@@ -197,7 +229,7 @@ class Everything(Screen):
         talking = {key[0] for key in now if key[1] in (DIALOGUE, typing)}
         if talking:
             now = {k: w for k, w in now.items() if k[0] in talking}
-        settle = self.CURSOR_SETTLE if cursor and not talking else self.SETTLE
+        settle = self.MENU_SETTLE if scene.is_menu(mem) and not talking else self.SETTLE
         moving = False
         for key, words in now.items():
             old = self.seen.get(key)
@@ -233,5 +265,7 @@ class Everything(Screen):
             said = ", ".join(parts)
             ctx.log("TEXT %s: %s" % (" ".join(names), said))
             # something said is no longer there (or not yet back): cut it off
-            ctx.say(said, interrupt=self.gone or bool(self.away))
+            ctx.say(said, interrupt=self.gone or any(known[2] for known in self.away.values()))
             self.gone = False
+            for known in self.away.values():
+                known[2] = False

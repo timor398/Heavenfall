@@ -24,6 +24,8 @@ below). Reports are very welcome.
 - After a game: your score ("High Score" when it is a new record) and your
   rating.
 - The Challenge Train: the chosen challenge and its goal.
+- The shop: what each thing is and costs, the shelf you are at, and the coins
+  or Flow Balls you have.
 - Other screens: any text that appears or changes is read.
 
 Sounds the mod adds in the rhythm games:
@@ -96,10 +98,14 @@ you restart it or the emulator.
 
 ## Keys
 
-The mod's keys work only while the emulator's window is in front, and not
-together with Shift, Control, Alt or the NVDA key. The emulator gets the key
-press too, so these keys should not be set to anything in your emulator.
+The mod's keys work only while the emulator's window is in front, and only
+as written here: not with an extra Shift, Control, Alt or the NVDA key. The
+emulator gets the key press too, so these keys should not be set to anything
+in your emulator. (RetroArch opens its own menu with F1 unless you change
+that.)
 
+- F1: says the mod's keys that work now.
+- Control+M: opens and closes the mod's settings.
 - C: says your coins, on screens where the game shows them.
 - N: steps through the touch-screen buttons on the screen (the game list,
   the Café and its settings), and says each one's name.
@@ -109,18 +115,41 @@ Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
 The game carries on and saves as usual.
 
+## Settings
+
+Control+M opens the settings. While they are open, the emulator gets no keys.
+The game itself is not paused.
+
+- Up and Down: another setting.
+- Left and Right: change it. Enter turns it on or off.
+- Escape or Control+M: close.
+
+The settings:
+
+- Text bubbles in games: what a rhythm game writes on screen while you play
+  it, such as speech bubbles, song words and the song's name. On at first.
+  The practice before a game is always read, except for lines the game says
+  out loud itself (Flipper-Flop's counts): those follow this setting.
+- Positions: where you are in a menu, such as "3 of 4" after a game's name.
+  Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
+- Restore defaults: press Enter twice.
+
+A change is saved at once.
+
 ## Not done yet
 
 - Only the European version.
 - The StreetPass reward's pictures (coins, turnips) are not said yet.
-- In talk choices, the answers are read, but not which one is chosen.
+- No position is said yet on the Challenge Train, when you play with
+  friends, and on the Café's settings pages.
 - The Skill Star beep doesn't sound in the museum yet.
-- Feed Goat's counts (drawn as pictures) are not said.
+- While you feed the goat, the turnip counts (drawn as pictures) are not
+  said. In the Café they are.
 - Games installed into Azahar (rather than opened as a file) are not found
   yet.
 - "... ready" is said in English, whatever the game's language.
-- The mod's own words (coins, the result names) were taken from the game's
-  own sentences but are not checked by native speakers. They are in
+- The mod's own words (coins, the result names, the settings and the key
+  help) are not checked by native speakers. They are in
   data\words.tsv, one line per language, and you can change them there.
 
 ## Reporting a problem

@@ -1,25 +1,7 @@
-# Game lines the mod never reads aloud, because the game already says them
-# out loud (or they say nothing a player needs). One line each: the game's
-# own name for the line (its label), then a tab and a note if you like.
-# It works in every language: the mod looks the words up in the language
-# being played. Delete a line to have it read again.
-#
-# Flipper-Flop: the captain calls out the flipper-roll counts himself
-# (the user, 2026-12-06). "All right, team... Attention!" stays.
-rvlGoma_roll_01	One flipper-roll!
-rvlGoma_roll_02	Two flipper-rolls!
-rvlGoma_roll_03	Three flipper-rolls!
-rvlGoma_roll_04	Four flipper-rolls!
-rvlGoma_roll_05	Five flipper-rolls!
-rvlGoma_roll_06	Six flipper-rolls!
-rvlGoma_roll_07	Seven flipper-rolls!
-rvlGoma_roll_08	Eight flipper-rolls!
-rvlGoma_roll_09	Nine flipper-rolls!
-rvlGoma_roll_10	Ten flipper-rolls!
-rvlGoma_tutorial_talk_00	One flipper-roll! (practice)
-rvlGoma_tutorial_talk_01	Two flipper-rolls! (practice)
-rvlGoma_tutorial_game_00	One flipper-roll! (practice)
-rvlGoma_tutorial_game_01	Two flipper-rolls! (practice)
+# Game lines the mod never reads aloud, because they say nothing a player
+# needs. One line each: the game's own name for the line (its label), then a
+# tab and a note if you like. It works in every language: the mod looks the
+# words up in the language being played. Delete a line to have it read again.
 #
 # Challenge Land: the Download Play button, read after every game there
 # (the user, 2026-12-06: not read for now; delete this line to have it back,

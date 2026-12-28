@@ -17,8 +17,8 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 ## Hard rules
 
 - Every language, always. Text comes from the game in the language being played, and is recognized by its label, never by English words.
-- Our own words need a line per language in `data/words.tsv` (name_EN, _FR, _GE, _IT, _SP), said with `words.local`.
-- A line the game says out loud goes in `data/not_said.tsv` by its label, not as a box name in the code.
+- Our own words need a line per language in `data/words.tsv` (name_EN, _FR, _GE, _IT, _SP), said with `words.local`; the kit's (settings, key help) come through `WORDS` in the same way.
+- Bubbles in the rhythm games follow the text bubbles setting, also when the game says them out loud. A practice line it says out loud goes in `data/said_aloud.tsv`, a line never to be read in `data/not_said.tsv`: by label, not as a box name in the code.
 - Never skip a cutscene's talk box itself: it crashed the game. `skip.py` ends story talks, the drum lesson and the endings.
 - Never skip the drum lesson when it is played again from the Café.
 - The mod's name is only in `data/words.tsv`, here and in the folder's name: it may still change.
@@ -29,7 +29,7 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 - `mod/game`: facts, never speaks. The current scene is `scene.py`, what is drawn `layers.py`, boxes and their words `panes.py`, the game's texts `messages.py` and `language.py`, scripts `tickflow.py`.
 - `mod/screens`: one file per screen. `everything.py` is the general reader for all other screens, and stays last in `SCREENS`.
 - `mod/cues`: sounds in the rhythm games. They run in `watch`, so they never take a poll from the screens.
-- `mod/keys.py`: C says the coins, N and M step through the touch buttons and tap them.
+- `mod/keys.py`: C says the coins, N and M step through the touch buttons and tap them, F1 says the keys, Control+M opens the settings. A setting is made in the file that uses it and listed in `MENU` in `main.py`.
 
 ## Docs
 
