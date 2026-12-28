@@ -8,11 +8,12 @@ picture, because not every game uses the star manager's countdown."""
 import struct
 
 import system
-from game import layers, panes
+from game import animations, layers, panes
 
 MANAGER = system.VERSION.STAR_MANAGER
 SCREEN, PHASE, COUNTDOWN = 0x04, 0x10, 0x14     # in the manager
 STAR_PANE = "P_star_00"         # the picture in the corner
+READY = 3                       # its animation "star_ready"
 
 
 class Corner:
@@ -37,6 +38,11 @@ class Corner:
             if not self.pane:
                 return None
         return struct.unpack("<f", mem.bytes(self.pane + layers.MATRIX, 4))[0]
+
+    def chance(self, mem):
+        """Is it time to earn the star? The game plays "star_ready" from the
+        chance's start until the star is got or missed."""
+        return any(number == READY for number, _at in animations.attached(mem, self.screen))
 
 
 def view(mem, ctx, args):

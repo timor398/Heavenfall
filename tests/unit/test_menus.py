@@ -187,12 +187,17 @@ class MenuTests(unittest.TestCase):
         self.assertFalse(interrupts)
 
     def test_the_same_page_on_another_screen_is_not_said_again(self):
-        rest = Rest()
-        rest.said = {(1, "T_to_shop"): "Café", (1, "T_save"): "Saving..."}
-        rest.compare({})                                        # hidden by the slide
-        now = {(2, "T_to_shop"): "Café", (2, "T_save"): "Saved"}
-        rest.compare(now)
-        self.assertEqual(rest.news(None, now)[1], ["Saved"])
+        mem = Memory(V.LIST_SCENE).now()
+        for moved, news in ((True, ["Saved"]), (False, ["Café", "Saved"])):
+            rest = Rest()
+            rest.said = {(1, "T_to_shop"): "Café", (1, "T_save"): "Saving..."}
+            rest.seen = {key: [words, 1] for key, words in rest.said.items()}
+            if moved:
+                rest.moved()
+            rest.compare(mem, {})                               # hidden, by the slide if it is a move
+            now = {(2, "T_to_shop"): "Café", (2, "T_save"): "Saved"}
+            rest.compare(mem, now)
+            self.assertEqual(rest.news(None, now)[1], news)
 
     def test_a_tower(self):
         # Lush Tower: two games with the same high score, said with each
@@ -241,7 +246,7 @@ class MenuTests(unittest.TestCase):
         rest.told = {"info_goatT_01": "19 turnips"}
         for shown, news in (("19 turnips", []), ("20 turnips", ["20 turnips"]), ("19 turnips", ["19 turnips"])):
             now = {turnips: shown}
-            rest.compare(now)
+            rest.compare(None, now)
             self.assertEqual(rest.news(None, now)[1], news)
 
     def test_the_shop(self):

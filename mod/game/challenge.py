@@ -33,7 +33,7 @@ def stop(mem):
 
 
 ENTRANCE = ("titleT_game1", "titleT_game2")     # the name of what is chosen there
-AT_ENTRANCE = {0, 1, 2, 3, 4}   # Challenge Land's steps there: coming in, choosing, leaving
+AT_ENTRANCE = {0, 1, 2, 3, 4, 0x3A}     # Challenge Land's steps there: coming in, choosing, leaving, left
 
 
 def at_entrance(mem):

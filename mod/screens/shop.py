@@ -32,6 +32,9 @@ class Shop(Menu):
     BOXES = ("titleT_game1", "titleT_gateU", "titleT_gateU2", "titleT_gateL", "titleT_gateL2", "itemT", "coutT")
     REST = ShopRest
 
+    def arriving(self, mem):
+        return shop.entering(mem)
+
     def at(self, mem):
         return shop.at(mem)
 

@@ -14,7 +14,7 @@ from game.language import game_text
 V = system.VERSION
 KIND = V.SHOP_SCENE
 STEP, CATEGORY, SHELVES = 0xA4, 0xA8, 0xAC  # in the scene; at SHELVES a pointer per category
-CHOOSING = 2                                # the step while choosing a category
+ENTERING, CHOOSING = {0, 1}, 2              # the steps: before, and while choosing a category
 PAGE, PLACE = 0x18, 0x1C                    # in a category's shelves: which shelf, which thing on it
 ON_SHELF, COUNT = 0x20, 0xC                 # the shelf itself, and in it how many things it holds
 ITEMS, MUSIC, GAMES = range(3)
@@ -37,6 +37,11 @@ GAME_IN_TEXT = (1, 0xD)                     # the code in a text that stands for
 
 # thing None: choosing a category. state: one of STATES, None if we don't know it.
 Goods = namedtuple("Goods", "category shelf place count thing state")
+
+
+def entering(mem):
+    here = scene.current(mem, KIND)
+    return here is not None and mem.u8(here + STEP) in ENTERING
 
 
 def at(mem):

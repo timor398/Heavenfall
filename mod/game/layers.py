@@ -64,7 +64,7 @@ class Trees:
     and now and then. One for all readers, so that a screen that opens is
     read once and not by each of them."""
 
-    AGAIN = 40      # polls
+    AGAIN = 120     # polls (2 s)
 
     def __init__(self):
         self.source = self.mem = None

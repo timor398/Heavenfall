@@ -14,7 +14,7 @@ def texts():
 
 
 class Language:
-    AGAIN = 100     # polls before looking again when it wasn't found
+    AGAIN = 300     # polls (5 s) before looking again when it wasn't found: that reads the whole heap
 
     def __init__(self):
         self.texts = None

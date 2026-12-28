@@ -23,7 +23,7 @@ from retroaccess.options import Switch
 from retroaccess.retroarch import RetroArchError
 from retroaccess.screen import Screen
 
-from game import layers, medals, results, rhythm, scene, talk
+from game import animations, layers, medals, results, rhythm, scene, talk
 from game.language import Lines
 from screens.after_results import AFTER_RESULTS
 from words import local
@@ -55,17 +55,12 @@ PICTURES = {"score": (results.score, None),
 
 class Everything(Screen):
     name = "general reader"
-    # Polls a text must stay the same (0.1 s). The game writes every text whole,
-    # but the boxes of one page a few frames apart, and it counts numbers up.
+    # Polls a text must be the same: read again one frame later, so that a page
+    # written halfway, or a number still counting, isn't said.
     SETTLE = 2
-    # A text said, gone and back with the same words within this many polls (a
-    # second) only blinked, like "Go for Perfect!" as a game starts: not said
-    # again. Not a blink if something else was said in between: that is the
-    # player going to another place and back.
-    BLINK = 20
     # Polls in a row that reading may fail while the game builds a screen or
     # takes it down (a second). Longer is a mistake in the mod.
-    BUILDING = 20
+    BUILDING = 60
 
     counts = {}     # ON_CHANGE box name -> its last words, one for all readers: kept over screens
 
@@ -74,7 +69,8 @@ class Everything(Screen):
         waits: never cuts off speech, but waits for the menu's words."""
         self.texts = layers.Texts()
         self.without, self.waits = frozenset(without), waits
-        self.keep = False  # left for a box over the screen: keep what was said
+        self.hold = False   # a menu is about to say its place: that comes first
+        self.keep = False   # left for a box over the screen: keep what was said
         self.not_said = Lines(paths.NOT_SAID)
         self.said_aloud = Lines(paths.SAID_ALOUD)
         self.unread = 0     # polls in a row that reading failed
@@ -83,7 +79,10 @@ class Everything(Screen):
     def reset(self):
         self.seen = {}      # (screen, box) -> [words, polls it was the same]
         self.said = {}      # (screen, box) -> words said
-        # (screen, box) -> [words said, polls left, nothing else said since]: gone, may blink back
+        # (screen, box) -> [words said, animations.Hidden, nothing else said since]: gone, but an
+        # animation may bring it back, like "Go for Perfect!", which blinks as a game starts.
+        # Then it isn't said again, unless something else was said in between: that is the
+        # player going to another place and back.
         self.away = {}
         self.gone = True    # something said is no longer there: cut it off
         self.ready = 0      # polls the scene has been ready
@@ -108,15 +107,15 @@ class Everything(Screen):
             now = self.showing(mem, ctx)
             # leaving for a tower's ending talk: what shows meanwhile is not the player's
             ready = scene.ready(mem) and not medals.tower_ending_coming(mem)
+            self.compare(mem, now)
         except RetroArchError as e:
             self.failed_read(ctx, e)
             return
         self.unread = 0
-        self.compare(now)
         settled = self.settled(now, self.SETTLE)
         # ready for a moment first: a box may come in just after (the list's name)
         self.ready = self.ready + 1 if ready else 0
-        if settled and self.ready >= self.SETTLE:
+        if settled and self.ready >= self.SETTLE and not self.hold:
             self.speak(ctx, *self.news(mem, now))
 
     def failed_read(self, ctx, error):
@@ -182,22 +181,20 @@ class Everything(Screen):
         """The words last said of a box, also when it may only have blinked."""
         return self.said.get(key) or self.away.get(key, [None])[0]
 
-    def compare(self, now):
+    def compare(self, mem, now):
         """Keep what was said in step with what shows: gone, or only blinked."""
         for key in [k for k in self.seen if k not in now]:
             del self.seen[key]
             words = self.said.pop(key, None)
             if words:
-                self.away[key] = [words, self.BLINK, True]
-        for key, (words, left, silence) in list(self.away.items()):
+                self.away[key] = [words, animations.Hidden(mem, key[0]), key[1] not in ON_CHANGE]
+        for key, (words, hidden, silence) in list(self.away.items()):
             if silence and now.get(key) == words:
                 self.said[key] = words          # blinked: still said
                 del self.away[key]
-            elif key in now or left <= 1:       # back changed, or gone for good
+            elif key in now or hidden.for_good(mem):        # back changed, or gone
                 self.gone = self.gone or silence
                 del self.away[key]
-            else:
-                self.away[key][1] -= 1
 
     def settled(self, now, polls):
         """Has every text not said yet stayed the same for so many polls?"""

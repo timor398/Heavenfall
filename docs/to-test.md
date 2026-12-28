@@ -12,9 +12,16 @@ background, only when the user says go; it talks over NVDA).
       missing name, a line said twice or left out, and whether an ending with
       its credits is still read (an ending was only checked by a test)
       (2026-12-28).
-- [ ] All other text is said 0.15 s sooner too: bubbles in the rhythm games,
-      practice, results, notices. Is anything now said in two pieces, or cut
-      off, that was one before? (2026-12-28)
+- [ ] The mod now reads the game 60 times a second, was 20, and has no timers
+      before it speaks. Everything comes sooner: menus, bubbles, practice,
+      results, notices, the Sick Beats and Skill Star beeps. Is anything now
+      said in two pieces, twice, or cut off? Does the game run as smoothly as
+      before? (2026-12-28)
+- [ ] The Skill Star beep: still once for each chance, in every game. Checked
+      live only in Frog Hop (2026-12-28).
+- [ ] Coming into the Café, the museum or the shop, the name comes first and
+      "B Back" and the numbers after it. Badges, mascots and memories were
+      not checked (2026-12-28).
 
 - [ ] Game list and towers, now from their own cursor: the name at the press,
       also when going to another land. After it the result, "Skill Star" if
@@ -79,8 +86,8 @@ background, only when the user says go; it talks over NVDA).
       right by the user (2026-12-06, replayed from slot 95).
 - [ ] Perfect Campaign games: "Go for Perfect!" once as the game starts,
       not again each time the banner blinks (seen in the log 2026-12-06,
-      from save state 93). Any text that blinks off and on within a
-      second is said once.
+      from save state 93). Any text that an animation blinks
+      off and on is said once.
 - [ ] Talk choices ("Do you dare?": "I'll do it!", "Not right now..."):
       the answers when they appear, then the chosen one as you move up
       and down (seen in the log 2026-12-06, from save state 92).

@@ -22,7 +22,7 @@ COFFEE = "coffee.msbt"
 ROWS, ROW_SIZE = 0x1D, 0x1C
 ROW_GAMES, ROW_NAME, ROW_WORLD, ROW_LAND = 4, 0x10, 0x14, 0x18
 STEP, ROW, PLACE = 0xAC, 0xB0, 0xBC     # in the museum's scene (its update, 00198094)
-CHOOSING, LEAVING = 1, {6, 8}           # the steps; any other after CHOOSING: a game is open
+ENTERING, CHOOSING, LEAVING = 0, 1, {6, 8}      # the steps; any other after CHOOSING: a game is open
 GATE_ROWS = {0x68: 0, 0x69: 1, 0x6A: 2, 0x6B: 3}    # a gate's number in a row -> its game (00261ABC)
 PLAYED, GATE_OPEN = 2, 5    # a game's name shows from this state on, a gate's from this state of its land
 
@@ -57,6 +57,11 @@ def game_is_open(mem):
     here = scene.current(mem, V.MUSEUM_SCENE)
     step = mem.u8(here + STEP) if here is not None else CHOOSING
     return step > CHOOSING and step not in LEAVING
+
+
+def entering_museum(mem):
+    here = scene.current(mem, V.MUSEUM_SCENE)
+    return here is not None and mem.u8(here + STEP) == ENTERING
 
 
 def museum(mem):

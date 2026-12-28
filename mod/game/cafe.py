@@ -13,6 +13,7 @@ DARTS, GOAT, BARISTA, SHOP, MUSEUM = range(5)       # the counters, from the lef
 # In the scene (its update, 001929EC): the step, how long until a talk opens,
 # polls since it came in; it takes no press before the sixth.
 STEP, CHOOSING, OPENING, SINCE, FIRST = 0xDC, 0xD, 0xEC, 0xE4, 6
+ENTERING = {0, 0x28}                    # the steps before CHOOSING: from outside, from the shop
 WHO, CUSTOMERS = 0x111, 7               # who is at the bar: below this a customer, else the barista
 # In the file played, a byte each: is the counter there yet; turnips to pick.
 IS_OPEN = {DARTS: 0x2D99, GOAT: 0x2D95, SHOP: 0x2D96}
@@ -52,6 +53,12 @@ def caption(mem, here, played, number, half):
     if number == SHOP:
         return "coffee_caption_shop"
     return "coffee_caption_museum_" + ("front" if half else "entrance")
+
+
+def entering(mem):
+    """Is the player still walking in?"""
+    here = scene.current(mem, KIND)
+    return here is not None and (mem.u8(here + STEP) in ENTERING or mem.u32(here + SINCE) < FIRST)
 
 
 def counter(mem):

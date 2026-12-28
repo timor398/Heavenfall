@@ -26,6 +26,9 @@ class Cafe(Menu):
     BOXES = ("titleT_game1",)
     REST = CafeRest
 
+    def arriving(self, mem):
+        return cafe.entering(mem)
+
     def at(self, mem):
         return cafe.counter(mem)
 

@@ -6,8 +6,7 @@ Right: from the right. Left: from the left. Up: higher, in the middle.
 Down: lower, in the middle. Change the beeps in BEEPS below.
 
 A sound, not speech, so it runs in watch(), next to whatever screen reads
-the texts (practice, pause). The mod looks 20 times a second, so a beep
-comes up to about a tenth of a second after the game's laugh."""
+the texts (practice, pause)."""
 
 from game import scene, sick_beats
 from retroaccess.screen import Screen

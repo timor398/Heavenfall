@@ -16,6 +16,9 @@ class Museum(Menu):
     def at(self, mem):
         return collection.museum(mem)
 
+    def arriving(self, mem):
+        return collection.entering_museum(mem)
+
     def follow(self, mem, ctx):
         """The page of an opened game has a name box of its own; back from it
         the place is said again."""

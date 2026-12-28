@@ -503,6 +503,24 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   rating given (replay of "2026-11-27 score": N_logo_hi with 93 and 91).
   "But, just..." (T_but) is the game's own line before it.
 
+## Animations (from the code and live, 2026-12-28)
+
+- A screen object: +10 a pointer to its list of animations, +40 how many
+  (00255E08; 00283294 gives one by number). An animation: +10 the frame
+  (float), +14 (byte) is it on, +24 the speed (float, 0 once it has ended;
+  it stays on and holds its last picture).
+- "Go for Perfect!" (TextBox_00, made by 0034209C): animation 0 plays twice
+  and hides the text's parent for 0.32 s each time; 1 takes it away and
+  ends. The text's own flags don't change.
+- The corner star (screen 4F3BA4): 0 star_non, 1 star_get, 2 star_miss, 3
+  star_ready. 3 goes on when the chance starts, about half a second before
+  the first pulse, and off when the star is got or missed (Frog Hop, live;
+  Karate Man's recordings show the same three pulses). Its speed goes with
+  the game's tempo.
+- Steps for coming in: museum +AC 0; Café +DC 0 or 28 hex, then +E4 under 6;
+  shop +A4 0 or 1. Challenge Land's +F4 is 3A hex for a few frames as it is
+  left.
+
 ## Skill Star (from the code and live, Karate Man, 2026-11-28)
 
 - The script's "star" command (0xAE, e.g. "star 0xC0" in Clap Trap) runs

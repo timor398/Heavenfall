@@ -21,7 +21,7 @@ class TalkChoice(Screen):
 
     def __init__(self):
         self.layouts = layers.Layouts()
-        self.settled = Settled(3)
+        self.settled = Settled()
         self.last = None
 
     def answers(self, mem):

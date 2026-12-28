@@ -149,6 +149,9 @@ class SayingTests(unittest.TestCase):
         talk.boxes = lambda mem: set()
         from screens.after_results import AFTER_RESULTS
         self.addCleanup(setattr, AFTER_RESULTS, "waiting", False)
+        from game import animations
+        self.addCleanup(setattr, animations, "playing", animations.playing)
+        animations.playing = lambda mem, screen: {}
         from game import medals
         coming = medals.tower_ending_coming
         medals.tower_ending_coming = lambda mem: False
@@ -203,7 +206,6 @@ class SayingTests(unittest.TestCase):
         entrance, campaign = {(1, "titleT_game2"): "Entrance"}, {(1, "titleT_game1"): "Campaign"}
         self.assertEqual(self.play(entrance, campaign, entrance, campaign),
                          [("Entrance", True), ("Campaign", True), ("Entrance", True), ("Campaign", True)])
-        self.assertEqual(self.play(entrance, {}, entrance), [("Entrance", True)])       # a blink
 
     def test_practice_lines_the_game_says_itself_follow_the_setting(self):
         from screens.everything import SAY_BUBBLES
@@ -323,23 +325,38 @@ class SayingTests(unittest.TestCase):
 
     def test_coins_only_when_they_change(self):
         m, a = (1, "moneyT"), (1, "explain")
-        # (the coins gone for 8 polls only blinked: "Punch." isn't cut off)
+        # (coins that go off don't cut off "Punch.")
         self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
                                    {m: "12", a: "Punch."}),
                          [("Punch.", True), ("12 coins", False)])
 
     def test_a_text_that_blinks_is_said_once(self):
-        # "Go for Perfect!" goes off for a third of a second, twice
+        # "Go for Perfect!" goes off and on while its animation plays
+        from game import animations
         b, w = (1, "TextBox_00"), (2, "T_window")
-        self.assertEqual(self.play({b: "Go for Perfect!"}, {}, {b: "Go for Perfect!"}, {},
-                                   {b: "Go for Perfect!"}),
-                         [("Go for Perfect!", True)])
-        # gone for longer than a blink: said again when it comes back
-        self.assertEqual(self.play({b: "Go for Perfect!"}, {}, {}, {}, {b: "Go for Perfect!"}),
-                         [("Go for Perfect!", True), ("Go for Perfect!", True)])
+        shown = {b: "Go for Perfect!"}
+        animations.playing = lambda mem, screen: {0: 6.0}
+        self.assertEqual(self.play(shown, {}, shown, {}, shown), [("Go for Perfect!", True)])
         # something new while a text is away still cuts off
-        self.assertEqual(self.play({b: "Go for Perfect!"}, {w: "Hi."}),
-                         [("Go for Perfect!", True), ("Hi.", True)])
+        self.assertEqual(self.play(shown, {w: "Hi."}), [("Go for Perfect!", True), ("Hi.", True)])
+        # nothing plays: it is gone, and said again when it comes back
+        animations.playing = lambda mem, screen: {}
+        self.assertEqual(self.play(shown, {}, shown), [("Go for Perfect!", True), ("Go for Perfect!", True)])
+
+    def test_an_animation_that_comes_round_did_not_bring_the_text_back(self):
+        from game import animations
+        for frames, gone_at in (((6, 20, 40), None),            # still in its first round
+                                ((6, 40, 1, 5, 7), 7),          # round again, and still off
+                                ((6, 20, None), None)):         # it stopped
+            frames = list(frames)
+            animations.playing = lambda mem, screen: {} if frames[0] is None else {0: frames[0]}
+            hidden = animations.Hidden(None, 1)
+            answers = []
+            while len(frames) > 1:
+                del frames[0]
+                answers.append(hidden.for_good(None))
+            self.assertEqual(answers[-1], frames[0] is None or gone_at is not None)
+            self.assertFalse(any(answers[:-1]))
 
     def test_a_screen_that_cannot_be_read(self):
         # for a moment, while the game builds it: a log line; for longer: a mistake

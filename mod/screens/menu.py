@@ -16,9 +16,7 @@ from screens.everything import Everything
 class Rest(Everything):
     """The general reader for what a menu doesn't say itself. A move hides
     those boxes for a while, and some places bring their own copy of the page:
-    the same box with the same words is then not said again."""
-
-    BLINK = 40      # polls: the longest slide, to a tower, takes 1.4 s
+    a box that comes back after a move with the same words is not said again."""
 
     def __init__(self, without=(), waits=True):
         super().__init__(without, waits)
@@ -26,8 +24,14 @@ class Rest(Everything):
     def reset(self):
         super().reset()
         self.told = {}      # box name -> words the menu said itself, None once they changed: only that is news
+        self.before = {}    # box name -> words it had at the last move, until it comes back
 
-    def compare(self, now):
+    def moved(self):
+        """The player moves: what was said may go off, and come back once."""
+        self.before.update({key[1]: words for key, words in self.said.items()})
+
+    def compare(self, mem, now):
+        back = {key: self.before.pop(key[1], None) for key in now if key not in self.seen}
         for key, words in now.items():
             if self.told.get(key[1]) == words:
                 self.said[key] = words
@@ -40,7 +44,9 @@ class Rest(Everything):
                     self.said.pop(old, None)
                     self.away.pop(old, None)
                     self.said[key] = words
-        super().compare(now)
+                elif back.get(key) == words:
+                    self.said[key] = words
+        super().compare(mem, now)
 
 
 class Menu(Screen):
@@ -79,8 +85,14 @@ class Menu(Screen):
         self.keep = getattr(ctx.active, "overlay", False) and not getattr(ctx.active, "talks", False)
         self.rest.on_exit(ctx)
 
+    def arriving(self, mem):
+        """Is the player still coming in, so that the place is known soon?"""
+        return False
+
     def update(self, mem, ctx):
+        """The place first, then the rest: that waits while the place is on its way."""
         self.follow(mem, ctx)
+        self.rest.hold = self.last is None and (self.settled.value is not None or self.arriving(mem))
         self.rest.update(mem, ctx)
 
     def follow(self, mem, ctx):
@@ -97,6 +109,7 @@ class Menu(Screen):
         if self.at(mem) != at:
             return      # read in the middle of a move, the row changed and the place not yet: next poll
         self.last = at
+        self.rest.moved()
         if not parts:
             ctx.log("%s: no words for %s" % (self.name, at))
             return

@@ -68,6 +68,8 @@
  170.64  SAY One flipper-roll!
  174.68  log TEXT window_T: Two flipper-rolls!
  174.68  SAY Two flipper-rolls!
+ 177.71  log TEXT window_T: Two flipper-rolls!
+ 177.71  SAY Two flipper-rolls!
  184.59  log queued TEXT T_comment_00 T_comment_00: Seals of Approval, Reward
  184.59  SAY Seals of Approval, Reward
  185.60  log queued TEXT T_comment_01: We had fun rolling!
