@@ -24,7 +24,8 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - The general reader says every text that appears on a screen without a file of its own. Keep box names out of it unless they are general: the user dislikes hacks. `scene.ready` keeps it quiet while a scene comes in.
 - Speed in the menus (2026-12-28): the game list, towers, Café, shop, museum, badges, memories, mascots, Challenge Land and the Challenge Train (`scene.MENUS`) wait 2 polls instead of 5, because a move swaps their texts at once. Someone talking keeps 5 there, because talk is typed. Measured on the game list only. Measured from the text on screen to speech: about 90 ms, was 230. The game writes the name, description and score within 45 ms of each other.
 - Where the game slides, speech comes after the slide, because the game only shows the name then (on the list its cursor also changes only then): about 0.3 s in the Café, 0.7 to 1.3 s to another land on the list.
-- On those screens a score or price waits for the name it belongs to: during a slide it is still the old place's. The plan was a file per screen that follows the cursor. It wasn't needed: the wait was the general reader's, not the reading.
+- On those screens a score or price waits for the name it belongs to: during a slide it is still the old place's. 
+- Every menu gets its own file that follows its cursor, so that a move is said at once and not after the slide (the user, 2026-12-28; not done yet). The general reader is not split, and stays for what is no menu.
 
 ## Decided against
 
