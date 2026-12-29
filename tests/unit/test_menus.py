@@ -12,7 +12,7 @@ from test_cursor import DATA, HAVE_GAME, HEAP, HOLDER, SAVE, SCENE  # noqa: E402
 if HAVE_GAME:
     import system
     import words
-    from game import cafe, collection, cursor, layers, medals, places, shop
+    from game import cafe, challenge, collection, cursor, layers, medals, places, shop
     from game.language import game_text
     from verticalblank import systems
     from verticalblank.context import Context
@@ -22,6 +22,7 @@ if HAVE_GAME:
     from verticalblank.step import step
     from screens.badges import Badges
     from screens.cafe import Cafe, CafeRest
+    from screens.challenge_list import ChallengeList
     from screens.game_list import GameList
     from screens.mascots import Mascots
     from screens.memories import Memories
@@ -262,14 +263,14 @@ class MenuTests(unittest.TestCase):
         self.assertIn(", 3 of 3, ", first)
         memory.put((SCENE + shop.STEP, 0xB), size=1)
         (first, _), = self.polls(screens, memory, 1)
-        self.assertRegex(first, r"^Bouncy Road, 5 Flow Balls, 1 of 3, .*, shelf 1 of 6$")
+        self.assertRegex(first, r"^shelf 1 of 6, Bouncy Road, 5 Flow Balls, 1 of 3, ")
         for place in (1, 2):                                            # each "???" by itself
             memory.put((shelves + shop.PLACE, place))
             (secret, _), = self.polls(screens, memory, 1)
             self.assertRegex(secret, r"^\?\?\?, %d of 3, [^,]*$" % (place + 1))
         memory.put((shelves + shop.PLACE, 0), (shelves + shop.PAGE, 1))
         (second, _), = self.polls(screens, memory, 1)
-        self.assertRegex(second, r"^.*, \d+ Flow Balls?, 1 of 3, .*, shelf 2 of 6$")
+        self.assertRegex(second, r"^shelf 2 of 6, [^,]+, \d+ Flow Balls?, 1 of 3, ")
         memory.put((states + 3, 4), size=1)                             # bought
         (sold, _), = self.polls(screens, memory, 1)
         self.assertRegex(sold, r"^Sold out., 1 of 3, ")
@@ -304,6 +305,87 @@ class MenuTests(unittest.TestCase):
         for step_now, opened in ((0, False), (1, False), (2, True), (4, True), (5, True), (6, False), (8, False)):
             memory.put((SCENE + collection.STEP, step_now), size=1)
             self.assertEqual(collection.game_is_open(memory.now()), opened, step_now)
+
+    def wheel(self):
+        """Challenge Land's wheel: in Saffron World 0, 4 (super hard) and a
+        closed one, in Saltwater World 10. Returns the memory and the wheel."""
+        memory, lists, wheel = Memory(V.CHALLENGE_SCENE), HEAP + 0xB000, HEAP + 0x16000
+        memory.put((V.CHALLENGE_LISTS, lists), (SCENE + cursor.WHEEL, wheel))
+        for world, numbers in enumerate(((0, 4, 1), (10,))):
+            memory.put((lists + cursor.WORLD_COUNTS + 4 * world, len(numbers)))
+            memory.put(*((lists + cursor.WORLD_LISTS + cursor.WORLD_SIZE * world + n, number)
+                         for n, number in enumerate(numbers)), size=1)
+        for number in (0, 4, 10):
+            at = lists + challenge.CHALLENGE_SIZE * number
+            memory.put((at + challenge.IS_HARD, number == 4), (wheel + cursor.WHEEL_OPEN + number, 1), size=1)
+            for where, label in ((challenge.NAME, "name"), (challenge.ABOUT, "explain")):
+                memory.put(*((at + where + n, letter) for n, letter in enumerate(
+                    b"treasure_world_%s_%02d" % (label.encode(), number))), size=1)
+        memory.put((SCENE + cursor.LAND_STEP, challenge.WHEEL_CHOOSING), size=1)
+        return memory, wheel
+
+    def test_the_wheel_of_challenges(self):
+        memory, wheel = self.wheel()
+        step_at, screens = SCENE + cursor.LAND_STEP, [ChallengeList()]
+        memory.put((step_at, challenge.WHEEL_COMING), size=1)
+        self.assertEqual(self.polls(screens, memory, 3), [])            # coming in
+        memory.put((step_at, challenge.WHEEL_CHOOSING), size=1)
+        self.assertEqual(self.polls(screens, memory, 3), [
+            ("Saffron World, Simplicity Is Best, 1 of 2, Let's start out simple, shall we?", True)])
+        memory.put((wheel + cursor.WHEEL_PLACES, 1))
+        (hard, _), = self.polls(screens, memory, 1)                     # at the press
+        self.assertRegex(hard, r"^[^,]+, Super Hard!, 2 of 2, ")
+        memory.put((wheel + cursor.WHEEL_WORLD, 1), size=1)
+        (world, _), = self.polls(screens, memory, 1)
+        self.assertRegex(world, r"^Saltwater World, .+, 1 of 1, ")
+        memory.put((step_at, 0x25), size=1)                             # asked to pay, then No
+        self.assertEqual(self.polls(screens, memory, 3), [])
+        memory.put((step_at, challenge.WHEEL_CHOOSING), size=1)
+        self.assertEqual(self.polls(screens, memory, 3), [])
+        memory.put((step_at, challenge.SIGN), size=1)
+        self.polls(screens, memory, 3)
+        memory.put((step_at, challenge.WHEEL_CHOOSING), size=1)         # the wheel anew
+        self.assertRegex(self.polls(screens, memory, 3)[0][0], r"^Saltwater World, ")
+        memory.put((step_at, 3), size=1)
+        self.assertFalse(screens[0].detect(memory.now()))               # the entrance is another file's
+
+    def test_a_cleared_challenge(self):
+        memory, wheel = self.wheel()
+        memory.put((SAVE + challenge.CLEARED + 4, 1), size=1)
+        screens = [ChallengeList()]
+        (first, _), = self.polls(screens, memory, 3)
+        self.assertNotIn("Clear", first)                                # only the other one is
+        memory.put((wheel + cursor.WHEEL_PLACES, 1))
+        (cleared, _), = self.polls(screens, memory, 1)
+        self.assertRegex(cleared, r"^[^,]+, Clear, Super Hard!, 2 of 2, ")
+
+    def test_the_wheels_other_words_and_the_sign(self):
+        memory, _wheel = self.wheel()
+        shown = {(1, "T_c_stage_01"): "Aim True", (1, "T_Hard_07"): "Super Hard!", (1, "c_nameT"): "Saffron World",
+                 (2, "explainT"): "Let's start out simple, shall we?", (2, "money_T"): "Challenge Charge: 5 coins"}
+        screen = ChallengeList()
+        screen.rest.texts = types.SimpleNamespace(read=lambda mem: dict(shown))
+        said = self.polls([screen], memory, 4)
+        self.assertEqual([words for words, _ in said[1:]], ["Challenge Charge: 5 coins"])
+        self.assertFalse(said[1][1])                                    # waits for the name
+        shown.clear()
+        shown.update({(3, "T_signboard"): "Simplicity Is Best", (3, "money_T"): "Challenge Charge: 5 coins",
+                      (3, "T_ok1P"): "OK?"})
+        memory.put((SCENE + cursor.LAND_STEP, challenge.SIGN), size=1)
+        self.assertEqual(self.polls([screen], memory, 4), [("OK?", False)])
+
+    def test_every_challenge_has_words_in_every_language(self):
+        for language in ("EN", "FR", "GE", "IT", "SP"):
+            words.LANGUAGE.now = lambda mem, language=language: language
+            mem = Memory(V.CHALLENGE_SCENE).now()
+            for world in range(cursor.WORLDS):
+                self.assertTrue(challenge.world_name(mem, world), (language, world))
+            for number in range(40):
+                for label in ("name", "explain"):
+                    self.assertTrue(game_text(mem, challenge.TREASURE, "treasure_world_%s_%02d" % (label, number)),
+                                    (language, number, label))
+            for label in ("select_world_T_Hard", "tutorial_clear_clearT"):
+                self.assertTrue(game_text(mem, places.LAYOUT, label), (language, label))
 
     def test_badges_mascots_and_memories(self):
         for screen, kind, sizes, in_hand, place, states in (

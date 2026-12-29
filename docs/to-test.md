@@ -78,9 +78,10 @@ background, only when the user says go; it talks over NVDA).
       and N. Is a number ever wrong, said before its name, or left out? Off in
       Control+M: no positions, and no shelf number in the shop. Seen right in
       the log: the game list, the pause menu, the first shelf (2026-12-28).
-- [ ] Shop: "Bouncy Road, 5 Flow Balls, 1 of 3", the description, then "shelf 1 of 6"
-      and "you have 3 Flow Balls" on entering. Items and music in coins. On
-      a new shelf the name first. Two "???" next to each other are both
+- [ ] Shop: "shelf 1 of 6, Bouncy Road, 5 Flow Balls, 1 of 3", the description,
+      then "you have 3 Flow Balls" on entering. Items and music in coins. On
+      a new shelf the shelf first, also its land for items and music
+      (2026-12-29). Two "???" next to each other are both
       said. After buying: "Thank you!" and what is left (2026-12-28).
 - [ ] Control+M: the settings open, say "text bubbles in games, on", and
       arrows, Enter and Escape don't reach the game. F1 says the mod's keys.
@@ -139,10 +140,12 @@ background, only when the user says go; it talks over NVDA).
       Select there only pauses; Continue and A go on with the lesson as
       normal. On a new save the skip works as before.
       Save backup: "recordings/2026-11-28 save backup before talk skip".
-- [ ] Challenge Train list: one challenge at a time, the chosen one and its
-      description (first time also the world, the charge and "B Back"),
-      instead of the whole list on every move. "Super Hard!" after the name
-      on challenges that show it (none in Saffron World to check yet).
+- [ ] Challenge Train list, now from its own cursor like the other menus
+      (2026-12-29): the name at the press, and going to another world (left
+      and right) the world before the name. After the description the charge
+      when it changed, and the first time "B Back". "Clear" after the name
+      of each challenge you have cleared, and only those. "Super Hard!" after
+      that, in Saffron World on the 5th, 8th and 10th challenge.
       After "Use 5 coins and challenge?", Yes: the list is not said again,
       and the sign says nothing already said (right in the log, and the
       user liked hearing the goal after, 2026-11-28; still to hear: a

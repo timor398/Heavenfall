@@ -28,7 +28,12 @@ class GameList(Menu):
         if not words.get("name"):
             return []
         position = cursor.position(mem) if at.kind != places.WAY else None
-        new_land = at.land and (self.last is None or self.last.land != at.land)
-        return ([places.land_name(mem, at.land)] if new_land else []) + [
-            words["name"], rating(mem, at), words.get("star", "")] + (ctx.position(*position) if position else []) + [
+        return [words["name"], rating(mem, at), words.get("star", "")] + (
+            ctx.position(*position) if position else []) + [
             words.get(what, "") for what in ("game", "level", "cost", "about", "score")]
+
+    def row(self, at):
+        return at.land
+
+    def row_words(self, mem, ctx, at):
+        return [places.land_name(mem, at.land)]

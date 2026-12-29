@@ -180,7 +180,8 @@ Read by `mod/game/cursor.py`, the museum by `collection.py`. All count from 0, i
 - Mascots 4F06BC: +100 the column, +104 the row. 5482E0: 5 and 4 (0019692C).
 - Memories 4F0268: +B0, three of them (001829C4).
 - Challenge Land 4F1DAC: +F4 the step (3 at the entrance), +F7 0 the challenges (right), 1 the Perfect Campaign (left).
-- Its wheel of challenges: +310 the wheel. There +24 the world, +14 + 4 per world the place in it, +26 on a byte per challenge number: is it open. The wheel passes by closed ones (003634E8, 003633EC, 00204874). The challenges of each world: the object at [54F048], +7B28 + 4 per world how many (10, 15 and 15 live), +7B34 + 28 hex per world their numbers.
+- Its wheel of challenges: +310 the wheel. There +24 the world, +14 + 4 per world the place in it, +26 on a byte per challenge number: is it open. The wheel passes by closed ones (003634E8, 003633EC, 00204874). The challenges of each world: the object at [54F048], +7B28 + 4 per world how many (10, 15 and 15 live), +7B34 + 28 hex per world their numbers. The same object holds the 40 challenges, 314 hex each: +9 the label of the name, +49 of the description (both in treasure.msbt, the text itself and no pointer), +89 1 if it is Super Hard (00232F80, 00228658, 00228638; the same in two recorded memories). The worlds' names: labels at 54CB78. In a file: +319F a byte per challenge, 1 once it is cleared (0036B52C sets it, 0024B188 reads it for the picture icon_c_clear; from the code). Left, right, up and down change the numbers at the press (003634E8, 00204CC0).
+- The steps with the wheel (+F4): 21 coming in, 22 choosing, 25 to 28 the question to pay, 29 going, 2A on the sign of the chosen challenge.
 
 ## The words of the game list and the towers (from the code, 2026-12-28; checked on a copy of the list and in a recording)
 

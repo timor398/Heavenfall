@@ -1,7 +1,7 @@
-"""The shop: the choice of what to buy, and the shelves. Says the name, the
-price ("5 Flow Balls"), the place on the shelf and the description, then the
-shelf when that changed. What the player has comes after it, when it appears
-or changes. On the screen a picture or the place says what the numbers are."""
+"""The shop: the choice of what to buy, and the shelves. Says the shelf when
+that changed, the name, the price ("5 Flow Balls"), the place on the shelf and
+the description. What the player has comes after it, when it appears or
+changes. On the screen a picture or the place says what the numbers are."""
 
 from game import shop
 from screens.menu import Menu, Rest
@@ -46,12 +46,12 @@ class Shop(Menu):
         if at.thing is None:
             return [name] + ctx.position(at.category + 1, len(shop.CATEGORIES)) + [about]
         cost = "" if price is None else amount(mem, shop.CATEGORIES[at.category].money, str(price))
-        parts = [name, cost] + ctx.position(at.place + 1, at.count) + [about]
-        if self.last is None or (self.last.category, self.last.shelf) != (at.category, at.shelf):
-            parts += self.shelf(mem, ctx, at)
-        return parts
+        return [name, cost] + ctx.position(at.place + 1, at.count) + [about]
 
-    def shelf(self, mem, ctx, at):
+    def row(self, at):
+        return None if at.thing is None else (at.category, at.shelf)
+
+    def row_words(self, mem, ctx, at):
         if at.category == shop.GAMES:
             return ctx.position(*shop.shelf_place(at), local(mem, "shelf"))
         return [shop.shelf_name(mem, at)]

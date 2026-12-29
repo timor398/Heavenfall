@@ -29,6 +29,10 @@ class Museum(Menu):
         super().follow(mem, ctx)
 
     def parts(self, mem, ctx, at):
-        new_row = self.last is None or self.last.row != at.row
-        return ([collection.row_name(mem, at.row)] if new_row else []) + [
-            collection.exhibit_name(mem, at)] + ctx.position(at.place + 1, at.count)
+        return [collection.exhibit_name(mem, at)] + ctx.position(at.place + 1, at.count)
+
+    def row(self, at):
+        return at.row
+
+    def row_words(self, mem, ctx, at):
+        return [collection.row_name(mem, at.row)]

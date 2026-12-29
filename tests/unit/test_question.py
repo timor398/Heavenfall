@@ -1,6 +1,5 @@
-"""Yes/No questions, talk choices and the sign of a chosen challenge: what is
-said, and what waits. Heights from the recording "2026-11-27 yes no up and
-down"."""
+"""Yes/No questions and talk choices: what is said, and what waits. Heights
+from the recording "2026-11-27 yes no up and down"."""
 
 import os
 import sys
@@ -95,22 +94,3 @@ class TalkChoiceTests(unittest.TestCase):
         answers = ("I'll do it!", "Not right now...")
         self.assertEqual(self.play([(answers, "Not right now...")] * 5),
                          [("I'll do it!, Not right now..., Not right now...", False)])
-
-
-@unittest.skipUnless(HAVE_GAME, "needs the game file")
-class ChallengeSignTests(unittest.TestCase):
-    def test_only_new_words_and_they_wait(self):
-        from screens import challenge_list
-        screen = challenge_list.ChallengeList()
-        screen.layouts = types.SimpleNamespace(visible=lambda mem, where, pane: True)
-        screen.said = {"T_c_stage_02": "Sweet Challenge"}
-        words = {"T_signboard": "Sweet Challenge", "T_goal": "Clear three games!"}
-        self.addCleanup(setattr, challenge_list, "panes", challenge_list.panes)
-        challenge_list.panes = types.SimpleNamespace(TEXT_BOX=1, text=lambda mem, pane: words[pane])
-        mem = types.SimpleNamespace(u32=lambda at: 1)
-        said = []
-        speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
-        ctx = Context(speech, lambda text: None, None)
-        for _ in range(8):
-            screen.sign(mem, ctx, 0x100, {name: name for name in words})
-        self.assertEqual(said, [("Clear three games!", False)])

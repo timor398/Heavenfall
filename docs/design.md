@@ -15,7 +15,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - A settings menu, Control+M, the kit's own (2026-12-28, the user asked). The first setting is text bubbles in games. The descriptions of what happens on screen get theirs there once they exist.
 - Text bubbles in games is on by default, so nobody misses text without knowing it. Off, it leaves out everything a rhythm game writes while it is played for real: bubbles, song words, the song's name and artist. Practices are always read (but for the lines the game says out loud), and so are "Go for Perfect!", the pause menu and the results. It is practice as long as the game offers Skip in the pause menu (memory map, "Practice or real game").
 - On the Challenge Train the next game's page is read once the game has written it, not while the train moves on (2026-12-28).
-- The shop says what its numbers are (the user agreed, 2026-12-28): "Bouncy Road, 5 Flow Balls", the description, "shelf 1 of 6", "you have 3 Flow Balls". Our own words, because the game shows a picture or a bare number. The question before buying stays as the game writes it ("for 5 ?"). The Café the same way: "Shop, you have 3 Flow Balls, 522 coins", and at the goat the turnips, silver turnips and gold turnips.
+- The shop says what its numbers are (the user agreed, 2026-12-28): "shelf 1 of 6", "Bouncy Road, 5 Flow Balls", the description, "you have 3 Flow Balls". Our own words, because the game shows a picture or a bare number. The question before buying stays as the game writes it ("for 5 ?"). The Café the same way: "Shop, you have 3 Flow Balls, 522 coins", and at the goat the turnips, silver turnips and gold turnips.
 - Positions in every menu, on by default, with one setting for all of them (the user, 2026-12-28): "Fillbots, Superb, 2 of 4", then the description. The shop's shelf number follows the same setting. The place comes right after the name (in the shop after the price), before a long description, so a quick move still says it. Both numbers come from the game (`mod/game/cursor.py`); where they aren't known, nothing is said. On the game list it is the place in the row, in a tower the floor from the bottom. On the wheel of challenges only the open ones count. In the file menu "2 of 4" takes the place of the slot's number.
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change.
 - A tap on a touch button makes no button sound (no finger; memory map, "Touch buttons"). Fine as it is.
@@ -33,13 +33,14 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Texts are written whole; only the talk printer shows one bit by bit, and talk has its own file. Not checked live: the endings' credits, a StreetPass reward, and the badges, mascots and memories at 60 polls.
 - In the Café a counter says its numbers with its name. Stay there, and only a number that changed is said, once it is counted up: picking turnips says "No Turnips", then "27 turnips".
 - Every menu has its own file that follows its cursor, so that a move is said at once and not after the slide (the user, 2026-12-28). The general reader is not split, and stays for what is no menu.
-- The Challenge Train is the one exception: its file is a general reader, because only what shows tells which texts of the page count. The game writes the page at the press, so it is as fast.
+- The Challenge Train between two games (`challenge_train.py`, not the wheel of challenges) is the one exception: its file is a general reader, because only what shows tells which texts of the page count. The game writes the page at the press, so it is as fast.
 - The signs "Sold Out" over the shop's shelf are not said: each thing says it itself.
 - A menu reads its cursor again just before it speaks: a move can be read halfway, with the shelf changed and the place not yet (heard in the shop, a wrong name for a moment).
 - Someone talking has a file too, `screens/talk_line.py` (the user, 2026-12-28). It follows the game's own printer and says a line at its first letter, not once it stopped changing. Only talk is said meanwhile; a menu says its place again afterwards. The practice in the rhythm games stays with the general reader: the game's script writes those lines itself.
 - Such a menu is built on `screens/menu.py`. It says the chosen place itself, with words looked up by number in the game's tables. All else on its screen (notices, the touch buttons) is said by a general reader of its own, after the menu's words, so that nothing goes silent. Measured in the game: the name comes 0.1 s after the press, also to another land.
 - "Skill Star" is said after the result of a game whose star is won: a picture, but the game has its own word for it (the user, 2026-12-28).
-- On the game list and in the museum the land (in the museum also the gate, tower or shelf) comes first, before the name of the game, and only when it changed (the user, 2026-12-29).
+- "Clear" is said after the name of a challenge that is cleared (the user, 2026-12-29). On the wheel it is a picture without a word, so it is the game's word from the end of the drum lesson: the one on the train's own result page means "goal" in French, Italian and Spanish.
+- What a place is part of comes first, before its name, and only when it changed: the land on the game list, the land, gate, tower or shelf in the museum, the shelf in the shop, the world on the wheel of challenges (the user, 2026-12-29). `screens/menu.py` does this for every menu: a menu only gives its `row` and `row_words`, and never puts them in its own line.
 
 ## Decided against
 
@@ -74,7 +75,7 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
 - The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
-- Only checked by tests, not seen live: a "???" in the shop, and the position at a stop of the Challenge Train with several games.
+- Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.
 - No positions yet: the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
 - "ready" is in English: the mod only knows the game's language once a menu has been read. What it says about itself later (a mistake, the game lost) is in the game's language.
 - Mii faces don't draw on the Citra core: a plain square.

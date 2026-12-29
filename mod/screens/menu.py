@@ -2,8 +2,11 @@
 at the press and not once the screen has slid and written its texts.
 
 A menu's file gives KIND (its scene), BOXES (the text boxes it says itself),
-at(mem) and parts(mem, ctx, at). All else on its screen (notices, the
-touch buttons) is said by a general reader of its own, after the menu's words."""
+at(mem) and parts(mem, ctx, at). If its places are in rows (lands, shelves,
+worlds) it gives row(at) and row_words(mem, ctx, at) too: a new row is said
+before the place, because a quick move cuts off what comes late. All else on
+its screen (notices, the touch buttons) is said by a general reader of its
+own, after the menu's words."""
 
 from verticalblank.memory import Settled
 from verticalblank.screen import Screen
@@ -65,7 +68,16 @@ class Menu(Screen):
         raise NotImplementedError
 
     def parts(self, mem, ctx, at):
-        """What to say of that place, the name first; [] if it isn't known."""
+        """What to say of that place, the name first; [] if it isn't known.
+        Its row is not part of it: that is row_words."""
+        raise NotImplementedError
+
+    def row(self, at):
+        """Which row (land, shelf, world) that place is in, None if in none."""
+        return None
+
+    def row_words(self, mem, ctx, at):
+        """What to say of the row of that place, when it is a new one."""
         raise NotImplementedError
 
     def detect(self, mem):
@@ -106,6 +118,9 @@ class Menu(Screen):
         if at == self.last or (self.last is None and self.settled.update(at) is None):
             return
         parts = [part for part in self.parts(mem, ctx, at) if part]
+        row = self.row(at)
+        if parts and row is not None and (self.last is None or self.row(self.last) != row):
+            parts = [part for part in self.row_words(mem, ctx, at) if part] + parts
         if self.at(mem) != at:
             return      # read in the middle of a move, the row changed and the place not yet: next poll
         self.last = at

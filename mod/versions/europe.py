@@ -52,7 +52,8 @@ MUSEUM_ROWS = 0x4C920C      # the museum's rows (game/collection.py)
 BADGE_GRID = 0x543F5C       # columns, then rows
 MASCOT_GRID = 0x5482E0
 CHALLENGE_LISTS = 0x54F048  # pointer to the object with each world's challenges
-CHALLENGE = 0x54F028        # pointer to the challenge being played; +108 how many games each stop has
+CHALLENGE_WORLDS = 0x54CB78 # labels of the three worlds' names
+CHALLENGE = 0x54F028      # pointer to the challenge being played; +108 how many games each stop has
 # The numbers of the badges and mascots in their grids, and tables of their
 # labels and the memories' by number (game/collection.py)
 BADGE_NUMBERS = 0x4C747C

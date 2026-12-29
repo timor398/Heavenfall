@@ -79,9 +79,14 @@ WAY_ABOUTS = ("warp_info_gr", "warp_info_sk")
 SCORE, COST = (1, 0xE), (1, 0x17)           # the codes in a text that stand for them (0029C4DC)
 
 
+def label(mem, address):
+    """The label that is written there."""
+    return mem.bytes(address, 0x30).split(b"\0")[0].decode("ascii")
+
+
 def label_at(mem, address):
     """The label a table has a pointer to."""
-    return mem.bytes(mem.u32(address), 0x30).split(b"\0")[0].decode("ascii")
+    return label(mem, mem.u32(address))
 
 
 def words_at(mem, address, part=INFO):
