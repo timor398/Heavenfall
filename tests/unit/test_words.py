@@ -3,13 +3,14 @@ the game has, or one line for all of them; every line is used. And the kit's
 words (settings, key help) come in the language being played."""
 
 import os
+import struct
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
 import main  # noqa: E402
 import paths  # noqa: E402
-from game import cafe, medals, messages, results, shop  # noqa: E402
+from game import cafe, medals, messages, panes, results, shop  # noqa: E402
 from game.language import LANGUAGE  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
@@ -30,6 +31,21 @@ NAMES = [line for name in LOCAL
 class WordsFile(unittest.TestCase):
     def test_words_fit_the_code(self):
         self.assertEqual(problems(paths.WORDS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
+
+    @unittest.skipUnless(paths.have_game(), "needs the game")
+    def test_every_picture_in_the_games_texts_has_a_name(self):
+        self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
+        nameless = set()
+        for (language, _part, _label), raw in messages.all_texts().items():
+            LANGUAGE.last = language
+            units = [unit for (unit,) in struct.iter_unpack("<H", raw[:len(raw) // 2 * 2])]
+            at = 0
+            while at < len(units):
+                code = panes.code_length(units, at)
+                if not code and 0xE000 <= units[at] <= 0xF8FF and not WORDS.sign("glyph_%04x" % units[at]):
+                    nameless.add("%04x" % units[at])
+                at += code or 1
+        self.assertEqual(nameless, set())
 
     def test_what_the_game_counts_has_words(self):
         used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values())

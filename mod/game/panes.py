@@ -137,7 +137,7 @@ def speakable(units, numbers=None):
             i += skip
             continue
         if 0xE000 <= u <= 0xF8FF:
-            out.append(WORDS.get("glyph_%04x" % u, ""))
+            out.append(WORDS.sign("glyph_%04x" % u))
         else:
             out.append(chr(u))
         i += 1

@@ -21,6 +21,12 @@ class LanguageWords(Words):
                 return words
         return super().__getitem__(name)
 
+    def sign(self, name):
+        """The words for a picture in the game's text, "" if it has none: a
+        wrong name is worse. Asking makes the runner log the missing name."""
+        words = self[name]
+        return "" if words == name else words
+
 
 WORDS = LanguageWords(paths.WORDS)
 

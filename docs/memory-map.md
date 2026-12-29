@@ -437,7 +437,11 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   Dialogue: T_name (who), T_window (the line, typed).
 - In a text: 0E, group, kind, size in bytes, then that many bytes is a code
   (they hold zeros); 0F, group, kind ends one. Group 0 kind 3 colour, group 3
-  kind 2 a pause in typing. E000-F8FF: button pictures (E000 A, E073 HOME seen).
+  kind 2 a pause in typing. E000-F8FF: button pictures, from
+  Nintendo's own font for the 3DS. E000 A, E073 HOME: seen. E079 the control pad
+  with Up lit: its picture is in the game's font FotSura24px. E006 the control pad,
+  E07A Down, E07B Left, E07C Right, E042 the A of a Wii remote: from 3dbrew's
+  "System Font" page, and they fit the sentences in every language.
 - The language: no name of it was found in memory; `mod/game/language.py` looks
   for one text from the game file.
 

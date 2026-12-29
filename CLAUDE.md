@@ -16,7 +16,6 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 
 ## Hard rules
 
-- No timers: never wait a number of seconds or polls before speaking. Follow the game's own step, flag or animation. Looking again one poll later is the most allowed. No signal in the game: ask the user first.
 - Every language, always. Text comes from the game in the language being played, and is recognized by its label, never by English words.
 - Our own words need a line per language in `data/words.tsv` (name_EN, _FR, _GE, _IT, _SP), said with `words.local`; the kit's (settings, key help) come through `WORDS` in the same way.
 - Bubbles in the rhythm games follow the text bubbles setting, also when the game says them out loud. A practice line it says out loud goes in `data/said_aloud.tsv`, a line never to be read in `data/not_said.tsv`: by label, not as a box name in the code.

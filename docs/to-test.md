@@ -6,6 +6,11 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Practice texts and the towers now say every button: "Control Pad", "Up",
+      "Down", "Left", "Right". They were left out: "press to catch". Hear it in
+      a practice with buttons, such as Marching Orders or Space Dance. Not seen
+      live yet, only checked in the game's texts. The French, German, Italian
+      and Spanish names are not checked by a native speaker (2026-12-29).
 - [ ] Talk is said as soon as a line starts, about 0.2 s sooner: story talks,
       the Café, Challenge Land, the Perfect Campaign notice. The speaker's
       name still comes first when it is someone else. Listen for a wrong or

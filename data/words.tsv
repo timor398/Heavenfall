@@ -40,6 +40,35 @@ glyph_e003	Y
 glyph_e004	L
 glyph_e005	R
 glyph_e073	HOME
+# The A button of a Wii remote, in a Wii game's practice.
+glyph_e042	A
+# The control pad, and the control pad with one arm lit. Not checked by a native
+# speaker.
+glyph_e006_EN	Control Pad
+glyph_e006_FR	croix directionnelle
+glyph_e006_GE	Steuerkreuz
+glyph_e006_IT	croce direzionale
+glyph_e006_SP	cruz de control
+glyph_e079_EN	Up
+glyph_e079_FR	Haut
+glyph_e079_GE	Oben
+glyph_e079_IT	Su
+glyph_e079_SP	Arriba
+glyph_e07a_EN	Down
+glyph_e07a_FR	Bas
+glyph_e07a_GE	Unten
+glyph_e07a_IT	Giù
+glyph_e07a_SP	Abajo
+glyph_e07b_EN	Left
+glyph_e07b_FR	Gauche
+glyph_e07b_GE	Links
+glyph_e07b_IT	Sinistra
+glyph_e07b_SP	Izquierda
+glyph_e07c_EN	Right
+glyph_e07c_FR	Droite
+glyph_e07c_GE	Rechts
+glyph_e07c_IT	Destra
+glyph_e07c_SP	Derecha
 # One line per language (EN, FR, GE, IT, SP); {} is the number. Not checked by
 # a native speaker: the words are from the game's own sentences about coins.
 coins_EN	{} coins
