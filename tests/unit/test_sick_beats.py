@@ -59,11 +59,13 @@ def scripts(waits):
     return blocks + [(tickflow.MANAGER, u32(MANAGER)), (MANAGER + tickflow.RUNNING, u32(last))]
 
 
-def memory(viruses, kind=None, waits=(), score=None):
+def memory(viruses, kind=None, waits=(), score=None, count=-1):
     """The current scene (Sick Beats unless kind) with viruses: (place,
     animation) each, None for one not in use. waits: their scripts. score:
-    the laugh in the sound file, the game's own unless given."""
-    laugh = [(FILE + at, score or sick_beats.original(note)) for at, note in sick_beats.SCORES.items()]
+    the laugh in the sound file, the game's own unless given. count: the
+    laughs so far, as the score counts them."""
+    laugh = [(FILE + system.VERSION.LAUGH_SCORE, (score or sick_beats.ORIGINAL).ljust(72, b"\0")),
+             (sick_beats.COUNTER, (count & 0xFFFF).to_bytes(2, "little"))]
     holder = bytearray(8)
     holder[4:8] = SCENE_AT.to_bytes(4, "little")
     scene = bytearray(0x100)
@@ -88,42 +90,56 @@ def memory(viruses, kind=None, waits=(), score=None):
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file (the version)")
 class SickBeatsTests(unittest.TestCase):
-    def turned(self, viruses, waits, score=None):
-        """What the cue writes: [(side, note)] for each version of the laugh."""
-        mem = memory(viruses, waits=waits, score=score)
+    def turned(self, viruses, waits, score=None, count=-1):
+        """The turns the next laughs take, in order, once the cue has written:
+        as many as there are waits. count: the laughs so far. Empty when it
+        writes nothing."""
+        mem = memory(viruses, waits=waits, score=score, count=count)
         ctx = self.play(mem, mem)       # it is written on the second look
-        self.assertEqual([addr - FILE for addr, _data in ctx.writes], list(sick_beats.SCORES) if ctx.writes else [])
-        return [(data[3], data[6]) for _addr, data in ctx.writes]
+        if not ctx.writes:
+            return []
+        data = bytearray((score or sick_beats.ORIGINAL).ljust(72, b"\0"))
+        for addr, new in ctx.writes:
+            at = addr - FILE - system.VERSION.LAUGH_SCORE
+            data[at:at + len(new)] = new
+        turns = sick_beats.turns_in(bytes(data[:len(sick_beats.score([sick_beats.MIDDLE] * 4))]))
+        return [turns[(count + 1 + i) % 4] for i in range(len(waits))]
 
     def test_the_laugh_is_turned_before_it_starts(self):
-        first, second = sick_beats.SCORES.values()
-        for place, side, steps in ((1, 127, 0), (2, 64, 7), (3, 0, 0), (4, 64, -7)):
-            self.assertEqual(self.turned([(place, 0)], [(0, 40.0, True)]),
-                             [(side, first + steps), (side, second + steps)])
+        for place, turn in ((1, (127, 0)), (2, (64, 7)), (3, (0, 0)), (4, (64, -7))):
+            self.assertEqual(self.turned([(place, 0)], [(0, 40.0, True)]), [turn])
 
     def test_the_virus_that_laughs_next(self):
-        right = [(127, note) for note in sick_beats.SCORES.values()]
-        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 90.0, True), (1, 20.0, True)]), right)
-        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 5.0, False), (1, 20.0, True)]), right)  # no laugh after its wait
-        self.assertEqual(self.turned([None, (1, 0)], [(0, 5.0, True), (1, 20.0, True)]), right)     # the first is gone
+        right, left, middle = (127, 0), (0, 0), sick_beats.MIDDLE
+        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 90.0, True), (1, 20.0, True)]), [right, left])
+        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 5.0, False), (1, 20.0, True)]), [right, middle])  # no laugh after its wait
+        self.assertEqual(self.turned([None, (1, 0)], [(0, 5.0, True), (1, 20.0, True)]), [right, middle])     # the first is gone
         self.assertEqual(self.turned([(1, 0)], []), [])                         # no script
         self.assertEqual(self.turned([(6, 0)], [(0, 5.0, True)]), [])           # no place to hit it
 
+    def test_viruses_that_laugh_together(self):
+        four = [(2, 0), (1, 0), (4, 0), (3, 0)]
+        waits = [(virus, 20.0, True) for virus in range(4)]
+        for count in range(-1, 4):      # whichever turn is next
+            self.assertEqual(self.turned(four[:2], waits[:2], count=count), [(127, 0), (64, 7)])
+            self.assertEqual(self.turned(four, waits, count=count), [(127, 0), (64, 7), (0, 0), (64, -7)])
+
     def test_a_laugh_that_just_starts_is_left_alone(self):
         viruses = [(4, 0), (1, 0)]
-        before = memory(viruses, waits=[(0, 1.0, True), (1, 25.0, True)])       # down laughs next
-        after = memory(viruses, waits=[(0, 48.0, False), (1, 24.0, True)])      # its script went on
-        self.assertEqual([data[6] for _addr, data in self.play(before, before, after).writes],
-                         [note - 7 for note in sick_beats.SCORES.values()])
-        self.assertEqual(self.play(before, before, after, after).writes[-1][1][3], 127)     # then right
+        waits = [(0, 1.0, True), (1, 25.0, True)]       # down laughs next, then right
+        after = [(0, 48.0, False), (1, 24.0, True)]     # the script of down went on
+        score = sick_beats.score([(64, -7), (127, 0), (64, 0), (64, 0)])
+        before = memory(viruses, waits=waits, score=score)
+        not_read_yet = memory(viruses, waits=after, score=score)
+        read = memory(viruses, waits=after, score=score, count=0)
+        self.assertEqual(self.play(before, before, not_read_yet, read, read).writes, [])
 
     def test_nothing_is_written_over_another_score(self):
-        self.assertEqual(self.turned([(1, 0)], [(0, 40.0, True)], score=bytes(12)), [])
+        self.assertEqual(self.turned([(1, 0)], [(0, 40.0, True)], score=bytes(72)), [])
 
     def test_a_turned_laugh_is_turned_again(self):
-        up = sick_beats.turned(0x42, 64)
-        self.assertEqual(self.turned([(3, 0)], [(0, 40.0, True)], score=up),
-                         [(0, note) for note in sick_beats.SCORES.values()])
+        up = sick_beats.score([(64, 7)] * 4)
+        self.assertEqual(self.turned([(3, 0)], [(0, 40.0, True)], score=up, count=2), [(0, 0)])
 
     def play(self, *memories):
         cue, ctx = SickBeats(), Ctx()
@@ -144,7 +160,7 @@ class SickBeatsTests(unittest.TestCase):
         right = self.play(first, first, memory([(1, LAUGH)], waits=wait))
         self.assertEqual(right.lines, ["virus: right"])
         wrong = self.play(first, first, memory([(2, LAUGH)], waits=wait))
-        self.assertEqual(wrong.lines, ["virus: up", "Sick Beats: laughed up, but the laugh was turned right"])
+        self.assertEqual(wrong.lines, ["virus: up", "Sick Beats: laughed up, but the laughs were turned right"])
 
     def test_first_look_and_second_virus(self):
         self.assertEqual(self.play(memory([(1, LAUGH)]), memory([(1, LAUGH)])).lines, [])

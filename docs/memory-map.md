@@ -365,10 +365,25 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   C7 00, 81 07 (instrument 7), 3B or 39 (the note) 64 (how loud) 18 (how
   long), then waits (80 06) with moves to a side (C0 28, C0 58, C0 40; 0
   left, 40 middle, 7F right), FF the end. No other sound uses it. The game
-  reads it from memory when the laugh starts, so the mod writes a side before
-  the note, and another note, while the virus waits (seen live 2026-12-29:
-  the game's track stopped at the new end). Turning the sound itself once it
+  reads it from memory when the laugh starts. Turning the sound itself once it
   plays is a frame late: heard as a jump from the middle.
+- The endless scripts (phrases from 003C16B4 on, virus scripts from 003BE0FC)
+  start a virus while another is still there, and each laughs every 2 beats.
+  With every virus hit, only right and up ever laugh together (worked out from
+  the scripts, taking numbers 56 to 5F in their calls as the ten virus scripts
+  in order). A missed virus stays longer, so then other pairs come too, four
+  at once at the very most. So the mod writes a score with four turns, 7CA to 80D in the
+  file: a variable counts the laughs, and each takes the side and half steps
+  of its number. Seen live 2026-12-29: two laughs at once on two tracks, left
+  with right and up with down.
+- The score language (00388284, 00387D14): F0, a command, a variable, 2
+  bytes. 80 set, 81 add, 87 and, 90 is equal; A2 before a command: only if
+  so; A0: the last number by chance between two; C0 side, C3 half steps, C4
+  bend (80: two half steps down). Variables 16 to 31 are shared by all
+  scores, at 005B66C0, 2 bytes each. 29 is only used by See-Saw. 20 (hex) on
+  belong to the track, FFFF at its start.
+- A track of a score, in linear memory: +20 where it reads, +99 the side
+  (0 the middle), +A5 the bend, +F4 the half steps.
 - Which virus laughs next: every virus has its own runner. [[0054F024]+74] is
   the last runner, and +04 in each points to the one before it, 0 in the
   first (the game follows them so, 0028BB54); +08 to the one after it. A

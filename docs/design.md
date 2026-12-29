@@ -20,7 +20,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change.
 - Every page of touch buttons keeps its own chosen button, and M taps it at once when the player comes back there, without saying it first (the user, 2026-12-29). Where N has not said a button yet, M does nothing: it only ever taps (the user, 2026-12-29).
 - A tap on a touch button plays the sound the button makes when a finger lets go of it (the user, 2026-12-29). The game plays it itself: the mod puts it in the game's list of waiting sounds (memory map, "Touch buttons"). Not the soft sound of the finger going down: a key has no such moment.
-- Sick Beats: the game's own laugh comes from the virus's direction, a beat before the press; up is 7 half steps higher, down 7 lower (the user, 2026-12-29: better than the beep the mod played before). Its score is changed before it starts: turning the sound while it plays was heard as a jump from the middle. It no longer sways around the middle, because a laugh still playing would sway to the next virus's side.
+- Sick Beats: the game's own laugh comes from the virus's direction, a beat before the press; up is 7 half steps higher, down 7 lower (the user, 2026-12-29: better than the beep the mod played before). Its score is changed before it starts: turning the sound while it plays was heard as a jump from the middle. It no longer sways around the middle, so its side stays clear. In the endless game right and up can laugh at the same moment, and after a miss other pairs too, so the score holds four turns and each laugh takes the next one by itself (the user heard two from the same side, 2026-12-29).
 - Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early.
 - Skipping an ending with Start or Select: the song plays on until the next music. Fine.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
@@ -74,7 +74,7 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 ## Known gaps
 
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
-- In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls.
+- In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls. Not checked again since the score holds four turns.
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
 - The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.
