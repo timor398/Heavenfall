@@ -32,12 +32,12 @@ from screens.cafe import Cafe  # noqa: E402
 from screens.challenge_land import ChallengeLand  # noqa: E402
 from screens.challenge_list import ChallengeList  # noqa: E402
 from screens.challenge_train import ChallengeTrain  # noqa: E402
-from screens.everything import SAY_BUBBLES, SAY_HINTS, Everything  # noqa: E402
 from screens.file_menu import FileMenu  # noqa: E402
 from screens.game_list import GameList  # noqa: E402
 from screens.mascots import Mascots  # noqa: E402
 from screens.memories import Memories  # noqa: E402
 from screens.museum import Museum  # noqa: E402
+from screens.other_text import SAY_BUBBLES, SAY_HINTS, OtherText  # noqa: E402
 from screens.pause import Pause  # noqa: E402
 from screens.question import Question  # noqa: E402
 from screens.shop import Shop  # noqa: E402
@@ -53,11 +53,11 @@ BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
 # - Question before Pause: the quit question opens over the pause menu.
 # - TalkLine before the menus: while someone talks, only that is said.
-# - Everything last of those that speak: what the others don't handle.
+# - OtherText last of those that speak: what the others don't handle.
 # - After it only sounds, in watch().
 SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
-           Badges(), Mascots(), Memories(), Everything(),
+           Badges(), Mascots(), Memories(), OtherText(),
            SickBeats(), SkillStar()]
 MENU = Menu([SAY_BUBBLES, SAY_HINTS], paths.SETTINGS)   # the player's settings (the kit's options.py)
 KEYS = keys.groups(MENU)

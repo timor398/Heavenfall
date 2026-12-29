@@ -5,12 +5,12 @@ stop and for each game chosen there."""
 
 import system
 from game import challenge, scene
-from screens.everything import Everything
+from screens.other_text import OtherText
 
 NAME = challenge.PAGE[0]
 
 
-class ChallengeTrain(Everything):
+class ChallengeTrain(OtherText):
     name = "Challenge Train"
     MINE = set(challenge.PAGE) | {"position"}
 

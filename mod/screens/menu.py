@@ -13,10 +13,10 @@ from verticalblank.screen import Screen
 
 from game import scene
 from screens.after_results import AFTER_RESULTS
-from screens.everything import Everything
+from screens.other_text import OtherText
 
 
-class Rest(Everything):
+class Rest(OtherText):
     """The general reader for what a menu doesn't say itself. A move hides
     those boxes for a while, and some places bring their own copy of the page:
     a box that comes back after a move with the same words is not said again."""

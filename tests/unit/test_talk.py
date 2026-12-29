@@ -16,11 +16,11 @@ if HAVE_GAME:
     from verticalblank.context import Context
     from verticalblank.step import step
     from screens.after_results import AFTER_RESULTS
-    from screens.everything import Everything
     from screens.menu import Menu
+    from screens.other_text import OtherText
     from screens.talk_line import TalkLine
-    from test_everything import FakeTexts
     from test_menus import Memory
+    from test_other_text import FakeTexts
     V = system.VERSION
 
 BOX_AT, PANE_AT = HEAP + 0x9000, HEAP + 0xA000
@@ -128,7 +128,7 @@ class TalkTests(unittest.TestCase):
 
     def test_a_practice_is_left_to_the_general_reader(self):
         # the game's script writes the lines itself: opening, and paused
-        reader = Everything()
+        reader = OtherText()
         reader.texts = FakeTexts({(1, "T_window"): "Attention!"})
         self.shown = {"T_window": "Attention!"}
         self.box(1, shown=0, typed=0, paused=1)
@@ -136,7 +136,7 @@ class TalkTests(unittest.TestCase):
 
     def test_between_the_lines_of_a_cutscene_the_credits_are_said(self):
         self.memory.put(*((BOX_AT + talk.LABEL + n, code) for n, code in enumerate(b"map_demo_end\0")), size=1)
-        reader = Everything()
+        reader = OtherText()
         reader.texts = FakeTexts({(1, "T_window"): "Farewell.", (2, "T_staff"): "Music"})
         self.shown = {"T_window": "Farewell."}
         screens = [TalkLine(), reader]

@@ -23,7 +23,7 @@ if HAVE_GAME:
     from verticalblank.options import Menu
     from verticalblank.step import step
     from verticalblank.systems import EmulatorError
-    from screens.everything import Everything
+    from screens.other_text import OtherText
 
 LINEAR, HEAP = 0x30000000, 0x8000000
 LIST_SCENE = 0x892AB00      # in the game list copy
@@ -53,7 +53,7 @@ class CopyTests(unittest.TestCase):
         return said
 
     def setUp(self):
-        self.screens = [Everything()]
+        self.screens = [OtherText()]
 
     def test_game_select(self):
         said = self.said(copy("game select karate man.pickle"))
@@ -159,19 +159,19 @@ class SayingTests(unittest.TestCase):
         from game import rhythm
         self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
         rhythm.playing = lambda mem: False
-        from screens import everything
-        for setting in (everything.SAY_BUBBLES, everything.SAY_HINTS):
+        from screens import other_text
+        for setting in (other_text.SAY_BUBBLES, other_text.SAY_HINTS):
             self.addCleanup(setattr, setting, "value", setting.value)
-        pictures = everything.PICTURES
-        everything.PICTURES = {}
-        self.addCleanup(lambda: setattr(everything, "PICTURES", pictures))
+        pictures = other_text.PICTURES
+        other_text.PICTURES = {}
+        self.addCleanup(lambda: setattr(other_text, "PICTURES", pictures))
 
     def play(self, *situations):
         said = []
         speech = types.SimpleNamespace(
             say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        reader = Everything()
+        reader = OtherText()
         for texts in situations:
             reader.texts = FakeTexts(texts)
             for _ in range(8):
@@ -192,7 +192,7 @@ class SayingTests(unittest.TestCase):
 
     def test_bubbles_in_the_real_game_are_a_setting(self):
         from game import rhythm
-        from screens.everything import SAY_BUBBLES
+        from screens.other_text import SAY_BUBBLES
         bubble, banner = (1, "window_T"), (1, "TextBox_00")
         shown = {bubble: "Yay!", banner: "Go for Perfect!"}
         for on, playing, said in ((True, True, "Yay!, Go for Perfect!"),
@@ -204,7 +204,7 @@ class SayingTests(unittest.TestCase):
 
     def test_the_factorys_number_is_one_of_the_bubbles(self):
         from game import rhythm
-        from screens.everything import SAY_BUBBLES
+        from screens.other_text import SAY_BUBBLES
         rhythm.playing = lambda mem: True
         for box in ("one_00", "two_00"):        # Fillbots, the short and the long game
             SAY_BUBBLES.value = True
@@ -213,7 +213,7 @@ class SayingTests(unittest.TestCase):
             self.assertEqual(self.play({(1, box): "1"}), [])
 
     def test_the_hints_are_a_setting_of_their_own(self):
-        from screens.everything import SAY_BUBBLES, SAY_HINTS
+        from screens.other_text import SAY_BUBBLES, SAY_HINTS
         title = {(1, "logo_00"): "Karate Man", (2, "T_x"): "X: Play game", (2, "T_a"): "A: Practice"}
         for bubbles in (True, False):
             SAY_BUBBLES.value = bubbles
@@ -233,7 +233,7 @@ class SayingTests(unittest.TestCase):
                          [("Entrance", True), ("Campaign", True), ("Entrance", True), ("Campaign", True)])
 
     def test_practice_lines_the_game_says_itself_follow_the_setting(self):
-        from screens.everything import SAY_BUBBLES
+        from screens.other_text import SAY_BUBBLES
         count = {(1, "window_T"): "One flipper-roll!"}
         for on, said in ((True, [("One flipper-roll!", True)]), (False, [])):
             SAY_BUBBLES.value = on
@@ -269,14 +269,14 @@ class SayingTests(unittest.TestCase):
         self.assertTrue(said[2][1] and said[3][1])
 
     def test_a_number_drawn_as_a_picture_follows_its_word(self):
-        from screens import everything
+        from screens import other_text
         shown = {"score": None}
-        everything.PICTURES = {"score": (lambda mem: shown["score"], None)}
+        other_text.PICTURES = {"score": (lambda mem: shown["score"], None)}
         said = []
         speech = types.SimpleNamespace(
             say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        reader = Everything()
+        reader = OtherText()
         reader.texts = FakeTexts({(1, "T_hiscore"): "High Score"})
         for score in (None, "93"):
             shown["score"] = score
@@ -287,13 +287,13 @@ class SayingTests(unittest.TestCase):
     def test_a_picture_follows_its_box_each_time(self):
         # a game's result after its name on the game list, also when the next
         # game has the same result
-        from screens import everything
-        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT_game1")}
+        from screens import other_text
+        other_text.PICTURES = {"rating": (lambda mem: "Superb", "titleT_game1")}
         said = []
         speech = types.SimpleNamespace(
             say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        reader = Everything()
+        reader = OtherText()
         for name in ("Karate Man", "Fillbots"):
             reader.texts = FakeTexts({(1, "titleT_game1"): name, (1, "explainT_game"): name + "!"})
             for _ in range(8):
@@ -305,7 +305,7 @@ class SayingTests(unittest.TestCase):
         said = []
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
         ctx = Context(speech, lambda text: None, None)
-        reader = Everything()
+        reader = OtherText()
         reader.texts = FakeTexts(texts)
         polls = 0
         while not said and polls < 20:
@@ -323,8 +323,8 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.polls_until_said({(1, "titleT"): "Dog Ninja"}), 2)
 
     def test_a_picture_without_its_box_is_not_said(self):
-        from screens import everything
-        everything.PICTURES = {"rating": (lambda mem: "Superb", "titleT")}
+        from screens import other_text
+        other_text.PICTURES = {"rating": (lambda mem: "Superb", "titleT")}
         self.assertEqual(self.play({(1, "towerT"): "Lush Tower"}), [("Lush Tower", True)])
 
     def test_typed_dialogue_says_only_what_is_new(self):
@@ -387,9 +387,9 @@ class SayingTests(unittest.TestCase):
         # for a moment, while the game builds it: a log line; for longer: a mistake
         def fail(mem):
             raise EmulatorError("read 08001234 failed")
-        for polls, errors in ((Everything.BUILDING, 0), (Everything.BUILDING + 5, 1)):
+        for polls, errors in ((OtherText.BUILDING, 0), (OtherText.BUILDING + 5, 1)):
             log = []
-            reader = Everything()
+            reader = OtherText()
             reader.texts = types.SimpleNamespace(read=fail)
             ctx = Context(types.SimpleNamespace(say=lambda words, interrupt=True: None), log.append, None)
             for _ in range(polls):

@@ -58,7 +58,7 @@ PICTURES = {"score": (results.score, None),
                       ("T_but", "score"))}      # after "But, just..." or the score
 
 
-class Everything(Screen):
+class OtherText(Screen):
     name = "general reader"
     # Polls a text must be the same: read again one frame later, so that a page
     # written halfway, or a number still counting, isn't said.

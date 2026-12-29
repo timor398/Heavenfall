@@ -15,7 +15,7 @@ if HAVE_GAME:
     from game import collection, cursor, medals, shop
     from verticalblank import systems
     from verticalblank.memory import LiveMemory
-    from test_everything import STATES, copy
+    from test_other_text import STATES, copy
     V = system.VERSION
 
 DATA, HEAP = 0x540000, 0x8000000

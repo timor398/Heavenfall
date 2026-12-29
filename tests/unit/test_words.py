@@ -14,13 +14,13 @@ from game import cafe, medals, messages, panes, results, shop  # noqa: E402
 from game.language import LANGUAGE, QuietLines, plain  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
-from screens import everything  # noqa: E402
+from screens import other_text  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
 
 LANGUAGES = list(messages.FOLDERS.values())
 ABOUT_THE_MOD = {name for name in WORDS.kit if name.startswith("mod_")}
 # Said with words.local, or by the kit through WORDS
-LOCAL = (ABOUT_THE_MOD | set(everything.ON_CHANGE.values()) | set(medals.RATINGS.values())
+LOCAL = (ABOUT_THE_MOD | set(other_text.ON_CHANGE.values()) | set(medals.RATINGS.values())
          | {name for _pane, name in results.GRADES}
          | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf"}
          | set(words_for(main.KEYS)) | set(main.MENU.words()))
@@ -50,7 +50,7 @@ class WordsFile(unittest.TestCase):
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_the_lines_left_unsaid_are_the_games(self):
         quiet = QuietLines(paths.QUIET_LINES).labels
-        self.assertEqual(set(quiet), set(everything.WHEN))
+        self.assertEqual(set(quiet), set(other_text.WHEN))
         labels = [label for some in quiet.values() for label in some]
         for language in LANGUAGES:
             for label in labels:
