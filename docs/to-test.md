@@ -127,9 +127,9 @@ background, only when the user says go; it talks over NVDA).
 - [x] Sick Beats: the virus's own laugh comes from its side (up higher, down
       lower), without a beep. The user cleared the hard one with it (46
       laughs, none wrong in the log) and keeps the pitch (2026-12-29).
-- [ ] Sick Beats, endless: right and up together sound like two laughs, one
+- [x] Sick Beats, endless: right and up together sound like two laughs, one
       from the right and one higher in the middle. After a miss other pairs
-      can come (2026-12-29).
+      can come. The user played it: works fully (2026-12-29).
 - [ ] Quit from the pause menu, then Yes: "Pause!, Quit" is not said again
       (2026-12-29).
 
