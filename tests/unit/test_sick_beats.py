@@ -1,8 +1,9 @@
-"""The Sick Beats beep (cues/sick_beats.py) on made-up memory: a beep from
-the virus's place each time it laughs, none for other animations, none on
-the first look at the scene, and none outside it."""
+"""The Sick Beats cue (cues/sick_beats.py) on made-up memory: the game's laugh
+is turned to the place of the virus that laughs next, before it laughs, and
+each laugh is logged, with a line if it was turned to the wrong place."""
 
 import os
+import struct
 import sys
 import unittest
 
@@ -14,35 +15,55 @@ HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
     from cues.sick_beats import SickBeats
-    from game import sick_beats
+    from game import sick_beats, sound, tickflow
     from verticalblank.memory import Memory
 
 HOLDER, SCENE_AT, VIRUS_AT, PICTURE_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000
+PLAYER, FILES, FILE = 0x08500000, 0x08600000, 0x31600000
+SCRIPT, MANAGER, RUNNER = 0x003BE000, 0x08700000, 0x08800000
 LAUGH, HIT = 3, 14
-
-
-class Audio:
-    def __init__(self):
-        self.beeps, self.offs = [], 0
-
-    def plan_tone(self, changes, label=None):
-        self.beeps.append(changes[0][1])
-
-    def stop_tone(self):
-        self.offs += 1
 
 
 class Ctx:
     def __init__(self):
-        self.audio, self.lines = Audio(), []
+        self.lines, self.writes = [], []
 
     def log(self, words):
         self.lines.append(words)
 
+    def write(self, addr, data, why):
+        self.writes.append((addr, data))
 
-def memory(viruses, kind=None):
+
+def u32(n):
+    return n.to_bytes(4, "little")
+
+
+def scripts(waits):
+    """[(address, bytes)] of the script manager with a runner for each of
+    waits: (virus, ticks it waits, does it laugh after that)."""
+    # an instruction with an argument, then the laugh with its own, then a wait
+    laughing = u32(0x410) + u32(1) + u32(0x400 | sick_beats.LAUGH_STEP) + u32(0x30) + u32(0xC000E)
+    hiding = u32(0x410) + u32(1) + u32(0xC000E) + u32(0x400 | sick_beats.LAUGH_STEP) + u32(0x30)
+    last, blocks = 0, [(SCRIPT, laughing + hiding)]
+    for i, (virus, ticks, laughs) in enumerate(waits):
+        runner = bytearray(0x110)
+        runner[0:4] = u32(system.VERSION.VIRUS_SCRIPT)
+        runner[tickflow.NOW_START:tickflow.NOW_START + 4] = u32(SCRIPT)
+        runner[tickflow.NOW_AT:tickflow.NOW_AT + 4] = u32(0 if laughs else len(laughing) // 4)
+        runner[tickflow.WAIT:tickflow.WAIT + 4] = struct.pack("<f", ticks)
+        runner[sick_beats.VIRUS_NUMBER] = virus
+        runner[tickflow.BEFORE:tickflow.BEFORE + 4] = u32(last)
+        last = RUNNER + 0x1000 * i
+        blocks.append((last, bytes(runner)))
+    return blocks + [(tickflow.MANAGER, u32(MANAGER)), (MANAGER + tickflow.RUNNING, u32(last))]
+
+
+def memory(viruses, kind=None, waits=(), score=None):
     """The current scene (Sick Beats unless kind) with viruses: (place,
-    animation) each, None for one not in use."""
+    animation) each, None for one not in use. waits: their scripts. score:
+    the laugh in the sound file, the game's own unless given."""
+    laugh = [(FILE + at, score or sick_beats.original(note)) for at, note in sick_beats.SCORES.items()]
     holder = bytearray(8)
     holder[4:8] = SCENE_AT.to_bytes(4, "little")
     scene = bytearray(0x100)
@@ -60,11 +81,50 @@ def memory(viruses, kind=None):
             pictures[at + sick_beats.ANIMATION:at + sick_beats.ANIMATION + 2] = v[1].to_bytes(2, "little")
     return Memory([(system.VERSION.CURRENT_SCENE, HOLDER.to_bytes(4, "little")),
                    (HOLDER, bytes(holder)), (SCENE_AT, bytes(scene)),
-                   (VIRUS_AT, bytes(virus_bytes)), (PICTURE_AT, bytes(pictures))])
+                   (VIRUS_AT, bytes(virus_bytes)), (PICTURE_AT, bytes(pictures)),
+                   (system.VERSION.SOUND_PLAYER, u32(PLAYER)), (PLAYER + sound.FILES, u32(FILES)),
+                   (FILES + 4 + 4 * system.VERSION.LAUGH_FILE, u32(FILE))] + laugh + scripts(waits))
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file (the version)")
 class SickBeatsTests(unittest.TestCase):
+    def turned(self, viruses, waits, score=None):
+        """What the cue writes: [(side, note)] for each version of the laugh."""
+        mem = memory(viruses, waits=waits, score=score)
+        ctx = self.play(mem, mem)       # it is written on the second look
+        self.assertEqual([addr - FILE for addr, _data in ctx.writes], list(sick_beats.SCORES) if ctx.writes else [])
+        return [(data[3], data[6]) for _addr, data in ctx.writes]
+
+    def test_the_laugh_is_turned_before_it_starts(self):
+        first, second = sick_beats.SCORES.values()
+        for place, side, steps in ((1, 127, 0), (2, 64, 7), (3, 0, 0), (4, 64, -7)):
+            self.assertEqual(self.turned([(place, 0)], [(0, 40.0, True)]),
+                             [(side, first + steps), (side, second + steps)])
+
+    def test_the_virus_that_laughs_next(self):
+        right = [(127, note) for note in sick_beats.SCORES.values()]
+        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 90.0, True), (1, 20.0, True)]), right)
+        self.assertEqual(self.turned([(3, 0), (1, 0)], [(0, 5.0, False), (1, 20.0, True)]), right)  # no laugh after its wait
+        self.assertEqual(self.turned([None, (1, 0)], [(0, 5.0, True), (1, 20.0, True)]), right)     # the first is gone
+        self.assertEqual(self.turned([(1, 0)], []), [])                         # no script
+        self.assertEqual(self.turned([(6, 0)], [(0, 5.0, True)]), [])           # no place to hit it
+
+    def test_a_laugh_that_just_starts_is_left_alone(self):
+        viruses = [(4, 0), (1, 0)]
+        before = memory(viruses, waits=[(0, 1.0, True), (1, 25.0, True)])       # down laughs next
+        after = memory(viruses, waits=[(0, 48.0, False), (1, 24.0, True)])      # its script went on
+        self.assertEqual([data[6] for _addr, data in self.play(before, before, after).writes],
+                         [note - 7 for note in sick_beats.SCORES.values()])
+        self.assertEqual(self.play(before, before, after, after).writes[-1][1][3], 127)     # then right
+
+    def test_nothing_is_written_over_another_score(self):
+        self.assertEqual(self.turned([(1, 0)], [(0, 40.0, True)], score=bytes(12)), [])
+
+    def test_a_turned_laugh_is_turned_again(self):
+        up = sick_beats.turned(0x42, 64)
+        self.assertEqual(self.turned([(3, 0)], [(0, 40.0, True)], score=up),
+                         [(0, note) for note in sick_beats.SCORES.values()])
+
     def play(self, *memories):
         cue, ctx = SickBeats(), Ctx()
         for mem in memories:
@@ -75,28 +135,28 @@ class SickBeatsTests(unittest.TestCase):
         ctx = self.play(memory([(1, 0)]), memory([(1, LAUGH)]), memory([(2, HIT)]),
                         memory([(2, LAUGH)]), memory([(3, HIT)]), memory([(3, LAUGH)]),
                         memory([(4, HIT)]), memory([(4, LAUGH)]), memory([(4, LAUGH)]))
-        self.assertEqual([(b["pan"], b["freq"]) for b in ctx.audio.beeps],
-                         [(1.0, 660), (0.0, 990), (-1.0, 660), (0.0, 440)])
         self.assertEqual([line for line in ctx.lines if line.startswith("virus:")],
                          ["virus: right", "virus: up", "virus: left", "virus: down"])
 
-    def test_quiet_on_first_look(self):
-        ctx = self.play(memory([(1, LAUGH)]), memory([(1, LAUGH)]))
-        self.assertEqual(ctx.audio.beeps, [])
+    def test_a_laugh_from_the_wrong_side_is_logged(self):
+        wait = [(0, 40.0, True)]
+        first = memory([(1, 0)], waits=wait)
+        right = self.play(first, first, memory([(1, LAUGH)], waits=wait))
+        self.assertEqual(right.lines, ["virus: right"])
+        wrong = self.play(first, first, memory([(2, LAUGH)], waits=wait))
+        self.assertEqual(wrong.lines, ["virus: up", "Sick Beats: laughed up, but the laugh was turned right"])
 
-    def test_second_virus(self):
+    def test_first_look_and_second_virus(self):
+        self.assertEqual(self.play(memory([(1, LAUGH)]), memory([(1, LAUGH)])).lines, [])
         ctx = self.play(memory([(2, LAUGH), None]), memory([(2, LAUGH), (1, 0)]),
                         memory([(2, LAUGH), (1, LAUGH + 2)]))
-        self.assertEqual([b["pan"] for b in ctx.audio.beeps], [1.0])
+        self.assertEqual([line for line in ctx.lines if line.startswith("virus:")], ["virus: right"])
 
     def test_other_scene(self):
-        ctx = self.play(memory([(1, 0)], kind=0x4F2B20), memory([(1, LAUGH)], kind=0x4F2B20))
-        self.assertEqual(ctx.audio.beeps, [])
-        self.assertEqual(ctx.audio.offs, 0)
-
-    def test_leaving_stops_the_tone(self):
-        ctx = self.play(memory([(1, 0)]), memory([(1, LAUGH)], kind=0x4F2B20))
-        self.assertEqual(ctx.audio.offs, 1)
+        waits = [(0, 40.0, True)]
+        other = memory([(1, LAUGH)], kind=0x4F2B20, waits=waits)
+        ctx = self.play(other, other)
+        self.assertEqual((ctx.lines, ctx.writes), ([], []))
 
 
 if __name__ == "__main__":

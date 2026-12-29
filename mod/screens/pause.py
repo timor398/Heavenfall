@@ -10,9 +10,17 @@ from verticalblank.screen import Screen
 from game import layers, panes
 
 POINTER, KIND = system.VERSION.PAUSE, system.VERSION.PAUSE_KIND
-COUNT, CURSOR = 0x5C, 0x60      # in the screen object
+COUNT, CURSOR, CHOSEN = 0x5C, 0x60, 0x64    # in the screen object; an item was just chosen
+ANIMATIONS, OPEN, RUNS = 0x10, 0, 0x14      # its animations, the one that opens it, is that one on
 TITLE, ITEM = "T_top_00", "T_pause_%02d"
 MOST = 8
+
+
+def closing(mem, screen):
+    """Is the menu on its way out? It can still be seen then, but takes no
+    buttons any more (0018EE78)."""
+    opening = mem.u32(mem.u32(screen + ANIMATIONS) + 4 * OPEN)
+    return bool(mem.u8(screen + CHOSEN)) or not mem.u8(opening + RUNS)
 
 
 class Pause(Screen):
@@ -43,7 +51,7 @@ class Pause(Screen):
 
     def update(self, mem, ctx):
         screen, found = self.boxes(mem)
-        if screen is None:
+        if screen is None or closing(mem, screen):
             return
         cursor, count = mem.u32(screen + CURSOR), mem.u32(screen + COUNT)
         if not cursor < count <= MOST or ITEM % cursor not in found:

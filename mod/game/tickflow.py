@@ -6,6 +6,8 @@ A runner object in the heap holds the script it runs now (its start, and the
 position in 4-byte words) and the places to go back to, one per call made
 (8 bytes each: start, position after the call)."""
 
+import struct
+
 import system
 from game import heap
 
@@ -14,6 +16,42 @@ NOW_START, NOW_AT = 0x0C, 0x14
 BACK, BACK_SLOTS = 0x68, 16
 LESSON, LESSON_RETURN = system.VERSION.LESSON, system.VERSION.LESSON_RETURN
 ENDINGS = system.VERSION.ENDINGS
+
+
+MANAGER, RUNNING = system.VERSION.SCRIPT_MANAGER, 0x74      # in the manager: a pointer to the last runner (0028BB54)
+BEFORE, MOST = 4, 64    # in a runner: a pointer to the one before it, 0 in the first; the most followed
+WAIT = 0x18         # in a runner: how long it still waits, in ticks (30 hex is a beat)
+OPCODE, REST, RETURN = 0x3FF, 0x0E, 0x08    # in an instruction: which one it is; to wait; the end
+LONGEST = 20        # instructions looked at; between two waits of a virus are ten
+
+
+def running(mem, kind):
+    """Addresses of the runners of this kind at work now."""
+    out, runner = [], mem.u32(mem.u32(MANAGER) + RUNNING)
+    for _ in range(MOST):
+        if not runner:
+            break
+        if mem.u32(runner) == kind:
+            out.append(runner)
+        runner = mem.u32(runner + BEFORE)
+    return out
+
+
+def wait(mem, runner):
+    return struct.unpack("<f", mem.bytes(runner + WAIT, 4))[0]
+
+
+def next_steps(mem, runner):
+    """The numbers of the instructions this runner comes to when its wait is
+    over, up to the next wait or the end. Both sides of an "if" are in it."""
+    at, out = mem.u32(runner + NOW_START) + 4 * mem.u32(runner + NOW_AT), []
+    while len(out) < LONGEST:
+        word = mem.u32(at)
+        if word & OPCODE in (REST, RETURN):
+            break
+        out.append(word & OPCODE)
+        at += 4 + 4 * (word >> 10 & 15)     # past its arguments
+    return out
 
 
 def runners(mem):

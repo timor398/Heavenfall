@@ -19,7 +19,7 @@ background, only when the user says go; it talks over NVDA).
       (2026-12-28).
 - [ ] The mod now reads the game 60 times a second, was 20, and has no timers
       before it speaks. Everything comes sooner: menus, bubbles, practice,
-      results, notices, the Sick Beats and Skill Star beeps. Is anything now
+      results, notices, the Skill Star beep. Is anything now
       said in two pieces, twice, or cut off? Does the game run as smoothly as
       before? (2026-12-28)
 - [ ] The Skill Star beep: still once for each chance, in every game. Checked
@@ -123,10 +123,12 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Every sound cue now sounds through the kit's head model (2026-12-06,
       Darkvision's panning, the user's request in WarioWare): full left or
       right is no longer all in one ear (the far ear at most 12 dB down,
-      with a tiny delay). Do Sick Beats and the Skill Star still sound
-      right, still easy to place?
-- [ ] Sick Beats: the beep is twice as loud (VOLUME 0.6, was 0.3, in
-      cues/sick_beats.py). Loud enough now, or too loud? (2026-11-29)
+      with a tiny delay). Does the Skill Star still sound right?
+- [x] Sick Beats: the virus's own laugh comes from its side (up higher, down
+      lower), without a beep. The user cleared the hard one with it (46
+      laughs, none wrong in the log) and keeps the pitch (2026-12-29).
+- [ ] Quit from the pause menu, then Yes: "Pause!, Quit" is not said again
+      (2026-12-29).
 
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every

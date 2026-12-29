@@ -100,8 +100,9 @@ class TouchTest(unittest.TestCase):
 
     def test_step_and_tap(self):
         keys, ctx, mem = TouchKeys(), Ctx(), memory()
-        keys.tap(mem, ctx)                  # nothing chosen yet: says the first, taps nothing
-        self.assertEqual((ctx.said, ctx.writes), (["Café, 1 of 2"], []))
+        keys.tap(mem, ctx)                  # nothing chosen yet: does nothing
+        self.assertEqual((ctx.said, ctx.writes), ([], []))
+        keys.step(mem, ctx)
         keys.step(mem, ctx)
         keys.step(mem, ctx)                 # wraps around
         self.assertEqual(ctx.said, ["Café, 1 of 2", "Challenges, 2 of 2", "Café, 1 of 2"])
@@ -143,7 +144,7 @@ class TouchTest(unittest.TestCase):
         cafe = ("café", [("Settings", CHALLENGE)])
         nothing = (None, [])                    # the shop: M there changes nothing
         self.assertEqual(self.pages(game_list, nothing, cafe, cafe, game_list),
-                         [[CAFE], [], ["Settings, 1 of 1"], [CHALLENGE], [CAFE]])
+                         [[CAFE], [], [], [], [CAFE]])       # nothing chosen in the Café: M does nothing there
 
     def test_a_toggle_is_tapped_again_at_its_place(self):
         self.assertEqual(self.pages(("café", [("English", CAFE)]), ("café", [("Japanese", CAFE)])), [[CAFE], [CAFE]])

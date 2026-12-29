@@ -5,8 +5,8 @@ arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
 N, M: the touch buttons of the screen showing. N steps to the next and says
 its name in the game's words, M taps the one last said on that screen, also
-after going away and back (or says the first, if none was said there yet). The
-tap says nothing: the button's own sound and what comes next tell."""
+after going away and back. With none said there yet M does nothing. The tap
+says nothing: the button's own sound and what comes next tell."""
 
 from game import layers, sound, touch
 from verticalblank.actions import Action, Group, say_keys
@@ -60,7 +60,7 @@ class TouchKeys:
         page, found = touch.page(mem)
         at = self.at(mem, page, found)
         if at is None:
-            self.step(mem, ctx)         # nothing chosen on this page yet: say the first
+            ctx.log("KEY touch: nothing to tap, no button chosen here (%d on screen)" % len(found))
             return
         name, button = found[at]
         for addr, data in self.sound(mem, ctx, name, button) + touch.tap_writes(button):

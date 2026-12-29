@@ -30,8 +30,9 @@ below). Reports are very welcome.
 
 Sounds the mod adds in the rhythm games:
 
-- Sick Beats: a short beep for each virus, panned left or right by where it
-  comes from, just before you press.
+- Sick Beats: each virus laughs from where it comes from, just before you
+  press: left, right, higher for up, lower for down. Not reliable in the
+  emulator's fast forward.
 - The Skill Star: a short rising beep when the Skill Star chance comes up,
   in every game.
 

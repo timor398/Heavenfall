@@ -55,7 +55,10 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - The pause menu is always "drawn", but shrunk to nothing or off screen while
   closed.
 - Pause screen (kind 4F04C4; its code at 0018EE78; cursor seen in the log): +5C number
-  of items, +60 cursor, +58 on what each item is.
+  of items, +60 cursor, +58 on what each item is. +64: 1 for the frame in
+  which an item is chosen. [+10] on: its animations; the first opens it, and
+  its +14 is 0 from the moment the menu closes, about three frames before it
+  is gone (seen live 2026-12-29). The menu takes no buttons then.
 - Quit from the pause menu: a Yes/No question opens over it (the pause menu
   stays up), in its own dialog [0052F4F4] (kind 4F3BC8; the shared question
   layout: confirmT, confirmUT No, confirmDT Yes, menuU_arrow; seen live
@@ -355,9 +358,27 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   (SE_AGB_VIRUS_IN).
 - Each dash plays SE_AGB_VIRUS_DASH (01000B3F) with 002860FC(player, sound,
   handle), the game's usual way to play a sound, with no left/right: the
-  sound is in the middle whatever the step. Panning the game's own sounds
-  would mean changing its code (Citra's JIT keeps old code, so not while it
-  runs); the mod beeps instead (cues/sick_beats.py), at the laugh.
+  sound is in the middle whatever the step. The laugh too; the mod turns it.
+- The laugh is a sequence in sound file 54 (hex; group GROUP_AGB_VIRUS, all
+  the sounds of this game), at 77C in its data (data at +48 of the file). It
+  goes to one of two versions by chance, at 79E and 7B4, 16 (hex) bytes each:
+  C7 00, 81 07 (instrument 7), 3B or 39 (the note) 64 (how loud) 18 (how
+  long), then waits (80 06) with moves to a side (C0 28, C0 58, C0 40; 0
+  left, 40 middle, 7F right), FF the end. No other sound uses it. The game
+  reads it from memory when the laugh starts, so the mod writes a side before
+  the note, and another note, while the virus waits (seen live 2026-12-29:
+  the game's track stopped at the new end). Turning the sound itself once it
+  plays is a frame late: heard as a jump from the middle.
+- Which virus laughs next: every virus has its own runner. [[0054F024]+74] is
+  the last runner, and +04 in each points to the one before it, 0 in the
+  first (the game follows them so, 0028BB54); +08 to the one after it. A
+  script is past command 103 a moment before the game reads the score: a side
+  written right then is heard in the laugh that starts (worked out from the
+  log). In a runner +0C the script, +14 the position in words, +18 (float) the
+  ticks it still waits, counting down (30 hex a beat), +10C (u16) which virus.
+  The wait before command 103 is two beats for a new virus and one after a
+  press; the virus is at its next place about 0.4 s before the laugh (seen
+  live, also with two at once).
 - Sound numbers: the sound archive's name tree (sound/ctr_tengoku.bcsar,
   section 2401): leaves give string number and item number (01 sounds, 02
   wave sets, 03 banks, 06 groups).
@@ -416,6 +437,25 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   SE_CANCEL_BIG (C7), the sounds of A and B in the menus. On finger down
   SE_SKIP_ON (B8). The game list's icons have none for letting go: the list
   plays one itself.
+
+## Sounds that play (from the code, seen live 2026-12-29)
+
+- [[0054EFE8]+5C] is the sound library (kind 004F8420); its +20 points to 64
+  sounds (kind 004F8570), 2D8 (hex) bytes each, one after another, always
+  there. +B0 the sound number (FFFFFFFF once it ended), +B8 volume, +CC side
+  (-1 left to 1 right), +D0 pitch (1 as it is). A sound that starts gets
+  0 and 1 there again (0020E2C8).
+- The game changes them with 0027BA08(player, which, .., handle), value in
+  s0: 0 volume, 1 pitch, 2 side. The Tickflow commands 41 to 44 use it. A
+  waiting sound ("Touch buttons") has them too: +14 pitch, +18 side.
+- Seen live: SE_KETTEI_SMALL put in the waiting list with side -1 and 1
+  played with -1 and 1 at +CC.
+
+## Sound files (seen live 2026-12-29)
+
+- [[0054EFE8]+6C]: how many sound files there are (88E hex), then a pointer
+  to each by its number in the sound archive, 0 while it isn't loaded. The
+  game loads a rhythm game's files again each time it starts.
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 
