@@ -6,3 +6,11 @@
 # Challenge Land: the Download Play button, which came after every game there.
 # Delete this line to have it back, for instance to try multiplayer in Azahar.
 treasure_entrance_dlp_provide	Sharing (Download Play)
+#
+# The notice each time the game saves.
+cmn_save_T_savingNow	Saving...
+#
+# The buttons on a rhythm game's title screen: always the same, and in the README.
+prologue_a_tutorial	A: Practice
+prologue_x_realgame	X: Play game
+prologue_ax_realgame	A/X: Play game (a game without a practice)

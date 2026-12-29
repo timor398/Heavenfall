@@ -41,8 +41,8 @@
  103.42  SAY Tibby, I'm just...SO proud of you.
  106.44  log GAME LIST: Barbershop Land, Flipper-Flop, 3 of 4, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
  106.44  SAY Barbershop Land, Flipper-Flop, 3 of 4, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
- 106.44  log queued TEXT T_save T_to_shop T_to_treasure T_to_map: Saving..., Café, Challenges, Open Map
- 106.44  SAY Saving..., Café, Challenges, Open Map
+ 106.44  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map
+ 106.44  SAY Café, Challenges, Open Map
  111.49  log TEXT logo_00: Flipper-Flop
  111.49  SAY Flipper-Flop
  119.57  log TEXT window_T: Attention! Expedition team, fall in!

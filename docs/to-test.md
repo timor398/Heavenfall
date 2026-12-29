@@ -34,9 +34,11 @@ background, only when the user says go; it talks over NVDA).
       the place, then the page. Checked
       live by pressing through both worlds, a tower and the signs. Still to
       hear: does it feel right, and does it wait well after a game's results
-      and after the pause menu? "Café, Challenges, Open Map" and "Saving..."
-      wait behind it (2026-12-28).
+      and after the pause menu? "Café, Challenges, Open Map"
+      waits behind it (2026-12-28).
 
+- [ ] No more "Saving..." and no more "X: Play game, A: Practice" before a
+      game: only the game's name there (2026-12-29).
 - [ ] Museum: going to another row, the land, gate, tower or shelf comes
       before the name (2026-12-29).
 - [ ] All other menus, now from their own cursor too: Café, Challenge Land's

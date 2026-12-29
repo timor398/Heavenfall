@@ -2,8 +2,8 @@
 at the press and not once the screen has slid and written its texts.
 
 A menu's file gives KIND (its scene), BOXES (the text boxes it says itself),
-at(mem) and parts(mem, ctx, at). All else on its screen (notices,
-"Saving...") is said by a general reader of its own, after the menu's words."""
+at(mem) and parts(mem, ctx, at). All else on its screen (notices, the
+touch buttons) is said by a general reader of its own, after the menu's words."""
 
 from verticalblank.memory import Settled
 from verticalblank.screen import Screen

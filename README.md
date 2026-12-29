@@ -112,6 +112,11 @@ Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
 The game carries on and saves as usual.
 
+On a rhythm game's title screen, X plays the game at once and A starts with
+the practice. In a game without a practice both play it. The mod doesn't
+read these buttons out, and it doesn't say "Saving...". To have them read,
+delete their lines in data\not_said.tsv.
+
 ## Settings
 
 Control+M opens the settings. While they are open, the emulator gets no keys.

@@ -107,17 +107,17 @@ class TalkTests(unittest.TestCase):
 
     def test_the_rest_waits_and_a_menu_says_its_place_again(self):
         place, talking = Place(), TalkLine()
-        place.rest.texts = FakeTexts({(2, "T_save"): "Saving..."})
+        place.rest.texts = FakeTexts({(2, "T_to_shop"): "Café"})
         screens = [talking, place]
-        self.assertEqual(self.polls(screens, 8), [("Shop", True), ("Saving...", False)])
+        self.assertEqual(self.polls(screens, 8), [("Shop", True), ("Café", False)])
         self.shown = {"T_window": "Hi!"}
-        place.rest.texts = FakeTexts({(2, "T_save"): "Saved", (1, "T_window"): "Hi!"})
+        place.rest.texts = FakeTexts({(2, "T_to_shop"): "Open Map", (1, "T_window"): "Hi!"})
         for step_now in (1, 3, 4, 6):
             self.box(step_now)
             self.assertEqual(self.polls(screens, 8), [("Hi!", True)] if step_now == 3 else [])
         self.memory.put((talk.BOX, 0))
-        place.rest.texts = FakeTexts({(2, "T_save"): "Saved"})
-        self.assertEqual(self.polls(screens, 8), [("Shop", True), ("Saved", False)])
+        place.rest.texts = FakeTexts({(2, "T_to_shop"): "Open Map"})
+        self.assertEqual(self.polls(screens, 8), [("Shop", True), ("Open Map", False)])
 
     def test_after_a_games_results_the_first_line_waits(self):
         AFTER_RESULTS.waiting = True

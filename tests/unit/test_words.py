@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import main  # noqa: E402
 import paths  # noqa: E402
 from game import cafe, medals, messages, panes, results, shop  # noqa: E402
-from game.language import LANGUAGE  # noqa: E402
+from game.language import LANGUAGE, Lines, plain  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
 from screens import everything  # noqa: E402
@@ -46,6 +46,17 @@ class WordsFile(unittest.TestCase):
                     nameless.add("%04x" % units[at])
                 at += code or 1
         self.assertEqual(nameless, set())
+
+    @unittest.skipUnless(paths.have_game(), "needs the game")
+    def test_the_lines_left_unsaid_are_the_games(self):
+        labels = Lines(paths.NOT_SAID).labels + Lines(paths.SAID_ALOUD).labels
+        for language in LANGUAGES:
+            for label in labels:
+                self.assertTrue(plain(messages.by_label(language, label)), (language, label))
+        self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
+        LANGUAGE.last = "EN"
+        said = {plain(messages.by_label("EN", label)) for label in labels}
+        self.assertLessEqual({"Saving...", "X: Play game", "A: Practice"}, said)     # as the text boxes read
 
     def test_what_the_game_counts_has_words(self):
         used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values())
