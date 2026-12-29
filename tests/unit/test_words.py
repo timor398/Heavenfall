@@ -1,4 +1,4 @@
-"""data/words.tsv against the code: every name has a line in every language
+"""data/words.txt against the code: every name has a line in every language
 the game has, or one line for all of them; every line is used. And the kit's
 words (settings, key help) come in the language being played."""
 

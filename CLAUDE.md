@@ -17,11 +17,11 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 ## Hard rules
 
 - Every language, always. Text comes from the game in the language being played, and is recognized by its label, never by English words.
-- Our own words need a line per language in `data/words.tsv` (name_EN, _FR, _GE, _IT, _SP), said with `words.local`; the kit's (settings, key help) come through `WORDS` in the same way.
-- Bubbles in the rhythm games follow the text bubbles setting, also when the game says them out loud. A line that is never read, or only with a setting on, goes in `data/quiet_lines.tsv`: by label, not as a box name in the code. Never a line in which a practice says what to press.
+- Our own words need a line per language in `data/words.txt` (name_EN, _FR, _GE, _IT, _SP), said with `words.local`; the kit's (settings, key help) come through `WORDS` in the same way.
+- Bubbles in the rhythm games follow the text bubbles setting, also when the game says them out loud. A line that is never read, or only with a setting on, goes in `data/quiet_lines.txt`: by label, not as a box name in the code. Never a line in which a practice says what to press.
 - Never skip a cutscene's talk box itself: it crashed the game. `skip.py` ends story talks, the drum lesson and the endings.
 - Never skip the drum lesson when it is played again from the Café.
-- The mod's name is only in `data/words.tsv`, here and in the folder's name: it may still change.
+- The mod's name is only in `data/words.txt`, here and in the folder's name: it may still change.
 
 ## Where code goes
 

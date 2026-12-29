@@ -59,7 +59,7 @@ SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), Ch
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Badges(), Mascots(), Memories(), Everything(),
            SickBeats(), SkillStar()]
-MENU = Menu([SAY_BUBBLES, SAY_HINTS])   # the player's settings (the kit's options.py)
+MENU = Menu([SAY_BUBBLES, SAY_HINTS], paths.SETTINGS)   # the player's settings (the kit's options.py)
 KEYS = keys.groups(MENU)
 # The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,

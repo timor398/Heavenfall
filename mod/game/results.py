@@ -42,7 +42,7 @@ score = Score()
 
 
 # The rating after a game, a picture (layout epilogue_common): the logo of the
-# rating given shows, the others don't. -> names of our words (data/words.tsv).
+# rating given shows, the others don't. -> names of our words (data/words.txt).
 GRADES = (("N_logo_hi", "rating_superb"), ("N_logo_ok", "rating_ok"),
           ("N_logo_ng", "rating_try_again"))
 

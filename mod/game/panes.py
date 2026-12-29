@@ -126,7 +126,7 @@ def text_end(units):
 
 def speakable(units, numbers=None):
     """UTF-16 units as plain words: the game's formatting codes left out,
-    its button pictures named (data/words.tsv), lines joined. numbers: words
+    its button pictures named (data/words.txt), lines joined. numbers: words
     for the codes the game puts a number in, {(group, kind): words}."""
     out, i = [], 0
     while i < len(units):

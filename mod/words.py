@@ -1,4 +1,4 @@
-"""The mod's own words (data/words.tsv): only what the game has no text for.
+"""The mod's own words (data/words.txt): only what the game has no text for.
 A name with a line per language (coins_EN, coins_FR, ...) is said in the
 language the game runs in, English if that has no line."""
 

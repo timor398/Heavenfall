@@ -69,7 +69,7 @@ class MenuTests(unittest.TestCase):
         self.said = []
         speech = types.SimpleNamespace(say=lambda text, interrupt=True: self.said.append((text, interrupt)))
         self.ctx = Context(speech, lambda text: None, None)
-        self.ctx.words, self.ctx.menu = words.WORDS, Menu([])
+        self.ctx.words, self.ctx.menu = words.WORDS, Menu([], file=None)
         self.ctx.menu.positions.value = True
 
     def polls(self, screens, memory, count):

@@ -139,7 +139,7 @@ The settings:
   Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
 - Restore defaults: press Enter twice.
 
-A change is saved at once.
+A change is saved at once, in settings.txt in the mod's folder.
 
 ## Not done yet
 
@@ -156,7 +156,7 @@ A change is saved at once.
   English.
 - The mod's own words (coins, the result names, the settings and the key
   help) are not checked by native speakers. They are in
-  data\words.tsv, one line per language, and you can change them there.
+  data\words.txt, one line per language, and you can change them there.
 
 ## Reporting a problem
 

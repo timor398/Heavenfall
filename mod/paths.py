@@ -15,8 +15,9 @@ from verticalblank.gamefile import game_file
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
 DATA = os.path.join(ROOT, "data")
-WORDS = os.path.join(DATA, "words.tsv")
-QUIET_LINES = os.path.join(DATA, "quiet_lines.tsv")
+WORDS = os.path.join(DATA, "words.txt")
+QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
+SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
 LOG = os.path.join(MOD, "mod.log")
 RECORDINGS = os.path.join(ROOT, "recordings")
 EXTRACTED = os.path.join(ROOT, "extracted")
@@ -29,8 +30,7 @@ def known_version(path):
 @functools.lru_cache(maxsize=None)
 def game():
     """The game file's path (a decrypted .3ds of a known version)."""
-    return game_file("Megamix", known_version,
-                     "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
+    return game_file(known_version, "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
 
 
 def have_game():

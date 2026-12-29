@@ -6,6 +6,8 @@ recordings/
 *.gba
 *.srm
 *.sav
+# What the player chose in the settings menu
+/settings.txt
 # Logs and Python leftovers
 *.log
 __pycache__/

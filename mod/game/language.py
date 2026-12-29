@@ -3,7 +3,7 @@ in every language; the one that is in memory is the game's. No speech here."""
 
 import system
 from game import messages
-from verticalblank.tsv import rows
+from verticalblank.textfile import rows
 
 PART, LABEL = "game_info.msbt", "mascot_info_07"    # a text that differs in every language
 
@@ -68,7 +68,7 @@ def plain(words, numbers=None):
 
 
 class QuietLines:
-    """The game's lines in data/quiet_lines.tsv, in the language being played,
+    """The game's lines in data/quiet_lines.txt, in the language being played,
     by when they are quiet: "never" read, or the name of a setting."""
 
     def __init__(self, path):

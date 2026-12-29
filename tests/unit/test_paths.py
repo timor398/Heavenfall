@@ -16,7 +16,7 @@ class WaitForGameTest(unittest.TestCase):
     def test_says_once_then_finds_it(self):
         tries = iter([settings.Missing("not found\nmore"), settings.Missing("not found"), "D:/game.cci"])
 
-        def game_file(name, accept, what):
+        def game_file(accept, what):
             got = next(tries)
             if isinstance(got, BaseException):
                 raise got

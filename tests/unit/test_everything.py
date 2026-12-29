@@ -252,7 +252,7 @@ class SayingTests(unittest.TestCase):
         reader.detect = lambda mem: True
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        ctx.words, ctx.menu = words.WORDS, Menu([])
+        ctx.words, ctx.menu = words.WORDS, Menu([], file=None)
         ctx.menu.positions.value = True
         two = challenge.Stop(1, 0, 2)
         for stop, texts in ((None, page), (None, {**page, (1, "goalT"): "Goal!"}),

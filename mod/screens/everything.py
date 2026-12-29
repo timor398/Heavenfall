@@ -38,7 +38,7 @@ NEVER = {"T_icon_you", "T_fin"}
 # The player's settings, in main.py's MENU
 SAY_BUBBLES = Switch("bubbles", True)
 SAY_HINTS = Switch("hints", True)
-# When a line in data/quiet_lines.tsv is quiet: always, or while its setting is off
+# When a line in data/quiet_lines.txt is quiet: always, or while its setting is off
 WHEN = {"never": None, SAY_BUBBLES.name: SAY_BUBBLES, SAY_HINTS.name: SAY_HINTS}
 
 
@@ -102,7 +102,7 @@ class Everything(Screen):
             self.reset()
         self.keep = False
         for when in set(self.quiet.labels) - set(WHEN):
-            ctx.log("%s: quiet_lines.tsv: unknown word %r, so these are read: %s" % (
+            ctx.log("%s: quiet_lines.txt: unknown word %r, so these are read: %s" % (
                 self.name, when, " ".join(self.quiet.labels[when])))
 
     def on_exit(self, ctx):

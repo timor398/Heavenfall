@@ -39,7 +39,7 @@ def main():
                 for part, body in sarc(zlib.decompress(data[4:])):
                     if not body.startswith(b"MsgStdBn"):
                         continue
-                    part = os.path.basename(part)[:-5] + ".tsv"
+                    part = os.path.basename(part)[:-5] + ".txt"
                     with open(os.path.join(folder, part), "w", encoding="utf-8") as f:
                         for i, (label, text) in enumerate(msbt(body)):
                             words = text.decode("utf-16le", "replace").rstrip("\0")
