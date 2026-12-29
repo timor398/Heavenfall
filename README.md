@@ -106,7 +106,8 @@ that.)
 - C: says your coins, on screens where the game shows them.
 - N: steps through the touch-screen buttons on the screen (the game list,
   the Café and its settings), and says each one's name.
-- M: taps the touch button that N said last.
+- M: taps the touch button that N said last on that screen, also when you
+  come back to it later.
 
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.

@@ -78,6 +78,11 @@ background, only when the user says go; it talks over NVDA).
       and N. Is a number ever wrong, said before its name, or left out? Off in
       Control+M: no positions, and no shelf number in the shop. Seen right in
       the log: the game list, the pause menu, the first shelf (2026-12-28).
+- [x] M after coming back: N to Café, M, into the shop, press M or N there,
+      then back to the game list: M goes into the Café at once (heard right
+      by the user, 2026-12-29).
+- [ ] M in the Café's settings, after going away and back. The voice icon
+      still switches back and forth with M (2026-12-29).
 - [ ] Shop: "shelf 1 of 6, Bouncy Road, 5 Flow Balls, 1 of 3", the description,
       then "you have 3 Flow Balls" on entering. Items and music in coins. On
       a new shelf the shelf first, also its land for items and music

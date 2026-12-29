@@ -100,6 +100,33 @@ class TouchTest(unittest.TestCase):
         keys.tap(mem, ctx)
         self.assertEqual(ctx.writes[-1], (CHALLENGE + touch.STATE, bytes([touch.TAPPED])))
 
+    def pages(self, *pages):
+        """What M says and taps on each (page, [(name, button)]) in turn, after N on the first."""
+        keys, ctx, found = TouchKeys(), Ctx(), []
+        old = touch.page
+        self.addCleanup(setattr, touch, "page", old)
+        touch.page = lambda mem: found[0]
+        mem = memory()
+        found[:] = [pages[0]]
+        keys.step(mem, ctx)
+        out = []
+        for shown in pages:
+            found[:] = [shown]
+            ctx.said, ctx.writes = [], []
+            keys.tap(mem, ctx)
+            out.append(ctx.said or [addr - touch.STATE for addr, _data in ctx.writes])
+        return out
+
+    def test_each_page_keeps_its_button(self):
+        game_list = ("list", [("Café", CAFE), ("Challenges", CHALLENGE)])
+        cafe = ("café", [("Settings", CHALLENGE)])
+        nothing = (None, [])                    # the shop: M there changes nothing
+        self.assertEqual(self.pages(game_list, nothing, cafe, cafe, game_list),
+                         [[CAFE], [], ["Settings, 1 of 1"], [CHALLENGE], [CAFE]])
+
+    def test_a_toggle_is_tapped_again_at_its_place(self):
+        self.assertEqual(self.pages(("café", [("English", CAFE)]), ("café", [("Japanese", CAFE)])), [[CAFE], [CAFE]])
+
 
 if __name__ == "__main__":
     unittest.main()

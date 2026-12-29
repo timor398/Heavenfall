@@ -120,11 +120,12 @@ def texts(mem, screen):
 
 
 def cafe(mem):
-    """The Café's touch buttons, front page first: a setting's page if one is
-    open, else the settings with Close, else the Café's own icons (the voice;
-    never the manual) with Settings. The game ignores the pages behind."""
+    """(kind, touch buttons) of the Café's front page: a setting's page if one
+    is open, else the settings with Close, else the Café's own icons (the
+    voice; never the manual) with Settings. (None, []) if it has none. The
+    game ignores the pages behind."""
     if not scene.current(mem, system.VERSION.CAFE_SCENE):
-        return []
+        return None, []
     pages = {}
     for screen in layers.screens(mem):
         found = listed(mem, screen)
@@ -136,16 +137,21 @@ def cafe(mem):
             shown = pages[front] + (pages.get(v.CAFE_SETTINGS_ICON, []) if with_icon else [])
             pairs = [pair for screen, found in shown for pair in named(mem, screen, found)]
             if pairs:           # a page with no named button doesn't hide the ones behind
-                return sorted(pairs, key=lambda pair: reading_order(mem, pair[1]))
-    return []
+                return front, sorted(pairs, key=lambda pair: reading_order(mem, pair[1]))
+    return None, []
 
 
-SCREENS = (game_list, cafe)     # each: mem -> [(name, button)]; the first with buttons counts
+def page(mem):
+    """(which page of touch buttons is in front, [(name, button)] on it), or
+    (None, []). A page is the same one each time the player comes back to it."""
+    found = game_list(mem)
+    if found:
+        return LIST, found
+    front, found = cafe(mem)
+    if front == system.VERSION.CAFE_SETTING:    # one kind for the page of every setting
+        front = (front, tuple(name for name, _button in found))
+    return front, found
 
 
 def buttons(mem):
-    for find in SCREENS:
-        found = find(mem)
-        if found:
-            return found
-    return []
+    return page(mem)[1]

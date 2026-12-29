@@ -4,9 +4,9 @@ F1: the keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
 N, M: the touch buttons of the screen showing. N steps to the next and says
-its name in the game's words, M taps the one N last said (or says the first,
-if N wasn't pressed on this screen). The tap says nothing: the game's own
-sound and what comes next tell."""
+its name in the game's words, M taps the one last said on that screen, also
+after going away and back (or says the first, if none was said there yet). The
+tap says nothing: the game's own sound and what comes next tell."""
 
 from game import layers, touch
 from verticalblank.actions import Action, Group, say_keys
@@ -27,34 +27,42 @@ def say_coins(mem, ctx):
 
 
 class TouchKeys:
-    """The chosen button is remembered by its place on screen, as a finger
-    would: a toggle (the Café's voice icon) swaps in another button with
-    other words at the same place, and M taps that one again."""
+    """Every page keeps its own chosen button, so that M taps it again when
+    the player comes back there. It is found by its name, or else by its place
+    on screen, as a finger would: a toggle (the Café's voice icon) swaps in
+    another button with other words at the same place."""
 
     def __init__(self):
-        self.chosen = None      # (names on this screen, index, place) last said
+        self.chosen = {}        # page -> (name, place) of the button last said there
+
+    def at(self, mem, page, found):
+        """The index of the page's chosen button, None if it has none."""
+        if page not in self.chosen:
+            return None
+        name, place = self.chosen[page]
+        by_name = (i for i, (known, _button) in enumerate(found) if known == name)
+        by_place = (i for i, (_name, button) in enumerate(found) if touch.place(mem, button) == place)
+        return next(by_name, next(by_place, None))
 
     def step(self, mem, ctx):
-        found = touch.buttons(mem)
+        page, found = touch.page(mem)
         if not found:
             ctx.log("KEY touch: no touch button here")
             return
-        names = tuple(name for name, _button in found)
-        at = 0 if not self.chosen or self.chosen[0] != names else (self.chosen[1] + 1) % len(names)
-        self.chosen = (names, at, touch.place(mem, found[at][1]))
-        ctx.log("KEY touch %d of %d: %s" % (at + 1, len(names), names[at]))
-        ctx.say(", ".join([names[at]] + ctx.position(at + 1, len(names))))
+        last = self.at(mem, page, found)
+        at = 0 if last is None else (last + 1) % len(found)
+        name, button = found[at]
+        self.chosen[page] = (name, touch.place(mem, button))
+        ctx.log("KEY touch %d of %d: %s" % (at + 1, len(found), name))
+        ctx.say(", ".join([name] + ctx.position(at + 1, len(found))))
 
     def tap(self, mem, ctx):
-        found = touch.buttons(mem)
-        names = tuple(name for name, _button in found)
-        if self.chosen and self.chosen[0] != names:     # the screen changed: the same place, if any
-            same = [i for i, (_n, b) in enumerate(found) if touch.place(mem, b) == self.chosen[2]]
-            self.chosen = (names, same[0], self.chosen[2]) if same else None
-        if not found or not self.chosen:
-            self.step(mem, ctx)         # nothing chosen on this screen yet: say the first
+        page, found = touch.page(mem)
+        at = self.at(mem, page, found)
+        if at is None:
+            self.step(mem, ctx)         # nothing chosen on this page yet: say the first
             return
-        name, button = found[self.chosen[1]]
+        name, button = found[at]
         for addr, data in touch.tap_writes(button):
             ctx.write(addr, data, "tap " + name)
 
