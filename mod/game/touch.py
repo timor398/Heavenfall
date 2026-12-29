@@ -5,13 +5,15 @@ A touch button keeps a state: 0 idle, 1 finger down on it, 2 finger slid off,
 3 tapped. The screen acts when a tap has finished: the state was 3 and is not
 any more (0024AB7C). So the mod taps by setting it to 3: on the next frame the
 game's own code returns the button to idle, and the screen does what a finger
-would have done, with its own sound and fade."""
+would have done, with its own sound and fade. The button's own sound belongs
+to the finger, so that is played apart (tap_sound)."""
 
 import system
-from game import layers, panes, scene
+from game import layers, panes, scene, sound
 from game.language import game_text
 
 ENABLED, STATE, PANE = 0x24, 0x30, 0x0C
+SOUNDS, LET_GO = 0x20, 4        # in a button a pointer to its two sounds; in those, the second
 IDLE, TAPPED = 0, 3
 
 LIST = system.VERSION.LIST_SCENE
@@ -29,6 +31,13 @@ def can_tap(mem, button):
 
 def tap_writes(button):
     return [(button + STATE, bytes([TAPPED]))]
+
+
+def tap_sound(mem, button):
+    """The number of the sound the button makes as a finger lets go of it
+    (001BBFB0), None if it has none: then its screen plays one."""
+    number = mem.u32(mem.u32(button + SOUNDS) + LET_GO)
+    return None if number == sound.NONE else number
 
 
 def game_list(mem):

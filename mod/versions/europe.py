@@ -24,6 +24,7 @@ RODATA = range(0x39A000, 0x521000)     # every kind is in here
 TEXT_BOX = 0x4F820C
 TALK_BOX = 0x54D044         # pointer to the talk box last started
 BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8 pressed; A 1, B 2, Start or Select 8)
+SOUND_PLAYER = 0x54EFE8     # pointer to the object that plays the sounds (game/sound.py)
 SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script: the drum lesson's, the endings'
 SCRIPT_MANAGER = 0x54F024   # pointer to the object that runs the scripts (game/rhythm.py)
 STAR_MANAGER = 0x54F018     # pointer to the Skill Star manager (game/skill_star.py)

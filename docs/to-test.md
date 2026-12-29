@@ -81,6 +81,8 @@ background, only when the user says go; it talks over NVDA).
 - [x] M after coming back: N to Café, M, into the shop, press M or N there,
       then back to the game list: M goes into the Café at once (heard right
       by the user, 2026-12-29).
+- [x] M on the Café's buttons plays the game's confirm sound (heard right by
+      the user, 2026-12-29).
 - [ ] M in the Café's settings, after going away and back. The voice icon
       still switches back and forth with M (2026-12-29).
 - [ ] Shop: "shelf 1 of 6, Bouncy Road, 5 Flow Balls, 1 of 3", the description,

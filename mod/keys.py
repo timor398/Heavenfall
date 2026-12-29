@@ -6,9 +6,9 @@ C: the coins, where the game shows them.
 N, M: the touch buttons of the screen showing. N steps to the next and says
 its name in the game's words, M taps the one last said on that screen, also
 after going away and back (or says the first, if none was said there yet). The
-tap says nothing: the game's own sound and what comes next tell."""
+tap says nothing: the button's own sound and what comes next tell."""
 
-from game import layers, touch
+from game import layers, sound, touch
 from verticalblank.actions import Action, Group, say_keys
 from words import local
 
@@ -63,8 +63,18 @@ class TouchKeys:
             self.step(mem, ctx)         # nothing chosen on this page yet: say the first
             return
         name, button = found[at]
-        for addr, data in touch.tap_writes(button):
+        for addr, data in self.sound(mem, ctx, name, button) + touch.tap_writes(button):
             ctx.write(addr, data, "tap " + name)
+
+    def sound(self, mem, ctx, name, button):
+        """What to write for the button's own sound, [] if it has none."""
+        number = touch.tap_sound(mem, button)
+        if number is None:
+            return []
+        writes = sound.play_writes(mem, number)
+        if writes is None:
+            ctx.log("KEY touch: no free place for the sound %X of %s" % (number, name))
+        return writes or []
 
 
 TOUCH = TouchKeys()

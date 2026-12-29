@@ -405,10 +405,17 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   2026-11-28, game running). No fake finger through memory.
 - The sound player [0054EFE8] (kind 4F14D8; play: 002860FC(player, sound,
   handle), with a delay in s0) keeps 32 waiting sounds at +D4, 34 (hex)
-  bytes each: +00 in use, +04 sound, +20 delay, +24 handle. What plays them
-  when due was not found (searched 2026-11-28 with the kit's Grep.java:
-  00281298, 00240E70 and 00378754 only clear them). Unknown whether the mod
-  could add a button's sound there.
+  bytes each: +00 in use, +04 sound, +20 delay (below 0, counted up by the
+  player's +760 each frame), +24 handle (0: the player's own). 001158C0 goes
+  through them every frame, plays those at 0 or more and puts the defaults
+  back. So a sound number and "in use" in a free place play a sound of the
+  game's on the next frame: `mod/game/sound.py` (from the code, 2026-12-29;
+  free places seen live with the defaults in them).
+- The Café's buttons have a let-go sound of their own (00343358, 00360424,
+  00332EB4, 00336BC8): SE_KETTEI_SMALL (010002C6), SE_KETTEI_MIDDLE (C5) or
+  SE_CANCEL_BIG (C7), the sounds of A and B in the menus. On finger down
+  SE_SKIP_ON (B8). The game list's icons have none for letting go: the list
+  plays one itself.
 
 ## The results after a game (confirmed, recording "2026-11-27 score")
 

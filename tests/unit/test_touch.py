@@ -13,12 +13,14 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import scene, touch
+    from game import scene, sound, touch
     from game.language import LANGUAGE
     from keys import TouchKeys
     from verticalblank.memory import Memory
 
 HOLDER, SCENE, LOWER, CAFE, CHALLENGE = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
+SOUNDS, PLAYER = 0x08600000, 0x08700000
+CONFIRM = 0x10002C6     # SE_KETTEI_SMALL
 
 
 class Ctx:
@@ -42,8 +44,15 @@ def u32(n):
     return n.to_bytes(4, "little")
 
 
-def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_in=0, kind=None):
+def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_in=0, kind=None,
+           let_go=0xFFFFFFFF, waiting=0):
+    """let_go: the sound of both buttons. waiting: how many places in the list of sounds are taken."""
     data = bytearray(0x3000)
+    at = system.VERSION.SOUND_PLAYER - 0x54D000
+    data[at:at + 4] = u32(PLAYER)
+    player = bytearray(sound.WAITING + sound.SIZE * sound.PLACES)
+    for place in range(waiting):
+        player[sound.WAITING + sound.SIZE * place] = 1
     at = scene.CURRENT - 0x54D000
     data[at:at + 4] = u32(HOLDER)
     holder = bytearray(16)
@@ -61,10 +70,12 @@ def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_i
         b = bytearray(0x40)
         b[0:4] = u32(system.VERSION.TOUCH_ICON)
         b[touch.ENABLED], b[touch.STATE] = on, state
+        b[touch.SOUNDS:touch.SOUNDS + 4] = u32(SOUNDS)
         return bytes(b)
     return Memory([(0x54D000, bytes(data)), (HOLDER, bytes(holder)), (SCENE, bytes(here)),
                    (LOWER, bytes(lower)), (CAFE, button(cafe_on, cafe_state)),
-                   (CHALLENGE, button(challenge_on))])
+                   (CHALLENGE, button(challenge_on)), (PLAYER, bytes(player)),
+                   (SOUNDS, u32(0x10002B8) + u32(let_go))])
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -99,6 +110,16 @@ class TouchTest(unittest.TestCase):
         keys.step(mem, ctx)
         keys.tap(mem, ctx)
         self.assertEqual(ctx.writes[-1], (CHALLENGE + touch.STATE, bytes([touch.TAPPED])))
+
+    def test_a_tap_plays_the_buttons_own_sound(self):
+        tapped = (CAFE + touch.STATE, bytes([touch.TAPPED]))
+        for waiting in (0, 2, sound.PLACES):
+            keys, ctx, mem = TouchKeys(), Ctx(), memory(let_go=CONFIRM, waiting=waiting)
+            keys.step(mem, ctx)
+            keys.tap(mem, ctx)
+            place = PLAYER + sound.WAITING + sound.SIZE * waiting       # the first free one
+            played = [(place + sound.NUMBER, u32(CONFIRM)), (place + sound.IN_USE, b"\x01")]
+            self.assertEqual(ctx.writes, (played if waiting < sound.PLACES else []) + [tapped])
 
     def pages(self, *pages):
         """What M says and taps on each (page, [(name, button)]) in turn, after N on the first."""
