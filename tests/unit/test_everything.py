@@ -17,12 +17,12 @@ if HAVE_GAME:
     import system
     import words
     from game import panes, scene
-    from retroaccess import systems
-    from retroaccess.context import Context
-    from retroaccess.memory import LiveMemory
-    from retroaccess.options import Menu
-    from retroaccess.retroarch import RetroArchError
-    from retroaccess.step import step
+    from verticalblank import systems
+    from verticalblank.context import Context
+    from verticalblank.memory import LiveMemory
+    from verticalblank.options import Menu
+    from verticalblank.step import step
+    from verticalblank.systems import EmulatorError
     from screens.everything import Everything
 
 LINEAR, HEAP = 0x30000000, 0x8000000
@@ -361,7 +361,7 @@ class SayingTests(unittest.TestCase):
     def test_a_screen_that_cannot_be_read(self):
         # for a moment, while the game builds it: a log line; for longer: a mistake
         def fail(mem):
-            raise RetroArchError("read 08001234 failed")
+            raise EmulatorError("read 08001234 failed")
         for polls, errors in ((Everything.BUILDING, 0), (Everything.BUILDING + 5, 1)):
             log = []
             reader = Everything()

@@ -8,8 +8,8 @@ Where the game keeps the choice as a number isn't known, so the arrow's
 height tells it. The same box without the arrow is a plain message, for the
 general reader."""
 
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import layers, panes
 

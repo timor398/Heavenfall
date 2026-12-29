@@ -15,10 +15,10 @@ STATE_FILE = os.path.join(paths.RECORDINGS, "2026-11-24 states", "list start.pic
 READY = os.path.exists(STATE_FILE) and paths.have_game()
 if READY:
     import system
-    from retroaccess import systems
-    from retroaccess.context import Context
-    from retroaccess.memory import LiveMemory
-    from retroaccess.step import step
+    from verticalblank import systems
+    from verticalblank.context import Context
+    from verticalblank.memory import LiveMemory
+    from verticalblank.step import step
     from screens.file_menu import BUTTON, SLOT, STATE, FileMenu
 
 SCENE = 0x892AB00   # in that copy

@@ -6,8 +6,8 @@ It speaks whenever one of them opens or comes back, and when the cursor
 moves."""
 
 import system
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import panes, scene
 

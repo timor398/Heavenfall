@@ -21,8 +21,8 @@ class SkillStarTests(unittest.TestCase):
         for n, (size, chance) in enumerate(polls):
             cue.corner = types.SimpleNamespace(size=lambda mem, size=size: size,
                                                chance=lambda mem, chance=chance: chance)
-            tone = types.SimpleNamespace(schedule=lambda steps, label, n=n: out.append(n))
-            cue.watch(None, types.SimpleNamespace(tone=tone, log=lambda text: None))
+            audio = types.SimpleNamespace(plan_tone=lambda steps, label, n=n: out.append(n))
+            cue.watch(None, types.SimpleNamespace(audio=audio, log=lambda text: None))
         return out
 
     def test_one_beep_for_the_three_pulses_of_a_chance(self):

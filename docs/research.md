@@ -27,13 +27,11 @@ Slot 0 is the user's own. Made on 2026-12-06:
 
 ## The code: Ghidra
 
-The project is Megamix, the program `code.bin`. The game's files are unpacked in `extracted` by `tools/extract.py`. In this folder:
+The project is Megamix, the program `code.bin`. The game's files are unpacked in `extracted` by `tools/extract.py`. The scripts are the kit's (its `tools.md`):
 
-    python -I -m retroaccess ghidra --scripts ghidra_scripts run Megamix Look.java d:4F3BC8 --program code.bin
+    python -I -m verticalblank ghidra run Megamix Look.java 0x280560 --program code.bin
 
-- `Look.java`: `d:` and an address prints its C, `r:` and an address lists who uses it.
-- `Grep.java START END WORD`: every function between two addresses whose C has all the words. The whole code takes about 5 minutes.
-- `DumpAll.java FILE 3`: the C of every function into one text file, each after a line `#### ADDRESS`, about 2 minutes. It is made already: `extracted/decompiled.txt`. Search that first, it needs no Ghidra.
+- The C of every function is in `megamix_decompiled.txt`, next to the Ghidra projects, made with `DumpAll.java`. Search that first, it needs no Ghidra.
 - For raw instructions: capstone, a Python package.
 
 The game's own scripts (Tickflow) are decompiled in `extracted/tickompiler`: the drum lesson, the endings and the games. Memory map, "Tickflow".

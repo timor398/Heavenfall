@@ -13,8 +13,8 @@ import zlib
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod"))
 import paths  # noqa: E402
-from retroaccess.systems.n3ds import game_program  # noqa: E402
-from retroaccess.systems.n3ds_files import msbt, romfs_files, sarc  # noqa: E402
+from verticalblank.systems.n3ds import game_program  # noqa: E402
+from verticalblank.systems.n3ds_files import msbt, romfs_files, sarc  # noqa: E402
 
 
 def main():

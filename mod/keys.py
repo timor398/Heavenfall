@@ -1,4 +1,4 @@
-"""The mod's own keys (while RetroArch is in front).
+"""The mod's own keys (while the emulator is in front).
 
 F1: the keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
@@ -9,7 +9,7 @@ if N wasn't pressed on this screen). The tap says nothing: the game's own
 sound and what comes next tell."""
 
 from game import layers, touch
-from retroaccess.actions import Action, Group, say_keys
+from verticalblank.actions import Action, Group, say_keys
 from words import local
 
 COINS = "moneyT"

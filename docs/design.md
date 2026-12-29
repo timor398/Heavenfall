@@ -48,11 +48,11 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 ## Next: an exe for players
 
-The user said yes. PyInstaller is not installed: the user stopped before it, so ask again.
+The user said yes.
 
-1. A small launcher exe that holds Python and runs `mod/main.py`. The console window stays, and Control+C stops it. It needs every part of Python's own library that the mod and the kit use, named by hand.
-2. The zip has the exe next to `mod`, `data` and `README.md`, and the kit's `retroaccess` package with its DLLs. The zip in `dist` is older and still has a kit folder.
-3. A version number, and a build script in `tools`.
+1. The kit's `pack/pack.py` makes the folder and the zip: a small exe that holds Python, next to `mod`, `data`, `README.md` and the kit. Tried with WarioAccess (2026-12-28), not yet with this mod. The console window stays, and Control+C stops it.
+2. The zip in `dist` is older and still has a kit folder: the new one replaces it.
+3. A version number.
 4. README: players use the exe, Python only for developers. Mention antivirus warnings.
 5. The user tests the exe once with the game.
 6. Upload only when the user says so. The name RhythmHeavenMegamixAccess is fine; ask whether it is public or private.

@@ -6,7 +6,7 @@ name comes before it when that is someone else.
 While a line is on its way or on screen, nothing else on the screen is said.
 Between the lines of a cutscene it is: its credits come there."""
 
-from retroaccess.screen import Screen
+from verticalblank.screen import Screen
 
 from game import layers, talk
 from screens.after_results import AFTER_RESULTS

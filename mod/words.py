@@ -4,7 +4,7 @@ language the game runs in, English if that has no line."""
 
 import paths
 from game.language import LANGUAGE
-from retroaccess.words import Words
+from verticalblank.words import Words
 
 FALLBACK = "EN"
 

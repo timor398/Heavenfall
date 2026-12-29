@@ -405,7 +405,7 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
 - The sound player [0054EFE8] (kind 4F14D8; play: 002860FC(player, sound,
   handle), with a delay in s0) keeps 32 waiting sounds at +D4, 34 (hex)
   bytes each: +00 in use, +04 sound, +20 delay, +24 handle. What plays them
-  when due was not found (searched 2026-11-28 with ghidra_scripts/Grep.java:
+  when due was not found (searched 2026-11-28 with the kit's Grep.java:
   00281298, 00240E70 and 00378754 only clear them). Unknown whether the mod
   could add a button's sound there.
 

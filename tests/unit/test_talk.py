@@ -13,8 +13,8 @@ if HAVE_GAME:
     import system
     import words
     from game import layers, medals, panes, scene, talk
-    from retroaccess.context import Context
-    from retroaccess.step import step
+    from verticalblank.context import Context
+    from verticalblank.step import step
     from screens.after_results import AFTER_RESULTS
     from screens.everything import Everything
     from screens.menu import Menu

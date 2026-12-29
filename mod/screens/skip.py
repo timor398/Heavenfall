@@ -17,7 +17,7 @@ Read from the game's own buttons, so a controller works too. The game has
 Start and Select as one button there. It gets the press as well: a story talk
 doesn't use it, and a rhythm game still pauses."""
 
-from retroaccess.screen import Screen
+from verticalblank.screen import Screen
 
 import system
 from game import scene, talk, tickflow

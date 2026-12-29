@@ -13,8 +13,8 @@ import paths  # noqa: E402
 
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
-    from retroaccess.context import Context
-    from retroaccess.step import step
+    from verticalblank.context import Context
+    from verticalblank.step import step
     from screens import question
 
 UPPER, LOWER = -26.0, -56.0     # the answers' heights (No, Yes)

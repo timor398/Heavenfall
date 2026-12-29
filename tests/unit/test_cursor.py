@@ -13,8 +13,8 @@ HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
     from game import collection, cursor, medals, shop
-    from retroaccess import systems
-    from retroaccess.memory import LiveMemory
+    from verticalblank import systems
+    from verticalblank.memory import LiveMemory
     from test_everything import STATES, copy
     V = system.VERSION
 

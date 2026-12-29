@@ -15,7 +15,7 @@ if HAVE_GAME:
     import system
     from game import talk, tickflow
     from game.language import LANGUAGE
-    from retroaccess.memory import Memory
+    from verticalblank.memory import Memory
     from screens.skip import MENU, Skip
 
 BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000

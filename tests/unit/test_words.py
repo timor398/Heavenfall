@@ -11,8 +11,8 @@ import main  # noqa: E402
 import paths  # noqa: E402
 from game import cafe, medals, messages, results, shop  # noqa: E402
 from game.language import LANGUAGE  # noqa: E402
-from retroaccess.actions import words_for  # noqa: E402
-from retroaccess.wordcheck import problems  # noqa: E402
+from verticalblank.actions import words_for  # noqa: E402
+from verticalblank.wordcheck import problems  # noqa: E402
 from screens import everything  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
 

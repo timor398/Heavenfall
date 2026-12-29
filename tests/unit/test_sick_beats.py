@@ -15,26 +15,26 @@ if HAVE_GAME:
     import system
     from cues.sick_beats import SickBeats
     from game import sick_beats
-    from retroaccess.memory import Memory
+    from verticalblank.memory import Memory
 
 HOLDER, SCENE_AT, VIRUS_AT, PICTURE_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000
 LAUGH, HIT = 3, 14
 
 
-class Tone:
+class Audio:
     def __init__(self):
         self.beeps, self.offs = [], 0
 
-    def schedule(self, changes, label=None):
+    def plan_tone(self, changes, label=None):
         self.beeps.append(changes[0][1])
 
-    def off(self):
+    def stop_tone(self):
         self.offs += 1
 
 
 class Ctx:
     def __init__(self):
-        self.tone, self.lines = Tone(), []
+        self.audio, self.lines = Audio(), []
 
     def log(self, words):
         self.lines.append(words)
@@ -75,28 +75,28 @@ class SickBeatsTests(unittest.TestCase):
         ctx = self.play(memory([(1, 0)]), memory([(1, LAUGH)]), memory([(2, HIT)]),
                         memory([(2, LAUGH)]), memory([(3, HIT)]), memory([(3, LAUGH)]),
                         memory([(4, HIT)]), memory([(4, LAUGH)]), memory([(4, LAUGH)]))
-        self.assertEqual([(b["pan"], b["freq"]) for b in ctx.tone.beeps],
+        self.assertEqual([(b["pan"], b["freq"]) for b in ctx.audio.beeps],
                          [(1.0, 660), (0.0, 990), (-1.0, 660), (0.0, 440)])
         self.assertEqual([line for line in ctx.lines if line.startswith("virus:")],
                          ["virus: right", "virus: up", "virus: left", "virus: down"])
 
     def test_quiet_on_first_look(self):
         ctx = self.play(memory([(1, LAUGH)]), memory([(1, LAUGH)]))
-        self.assertEqual(ctx.tone.beeps, [])
+        self.assertEqual(ctx.audio.beeps, [])
 
     def test_second_virus(self):
         ctx = self.play(memory([(2, LAUGH), None]), memory([(2, LAUGH), (1, 0)]),
                         memory([(2, LAUGH), (1, LAUGH + 2)]))
-        self.assertEqual([b["pan"] for b in ctx.tone.beeps], [1.0])
+        self.assertEqual([b["pan"] for b in ctx.audio.beeps], [1.0])
 
     def test_other_scene(self):
         ctx = self.play(memory([(1, 0)], kind=0x4F2B20), memory([(1, LAUGH)], kind=0x4F2B20))
-        self.assertEqual(ctx.tone.beeps, [])
-        self.assertEqual(ctx.tone.offs, 0)
+        self.assertEqual(ctx.audio.beeps, [])
+        self.assertEqual(ctx.audio.offs, 0)
 
     def test_leaving_stops_the_tone(self):
         ctx = self.play(memory([(1, 0)]), memory([(1, LAUGH)], kind=0x4F2B20))
-        self.assertEqual(ctx.tone.offs, 1)
+        self.assertEqual(ctx.audio.offs, 1)
 
 
 if __name__ == "__main__":

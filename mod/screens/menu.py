@@ -5,8 +5,8 @@ A menu's file gives KIND (its scene), BOXES (the text boxes it says itself),
 at(mem) and parts(mem, ctx, at). All else on its screen (notices,
 "Saving...") is said by a general reader of its own, after the menu's words."""
 
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import scene
 from screens.after_results import AFTER_RESULTS

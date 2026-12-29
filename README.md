@@ -46,7 +46,7 @@ Sounds the mod adds in the rhythm games:
   - RetroArch with the Citra core or the Azahar core.
   - Azahar on its own.
 - Python 3 (3.12 or newer), 64-bit, from python.org.
-- RetroAccessKit, the part all RetroAccess mods share (see "Getting the
+- Vertical Blank, the part all these mods share (see "Getting the
   mod"). No other packages are needed.
 
 ### For RetroArch
@@ -67,10 +67,10 @@ git:
 
     git clone https://github.com/timor398/RhythmHeavenMegamixAccess
 
-Get RetroAccessKit the same way. Then open a command prompt in the
-RetroAccessKit folder and install it, once:
+Then install Vertical Blank. This gets it from GitHub. Run it again when you
+update the mod:
 
-    python -I -m pip install .
+    python -I -m pip install --force-reinstall https://github.com/timor398/VerticalBlank/archive/main.zip
 
 ## Starting it
 
@@ -163,16 +163,16 @@ and attach mod.log from that run. Open an issue on this GitHub page.
 
 ## For developers
 
-The mod is Python, built on RetroAccessKit, an installed package (its README
-says how to install it; `kit_version.txt` here names the kit version the mod was last
-tested with). The game's facts are in
+The mod is Python, built on Vertical Blank. To fix something in the mod, change
+it here and start the mod again. To change the kit too, clone it next to this
+folder and install that copy (its README says how). The game's facts are in
 `mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
 about the game's memory in `docs/memory-map.md`. Run the tests with
 `python -I tools/replay_all.py`.
 
 ## Thanks
 
-Speech by Prism, sound by Loadstar (both in RetroAccessKit's
-`retroaccess/lib`, with their licences). The
+Speech and sound by Loadstar, which uses Prism (both in Vertical Blank's
+`verticalblank/lib`, with their licences). The
 Rhythm Heaven modding community's documents on Tickflow and the game's
 scenes helped a lot (see `docs/resources.md`).

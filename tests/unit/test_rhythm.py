@@ -12,8 +12,8 @@ HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
     from game import challenge, rhythm
-    from retroaccess import systems
-    from retroaccess.memory import LiveMemory
+    from verticalblank import systems
+    from verticalblank.memory import LiveMemory
 
 DATA, HOLDER, SCENE, SCRIPTS, PLAYED = 0x54E000, 0x8000000, 0x8001000, 0x8002000, 0x8003000
 

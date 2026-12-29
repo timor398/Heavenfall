@@ -9,8 +9,8 @@ import os
 import time
 
 import versions
-from retroaccess import settings
-from retroaccess.gamefile import game_file
+from verticalblank import settings
+from verticalblank.gamefile import game_file
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)

@@ -7,7 +7,7 @@ import zlib
 
 import paths
 import system
-from retroaccess.systems.n3ds_files import msbt, romfs_files, sarc
+from verticalblank.systems.n3ds_files import msbt, romfs_files, sarc
 
 FOLDERS = system.VERSION.LANGUAGE_FOLDERS
 _texts = None   # {(language, part, label): UTF-16 bytes}

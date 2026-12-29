@@ -14,12 +14,12 @@ if HAVE_GAME:
     import words
     from game import cafe, collection, cursor, layers, medals, places, shop
     from game.language import game_text
-    from retroaccess import systems
-    from retroaccess.context import Context
-    from retroaccess.memory import LiveMemory
-    from retroaccess.options import Menu
-    from retroaccess.screen import Screen
-    from retroaccess.step import step
+    from verticalblank import systems
+    from verticalblank.context import Context
+    from verticalblank.memory import LiveMemory
+    from verticalblank.options import Menu
+    from verticalblank.screen import Screen
+    from verticalblank.step import step
     from screens.badges import Badges
     from screens.cafe import Cafe, CafeRest
     from screens.game_list import GameList

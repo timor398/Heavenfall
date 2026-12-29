@@ -4,8 +4,8 @@ The screen object says how many items there are and where the cursor is
 closed)."""
 
 import system
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import layers, panes
 

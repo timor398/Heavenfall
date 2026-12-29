@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod")))
 import paths  # noqa: E402
-from retroaccess import settings  # noqa: E402
+from verticalblank import settings  # noqa: E402
 
 
 class WaitForGameTest(unittest.TestCase):

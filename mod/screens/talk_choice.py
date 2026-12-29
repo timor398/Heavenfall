@@ -6,8 +6,8 @@ The line itself was said by the general reader before the answers came in.
 The answers are said in order when they appear; then, as the player moves,
 the chosen one."""
 
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import layers, panes
 

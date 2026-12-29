@@ -9,8 +9,8 @@ charge: only what wasn't said already is said there. After the Yes/No
 question (a box over the list) the list isn't said again."""
 
 import system
-from retroaccess.memory import Settled
-from retroaccess.screen import Screen
+from verticalblank.memory import Settled
+from verticalblank.screen import Screen
 
 from game import cursor, layers, panes, scene
 

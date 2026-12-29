@@ -19,9 +19,9 @@ that has no file of its own. Comes last in SCREENS.
   played for real, and the practice lines the game says out loud."""
 
 import paths
-from retroaccess.options import Switch
-from retroaccess.retroarch import RetroArchError
-from retroaccess.screen import Screen
+from verticalblank.options import Switch
+from verticalblank.screen import Screen
+from verticalblank.systems import EmulatorError
 
 from game import animations, layers, medals, results, rhythm, scene, talk
 from game.language import Lines
@@ -108,7 +108,7 @@ class Everything(Screen):
             # leaving for a tower's ending talk: what shows meanwhile is not the player's
             ready = scene.ready(mem) and not medals.tower_ending_coming(mem)
             self.compare(mem, now)
-        except RetroArchError as e:
+        except EmulatorError as e:
             self.failed_read(ctx, e)
             return
         self.unread = 0

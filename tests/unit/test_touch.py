@@ -16,7 +16,7 @@ if HAVE_GAME:
     from game import scene, touch
     from game.language import LANGUAGE
     from keys import TouchKeys
-    from retroaccess.memory import Memory
+    from verticalblank.memory import Memory
 
 HOLDER, SCENE, LOWER, CAFE, CHALLENGE = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
 

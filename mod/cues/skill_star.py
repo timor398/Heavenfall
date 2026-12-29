@@ -6,7 +6,7 @@ speech, which would cover the beat. Change it in BEEP below.
 It runs in watch(), so it never takes a poll from the screens."""
 
 from game import skill_star
-from retroaccess.screen import Screen
+from verticalblank.screen import Screen
 
 VOLUME = 0.3
 NOTE = 0.06     # seconds per note
@@ -33,5 +33,5 @@ class SkillStar(Screen):
         self.told = True
         steps = [(NOTE * i, {"freq": f, "pan": 0.0, "volume": VOLUME, "shape": "sine"})
                  for i, f in enumerate(BEEP)]
-        ctx.tone.schedule(steps + [(NOTE * len(BEEP), {"volume": 0})], label="skill star beep")
+        ctx.audio.plan_tone(steps + [(NOTE * len(BEEP), {"volume": 0})], label="skill star beep")
         ctx.log("Skill Star chance")

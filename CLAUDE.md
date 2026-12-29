@@ -1,4 +1,4 @@
-@../RetroAccessKit/RULES.md
+@../VerticalBlank/RULES.md
 
 # Rhythm Heaven Megamix Access
 

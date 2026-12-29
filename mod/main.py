@@ -4,19 +4,26 @@ Runs next to RetroArch (Citra or Azahar core) or Azahar. Run: python -I main.py 
 import os
 import sys
 
+try:
+    import verticalblank  # noqa: F401
+except ModuleNotFoundError:
+    sys.exit("Vertical Blank is missing: the part all these mods share. This installs it:\n\n"
+             "python -I -m pip install --force-reinstall "
+             "https://github.com/timor398/VerticalBlank/archive/main.zip")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
 import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
     # Never played in RetroArch or Azahar: wait for the game, and say so.
-    from retroaccess.speech import Speech
-    from retroaccess.words import Words
+    from verticalblank.speech import Speech
+    from verticalblank.words import Words
     _words = Words(paths.WORDS)
     paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game"]),
                         print)
 
-from retroaccess.options import Menu  # noqa: E402
-from retroaccess.runner import run  # noqa: E402
+from verticalblank.options import Menu  # noqa: E402
+from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402
 from cues.sick_beats import SickBeats  # noqa: E402
 from cues.skill_star import SkillStar  # noqa: E402

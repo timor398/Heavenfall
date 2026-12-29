@@ -3,7 +3,7 @@ in every language; the one that is in memory is the game's. No speech here."""
 
 import system
 from game import messages
-from retroaccess.tsv import rows
+from verticalblank.tsv import rows
 
 PART, LABEL = "game_info.msbt", "mascot_info_07"    # a text that differs in every language
 

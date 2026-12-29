@@ -9,7 +9,7 @@ A sound, not speech, so it runs in watch(), next to whatever screen reads
 the texts (practice, pause)."""
 
 from game import scene, sick_beats
-from retroaccess.screen import Screen
+from verticalblank.screen import Screen
 
 VOLUME = 0.6
 LENGTH = 0.08   # seconds
@@ -38,7 +38,7 @@ class SickBeats(Screen):
         here = scene.current(mem, sick_beats.KIND)
         if here is None:
             if self.last is not None:
-                ctx.tone.off()
+                ctx.audio.stop_tone()
             self.last = None
             return
         now = sick_beats.viruses(mem, here)
@@ -54,6 +54,6 @@ class SickBeats(Screen):
                    if laughing(virus) and virus != before and virus[0] in BEEPS]
             if new:
                 beep = dict(BEEPS[new[-1]], volume=VOLUME, shape="sine")
-                ctx.tone.schedule([(0, beep), (LENGTH, {"volume": 0})], label="virus beep")
+                ctx.audio.plan_tone([(0, beep), (LENGTH, {"volume": 0})], label="virus beep")
                 ctx.log("virus: " + NAMES[new[-1]])
         self.last = now
