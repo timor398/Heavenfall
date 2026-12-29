@@ -67,17 +67,21 @@ def plain(words, numbers=None):
     return panes.speakable(units[:end], numbers)
 
 
-class Lines:
-    """The game's words for the labels in a file of ours (data/not_said.tsv,
-    data/said_aloud.tsv), in the language being played."""
+class QuietLines:
+    """The game's lines in data/quiet_lines.tsv, in the language being played,
+    by when they are quiet: "never" read, or the name of a setting."""
 
     def __init__(self, path):
-        self.labels = [row[0].strip() for row in rows(path, 2)]
-        self.language, self.words = None, set()
+        self.labels = {}        # when -> labels
+        for label, when, *_note in rows(path, 3, needs=2):
+            self.labels.setdefault(when.strip(), []).append(label.strip())
+        self.language, self.words = None, {}
 
-    def get(self, mem):
+    def get(self, mem, when):
+        """The words of the lines that are quiet then."""
         language = LANGUAGE.now(mem)
         if language != self.language or not self.words:
             self.language = language
-            self.words = {label_text(mem, label) for label in self.labels} - {""}
-        return self.words
+            self.words = {kind: {label_text(mem, label) for label in labels} - {""}
+                          for kind, labels in self.labels.items()}
+        return self.words.get(when, set())

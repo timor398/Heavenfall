@@ -32,7 +32,7 @@ from screens.cafe import Cafe  # noqa: E402
 from screens.challenge_land import ChallengeLand  # noqa: E402
 from screens.challenge_list import ChallengeList  # noqa: E402
 from screens.challenge_train import ChallengeTrain  # noqa: E402
-from screens.everything import SAY_BUBBLES, Everything  # noqa: E402
+from screens.everything import SAY_BUBBLES, SAY_HINTS, Everything  # noqa: E402
 from screens.file_menu import FileMenu  # noqa: E402
 from screens.game_list import GameList  # noqa: E402
 from screens.mascots import Mascots  # noqa: E402
@@ -59,7 +59,7 @@ SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), Ch
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Badges(), Mascots(), Memories(), Everything(),
            SickBeats(), SkillStar()]
-MENU = Menu([SAY_BUBBLES])      # the player's settings (the kit's options.py)
+MENU = Menu([SAY_BUBBLES, SAY_HINTS])   # the player's settings (the kit's options.py)
 KEYS = keys.groups(MENU)
 # The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,

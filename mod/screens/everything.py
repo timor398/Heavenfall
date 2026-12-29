@@ -16,7 +16,8 @@ that has no file of its own. Comes last in SCREENS.
   what is still there is not said again.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
 - A setting (SAY_BUBBLES) turns off what a rhythm game writes while it is
-  played for real, and the practice lines the game says out loud."""
+  played for real, and the practice lines the game says out loud. Another
+  (SAY_HINTS) turns off "Saving..." and the play and practice buttons."""
 
 import paths
 from verticalblank.options import Switch
@@ -24,7 +25,7 @@ from verticalblank.screen import Screen
 from verticalblank.systems import EmulatorError
 
 from game import animations, layers, medals, results, rhythm, scene, talk
-from game.language import Lines
+from game.language import QuietLines
 from screens.after_results import AFTER_RESULTS
 from words import local
 
@@ -34,7 +35,11 @@ ON_CHANGE = {"moneyT": "coins"}
 # which is only there to find it by eye; "Fin.", Blue Birds' end card, when the
 # end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
-SAY_BUBBLES = Switch("bubbles", True)   # the player's setting, in main.py's MENU
+# The player's settings, in main.py's MENU
+SAY_BUBBLES = Switch("bubbles", True)
+SAY_HINTS = Switch("hints", True)
+# When a line in data/quiet_lines.tsv is quiet: always, or while its setting is off
+WHEN = {"never": None, SAY_BUBBLES.name: SAY_BUBBLES, SAY_HINTS.name: SAY_HINTS}
 
 
 def in_our_words(read):
@@ -71,8 +76,7 @@ class Everything(Screen):
         self.without, self.waits = frozenset(without), waits
         self.hold = False   # a menu is about to say its place: that comes first
         self.keep = False   # left for a box over the screen: keep what was said
-        self.not_said = Lines(paths.NOT_SAID)
-        self.said_aloud = Lines(paths.SAID_ALOUD)
+        self.quiet = QuietLines(paths.QUIET_LINES)
         self.unread = 0     # polls in a row that reading failed
         self.reset()
 
@@ -97,6 +101,9 @@ class Everything(Screen):
         if not self.keep:
             self.reset()
         self.keep = False
+        for when in set(self.quiet.labels) - set(WHEN):
+            ctx.log("%s: quiet_lines.tsv: unknown word %r, so these are read: %s" % (
+                self.name, when, " ".join(self.quiet.labels[when])))
 
     def on_exit(self, ctx):
         self.keep = getattr(ctx.active, "overlay", False)
@@ -140,11 +147,12 @@ class Everything(Screen):
 
     def left_out(self, mem):
         """The boxes and the lines not said now."""
-        boxes, lines = NEVER | talk.boxes(mem), self.not_said.get(mem)
-        if not SAY_BUBBLES.value:
-            lines = lines | self.said_aloud.get(mem)
-            if rhythm.playing(mem):
-                boxes |= rhythm.BUBBLES
+        boxes, lines = NEVER | talk.boxes(mem), set()
+        for when, setting in WHEN.items():
+            if setting is None or not setting.value:
+                lines |= self.quiet.get(mem, when)
+        if not SAY_BUBBLES.value and rhythm.playing(mem):
+            boxes |= rhythm.BUBBLES
         return boxes, lines
 
     def add(self, now, name, words, after):

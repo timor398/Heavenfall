@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import main  # noqa: E402
 import paths  # noqa: E402
 from game import cafe, medals, messages, panes, results, shop  # noqa: E402
-from game.language import LANGUAGE, Lines, plain  # noqa: E402
+from game.language import LANGUAGE, QuietLines, plain  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
 from screens import everything  # noqa: E402
@@ -49,7 +49,9 @@ class WordsFile(unittest.TestCase):
 
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_the_lines_left_unsaid_are_the_games(self):
-        labels = Lines(paths.NOT_SAID).labels + Lines(paths.SAID_ALOUD).labels
+        quiet = QuietLines(paths.QUIET_LINES).labels
+        self.assertEqual(set(quiet), set(everything.WHEN))
+        labels = [label for some in quiet.values() for label in some]
         for language in LANGUAGES:
             for label in labels:
                 self.assertTrue(plain(messages.by_label(language, label)), (language, label))
@@ -57,6 +59,22 @@ class WordsFile(unittest.TestCase):
         LANGUAGE.last = "EN"
         said = {plain(messages.by_label("EN", label)) for label in labels}
         self.assertLessEqual({"Saving...", "X: Play game", "A: Practice"}, said)     # as the text boxes read
+
+    @unittest.skipUnless(paths.have_game(), "needs the game")
+    def test_no_other_line_reads_like_a_hint(self):
+        # lines are left out by their words, so a practice line with the same words would go too
+        self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
+        hints = QuietLines(paths.QUIET_LINES).labels["hints"]
+        words = {}
+        for language in LANGUAGES:
+            LANGUAGE.last = language
+            words[language] = {plain(messages.by_label(language, label)) for label in hints}
+        same = set()
+        for (language, _part, label), raw in messages.all_texts().items():
+            LANGUAGE.last = language
+            if label not in hints and plain(raw) in words[language]:
+                same.add((language, label))
+        self.assertEqual(same, set())
 
     def test_what_the_game_counts_has_words(self):
         used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values())

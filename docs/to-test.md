@@ -37,8 +37,9 @@ background, only when the user says go; it talks over NVDA).
       and after the pause menu? "Café, Challenges, Open Map"
       waits behind it (2026-12-28).
 
-- [ ] No more "Saving..." and no more "X: Play game, A: Practice" before a
-      game: only the game's name there (2026-12-29).
+- [ ] Control+M, "play or practice buttons and saving": off, there is no
+      "Saving..." and no "X: Play game, A: Practice" before a game, and a
+      practice still says what to press (2026-12-29).
 - [ ] Museum: going to another row, the land, gate, tower or shelf comes
       before the name (2026-12-29).
 - [ ] All other menus, now from their own cursor too: Café, Challenge Land's

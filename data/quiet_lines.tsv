@@ -1,0 +1,28 @@
+# Lines of the game that the mod doesn't read, or only with a setting on.
+# Each line: the game's own name for the text (its label), a tab, when it is
+# quiet, a tab, and a note (the English words). When it is quiet:
+#   never     never read
+#   bubbles   quiet while "text bubbles in games" is off
+#   hints     quiet while "play or practice buttons and saving" is off
+# It works in every language: the mod looks the words up in the language being
+# played. Delete a line to have it always read. What a practice says to press
+# must always be read, so never put such a line here.
+#
+# Challenge Land: the Download Play button, which came after every game there.
+# Delete this line to have it back, for instance to try multiplayer in Azahar.
+treasure_entrance_dlp_provide	never	Sharing (Download Play)
+#
+# Flipper-Flop's practice: the captain calls out the flipper-roll counts
+# himself. (In the real game the setting covers every bubble by itself.)
+rvlGoma_tutorial_talk_00	bubbles	One flipper-roll!
+rvlGoma_tutorial_talk_01	bubbles	Two flipper-rolls!
+rvlGoma_tutorial_game_00	bubbles	One flipper-roll!
+rvlGoma_tutorial_game_01	bubbles	Two flipper-rolls!
+#
+# The notice each time the game saves.
+cmn_save_T_savingNow	hints	Saving...
+#
+# The buttons shown with a rhythm game's name, before it starts.
+prologue_a_tutorial	hints	A: Practice
+prologue_x_realgame	hints	X: Play game
+prologue_ax_realgame	hints	A/X: Play game (a game without a practice)

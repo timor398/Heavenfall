@@ -112,10 +112,8 @@ Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
 The game carries on and saves as usual.
 
-On a rhythm game's title screen, X plays the game at once and A starts with
-the practice. In a game without a practice both play it. The mod doesn't
-read these buttons out, and it doesn't say "Saving...". To have them read,
-delete their lines in data\not_said.tsv.
+When a rhythm game shows its name before it starts, X plays the game at once and A starts with
+the practice. In a game without a practice both play it.
 
 ## Settings
 
@@ -132,6 +130,9 @@ The settings:
   it, such as speech bubbles, song words and the song's name. On at first.
   The practice before a game is always read, except for lines the game says
   out loud itself (Flipper-Flop's counts): those follow this setting.
+- Play or practice buttons and saving: "X: Play game, A: Practice" before a
+  rhythm game, and "Saving..." each time the game saves. On at first. What a
+  practice tells you to press is always read.
 - Positions: where you are in a menu, such as "3 of 4" after a game's name.
   Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
 - Restore defaults: press Enter twice.

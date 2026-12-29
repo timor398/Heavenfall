@@ -160,7 +160,8 @@ class SayingTests(unittest.TestCase):
         self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
         rhythm.playing = lambda mem: False
         from screens import everything
-        self.addCleanup(setattr, everything.SAY_BUBBLES, "value", everything.SAY_BUBBLES.value)
+        for setting in (everything.SAY_BUBBLES, everything.SAY_HINTS):
+            self.addCleanup(setattr, setting, "value", setting.value)
         pictures = everything.PICTURES
         everything.PICTURES = {}
         self.addCleanup(lambda: setattr(everything, "PICTURES", pictures))
@@ -210,6 +211,20 @@ class SayingTests(unittest.TestCase):
             self.assertEqual(self.play({(1, box): "1"}), [("1", True)])
             SAY_BUBBLES.value = False
             self.assertEqual(self.play({(1, box): "1"}), [])
+
+    def test_the_hints_are_a_setting_of_their_own(self):
+        from screens.everything import SAY_BUBBLES, SAY_HINTS
+        title = {(1, "logo_00"): "Karate Man", (2, "T_x"): "X: Play game", (2, "T_a"): "A: Practice"}
+        for bubbles in (True, False):
+            SAY_BUBBLES.value = bubbles
+            SAY_HINTS.value = True
+            self.assertEqual(self.play(title), [("Karate Man, X: Play game, A: Practice", True)])
+            self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [("Saving...", True)])
+            SAY_HINTS.value = False
+            self.assertEqual(self.play(title), [("Karate Man", True)])
+            self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [])
+            # what a practice says to press is always read
+            self.assertEqual(self.play({(1, "window_T"): "Press A to punch!"}), [("Press A to punch!", True)])
 
     def test_a_place_come_back_to_quickly_is_said_again(self):
         # Challenge Land: from the entrance to the campaign and back within a second
