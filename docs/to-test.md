@@ -29,13 +29,16 @@ background, only when the user says go; it talks over NVDA).
       not checked (2026-12-28).
 
 - [ ] Game list and towers, now from their own cursor: the name at the press,
-      also when going to another land. After it the result, "Skill Star" if
-      you have it, the place, the land when it changed, then the page. Checked
+      also when going to another land: then the land comes before the name
+      (2026-12-29). After the name the result, "Skill Star" if you have it,
+      the place, then the page. Checked
       live by pressing through both worlds, a tower and the signs. Still to
       hear: does it feel right, and does it wait well after a game's results
       and after the pause menu? "Café, Challenges, Open Map" and "Saving..."
       wait behind it (2026-12-28).
 
+- [ ] Museum: going to another row, the land, gate, tower or shelf comes
+      before the name (2026-12-29).
 - [ ] All other menus, now from their own cursor too: Café, Challenge Land's
       entrance, Challenge Train, shop, museum, badges, mascots, memories. The
       name at the press, 0.1 s, also to another shelf or row. Checked live by
@@ -81,6 +84,8 @@ background, only when the user says go; it talks over NVDA).
       Still set after a restart of the mod (2026-12-28).
 - [ ] Text bubbles off: nothing read during a real game, its practice still
       read. Any bubble that still comes through: which game? (2026-12-28)
+      Fillbots: the big "1" at the start (and the "2" of its longer game) is
+      now left out too (2026-12-29).
 - [ ] Frog Hop: "Spin it, boys" is read with bubbles on, not with them off
       (2026-12-28).
 - [x] After a tower's remix is beaten the first time: the remix's page

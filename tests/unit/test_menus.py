@@ -107,7 +107,7 @@ class MenuTests(unittest.TestCase):
         memory.put((SAVE + medals.SCORE + 2 * 0x59, 9523), size=2)      # as the save has it
         screens = [GameList()]
         (first, _), = self.polls(screens, memory, 3)
-        self.assertTrue(first.startswith("Karate Man, Superb, 1 of 2, Honeybee Land, The key to karate"), first)
+        self.assertTrue(first.startswith("Honeybee Land, Karate Man, Superb, 1 of 2, The key to karate"), first)
         self.assertTrue(first.endswith("High Score: 95"), first)
         memory.put((FIRST_ROW + cursor.PLACE_CHOSEN, 1))
         memory.put((ROWS + places.STEP, 5), size=1)
@@ -118,12 +118,12 @@ class MenuTests(unittest.TestCase):
         memory.put((ROWS + cursor.ROW_CHOSEN, 1))
         memory.put((ROWS + places.STEP, 2), size=1)
         (third, _), = self.polls(screens, memory, 1)
-        self.assertTrue(third.startswith("Air Rally, 1 of 1, Machine Land, "), third)
+        self.assertTrue(third.startswith("Machine Land, Air Rally, 1 of 1, "), third)
         self.assertEqual(self.polls(screens, memory, 5), [])            # once
 
     def test_the_skill_star_is_said_once_it_is_won(self):
         star = SAVE + medals.MARKS + medals.MARKS_SIZE * 0x59 + 2 * 7
-        for mark, start in ((8999, "Karate Man, 1 of 1, "), (9000, "Karate Man, Skill Star, 1 of 1, ")):
+        for mark, start in ((8999, "Honeybee Land, Karate Man, 1 of 1, "), (9000, "Honeybee Land, Karate Man, Skill Star, 1 of 1, ")):
             memory = self.game_list((0, [0x59], 5))
             memory.put((star, mark), size=2)
             (said, _), = self.polls([GameList()], memory, 3)
@@ -134,24 +134,24 @@ class MenuTests(unittest.TestCase):
         memory.put((SAVE + places.GATE_STATES + 5, 2), size=1)
         screens = [GameList()]
         self.assertEqual(self.polls(screens, memory, 3), [(
-            "Saffron Trial, 1 of 2, Honeybee Land, Coin Toss, Easy, 1 Play: 15, "
+            "Honeybee Land, Saffron Trial, 1 of 2, Coin Toss, Easy, 1 Play: 15, "
             "Toss the coin and catch it with the right timing.", True)])
         memory.put((FIRST_ROW + cursor.PLACE_CHOSEN, 1))
         self.assertEqual(self.polls(screens, memory, 1), [(
             "Saltwater Trial, 2 of 2, Coin Toss, Normal, Free, "
             "Toss the coin and catch it with really good timing.", True)])
         memory.put((ROWS + cursor.ROW_CHOSEN, 1))
-        self.assertEqual(self.polls(screens, memory, 1), [("Lush Tower, 1 of 2, Machine Land", True)])
+        self.assertEqual(self.polls(screens, memory, 1), [("Machine Land, Lush Tower, 1 of 2", True)])
         memory.put((ROWS + places.STEP, 8), size=1)
         self.assertEqual(self.polls(screens, memory, 1), [("To Heaven World, Up to Heaven World!", True)])
         memory.put((ROWS + places.STEP, 10), size=1)
-        self.assertEqual(self.polls(screens, memory, 1), [("Lush Tower, 1 of 2, Machine Land", True)])
+        self.assertEqual(self.polls(screens, memory, 1), [("Machine Land, Lush Tower, 1 of 2", True)])
         memory.put((ROWS + places.STEP, 9), size=1)
         self.assertEqual(self.polls([GameList()], memory, 3), [("To Heaven World, Up to Heaven World!", True)])
 
     def test_a_land_that_is_not_open_yet_keeps_its_page_hidden(self):
         memory = self.game_list((0, [0x59], 3))
-        self.assertEqual(self.polls([GameList()], memory, 3), [("Karate Man, 1 of 1, Honeybee Land", True)])
+        self.assertEqual(self.polls([GameList()], memory, 3), [("Honeybee Land, Karate Man, 1 of 1", True)])
 
     def test_nothing_while_an_event_plays_or_a_game_is_chosen(self):
         memory = self.game_list((0, [0x59], 5))
@@ -294,13 +294,13 @@ class MenuTests(unittest.TestCase):
             memory.put((SAVE + medals.STATE + collection.game_at(mem, 0, place), 2), size=1)
         screens = [Museum()]
         (first, _), = self.polls(screens, memory, 3)
-        self.assertRegex(first, r"^[^,?]+, 1 of 4, Honeybee Land$")
+        self.assertRegex(first, r"^Honeybee Land, [^,?]+, 1 of 4$")
         memory.put((SCENE + collection.PLACE, 1))
         self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^,?]+, 2 of 4$")
         memory.put((SCENE + collection.PLACE, 2))
         self.assertEqual(self.polls(screens, memory, 1), [("???, 3 of 4", True)])
         memory.put((SCENE + collection.ROW, 2))
-        self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^\?\?\?, 1 of 1, .+$")     # a closed gate
+        self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^?]+, \?\?\?, 1 of 1$")     # a closed gate
         for step_now, opened in ((0, False), (1, False), (2, True), (4, True), (5, True), (6, False), (8, False)):
             memory.put((SCENE + collection.STEP, step_now), size=1)
             self.assertEqual(collection.game_is_open(memory.now()), opened, step_now)

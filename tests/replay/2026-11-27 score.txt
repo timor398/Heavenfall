@@ -1,5 +1,5 @@
-  15.27  log GAME LIST: Sneaky Spirits, Superb, Skill Star, 1 of 4, Barbershop Land, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
-  15.27  SAY Sneaky Spirits, Superb, Skill Star, 1 of 4, Barbershop Land, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
+  15.27  log GAME LIST: Barbershop Land, Sneaky Spirits, Superb, Skill Star, 1 of 4, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
+  15.27  SAY Barbershop Land, Sneaky Spirits, Superb, Skill Star, 1 of 4, These spirits aren't evil, exactly, but they're kinda mean: they'll laugh at you if you miss., High Score: 88
   15.27  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map
   15.27  SAY Café, Challenges, Open Map
   16.28  log GAME LIST: Rhythm Rally, 2 of 4, Return the ball to the beat! The trick is knowing how quickly the ball is coming at you. Good luck!, High Score: ---
@@ -39,8 +39,8 @@
  101.41  SAY You know what I got in common with those tools? We're BOTH stylin'!
  103.42  log TEXT T_name T_window: Tibby, I'm just...SO proud of you.
  103.42  SAY Tibby, I'm just...SO proud of you.
- 106.44  log GAME LIST: Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
- 106.44  SAY Flipper-Flop, 3 of 4, Barbershop Land, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
+ 106.44  log GAME LIST: Barbershop Land, Flipper-Flop, 3 of 4, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
+ 106.44  SAY Barbershop Land, Flipper-Flop, 3 of 4, We may look like cute, fluffy lumps of joy, but we're a grizzled expedition team! Our captain trains us hard!, High Score: ---
  106.44  log queued TEXT T_save T_to_shop T_to_treasure T_to_map: Saving..., Café, Challenges, Open Map
  106.44  SAY Saving..., Café, Challenges, Open Map
  111.49  log TEXT logo_00: Flipper-Flop
@@ -100,7 +100,7 @@
  215.66  SAY Hairold, It's the best! It's like candy that ROTATES!
  217.69  log TEXT T_name T_window: Tibby, ...I hadn't considered it that way. Ever.
  217.69  SAY Tibby, ...I hadn't considered it that way. Ever.
- 222.73  log GAME LIST: LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
- 222.73  SAY LumBEARjack, 4 of 4, Barbershop Land, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
+ 222.73  log GAME LIST: Barbershop Land, LumBEARjack, 4 of 4, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
+ 222.73  SAY Barbershop Land, LumBEARjack, 4 of 4, Excuse us. You look like a big, strong bear. Would you mind helping us weak little cats with our firewood?, High Score: ---
  222.73  log queued TEXT T_to_shop T_to_treasure T_to_map: Café, Challenges, Open Map
  222.73  SAY Café, Challenges, Open Map

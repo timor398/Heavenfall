@@ -1,5 +1,5 @@
 """The museum: rows of games, a row for each land, gate, tower and shop shelf.
-Says the name, the place in its row, and the row when that changed. The page
+Says the row when that changed, the name, then the place in its row. The page
 of a game that is opened is read as it shows."""
 
 import system
@@ -29,7 +29,6 @@ class Museum(Menu):
         super().follow(mem, ctx)
 
     def parts(self, mem, ctx, at):
-        parts = [collection.exhibit_name(mem, at)] + ctx.position(at.place + 1, at.count)
-        if self.last is None or self.last.row != at.row:
-            parts.append(collection.row_name(mem, at.row))
-        return parts
+        new_row = self.last is None or self.last.row != at.row
+        return ([collection.row_name(mem, at.row)] if new_row else []) + [
+            collection.exhibit_name(mem, at)] + ctx.position(at.place + 1, at.count)

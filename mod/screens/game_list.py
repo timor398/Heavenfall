@@ -1,6 +1,6 @@
 """The game list: the lands with their games, the gates, the towers, and the
-signs to the other world. Says the name, the result, the Skill Star if won, the
-place in its row, the land when that changed, then the rest of its page."""
+signs to the other world. Says the land when that changed, the name, the result,
+the Skill Star if won, the place in its row, then the rest of its page."""
 
 import system
 from game import cursor, medals, places
@@ -28,7 +28,7 @@ class GameList(Menu):
         if not words.get("name"):
             return []
         position = cursor.position(mem) if at.kind != places.WAY else None
-        parts = [words["name"], rating(mem, at), words.get("star", "")] + (ctx.position(*position) if position else [])
-        if at.land and (self.last is None or self.last.land != at.land):
-            parts.append(places.land_name(mem, at.land))
-        return parts + [words.get(what, "") for what in ("game", "level", "cost", "about", "score")]
+        new_land = at.land and (self.last is None or self.last.land != at.land)
+        return ([places.land_name(mem, at.land)] if new_land else []) + [
+            words["name"], rating(mem, at), words.get("star", "")] + (ctx.position(*position) if position else []) + [
+            words.get(what, "") for what in ("game", "level", "cost", "about", "score")]

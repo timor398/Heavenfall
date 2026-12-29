@@ -201,6 +201,16 @@ class SayingTests(unittest.TestCase):
             rhythm.playing = lambda mem, playing=playing: playing
             self.assertEqual(self.play(shown), [(said, True)])
 
+    def test_the_factorys_number_is_one_of_the_bubbles(self):
+        from game import rhythm
+        from screens.everything import SAY_BUBBLES
+        rhythm.playing = lambda mem: True
+        for box in ("one_00", "two_00"):        # Fillbots, the short and the long game
+            SAY_BUBBLES.value = True
+            self.assertEqual(self.play({(1, box): "1"}), [("1", True)])
+            SAY_BUBBLES.value = False
+            self.assertEqual(self.play({(1, box): "1"}), [])
+
     def test_a_place_come_back_to_quickly_is_said_again(self):
         # Challenge Land: from the entrance to the campaign and back within a second
         entrance, campaign = {(1, "titleT_game2"): "Entrance"}, {(1, "titleT_game1"): "Campaign"}

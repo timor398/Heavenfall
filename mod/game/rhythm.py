@@ -18,7 +18,7 @@ BUBBLES = {
     "speechT",                                  # agbTap
     "T_board_00", "T_board00",                  # agbClap, ntrNinja: the signs
     "windo0w2_T", "window2_T", "live_T",        # ctrInterpreter
-    "T_robot_00", "T_robot_01",                 # ntrRobot
+    "T_robot_00", "T_robot_01", "one_00", "two_00",     # ntrRobot: the factory's sign and its big number
     "T_text",                                   # rvlMuscle
     "T_message_00", "T_message_01", "T_message_02", "T_miss_msg_00",    # rvlRap
 } | {"line%d_%02dT" % (line, n) for line in (1, 2) for n in range(1, 14)}   # cmn_subtitles

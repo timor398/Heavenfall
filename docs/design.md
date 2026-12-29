@@ -37,7 +37,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Someone talking has a file too, `screens/talk_line.py` (the user, 2026-12-28). It follows the game's own printer and says a line at its first letter, not once it stopped changing. Only talk is said meanwhile; a menu says its place again afterwards. The practice in the rhythm games stays with the general reader: the game's script writes those lines itself.
 - Such a menu is built on `screens/menu.py`. It says the chosen place itself, with words looked up by number in the game's tables. All else on its screen ("Saving...", notices, the touch buttons) is said by a general reader of its own, after the menu's words, so that nothing goes silent. Measured in the game: the name comes 0.1 s after the press, also to another land.
 - "Skill Star" is said after the result of a game whose star is won: a picture, but the game has its own word for it (the user, 2026-12-28).
-- On the game list the land comes right after the place in the row, before the long description, and only when it changed. It came last before: a quick walk through the lands never got to it.
+- On the game list and in the museum the land (in the museum also the gate, tower or shelf) comes first, before the name of the game, and only when it changed (the user, 2026-12-29).
 
 ## Decided against
 
