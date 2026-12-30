@@ -1,7 +1,7 @@
 # Memory map
 
 Europe version (CTR-P-BPJP), Citra core. Each entry: confirmed live, from
-code, or guess. Game addresses.
+code, or guess. Game addresses. A recording named here is only where it was seen: most are deleted.
 
 - Emulated memory: the block of 10001000 (hex) bytes in retroarch.exe, from
   +40 (confirmed live after a RetroArch restart, 2026-11-24).
@@ -609,13 +609,9 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   So the beep follows the picture: P_star_00 (on the manager's +4 screen)
   rests at scale 0.90 (its matrix's first float) and jumps to about 1.95
   as it pulses; in Karate Man that is the very poll the countdown ends.
-  Recordings: 2026-12-06 frog hop star (star.log, star2.log); save state
-  94 is Frog Hop's start. The game's code for Frog Hop's own way: not
+  Save state 94 is Frog Hop's start. The game's code for Frog Hop's own way: not
   found (the star command 001E78D8 has one caller, the command handler
   0025C3A0).
-- The old recording "2026-11-27 score" shows no change of the manager (its
-  heap was recorded once a second): the beep can't be checked by replay.
-  recordings/2026-11-28 skill star 2/star.log has the live timeline.
 
 ## The map's towers (confirmed live, 2026-12-05)
 

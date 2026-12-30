@@ -1,5 +1,5 @@
 """Yes/No questions and talk choices: what is said, and what waits. Heights
-from the recording "2026-11-27 yes no up and down"."""
+as seen in the game."""
 
 import os
 import sys

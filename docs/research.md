@@ -38,4 +38,6 @@ The game's own scripts (Tickflow) are decompiled in `extracted/tickompiler`: the
 
 ## Save backups
 
-In `recordings`: "2026-11-24 save backup" and "2026-11-28 save backup before talk skip".
+In `recordings`: "2026-11-24 save backup", "2026-11-28 save backup before talk skip" and "2026-12-28 save backup".
+
+"2026-11-24 states" there holds two copies of the memory that unit tests read: keep it.
