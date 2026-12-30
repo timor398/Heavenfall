@@ -159,7 +159,8 @@ game keeps its own.
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café), an ending with its credits, the
 picture after the story's last talk, or the Game Records after that, which list how often you
-played each game. The game carries on and saves as usual.
+played each game. The narrator who
+speaks after that picture takes a press of its own. The game carries on and saves as usual.
 
 When a rhythm game shows its name before it starts, X plays the game at once and A starts with
 the practice. In a game without a practice both play it.

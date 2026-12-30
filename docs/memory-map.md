@@ -285,8 +285,8 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   Decompiled in extracted/tickompiler/ending.
 - The picture after the last talk of the story (scene 4E, kind of runner
   4FB7E8): 40AF54, "...And that's how Heaven World got its prince back.",
-  music 010000F7, a loop waiting on 103<1>, then "The End" with a song of its
-  own, the fade 7C 7,0,60 at 0040AFF4, that song's stop (48, 47), and on to
+  music 010000F7, a loop waiting on 103<1> ("The End" shows), at 0040AFA0 on to
+  the narrator's goodbye (narration_TED) with a song of its own, the fade 7C 7,0,60 at 0040AFF4, that song's stop (48, 47), and on to
   the game records.
 - The game records (scene 4D, "Game Records", kind of runner 4FA65C): 406BB0,
   after the last ending: every game with how often it was played, a loop

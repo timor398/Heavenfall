@@ -73,13 +73,18 @@ def places(mem, runner, script):
     return out
 
 
-def end_writes(mem, script, end):
-    """(address, bytes) that send a script to the instruction at end, in
-    every runner running it or going back to it. Empty when it isn't
-    running (or is there already)."""
-    word = (end - script) // 4
-    return [(at, word.to_bytes(4, "little")) for runner in runners(mem)
-            for at in places(mem, runner, script) if mem.u32(at) < word]
+def end_writes(mem, script, *ends):
+    """(address, bytes) that send a script to the first of these instructions
+    still ahead of it, in every runner running it or going back to it. Empty
+    when it isn't running (or is at the last already)."""
+    out = []
+    for runner in runners(mem):
+        for at in places(mem, runner, script):
+            now = mem.u32(at)
+            ahead = [word for word in ((end - script) // 4 for end in ends) if word > now]
+            if ahead:
+                out.append((at, min(ahead).to_bytes(4, "little")))
+    return out
 
 
 def lesson_end_writes(mem):
@@ -89,10 +94,10 @@ def lesson_end_writes(mem):
 
 
 def ending_writes(mem):
-    """Send an ending with credits (ENDINGS) on to its fade or return, past
-    the talk and the credits. Its script shows those itself (no A), so
+    """Send an ending (ENDINGS) on: past the talk and the credits, to its fade
+    or return; the last picture first to the narrator's goodbye. Its script shows those itself (no A), so
     nothing waits for them."""
-    return [w for script, end in ENDINGS.items() for w in end_writes(mem, script, end)]
+    return [w for script, ends in ENDINGS.items() for w in end_writes(mem, script, *ends)]
 
 
 def view(mem, ctx, args):

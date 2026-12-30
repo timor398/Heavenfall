@@ -8,9 +8,10 @@ was played), or the drum lesson. Says nothing: the game's own jingle and what co
   the skip stops there: that line comes on A, and a press again ends the rest.
   Never the box of a cutscene: its script runs the lines, and the game
   crashes when the box ends under it.
-- An ending with credits, the last picture and the game records: the script is sent on to its
-  fade, and the song fades out with it and stops: the script leaves it playing,
-  because it waits for the song's end itself.
+- An ending with credits, the last picture and the game records: the script is
+  sent on to its fade, and the song fades out with it and stops: the script
+  leaves it playing, because it waits for the song's end itself. After the
+  last picture the narrator says goodbye first; a press again ends that.
 - The drum lesson: its script is sent to its last instruction, a return. Not
   when it is played again from the Café ("Play Intro"): then someone wants to
   hear it. The first time comes after the file menu, so the last of those two

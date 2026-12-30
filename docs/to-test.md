@@ -8,6 +8,9 @@ background, only when the user says go; it talks over NVDA).
 
 - [ ] Tibby's talk with his mother ends in one press of Start or Select, also
       past "Pwaaaaah!" (2026-12-30).
+- [ ] After "...And that's how Heaven World got its prince back.": one press
+      goes to the narrator ("A fine ending, don't you think?"), a second one to
+      Game Records (2026-12-30).
 - [ ] Start or Select in an ending's credits (Lush Tower's and Songbird
       Tower's; after the second its own letter must come, not Lush Tower's), in
       "...And that's how Heaven World got its prince back." after Tibby's talk
