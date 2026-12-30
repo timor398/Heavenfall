@@ -23,7 +23,8 @@ background, only when the user says go; it talks over NVDA).
       (2026-12-30; Claude saw the music stop in all four).
 - [ ] The map: "Open Map" is now the last touch button on the game list. Opening
       it says where you are and what the picture shows. "Close Map" is the only
-      button then. Is the description good, and not too long (2026-12-30)?
+      button then. Can you build the picture in your head, and is it not too long
+      (2026-12-30)?
 - [ ] "Touch buttons" off in the settings: "Café, Open Map" isn't read any more,
       and Control+Right still says them (2026-12-30).
 - [ ] The Café, when the barista starts to talk by himself (as on the first

@@ -74,27 +74,3 @@ locked	locked
 # for what they do ("Launch Turnip").
 circle_pad_down	pull the Circle Pad down and let go: {text}
 left_or_right	Left or Right: {text}
-# The map on the game list has no text. First where the player is, then what the picture
-# shows. {name} is the game's own name of a land, {looks} one of the lines below it.
-map_here	you are at {place}
-map_floor	{name}: {looks}
-map_tower	a tall round tower drawn on orange paper, from the bottom up
-map_honeybee	yellow, with small plants and a bee
-map_machine	light blue, with a blue car and steel girders
-map_gate	grey stone with a small dark door
-map_citrus	light orange, with a big orange
-map_donut	blue and purple, with a dripping purple donut
-map_barbershop	red stripes, with a pair of scissors
-map_songbird	lilac, with bird tracks and a striped egg
-map_lush	a green treetop with six small coloured towers and a big brown one in the middle
-map_clouds	white clouds hide everything above it
-map_rainbow	at the very top a rainbow goes up into the clouds
-map_night_sky	a dark sky with white stars, and a rainbow that comes up through a cloud, from the bottom up
-map_golden_sky	a yellow sky with pink stars, and a rainbow that comes up through a cloud, from the bottom up
-map_star	a floating white disc with a smiling star
-map_comet	a floating white disc with a smiling comet
-map_planets	a floating white disc with two smiling ringed planets
-map_heaven_gate	a pink wall with a small dark door
-map_palace	a pink and purple palace with three domes
-map_golden_palace	a golden palace with three domes
-map_dark_palace	above it the dark shape of a palace

@@ -74,27 +74,3 @@ locked	verrouillé
 # for what they do ("Launch Turnip").
 circle_pad_down	pad circulaire vers le bas, puis relâcher : {text}
 left_or_right	Gauche ou Droite : {text}
-# The map on the game list has no text. First where the player is, then what the picture
-# shows. {name} is the game's own name of a land, {looks} one of the lines below it.
-map_here	vous êtes ici : {place}
-map_floor	{name} : {looks}
-map_tower	une haute tour ronde dessinée sur du papier orange, de bas en haut
-map_honeybee	jaune, avec de petites plantes et une abeille
-map_machine	bleu clair, avec une voiture bleue et des poutres en acier
-map_gate	pierre grise avec une petite porte sombre
-map_citrus	orange clair, avec une grosse orange
-map_donut	bleu et violet, avec un donut violet qui dégouline
-map_barbershop	rayures rouges, avec une paire de ciseaux
-map_songbird	lilas, avec des traces d'oiseaux et un œuf rayé
-map_lush	une cime verte avec six petites tours colorées et une grande tour brune au milieu
-map_clouds	des nuages blancs cachent tout ce qui est au-dessus
-map_rainbow	tout en haut, un arc-en-ciel monte dans les nuages
-map_night_sky	un ciel sombre avec des étoiles blanches, et un arc-en-ciel qui sort d'un nuage, de bas en haut
-map_golden_sky	un ciel jaune avec des étoiles roses, et un arc-en-ciel qui sort d'un nuage, de bas en haut
-map_star	un disque blanc flottant avec une étoile souriante
-map_comet	un disque blanc flottant avec une comète souriante
-map_planets	un disque blanc flottant avec deux planètes à anneaux souriantes
-map_heaven_gate	un mur rose avec une petite porte sombre
-map_palace	un palais rose et violet à trois dômes
-map_golden_palace	un palais doré à trois dômes
-map_dark_palace	au-dessus, la silhouette sombre d'un palais

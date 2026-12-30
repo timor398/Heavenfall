@@ -1,0 +1,27 @@
+# The picture on the map of the game list, which has no text.
+# Style: say what can be seen, in plain words and full sentences, with where each thing is.
+# No comparisons for effect, no story, and nothing that can't be seen in the picture.
+# {place} and {name} are the game's own names of lands; {looks} is one of the lines
+# that start with a small letter.
+map_here	Du bist hier: {place}.
+map_floor	{name}: {looks}
+map_tower	Ein hoher runder Turm, gezeichnet auf rauem orangefarbenem Papier. Er besteht aus breiten Schichten in verschiedenen Farben, die übereinander liegen. Von unten nach oben:
+map_honeybee	eine hellgelbe Schicht mit kleinen grünen Pflanzen und einer gestreiften Biene in der Mitte.
+map_machine	eine hellblaue Schicht. Links steht ein leuchtend blaues Auto, und rechts bilden zwei Stahlträger ein V.
+map_gate	eine schmalere Schicht aus grauem Stein, mit einer kleinen dunklen Tür in der Mitte.
+map_citrus	eine hellorange Schicht, mit einer großen Orange auf der linken Seite.
+map_donut	eine dunkelblaue und lila Schicht, mit einem großen lila Donut auf der rechten Seite. Vom Donut tropft lila Glasur.
+map_barbershop	eine Schicht mit roten Streifen, und links eine offene rosa Schere.
+map_songbird	eine helllila Schicht mit kleinen roten und grauen Pflanzen, und rechts ein großes Ei mit weißen und lila Streifen.
+map_lush	eine breite Schicht aus grünen Blättern. Darauf steht ein dicker brauner Baumstamm mit einer grünen Krone. Auf jeder Seite stehen drei kleine Stämme: links rot, orange und gelb, rechts blaugrün, blau und lila.
+map_clouds	Weiße Wolken verdecken den Turm darüber.
+map_rainbow	Von der Baumkrone führt ein Regenbogen gerade nach oben in weiße Wolken.
+map_night_sky	Ein dunkelbrauner Himmel mit weißen Sternen. Ganz unten kommt ein Regenbogen durch eine kleine weiße Wolke nach oben. Über der Wolke, von unten nach oben:
+map_golden_sky	Ein hellgelber Himmel mit rosa Sternen. Ganz unten kommt ein Regenbogen durch eine kleine weiße Wolke nach oben. Über der Wolke, von unten nach oben:
+map_star	eine flache weiße Scheibe, die am Himmel schwebt, mit einem hellblauen Stern auf der linken Seite.
+map_comet	eine flache weiße Scheibe, mit einem runden hellblauen Kometen mit kurzem Schweif auf der rechten Seite.
+map_planets	eine flache weiße Scheibe mit zwei hellblauen Planeten, einer auf jeder Seite. Jeder Planet hat einen Ring und ein lächelndes Gesicht.
+map_heaven_gate	eine rosa Wand auf der Scheibe mit den Planeten, mit einer kleinen dunklen Tür in der Mitte.
+map_palace	ein Palast in Rosa und Lila auf einer weißen Scheibe. Er hat drei Kuppeln, und die mittlere ist lila. Davor stehen zwei hohe weiße Statuen mit runden Köpfen, eine auf jeder Seite der Tür.
+map_golden_palace	ein goldener Palast auf einer weißen Scheibe. Er hat drei Kuppeln. Davor stehen zwei hohe goldene Statuen mit runden Köpfen, eine auf jeder Seite der Tür.
+map_dark_palace	Auf einer weißen Scheibe über der Wand steht ein Palast mit drei Kuppeln. Er ist ganz dunkel, nur sein Umriss ist zu sehen.

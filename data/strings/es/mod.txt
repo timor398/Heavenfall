@@ -74,27 +74,3 @@ locked	bloqueado
 # for what they do ("Launch Turnip").
 circle_pad_down	botón deslizante hacia abajo y soltar: {text}
 left_or_right	Izquierda o Derecha: {text}
-# The map on the game list has no text. First where the player is, then what the picture
-# shows. {name} is the game's own name of a land, {looks} one of the lines below it.
-map_here	estás aquí: {place}
-map_floor	{name}: {looks}
-map_tower	una alta torre redonda dibujada sobre papel naranja, de abajo arriba
-map_honeybee	amarillo, con plantas pequeñas y una abeja
-map_machine	azul claro, con un coche azul y vigas de acero
-map_gate	piedra gris con una pequeña puerta oscura
-map_citrus	naranja claro, con una naranja grande
-map_donut	azul y morado, con una rosquilla morada que gotea
-map_barbershop	rayas rojas, con unas tijeras
-map_songbird	lila, con huellas de pájaro y un huevo a rayas
-map_lush	una copa de árbol verde con seis torres pequeñas de colores y una grande marrón en el centro
-map_clouds	unas nubes blancas ocultan todo lo que hay encima
-map_rainbow	en lo más alto, un arcoíris sube hacia las nubes
-map_night_sky	un cielo oscuro con estrellas blancas y un arcoíris que sale de una nube, de abajo arriba
-map_golden_sky	un cielo amarillo con estrellas rosas y un arcoíris que sale de una nube, de abajo arriba
-map_star	un disco blanco flotante con una estrella sonriente
-map_comet	un disco blanco flotante con un cometa sonriente
-map_planets	un disco blanco flotante con dos planetas con anillos sonrientes
-map_heaven_gate	una pared rosa con una pequeña puerta oscura
-map_palace	un palacio rosa y morado con tres cúpulas
-map_golden_palace	un palacio dorado con tres cúpulas
-map_dark_palace	encima, la silueta oscura de un palacio

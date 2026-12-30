@@ -1,13 +1,13 @@
 """The map on the game list, when it opens: where the player is, and what the
 picture shows, from the bottom up. The game has no words for it, so the
-picture is described in ours (data/strings); the lands have the game's names.
+picture is described in ours (data/strings/en/pictures/map.txt); the lands have the game's names.
 What is still behind the clouds is left out.
 
 It runs in watch(), so the list goes on being read."""
 
 from game import places, world_map
 from settings import MAP_PICTURE
-from strings import local
+from strings import local, sentences
 from verticalblank.screen import Screen
 
 # What each land looks like, by its row
@@ -57,6 +57,6 @@ class WorldMap(Screen):
         if not opened:
             return
         place = places.way_name(mem, shown.world) if shown.row is None else places.land_name(mem, (shown.world, shown.row))
-        ctx.announce([local(mem, "map_here").format(place=place)]
-                     + (self.picture(mem, shown) if MAP_PICTURE.value else []),
+        ctx.announce([sentences([local(mem, "map_here").format(place=place)]
+                                + (self.picture(mem, shown) if MAP_PICTURE.value else []))],
                      "MAP %s: {}" % (tuple(shown),))

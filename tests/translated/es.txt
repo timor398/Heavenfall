@@ -52,25 +52,25 @@ action_tap_touch	tap touch button
 locked	locked
 circle_pad_down	pull the Circle Pad down and let go: {text}
 left_or_right	Left or Right: {text}
-map_here	you are at {place}
+map_here	You are at {place}.
 map_floor	{name}: {looks}
-map_tower	a tall round tower drawn on orange paper, from the bottom up
-map_honeybee	yellow, with small plants and a bee
-map_machine	light blue, with a blue car and steel girders
-map_gate	grey stone with a small dark door
-map_citrus	light orange, with a big orange
-map_donut	blue and purple, with a dripping purple donut
-map_barbershop	red stripes, with a pair of scissors
-map_songbird	lilac, with bird tracks and a striped egg
-map_lush	a green treetop with six small coloured towers and a big brown one in the middle
-map_clouds	white clouds hide everything above it
-map_rainbow	at the very top a rainbow goes up into the clouds
-map_night_sky	a dark sky with white stars, and a rainbow that comes up through a cloud, from the bottom up
-map_golden_sky	a yellow sky with pink stars, and a rainbow that comes up through a cloud, from the bottom up
-map_star	a floating white disc with a smiling star
-map_comet	a floating white disc with a smiling comet
-map_planets	a floating white disc with two smiling ringed planets
-map_heaven_gate	a pink wall with a small dark door
-map_palace	a pink and purple palace with three domes
-map_golden_palace	a golden palace with three domes
-map_dark_palace	above it the dark shape of a palace
+map_tower	A tall round tower, drawn on rough orange paper. It is a stack of wide layers in different colors. From the bottom up:
+map_honeybee	a light yellow layer with small green plants on it, and a striped bee in the middle.
+map_machine	a light blue layer. A bright blue car stands on the left, and on the right two steel girders form a V.
+map_gate	a narrower layer of gray stone, with a small dark door in the middle.
+map_citrus	a light orange layer, with a big orange on the left.
+map_donut	a dark blue and purple layer, with a big purple donut on the right. Purple icing drips from the donut.
+map_barbershop	a layer with red stripes, and a pair of open pink scissors on the left.
+map_songbird	a light purple layer with small red and gray plants on it, and a big egg with white and purple stripes on the right.
+map_lush	a wide layer of green leaves. On top of it stands a thick brown tree trunk with a green treetop. Three small trunks stand on each side of it: red, orange and yellow on the left, and blue-green, blue and purple on the right.
+map_clouds	White clouds cover the tower above that.
+map_rainbow	From the treetop a rainbow leads straight up into white clouds.
+map_night_sky	A dark brown sky with white stars. At the bottom a rainbow comes up through a small white cloud. Above the cloud, from the bottom up:
+map_golden_sky	A light yellow sky with pink stars. At the bottom a rainbow comes up through a small white cloud. Above the cloud, from the bottom up:
+map_star	a flat white disc that floats in the sky, with a light blue star on its left side.
+map_comet	a flat white disc, with a round light blue comet with a short tail on its right side.
+map_planets	a flat white disc, with two light blue planets on it, one on each side. Each planet has a ring and a smiling face.
+map_heaven_gate	a pink wall on top of the disc with the planets, with a small dark door in the middle.
+map_palace	a pink and purple palace on a white disc. It has three domes, and the middle one is purple. In front of it stand two tall white statues with round heads, one on each side of the door.
+map_golden_palace	a golden palace on a white disc. It has three domes. In front of it stand two tall golden statues with round heads, one on each side of the door.
+map_dark_palace	On a white disc above the wall stands a palace with three domes. All of it is dark, so only its outline shows.

@@ -1,0 +1,27 @@
+# The picture on the map of the game list, which has no text.
+# Style: say what can be seen, in plain words and full sentences, with where each thing is.
+# No comparisons for effect, no story, and nothing that can't be seen in the picture.
+# {place} and {name} are the game's own names of lands; {looks} is one of the lines
+# that start with a small letter.
+map_here	Vous êtes ici : {place}.
+map_floor	{name} : {looks}
+map_tower	Une haute tour ronde, dessinée sur du papier orange rugueux. Elle est faite de larges étages de couleurs différentes, posés les uns sur les autres. De bas en haut :
+map_honeybee	un étage jaune clair avec de petites plantes vertes, et une abeille rayée au milieu.
+map_machine	un étage bleu clair. Une voiture bleu vif se trouve à gauche, et à droite deux poutres en acier forment un V.
+map_gate	un étage plus étroit en pierre grise, avec une petite porte sombre au milieu.
+map_citrus	un étage orange clair, avec une grosse orange à gauche.
+map_donut	un étage bleu foncé et violet, avec un gros donut violet à droite. Du glaçage violet coule du donut.
+map_barbershop	un étage à rayures rouges, avec une paire de ciseaux roses ouverts à gauche.
+map_songbird	un étage violet clair avec de petites plantes rouges et grises, et un gros œuf à rayures blanches et violettes à droite.
+map_lush	un large étage de feuilles vertes. Dessus se dresse un gros tronc d'arbre brun avec une cime verte. De chaque côté se trouvent trois petits troncs : rouge, orange et jaune à gauche, et bleu-vert, bleu et violet à droite.
+map_clouds	Des nuages blancs couvrent la tour au-dessus.
+map_rainbow	De la cime, un arc-en-ciel monte tout droit dans des nuages blancs.
+map_night_sky	Un ciel brun foncé avec des étoiles blanches. En bas, un arc-en-ciel traverse un petit nuage blanc. Au-dessus du nuage, de bas en haut :
+map_golden_sky	Un ciel jaune clair avec des étoiles roses. En bas, un arc-en-ciel traverse un petit nuage blanc. Au-dessus du nuage, de bas en haut :
+map_star	un disque blanc et plat qui flotte dans le ciel, avec une étoile bleu clair sur son côté gauche.
+map_comet	un disque blanc et plat, avec sur son côté droit une comète ronde bleu clair à la queue courte.
+map_planets	un disque blanc et plat, avec deux planètes bleu clair, une de chaque côté. Chaque planète a un anneau et un visage souriant.
+map_heaven_gate	un mur rose posé sur le disque aux planètes, avec une petite porte sombre au milieu.
+map_palace	un palais rose et violet sur un disque blanc. Il a trois dômes, et celui du milieu est violet. Devant se dressent deux hautes statues blanches à la tête ronde, une de chaque côté de la porte.
+map_golden_palace	un palais doré sur un disque blanc. Il a trois dômes. Devant se dressent deux hautes statues dorées à la tête ronde, une de chaque côté de la porte.
+map_dark_palace	Sur un disque blanc au-dessus du mur se dresse un palais à trois dômes. Il est tout sombre, et on ne voit que sa silhouette.
