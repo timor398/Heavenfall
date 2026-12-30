@@ -260,3 +260,8 @@ Speech and sound by Loadstar, which uses Prism (both in Vertical Blank's
 `verticalblank/lib`, with their licences). The
 Rhythm Heaven modding community's documents on Tickflow and the game's
 scenes helped a lot (see `docs/resources.md`).
+
+## License
+
+The zlib license: see [LICENSE](LICENSE). The game and its texts are Nintendo's
+and are not part of this mod.
