@@ -6,6 +6,9 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Control+M: the settings are in submenus, speech and sounds (the user,
+      2026-12-30). Enter opens one, Escape goes back to it, Control+M closes
+      all. Is every setting where you look for it?
 - [ ] Control+M: the Skill Star beep is a volume now, and beeps when you
       change it. Loud enough over the music at 50, and is 10 still of use? Off
       was heard to be silent when it was still a switch (2026-12-30).

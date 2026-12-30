@@ -4,7 +4,7 @@ obeys one imports it and reads its value each time. The mod's keys are in
 keys.py; the menu has a page to change them."""
 
 import paths
-from verticalblank.options import Menu, Switch, Volume
+from verticalblank.options import Menu, Submenu, Switch, Volume
 
 # The parts of a menu's line (screens/parts.py), the same in every menu
 MEDAL = Switch("medals", True, about=True)
@@ -19,4 +19,5 @@ HINTS = Switch("hints", True, about=True)           # "Saving...", the play and 
 STAR_BEEP = Volume("star_beep", about=True)
 SICK_BEATS = Switch("sick_beats", True, about=True)
 
-MENU = Menu([MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS, STAR_BEEP, SICK_BEATS], paths.SETTINGS)
+MENU = Menu([Submenu("speech", [MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS]),
+             Submenu("sounds", [STAR_BEEP, SICK_BEATS])], paths.SETTINGS)

@@ -420,6 +420,16 @@ left_or_right_GE	Links oder Rechts: {}
 left_or_right_IT	Sinistra o Destra: {}
 left_or_right_SP	Izquierda o Derecha: {}
 # The settings' page with the keys, and the names of keys a player can choose.
+setting_speech_EN	speech
+setting_speech_FR	voix
+setting_speech_GE	Sprachausgabe
+setting_speech_IT	voce
+setting_speech_SP	voz
+setting_sounds_EN	sounds
+setting_sounds_FR	sons
+setting_sounds_GE	Klänge
+setting_sounds_IT	suoni
+setting_sounds_SP	sonidos
 setting_keys_EN	keys
 setting_keys_FR	touches
 setting_keys_GE	Tasten

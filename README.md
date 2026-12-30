@@ -131,10 +131,11 @@ Control+M opens the settings. While they are open, the emulator gets no keys.
 The game itself is not paused.
 
 - Up and Down: another setting.
-- Left and Right: change it. Enter turns it on or off.
-- Escape or Control+M: close.
+- Left and Right: change it. Enter turns it on or off, or opens a submenu.
+- Escape: back from a submenu, or close the settings.
+- Control+M: close the settings from anywhere.
 
-The settings:
+In "speech":
 
 - Medals in menus: your result (OK, Superb or Perfect) after a game's name, on
   the game list, in the towers and in the museum. On at first. Right after you
@@ -153,13 +154,19 @@ The settings:
 - Button hints and saving: "X: Play game, A: Practice" before a
   rhythm game, and "Saving..." each time the game saves. On at first. What a
   practice tells you to press is always read.
+- Positions: where you are in a menu, such as "3 of 4" after a game's name.
+  Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
+
+In "sounds":
+
 - Skill Star beep: the short rising beep just before the press that earns the
   Skill Star. Its volume, from off to 100 percent; you hear the beep when you
   change it. 50 percent at first.
 - Sick Beats laughs from the side: each virus laughs from where it comes from.
   Off, all laughs are the game's own, in the middle. On at first.
-- Positions: where you are in a menu, such as "3 of 4" after a game's name.
-  Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
+
+The rest:
+
 - Keys: opens a list of the mod's keys. Press Enter on one, then the new key;
   Escape leaves it as it was. If another action has that key, the two
   swap. RetroArch's and Azahar's own keys never change: it only says so when
