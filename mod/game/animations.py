@@ -21,6 +21,15 @@ def attached(mem, screen):
     return [(n, at) for n, at in found if at and mem.u8(at + ON)]
 
 
+def is_on(mem, screen, number):
+    """The same for one of them, without going through the whole list."""
+    first = mem.pointer(screen + LIST)
+    if first is None or not number < mem.u32(screen + COUNT) <= MOST:
+        return False
+    at = mem.pointer(first + 4 * number)
+    return at is not None and mem.u8(at + ON) != 0
+
+
 def playing(mem, screen):
     """{number: frame} of the animations that move now; none on a screen that
     isn't drawn any more."""

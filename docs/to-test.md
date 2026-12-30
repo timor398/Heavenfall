@@ -6,10 +6,6 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Azahar with a controller, on the game list: hold the left trigger, Right and
-      Left step through the touch buttons and the game's cursor stays put, also
-      when only the trigger is let go. The button that closes the settings
-      doesn't reach the game (2026-12-30).
 - [ ] "Swap face buttons" in RetroArch: off, Circle is A in the game and in the
       mod; on, Cross is A in both. Works in Azahar (2026-12-30).
 - [ ] The US version: every screen once, and a tower's talk (2026-12-30). Its
@@ -25,6 +21,9 @@ background, only when the user says go; it talks over NVDA).
       with his mother, and in "Game Records" after that: the
       song fades out in a second and a half, then the next scene comes
       (2026-12-30; Claude saw the music stop in all four).
+- [ ] The Café, when the barista starts to talk by himself (as on the first
+      visit): nothing of the menu before that talk, and all of it after
+      (2026-12-30).
 - [ ] Coins after a game, and when you buy something: only the last number is
       said, once the game has counted them all (2026-12-30).
 - [ ] Control+Enter taps the touch button, with Control held all the time: on

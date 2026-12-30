@@ -12,7 +12,7 @@ from made_up import HAVE_GAME, HEAP, SAVE, SCENE, Memory  # noqa: E402
 if HAVE_GAME:
     import system
     import strings
-    from game import cafe, challenge, cursor, goat, layers, medals, museum, places, shop
+    from game import animations, cafe, challenge, cursor, goat, layers, medals, museum, places, shop
     from game.language import game_text
     from verticalblank.context import Context
     from verticalblank.options import Menu
@@ -231,6 +231,23 @@ class MenuTests(unittest.TestCase):
         memory.put((SAVE + cafe.IS_OPEN[cafe.DARTS], 0), size=1)
         memory.put((SCENE + cursor.COUNTER, 0))
         self.assertEqual(self.polls(screens, memory, 1), [("locked, 1 of 7", True)])
+
+    def test_the_first_visit_to_the_cafe_begins_with_a_talk(self):
+        memory = Memory(V.CAFE_SCENE)
+        memory.put((SCENE + cafe.SINCE, 6), (SCENE + cursor.COUNTER, 2), (SCENE + cafe.OPENING, 30))
+        memory.put((SCENE + cafe.STEP, cafe.CHOOSING), (SCENE + cafe.WHO, 25), size=1)
+        bar, many, one = SCENE + 0x1000, SCENE + 0x1100, SCENE + 0x1200
+        screens = [Cafe()]
+        self.assertTrue(cafe.entering(memory.now()))                             # so the button hints wait too
+        self.assertEqual(self.polls(screens, memory, 3), [])
+        memory.put((SCENE + cafe.BAR, bar), (bar + animations.LIST, many), (bar + animations.COUNT, 0x16),
+                   (many + 4 * 0x12, one), (SCENE + cafe.OPENING, 0))
+        memory.put((one + animations.ON, 1), size=1)                    # it turns to the barista
+        self.assertTrue(cafe.entering(memory.now()))
+        self.assertEqual(self.polls(screens, memory, 3), [])
+        memory.put((one + animations.ON, 0), size=1)
+        self.assertFalse(cafe.entering(memory.now()))
+        self.assertTrue(self.polls(screens, memory, 3)[0][0].startswith("Talk to Barista, 4 of "))
 
     def test_the_cafes_numbers_are_said_again_only_when_they_change(self):
         rest, turnips = CafeRest(), (1, "info_goatT_01")
