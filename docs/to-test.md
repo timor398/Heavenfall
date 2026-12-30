@@ -74,7 +74,7 @@ background, only when the user says go; it talks over NVDA).
       game, A: Practice" before a game, and a practice still says what to press.
       Control+F1 and left trigger with Start say them anyway. "Saving" is a
       setting of its own (2026-12-30).
-- [ ] Control+M: medals, Skill Stars, your flow, high scores and descriptions
+- [ ] Control+M: ratings, Skill Stars, your flow, high scores and descriptions
       can each be turned off in the menus (2026-12-30).
 - [ ] Museum: the result and the Skill Star after a game's name, as on the
       game list: "Sneaky Spirits, Superb, Skill Star" (2026-12-30).

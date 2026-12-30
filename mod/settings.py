@@ -7,7 +7,7 @@ import paths
 from verticalblank.options import Menu, Submenu, Switch, Volume
 
 # The parts of a menu's line (screens/parts.py), the same in every menu
-MEDAL = Switch("medals", True, about=True)
+RATING = Switch("ratings", True, about=True)
 STAR = Switch("stars", True, about=True)
 FLOW = Switch("flow", True, about=True)
 HIGH_SCORE = Switch("high_scores", True)
@@ -21,5 +21,5 @@ STAR_BEEP = Switch("star_beep", True, about=True)
 STAR_BEEP_VOLUME = Volume("star_beep_volume", when=STAR_BEEP)
 SICK_BEATS = Switch("sick_beats", True, about=True)
 
-MENU = Menu([Submenu("speech", [MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS, SAVING]),
+MENU = Menu([Submenu("speech", [RATING, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS, SAVING]),
              Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS])], paths.SETTINGS)

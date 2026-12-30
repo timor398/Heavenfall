@@ -176,7 +176,7 @@ The game itself is not paused.
 
 In "speech":
 
-- Medals in menus: your result (OK, Superb or Perfect) after a game's name, on
+- Ratings in menus: your result (OK, Superb or Perfect) after a game's name, on
   the game list, in the towers and in the museum. On at first. Right after you
   play a game, its result is always said.
 - Skill Stars in menus: "Skill Star" after the name of a game where you have

@@ -24,7 +24,7 @@ if HAVE_GAME:
     from screens.game_list import GameList
     from screens.goat import feeding_words
     from screens.mascots import Mascots
-    from settings import DESCRIPTION, HIGH_SCORE, MEDAL, STAR
+    from settings import DESCRIPTION, HIGH_SCORE, RATING, STAR
     from screens.memories import Memories
     from screens.menu import Rest
     from screens.museum import Museum
@@ -295,7 +295,7 @@ class MenuTests(unittest.TestCase):
         self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^,?]+, Superb, Skill Star, 1 of 4$")
         memory.put((SCENE + museum.PLACE, 2))
         self.assertEqual(self.polls(screens, memory, 1), [("locked, 3 of 4", True)])
-        for option, line in ((MEDAL, r"^[^,?]+, Skill Star, 1 of 4$"), (STAR, r"^[^,?]+, 1 of 4$")):
+        for option, line in ((RATING, r"^[^,?]+, Skill Star, 1 of 4$"), (STAR, r"^[^,?]+, 1 of 4$")):
             self.addCleanup(setattr, option, "value", True)
             option.value = False
             memory.put((SCENE + museum.PLACE, 1))

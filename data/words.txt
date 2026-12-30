@@ -171,16 +171,16 @@ rating_try_again_IT	Riprova
 rating_try_again_SP	Otra vez
 # The mod's settings (Control+M). Not checked by a native speaker.
 # The parts of a line that can be turned off (screens/parts.py). They use the game's own names for the star and the flow.
-setting_medals_EN	medals in menus
-setting_medals_FR	médailles dans les menus
-setting_medals_GE	Medaillen in Menüs
-setting_medals_IT	medaglie nei menu
-setting_medals_SP	medallas en los menús
-setting_medals_about_EN	OK, Superb or Perfect after a game's name
-setting_medals_about_FR	le résultat après le nom d'un jeu
-setting_medals_about_GE	das Ergebnis nach dem Namen eines Spiels
-setting_medals_about_IT	il risultato dopo il nome di un gioco
-setting_medals_about_SP	el resultado después del nombre de un juego
+setting_ratings_EN	ratings in menus
+setting_ratings_FR	évaluations dans les menus
+setting_ratings_GE	Bewertungen in Menüs
+setting_ratings_IT	valutazioni nei menu
+setting_ratings_SP	valoraciones en los menús
+setting_ratings_about_EN	OK, Superb or Perfect after a game's name
+setting_ratings_about_FR	le résultat après le nom d'un jeu
+setting_ratings_about_GE	das Ergebnis nach dem Namen eines Spiels
+setting_ratings_about_IT	il risultato dopo il nome di un gioco
+setting_ratings_about_SP	el resultado después del nombre de un juego
 setting_stars_EN	Skill Stars in menus
 setting_stars_FR	Étoiles talent dans les menus
 setting_stars_GE	Beatsterne in Menüs
