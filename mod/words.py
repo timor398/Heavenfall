@@ -1,9 +1,11 @@
 """The mod's own words (data/words.txt): only what the game has no text for.
 A name with a line per language (coins_EN, coins_FR, ...) is said in the
-language the game runs in, English if that has no line."""
+language the game runs in, English if that has no line. Until the game's
+language is known, WORDS uses that of Windows."""
 
 import paths
 from game.language import LANGUAGE, game_text
+from start_language import START
 from verticalblank.words import Words
 
 FALLBACK = "EN"
@@ -15,7 +17,7 @@ class LanguageWords(Words):
     for every language works as usual."""
 
     def __getitem__(self, name):
-        for language in (LANGUAGE.last, FALLBACK):
+        for language in (LANGUAGE.last or START, FALLBACK):
             words = self.get("%s_%s" % (name, language))
             if words is not None:
                 return words

@@ -106,8 +106,13 @@ RetroArch or Azahar, RetroArch's playlists, or the folders the emulators
 look for games in. If it can't find it, it says once "start the game in
 RetroArch or Azahar, then I will find it", and waits.
 
+If the mod runs already, a second start only says "is already running".
+
 You can start the mod before or after the game. It finds the game again if
 you restart it or the emulator.
+
+Until it knows the game's language, the mod speaks the language of Windows
+(English, if the game doesn't have that one).
 
 ## Keys
 
@@ -196,8 +201,6 @@ A change is saved at once, in settings.txt in the mod's folder.
 - The Skill Star beep doesn't sound in the museum yet.
 - Games installed into Azahar (rather than opened as a file) are not found
   yet.
-- What the mod says before it knows the game's language ("... ready") is in
-  English.
 - The mod's own words (coins, the result names, the settings and the key
   help) are not checked by native speakers. They are in
   data\words.txt, one line per language, and you can change them there.

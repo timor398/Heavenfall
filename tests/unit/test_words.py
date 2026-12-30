@@ -6,6 +6,7 @@ import os
 import struct
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
 import main  # noqa: E402
@@ -16,6 +17,7 @@ from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
 from screens import other_text  # noqa: E402
 from screens.goat import GoatRest  # noqa: E402
+from start_language import game_language  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
 
 LANGUAGES = list(messages.FOLDERS.values())
@@ -23,11 +25,28 @@ ABOUT_THE_MOD = {name for name in WORDS.kit if name.startswith("mod_")}
 # Said with words.local, or by the kit through WORDS
 LOCAL = (ABOUT_THE_MOD | set(other_text.ON_CHANGE.values()) | set(medals.RATINGS.values())
          | {name for _pane, name in results.GRADES}
-         | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf", "locked"}
+         | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf", "locked", "waiting_for_game"}
          | set(GoatRest.BUTTONS.values())
          | set(words_for(main.KEYS)) | set(main.MENU.words()))
 NAMES = [line for name in LOCAL
          for line in ([name] if name in WORDS.words else ["%s_%s" % (name, code) for code in LANGUAGES])]
+
+
+class BeforeTheGame(unittest.TestCase):
+    """The language of Windows, until the game's is known."""
+
+    def test_the_language_of_windows(self):
+        numbers = {0x040C: "FR", 0x0C0C: "FR", 0x0407: "GE", 0x0C07: "GE", 0x0410: "IT", 0x0C0A: "SP", 0x080A: "SP",
+                   0x0409: "EN", 0x0413: "EN"}      # also of Canada, Austria and Mexico; Dutch: not in the game
+        self.assertEqual({n: game_language(n) for n in numbers}, numbers)
+
+    def test_what_is_said_at_the_start(self):
+        self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
+        LANGUAGE.last = None
+        with mock.patch("words.START", "GE"):
+            self.assertEqual(WORDS["mod_running"].format("Mod"), "Mod läuft schon")
+            LANGUAGE.last = "FR"
+            self.assertEqual(WORDS["mod_running"].format("Mod"), "Mod est déjà lancé")
 
 
 class WordsFile(unittest.TestCase):

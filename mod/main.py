@@ -16,10 +16,11 @@ import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
     # Never played in RetroArch or Azahar: wait for the game, and say so.
+    from start_language import START
     from verticalblank.speech import Speech
     from verticalblank.words import Words
     _words = Words(paths.WORDS)
-    paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game"]),
+    paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game_" + START]),
                         print)
 
 from verticalblank.runner import run  # noqa: E402

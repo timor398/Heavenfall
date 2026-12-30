@@ -50,6 +50,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - What a player can turn off in a menu's line is a part (`screens/parts.py`, the user, 2026-12-30), after Darkvision and Stormwatcher: a screen says what a part is, one function decides if it is spoken. The order is fixed, as in those mods. No settings per screen: with so few, that only makes the settings longer.
 
 - Control+Left and Right step through the touch buttons, Enter taps (the user, 2026-12-30). The kit keeps the arrows from the emulator while Control is held.
+- What the mod says before it knows the game's language ("ready", "is already running", "start the game") is in the language of Windows, English if the game doesn't have it (2026-12-30): the game's own is only known once a menu has been read.
 - Keys that RetroArch uses by default get Control, so F1 became Control+F1 (2026-12-30).
 - All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `words-and-keys.md`.
 
@@ -89,5 +90,4 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 - Question marks (pictures).
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.
 - No positions yet: the menus for playing with friends, the Café's settings pages (the touch buttons do have them).
-- "ready" is in English: the mod only knows the game's language once a menu has been read. What it says about itself later (a mistake, the game lost) is in the game's language.
 - Mii faces don't draw on the Citra core: a plain square.

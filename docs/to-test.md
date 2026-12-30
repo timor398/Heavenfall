@@ -6,6 +6,8 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Start the mod twice: the second one says "Rhythm Heaven Megamix Access is
+      already running" and stops, and the first goes on (2026-12-30).
 - [ ] Control+M: the settings are in submenus, speech and sounds (the user,
       2026-12-30). Enter opens one, Escape goes back to it, Control+M closes
       all. Is every setting where you look for it?

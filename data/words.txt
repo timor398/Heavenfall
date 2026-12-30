@@ -3,10 +3,19 @@
 # mod_name is what the mod calls itself ("... ready").
 mod_name	Rhythm Heaven Megamix Access
 # Said once when the game file isn't known yet (never played in RetroArch or
-# Azahar): English only, the game's language isn't known yet.
-waiting_for_game	start the game in RetroArch or Azahar, then I will find it
+# Azahar), in the language of Windows.
+waiting_for_game_EN	start the game in RetroArch or Azahar, then I will find it
+waiting_for_game_FR	lancez le jeu dans RetroArch ou Azahar, je le trouverai ensuite
+waiting_for_game_GE	starte das Spiel in RetroArch oder Azahar, dann finde ich es
+waiting_for_game_IT	avvia il gioco in RetroArch o Azahar, poi lo troverò
+waiting_for_game_SP	inicia el juego en RetroArch o Azahar y lo encontraré
 # About the mod itself; {} is the mod's name, for mod_error the part of it. In
-# English until the game's language is known. Not checked by a native speaker.
+# the language of Windows until the game's is known. Not checked by a native speaker.
+mod_running_EN	{} is already running
+mod_running_FR	{} est déjà lancé
+mod_running_GE	{} läuft schon
+mod_running_IT	{} è già in esecuzione
+mod_running_SP	{} ya está en marcha
 mod_ready_EN	{} ready
 mod_ready_FR	{} est prêt
 mod_ready_GE	{} bereit
