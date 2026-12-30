@@ -12,7 +12,7 @@ from made_up import HAVE_GAME, SCENE, Memory, box  # noqa: E402
 if HAVE_GAME:
     import settings
     import system
-    import words
+    import strings
     from game import layers, panes, scene
     from verticalblank import systems
     from verticalblank.context import Context
@@ -28,8 +28,8 @@ class ScreenTests(unittest.TestCase):
     """From the panes in memory to what is said."""
 
     def setUp(self):
-        words.LANGUAGE.now = lambda mem: "EN"
-        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        strings.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: strings.LANGUAGE.__dict__.pop("now"))
         self.screens = [OtherText()]
 
     def said(self, memory, polls=20):
@@ -104,7 +104,7 @@ class SpeakableTests(unittest.TestCase):
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class LanguageTests(unittest.TestCase):
     def test_every_language_is_told_from_its_text(self):
-        texts = words.LANGUAGE.__class__
+        texts = strings.LANGUAGE.__class__
         from game import language
         found = language.texts()
         self.assertEqual(sorted(found), ["EN", "FR", "GE", "IT", "SP"])
@@ -114,7 +114,6 @@ class LanguageTests(unittest.TestCase):
             heap[0x1000:0x1000 + len(data)] = data
             mem = LiveMemory(systems.RomFile([(start, bytes(heap))]).read)
             self.assertEqual(texts().now(mem), code)
-            self.assertIn("{}", words.WORDS["coins_" + code])
 
 
 class FakeTexts:
@@ -130,8 +129,8 @@ class SayingTests(unittest.TestCase):
     """What is said for a row of situations: (words, cuts off?)."""
 
     def setUp(self):
-        words.LANGUAGE.now = lambda mem: "EN"
-        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        strings.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: strings.LANGUAGE.__dict__.pop("now"))
         ready = scene.ready
         scene.ready = lambda mem: True
         self.addCleanup(lambda: setattr(scene, "ready", ready))
@@ -249,7 +248,7 @@ class SayingTests(unittest.TestCase):
         reader.detect = lambda mem: True
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        ctx.words, ctx.menu = words.WORDS, Menu([], file=None)
+        ctx.strings, ctx.menu = strings.STRINGS, Menu([], file=None)
         ctx.menu.positions.value = True
         two = challenge.Stop(1, 0, 2)
         for stop, texts in ((None, page), (None, {**page, (1, "goalT"): "Goal!"}),

@@ -16,12 +16,10 @@ import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
     # Never played in RetroArch or Azahar: wait for the game, and say so.
-    from start_language import START
     from verticalblank.speech import Speech
-    from verticalblank.words import Words
-    _words = Words(paths.WORDS)
-    paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game_" + START]),
-                        print)
+    from verticalblank.strings import Strings, joined
+    _strings = Strings(paths.STRINGS)
+    paths.wait_for_game(lambda: Speech().say(joined([_strings["mod_name"], _strings["waiting_for_game"]])), print)
 
 from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402
@@ -48,7 +46,7 @@ from screens.skip import Skip  # noqa: E402
 from screens.tower import Tower  # noqa: E402
 from settings import MENU  # noqa: E402
 from system import SYSTEM  # noqa: E402
-from words import WORDS  # noqa: E402
+from strings import STRINGS  # noqa: E402
 from game import reward, skill_star, tickflow, views  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
@@ -68,5 +66,5 @@ VIEWS = {"texts": views.texts_view, "panes": views.panes_view, "scene": views.sc
          "scripts": tickflow.view, "reward": reward.view}
 
 if __name__ == "__main__":
-    run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM,
+    run(STRINGS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, strings=STRINGS, system=SYSTEM,
         keys=KEYS, views=VIEWS, menu=MENU, controls=CONTROLS)

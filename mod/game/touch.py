@@ -11,6 +11,7 @@ to the finger, so that is played apart (tap_sound)."""
 import system
 from game import layers, panes, scene, sound
 from game.language import game_text
+from verticalblank.strings import joined
 
 ENABLED, STATE, PANE = 0x24, 0x30, 0x0C
 SOUNDS, LET_GO = 0x20, 4        # in a button a pointer to its two sounds; in those, the second
@@ -86,7 +87,7 @@ def named(mem, screen, buttons):
     """[(name, button)]: the words on each button, as a sighted player reads
     them; where several buttons say the same ("Change"), the texts just above
     each in its column come first ("Control Guide, Buttons, Change")."""
-    words = {b: ", ".join(panes.words_in(mem, mem.u32(b + PICTURE), layers.shows)) for b in buttons}
+    words = {b: joined(panes.words_in(mem, mem.u32(b + PICTURE), layers.shows)) for b in buttons}
     shared = {w for w in words.values() if list(words.values()).count(w) > 1}
     out = []
     for b in buttons:
@@ -95,7 +96,7 @@ def named(mem, screen, buttons):
             x, y = layers.place(mem, mem.u32(b + PICTURE))
             above = [(ty, w) for p, ty, w in texts(mem, screen)
                      if abs(layers.place(mem, p)[0] - x) < COLUMN and 0 < ty - y < ABOVE]
-            name = ", ".join([w for _ty, w in sorted(above, reverse=True)] + ([name] if name else []))
+            name = joined([w for _ty, w in sorted(above, reverse=True)] + [name])
         if name:
             out.append((name, b))
     return out

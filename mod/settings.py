@@ -1,5 +1,5 @@
 """Everything the player can set, in the order of the settings menu
-(Control+M). Its words are in data/words.txt, setting_<name>. The code that
+(Control+M). Its words are in data/strings, setting_<name>. The code that
 obeys one imports it and reads its value each time. The mod's keys are in
 keys.py; the menu has a page to change them."""
 

@@ -13,7 +13,7 @@ SCORE, SCORE_SCALE = 0x2234, (0x147B, 19)   # in a file: two bytes per game, bel
 MARKS, MARKS_SIZE = 0x2434, 0x10        # in a file: eight marks of two bytes per game
 STAR_AT = 5                             # in the judges: which of those marks is the star's
 GAMES = 0x68
-# The state -> names in data/words.txt: icon_clear, icon_medal (gold),
+# The state -> names in data/strings: icon_clear, icon_medal (gold),
 # icon_perfect (platinum). No picture for the others: Try Again, not played.
 RATINGS = {4: "rating_ok", 5: "rating_superb", 6: "rating_perfect"}
 

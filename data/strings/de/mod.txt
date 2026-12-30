@@ -1,0 +1,72 @@
+# This mod's own words, in German (not checked by a native speaker).
+# Only what the game has no text for. Each line: a name the mod uses, a tab, the
+# words. You may change the words. What stands in {} is filled in, and may go to
+# another place in the sentence. What every mod says (settings, keys) is in the kit.
+# Said once when the game file isn't known yet (never played in RetroArch or
+# Azahar), in the language of Windows.
+waiting_for_game	starte das Spiel in RetroArch oder Azahar, dann finde ich es
+# The control pad, and the control pad with one arm lit.
+glyph_e006	Steuerkreuz
+glyph_e079	Oben
+glyph_e07a	Unten
+glyph_e07b	Links
+glyph_e07c	Rechts
+# {number} is what the game shows. The words are from its own sentences about coins.
+coins	{number} Münzen
+# The shop and the Café: the game shows only the number, with a picture or at
+# a fixed place. "Flow Balls" is from the game's own sentences ("You don't
+# have enough Flow Balls for that."), "turnips" and "gold turnips" too. The
+# rest is ours. The lines with _one are for exactly one.
+coins_one	{number} Münze
+turnips	{number} Rüben
+turnips_one	{number} Rübe
+silver_turnips	{number} silberne Rüben
+silver_turnips_one	{number} silberne Rübe
+gold_turnips	{number} goldene Rüben
+gold_turnips_one	{number} goldene Rübe
+flow_balls	{number} Rhythmuskugeln
+flow_balls_one	{number} Rhythmuskugel
+you_have	du hast {what}
+shelf	Regal {at} von {count}
+# A game's result on the game list, drawn as a picture on its icon (gold frame:
+# Superb, platinum: Perfect, a mark: OK). The game has these words only inside
+# longer lines; these are taken from them: "Memories of Superb / OK" (the
+# Café's slideshow titles) and "Go for Perfect!" (Spanish: "¡A por el
+# perfecto!").
+rating_ok	O.K.
+rating_superb	Superb
+rating_perfect	Perfekt
+rating_try_again	Noch mal
+# The mod's settings (Control+M).
+# The parts of a line that can be turned off (screens/parts.py). They use the game's own names for the star and the flow.
+setting_ratings	Bewertungen in Menüs
+setting_ratings_about	das Ergebnis nach dem Namen eines Spiels
+setting_stars	Beatsterne in Menüs
+setting_stars_about	nach dem Namen eines Spiels, in dem du ihn hast
+setting_flow	persönlicher Rhythmus
+setting_flow_about	die Zahl im Museum und bei den Spielständen
+setting_high_scores	Highscores in Menüs
+setting_descriptions	Beschreibungen
+setting_descriptions_about	worum es bei einem Spiel, Artikel, Maskottchen oder einer Erinnerung geht
+setting_bubbles	Sprechblasen in Spielen
+setting_bubbles_about	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
+setting_hints	Tastenhinweise
+setting_hints_about	welche Taste was macht, wo das Spiel es zeigt
+setting_saving	Speichern
+setting_saving_about	jedes Mal, wenn das Spiel speichert
+setting_star_beep	Beatstern-Piepton
+setting_star_beep_volume	Lautstärke des Beatstern-Pieptons
+setting_star_beep_about	kurz vor dem Druck, der ihn bringt
+setting_sick_beats	Kranke Beats: Lachen von der Seite
+setting_sick_beats_about	jedes Virus lacht von dort, woher es kommt, oben höher und unten tiefer
+# F1, the mod's keys that work now: what each does, and the key.
+action_coins	Münzen
+action_next_touch	nächste Touch-Schaltfläche
+action_previous_touch	vorherige Touch-Schaltfläche
+action_tap_touch	Touch-Schaltfläche antippen
+# Said for the game's "???": what the player doesn't have yet, or can't go to.
+locked	gesperrt
+# Feeding the goat: the buttons are pictures there. {text} is the game's own words
+# for what they do ("Launch Turnip").
+circle_pad_down	Schiebepad nach unten ziehen und loslassen: {text}
+left_or_right	Links oder Rechts: {text}

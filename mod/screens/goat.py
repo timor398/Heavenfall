@@ -4,7 +4,7 @@ launch and each change, and how full the goat's gauge is once it stops moving:
 
 from game import goat
 from screens.menu import Menu, Rest
-from words import amount, local
+from strings import amount, local
 
 
 class GoatRest(Rest):
@@ -13,7 +13,7 @@ class GoatRest(Rest):
     BUTTONS = {"T_pad": "circle_pad_down", "T_key": "left_or_right"}
 
     def dress(self, mem, now, ctx):
-        return {key: local(mem, self.BUTTONS[key[1]]).format(words) if key[1] in self.BUTTONS else words
+        return {key: local(mem, self.BUTTONS[key[1]]).format(text=words) if key[1] in self.BUTTONS else words
                 for key, words in now.items()}
 
 

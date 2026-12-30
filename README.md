@@ -239,7 +239,7 @@ A change is saved at once, in settings.txt in the mod's folder.
   yet.
 - The mod's own words (coins, the result names, the settings and the key
   help) are not checked by native speakers. They are in
-  data\words.txt, one line per language, and you can change them there.
+  data\strings, a folder per language, and you can change them there.
 
 ## Reporting a problem
 

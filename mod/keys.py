@@ -17,7 +17,8 @@ import paths
 from game import layers, sound, touch
 from game.language import QuietLines
 from verticalblank.actions import Action, Group, say_keys
-from words import local
+from verticalblank.strings import joined
+from strings import local
 
 COINS = "moneyT"
 HINTS = QuietLines(paths.QUIET_LINES)
@@ -34,7 +35,7 @@ def say_coins(mem, ctx):
     """The coins, if the game is showing them."""
     for (screen, name), words in layers.Texts().read(mem).items():
         if name == COINS:
-            said = local(mem, "coins").format(words)
+            said = local(mem, "coins").format(number=words)
             ctx.log("KEY coins: " + said)
             ctx.say(said)
             return
@@ -69,7 +70,7 @@ class TouchKeys:
         name, button = found[at]
         self.chosen[page] = (name, touch.place(mem, button))
         ctx.log("KEY touch %d of %d: %s" % (at + 1, len(found), name))
-        ctx.say(", ".join([name] + ctx.position(at + 1, len(found))))
+        ctx.say(joined([name] + ctx.position(at + 1, len(found))))
 
     def tap(self, mem, ctx):
         page, found = touch.page(mem)

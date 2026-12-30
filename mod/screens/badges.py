@@ -4,7 +4,7 @@ import system
 from game import collection, cursor
 from game.language import game_text
 from screens.menu import Menu
-from words import or_locked
+from strings import or_locked
 
 
 class Badges(Menu):

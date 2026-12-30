@@ -7,7 +7,7 @@ from game import cursor, places
 from screens.menu import Menu
 from screens.parts import part, won
 from settings import DESCRIPTION, HIGH_SCORE
-from words import local
+from strings import local
 
 
 class GameList(Menu):

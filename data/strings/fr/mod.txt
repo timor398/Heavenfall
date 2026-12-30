@@ -1,0 +1,72 @@
+# This mod's own words, in French (not checked by a native speaker).
+# Only what the game has no text for. Each line: a name the mod uses, a tab, the
+# words. You may change the words. What stands in {} is filled in, and may go to
+# another place in the sentence. What every mod says (settings, keys) is in the kit.
+# Said once when the game file isn't known yet (never played in RetroArch or
+# Azahar), in the language of Windows.
+waiting_for_game	lancez le jeu dans RetroArch ou Azahar, je le trouverai ensuite
+# The control pad, and the control pad with one arm lit.
+glyph_e006	croix directionnelle
+glyph_e079	Haut
+glyph_e07a	Bas
+glyph_e07b	Gauche
+glyph_e07c	Droite
+# {number} is what the game shows. The words are from its own sentences about coins.
+coins	{number} pièces
+# The shop and the Café: the game shows only the number, with a picture or at
+# a fixed place. "Flow Balls" is from the game's own sentences ("You don't
+# have enough Flow Balls for that."), "turnips" and "gold turnips" too. The
+# rest is ours. The lines with _one are for exactly one.
+coins_one	{number} pièce
+turnips	{number} navets
+turnips_one	{number} navet
+silver_turnips	{number} navets argentés
+silver_turnips_one	{number} navet argenté
+gold_turnips	{number} navets dorés
+gold_turnips_one	{number} navet doré
+flow_balls	{number} orbes talent
+flow_balls_one	{number} orbe talent
+you_have	tu as {what}
+shelf	étagère {at} sur {count}
+# A game's result on the game list, drawn as a picture on its icon (gold frame:
+# Superb, platinum: Perfect, a mark: OK). The game has these words only inside
+# longer lines; these are taken from them: "Memories of Superb / OK" (the
+# Café's slideshow titles) and "Go for Perfect!" (Spanish: "¡A por el
+# perfecto!").
+rating_ok	OK
+rating_superb	Super
+rating_perfect	Parfait
+rating_try_again	Essayez encore
+# The mod's settings (Control+M).
+# The parts of a line that can be turned off (screens/parts.py). They use the game's own names for the star and the flow.
+setting_ratings	évaluations dans les menus
+setting_ratings_about	le résultat après le nom d'un jeu
+setting_stars	Étoiles talent dans les menus
+setting_stars_about	après le nom d'un jeu où vous l'avez
+setting_flow	votre rythme
+setting_flow_about	le nombre dans le musée et le menu des fichiers
+setting_high_scores	meilleurs scores dans les menus
+setting_descriptions	descriptions
+setting_descriptions_about	de quoi parle un jeu, un article, une mascotte ou un souvenir
+setting_bubbles	bulles de texte dans les jeux
+setting_bubbles_about	ce qu'un jeu écrit pendant que vous jouez, comme les dialogues et les paroles
+setting_hints	aide des boutons
+setting_hints_about	quel bouton fait quoi, là où le jeu l'affiche
+setting_saving	sauvegarde
+setting_saving_about	chaque fois que le jeu sauvegarde
+setting_star_beep	bip de l'Étoile talent
+setting_star_beep_volume	volume du bip de l'Étoile talent
+setting_star_beep_about	juste avant l'appui qui la fait gagner
+setting_sick_beats	rires de Tempo labo selon le côté
+setting_sick_beats_about	chaque virus rit de là où il vient, plus aigu en haut et plus grave en bas
+# F1, the mod's keys that work now: what each does, and the key.
+action_coins	pièces
+action_next_touch	bouton tactile suivant
+action_previous_touch	bouton tactile précédent
+action_tap_touch	toucher le bouton tactile
+# Said for the game's "???": what the player doesn't have yet, or can't go to.
+locked	verrouillé
+# Feeding the goat: the buttons are pictures there. {text} is the game's own words
+# for what they do ("Launch Turnip").
+circle_pad_down	pad circulaire vers le bas, puis relâcher : {text}
+left_or_right	Gauche ou Droite : {text}

@@ -53,8 +53,9 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 - Control+Left and Right step through the touch buttons, Control+Enter taps, so Control can stay held (the user, 2026-12-30). The kit keeps those keys from the emulator while Control is held.
 - What the mod says before it knows the game's language ("ready", "is already running", "start the game") is in the language of Windows, English if the game doesn't have it (2026-12-30): the game's own is only known once a menu has been read.
+- Our own words are strings, a folder per language, and the kit has its part in the same languages (the user, 2026-12-30), after Stormwatcher, Darkvision and Non-Visual Calculus. Dragon Warrior and WarioWare stay in English only.
 - Keys that RetroArch uses by default get Control, so F1 became Control+F1 (2026-12-30).
-- All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `words-and-keys.md`.
+- All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `strings-and-keys.md`.
 
 ## Decided against
 

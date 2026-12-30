@@ -1,57 +1,52 @@
-"""data/words.txt against the code: every name has a line in every language
-the game has, or one line for all of them; every line is used. And the kit's
-words (settings, key help) come in the language being played."""
+"""data/strings against the code: every name has a line in every language the
+game has, or one line for all of them; every line is used. And the kit's words
+(settings, key help) come in the language being played."""
 
 import os
 import struct
 import sys
 import unittest
-from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
 import main  # noqa: E402
 import paths  # noqa: E402
 from game import cafe, goat, medals, messages, panes, results, shop  # noqa: E402
 from game.language import LANGUAGE, QuietLines, plain  # noqa: E402
-from verticalblank.actions import words_for  # noqa: E402
-from verticalblank.wordcheck import problems  # noqa: E402
+from verticalblank.actions import strings_for  # noqa: E402
+from verticalblank.stringcheck import problems  # noqa: E402
 from screens import left_out, other_text  # noqa: E402
 from screens.goat import GoatRest  # noqa: E402
-from start_language import game_language  # noqa: E402
-from words import COUNTED, WORDS  # noqa: E402
+from strings import COUNTED, FILES, STRINGS  # noqa: E402
 
 LANGUAGES = list(messages.FOLDERS.values())
-ABOUT_THE_MOD = {name for name in WORDS.kit if name.startswith("mod_")}
-# Said with words.local, or by the kit through WORDS
-LOCAL = (ABOUT_THE_MOD | set(other_text.ON_CHANGE.values()) | set(medals.RATINGS.values())
+ABOUT_THE_MOD = {name for name in STRINGS.kit["en"] if name.startswith("mod_")}
+# Said with strings.local, or by the kit through STRINGS
+NAMES = (ABOUT_THE_MOD | set(other_text.ON_CHANGE.values()) | set(medals.RATINGS.values())
          | {name for _pane, name in results.GRADES}
          | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf", "locked", "waiting_for_game"}
          | set(GoatRest.BUTTONS.values())
-         | set(words_for(main.KEYS)) | set(main.MENU.words()))
-NAMES = [line for name in LOCAL
-         for line in ([name] if name in WORDS.words else ["%s_%s" % (name, code) for code in LANGUAGES])]
+         | set(strings_for(main.KEYS)) | set(main.MENU.strings()))
 
 
 class BeforeTheGame(unittest.TestCase):
     """The language of Windows, until the game's is known."""
 
-    def test_the_language_of_windows(self):
-        numbers = {0x040C: "FR", 0x0C0C: "FR", 0x0407: "GE", 0x0C07: "GE", 0x0410: "IT", 0x0C0A: "SP", 0x080A: "SP",
-                   0x0409: "EN", 0x0413: "EN"}      # also of Canada, Austria and Mexico; Dutch: not in the game
-        self.assertEqual({n: game_language(n) for n in numbers}, numbers)
-
     def test_what_is_said_at_the_start(self):
         self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
-        LANGUAGE.last = None
-        with mock.patch("words.START", "GE"):
-            self.assertEqual(WORDS["mod_running"].format("Mod"), "Mod läuft schon")
-            LANGUAGE.last = "FR"
-            self.assertEqual(WORDS["mod_running"].format("Mod"), "Mod est déjà lancé")
+        self.addCleanup(setattr, STRINGS, "windows", STRINGS.windows)
+        LANGUAGE.last, STRINGS.windows = None, "de"
+        self.assertEqual(STRINGS["mod_running"].format(mod="Mod"), "Mod läuft schon")
+        LANGUAGE.last = "FR"
+        self.assertEqual(STRINGS["mod_running"].format(mod="Mod"), "Mod est déjà lancé")
 
 
 class WordsFile(unittest.TestCase):
+    def test_a_file_for_every_language_of_the_game(self):
+        self.assertEqual(sorted(FILES), sorted(LANGUAGES))
+        self.assertEqual(sorted(STRINGS.mod), sorted(["all", *FILES.values()]))
+
     def test_words_fit_the_code(self):
-        self.assertEqual(problems(paths.WORDS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
+        self.assertEqual(problems(paths.STRINGS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
 
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_every_picture_in_the_games_texts_has_a_name(self):
@@ -63,7 +58,7 @@ class WordsFile(unittest.TestCase):
             at = 0
             while at < len(units):
                 code = panes.code_length(units, at)
-                if not code and 0xE000 <= units[at] <= 0xF8FF and not WORDS.sign("glyph_%04x" % units[at]):
+                if not code and 0xE000 <= units[at] <= 0xF8FF and not STRINGS.sign("glyph_%04x" % units[at]):
                     nameless.add("%04x" % units[at])
                 at += code or 1
         self.assertEqual(nameless, set())
@@ -104,11 +99,11 @@ class WordsFile(unittest.TestCase):
 
     def test_the_kits_words_follow_the_language(self):
         self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
-        for language, on in ((None, "on"), ("EN", "on"), ("GE", "an")):
+        for language, on in (("FR", "activé"), ("EN", "on"), ("GE", "an")):
             LANGUAGE.last = language
-            self.assertEqual(WORDS["setting_on"], on)
-            self.assertEqual(WORDS["setting_percent"], "{}%")
-        self.assertEqual(WORDS["mod_error"], "Mod-Fehler in {}")
+            self.assertEqual(STRINGS["setting_on"], on)
+            self.assertEqual(STRINGS["setting_percent"], "{number}%")
+        self.assertEqual(STRINGS["mod_error"], "Mod-Fehler in {part}")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ from game.language import game_text
 from screens.menu import Menu
 from screens.parts import part
 from settings import DESCRIPTION
-from words import or_locked
+from strings import or_locked
 
 
 class Memories(Menu):

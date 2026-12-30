@@ -5,7 +5,7 @@ picture says what the numbers are."""
 from game import cafe, cursor, layers
 from game.language import game_text
 from screens.menu import Menu, Rest
-from words import amount, local, or_locked
+from strings import amount, local, or_locked
 
 
 class CafeRest(Rest):
@@ -48,6 +48,6 @@ class Cafe(Menu):
                 words = amount(mem, cafe.COUNTERS[box], words)
             self.rest.told[box] = words
             if box in cafe.COUNTERS and first:
-                words, first = local(mem, "you_have").format(words), False
+                words, first = local(mem, "you_have").format(what=words), False
             out.append(words)
         return out

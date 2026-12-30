@@ -1,0 +1,12 @@
+# Lines that are the same in every language. A name here is in none of the other files.
+# mod_name is what the mod calls itself ("... ready").
+mod_name	Rhythm Heaven Megamix Access
+# The game's button pictures inside texts (the 3DS's own symbols).
+glyph_e000	A
+glyph_e001	B
+glyph_e002	X
+glyph_e003	Y
+glyph_e004	L
+glyph_e005	R
+glyph_e073	HOME
+glyph_e042	A

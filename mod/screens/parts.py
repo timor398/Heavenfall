@@ -9,7 +9,7 @@ gave is no part of a menu, and always said."""
 
 from game import medals, places
 from settings import RATING, STAR
-from words import local
+from strings import local
 
 
 def part(kind, words):

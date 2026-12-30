@@ -5,7 +5,7 @@ they are looked up inside one screen's own tree. No speech here."""
 import struct
 
 import system
-from words import WORDS
+from strings import STRINGS
 
 RODATA, TEXT_BOX = system.VERSION.RODATA, system.VERSION.TEXT_BOX
 CHILDREN, TEXT = 0x14, 0xA4
@@ -125,7 +125,7 @@ def text_end(units):
 
 def speakable(units, numbers=None):
     """UTF-16 units as plain words: the game's formatting codes left out,
-    its button pictures named (data/words.txt), lines joined. numbers: words
+    its button pictures named (data/strings), lines joined. numbers: words
     for the codes the game puts a number in, {(group, kind): words}."""
     out, i = [], 0
     while i < len(units):
@@ -136,7 +136,7 @@ def speakable(units, numbers=None):
             i += skip
             continue
         if 0xE000 <= u <= 0xF8FF:
-            out.append(WORDS.sign("glyph_%04x" % u))
+            out.append(STRINGS.sign("glyph_%04x" % u))
         else:
             out.append(chr(u))
         i += 1

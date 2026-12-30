@@ -11,7 +11,7 @@ from made_up import HAVE_GAME, HEAP, SCENE  # noqa: E402
 
 if HAVE_GAME:
     import system
-    import words
+    import strings
     from game import layers, medals, panes, scene, talk
     from verticalblank.context import Context
     from verticalblank.step import step
@@ -54,8 +54,8 @@ class TalkTests(unittest.TestCase):
                                  (AFTER_RESULTS, "waiting", False)):
             self.addCleanup(setattr, owner, name, getattr(owner, name))
             setattr(owner, name, new)
-        words.LANGUAGE.now = lambda mem: "EN"
-        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        strings.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: strings.LANGUAGE.__dict__.pop("now"))
         self.said = []
         speech = types.SimpleNamespace(say=lambda text, interrupt=True: self.said.append((text, interrupt)))
         self.ctx = Context(speech, lambda text: None, None)

@@ -11,7 +11,7 @@ from game.language import game_text
 from screens.menu import Menu, Rest
 from screens.parts import part, won
 from settings import DESCRIPTION, FLOW, HIGH_SCORE, STAR
-from words import local, or_locked
+from strings import local, or_locked
 
 
 class MuseumRest(Rest):

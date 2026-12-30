@@ -15,7 +15,7 @@ from verticalblank.gamefile import game_file
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
 DATA = os.path.join(ROOT, "data")
-WORDS = os.path.join(DATA, "words.txt")
+STRINGS = os.path.join(DATA, "strings")
 QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
 SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
 LOG = os.path.join(MOD, "mod.log")

@@ -23,7 +23,7 @@ from verticalblank.systems import EmulatorError
 from game import animations, layers, medals, results, scene
 from screens.after_results import AFTER_RESULTS
 from screens.left_out import LeftOut
-from words import local
+from strings import local
 
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
@@ -204,7 +204,7 @@ class OtherText(Screen):
                 last, self.counts[name] = self.counts.get(name), words
                 if last is not None and last != words:
                     names.append(name)
-                    parts.append(local(mem, ON_CHANGE[name]).format(words))
+                    parts.append(local(mem, ON_CHANGE[name]).format(number=words))
                 continue
             names.append(name)
             if before and words.startswith(before):
@@ -217,7 +217,7 @@ class OtherText(Screen):
 
     def speak(self, ctx, names, parts):
         # something said is no longer there (or not yet back): cut it off
-        cut_off = self.gone or any(silence for _words, _left, silence in self.away.values())
+        cut_off = self.gone or any(silence for _strings, _left, silence in self.away.values())
         waits = AFTER_RESULTS.waiting or self.waits
         if not ctx.announce(parts, "TEXT %s: {}" % " ".join(names), interrupt=cut_off and not waits):
             return

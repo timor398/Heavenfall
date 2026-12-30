@@ -7,7 +7,7 @@ from game import shop
 from screens.menu import Menu, Rest
 from screens.parts import part
 from settings import DESCRIPTION
-from words import amount, local, or_locked
+from strings import amount, local, or_locked
 
 
 class ShopRest(Rest):
@@ -24,7 +24,7 @@ class ShopRest(Rest):
         if not self.at_shelves:
             return now
         return {(key[0], "shop " + key[1]) if key[1] in shop.MONEY else key:
-                local(mem, "you_have").format(amount(mem, shop.MONEY[key[1]], words))
+                local(mem, "you_have").format(what=amount(mem, shop.MONEY[key[1]], words))
                 if key[1] in shop.MONEY else words for key, words in now.items()}
 
 

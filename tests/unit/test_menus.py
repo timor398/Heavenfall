@@ -11,7 +11,7 @@ from made_up import HAVE_GAME, HEAP, SAVE, SCENE, Memory  # noqa: E402
 
 if HAVE_GAME:
     import system
-    import words
+    import strings
     from game import cafe, challenge, cursor, goat, layers, medals, museum, places, shop
     from game.language import game_text
     from verticalblank.context import Context
@@ -38,12 +38,12 @@ ROWS, LIST, PLACES, FIRST_ROW, FIRST_PLACE = (HEAP + 0x1000 * n for n in (6, 7, 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class MenuTests(unittest.TestCase):
     def setUp(self):
-        words.LANGUAGE.now = lambda mem: "EN"
-        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        strings.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: strings.LANGUAGE.__dict__.pop("now"))
         self.said = []
         speech = types.SimpleNamespace(say=lambda text, interrupt=True: self.said.append((text, interrupt)))
         self.ctx = Context(speech, lambda text: None, None)
-        self.ctx.words, self.ctx.menu = words.WORDS, Menu([], file=None)
+        self.ctx.strings, self.ctx.menu = strings.STRINGS, Menu([], file=None)
         self.ctx.menu.positions.value = True
 
     def polls(self, screens, memory, count):
@@ -437,7 +437,7 @@ class MenuTests(unittest.TestCase):
 
     def test_every_challenge_has_words_in_every_language(self):
         for language in ("EN", "FR", "GE", "IT", "SP"):
-            words.LANGUAGE.now = lambda mem, language=language: language
+            strings.LANGUAGE.now = lambda mem, language=language: language
             mem = Memory(V.CHALLENGE_SCENE).now()
             for world in range(cursor.WORLDS):
                 self.assertTrue(challenge.world_name(mem, world), (language, world))
@@ -487,7 +487,7 @@ class MenuTests(unittest.TestCase):
         labels |= {("coffee.msbt", label) for label in ("movie_caption_NotOpen", "movie_info_NotOpen")}
         rows = [(row, mem.u32(museum.row_address(row))) for row in range(museum.ROWS)]
         for language in ("EN", "FR", "GE", "IT", "SP"):
-            words.LANGUAGE.now = lambda mem, language=language: language
+            strings.LANGUAGE.now = lambda mem, language=language: language
             for part, label in labels:
                 self.assertTrue(game_text(mem, part, label), (language, label))
             for row, count in rows:
@@ -511,7 +511,7 @@ class MenuTests(unittest.TestCase):
     def test_every_place_has_words_in_every_language(self):
         mem = Memory(V.LIST_SCENE).now()
         for language in ("EN", "FR", "GE", "IT", "SP"):
-            words.LANGUAGE.now = lambda mem, language=language: language
+            strings.LANGUAGE.now = lambda mem, language=language: language
             for kind, numbers in ((places.GAME, [n for n in range(medals.GAMES)]),
                                   (places.GATE, [n for n in range(places.GATES) if n % 4 != 3]),
                                   (places.TOWER, range(places.TOWERS)), (places.WAY, (0, 1))):

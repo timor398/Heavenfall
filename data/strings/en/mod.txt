@@ -1,0 +1,72 @@
+# This mod's own words, in English.
+# Only what the game has no text for. Each line: a name the mod uses, a tab, the
+# words. You may change the words. What stands in {} is filled in, and may go to
+# another place in the sentence. What every mod says (settings, keys) is in the kit.
+# Said once when the game file isn't known yet (never played in RetroArch or
+# Azahar), in the language of Windows.
+waiting_for_game	start the game in RetroArch or Azahar, then I will find it
+# The control pad, and the control pad with one arm lit.
+glyph_e006	Control Pad
+glyph_e079	Up
+glyph_e07a	Down
+glyph_e07b	Left
+glyph_e07c	Right
+# {number} is what the game shows. The words are from its own sentences about coins.
+coins	{number} coins
+# The shop and the Café: the game shows only the number, with a picture or at
+# a fixed place. "Flow Balls" is from the game's own sentences ("You don't
+# have enough Flow Balls for that."), "turnips" and "gold turnips" too. The
+# rest is ours. The lines with _one are for exactly one.
+coins_one	{number} coin
+turnips	{number} turnips
+turnips_one	{number} turnip
+silver_turnips	{number} silver turnips
+silver_turnips_one	{number} silver turnip
+gold_turnips	{number} gold turnips
+gold_turnips_one	{number} gold turnip
+flow_balls	{number} Flow Balls
+flow_balls_one	{number} Flow Ball
+you_have	you have {what}
+shelf	shelf {at} of {count}
+# A game's result on the game list, drawn as a picture on its icon (gold frame:
+# Superb, platinum: Perfect, a mark: OK). The game has these words only inside
+# longer lines; these are taken from them: "Memories of Superb / OK" (the
+# Café's slideshow titles) and "Go for Perfect!" (Spanish: "¡A por el
+# perfecto!").
+rating_ok	OK
+rating_superb	Superb
+rating_perfect	Perfect
+rating_try_again	Try Again
+# The mod's settings (Control+M).
+# The parts of a line that can be turned off (screens/parts.py). They use the game's own names for the star and the flow.
+setting_ratings	ratings in menus
+setting_ratings_about	OK, Superb or Perfect after a game's name
+setting_stars	Skill Stars in menus
+setting_stars_about	after the name of a game where you have it
+setting_flow	your flow
+setting_flow_about	the number in the museum and the file menu
+setting_high_scores	high scores in menus
+setting_descriptions	descriptions
+setting_descriptions_about	what a game, shop item, mascot or memory is about
+setting_bubbles	text bubbles in games
+setting_bubbles_about	what a game writes while you play, such as speech and song words
+setting_hints	button hints
+setting_hints_about	which button does what, where the game shows it
+setting_saving	saving
+setting_saving_about	each time the game saves
+setting_star_beep	Skill Star beep
+setting_star_beep_volume	Skill Star beep volume
+setting_star_beep_about	just before the press that earns it
+setting_sick_beats	Sick Beats laughs from the side
+setting_sick_beats_about	each virus laughs from where it comes from, up is higher and down is lower
+# F1, the mod's keys that work now: what each does, and the key.
+action_coins	coins
+action_next_touch	next touch button
+action_previous_touch	previous touch button
+action_tap_touch	tap touch button
+# Said for the game's "???": what the player doesn't have yet, or can't go to.
+locked	locked
+# Feeding the goat: the buttons are pictures there. {text} is the game's own words
+# for what they do ("Launch Turnip").
+circle_pad_down	pull the Circle Pad down and let go: {text}
+left_or_right	Left or Right: {text}
