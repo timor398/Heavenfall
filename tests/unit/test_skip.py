@@ -137,16 +137,16 @@ class SkipTest(unittest.TestCase):
         self.assertEqual(self.press("map_demo_LED", 11, 1), [])
 
     def test_ends_the_ending(self):
-        # Lush Tower's ending, in its talk: on to the fade (word A4), box untouched
+        # Lush Tower's ending, in its talk: on to the fade (word A1), box untouched
         lush = runner(now=(0x406020, 0x20), back=())
         writes = self.press("map_demo_LED", 11, 1, runner=lush)
         self.assertEqual([(a, d) for a, d, _why in writes],
-                         [(RUNNER_AT + tickflow.NOW_AT, (0xA4).to_bytes(4, "little"))])
+                         [(RUNNER_AT + tickflow.NOW_AT, (0xA1).to_bytes(4, "little"))])
         # in the credits (no talk line): the same; at the fade already: nothing
         self.assertEqual(len(self.press("map_demo_LED", 11, 0, step=0,
                                         runner=runner(now=(0x406020, 0x80), back=()))), 1)
         self.assertEqual(self.press("map_demo_LED", 11, 0, step=0,
-                                    runner=runner(now=(0x406020, 0xA4), back=())), [])
+                                    runner=runner(now=(0x406020, 0xA1), back=())), [])
 
     def test_ends_the_staff_credits(self):
         # after Songbird Tower: on to the script's return, not past it into the next script

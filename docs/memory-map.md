@@ -278,7 +278,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - The endings' scripts (from the code; their list at 00342970, scenes 56 hex
   on, handler 00342610): 406020 Lush Tower (103: the talk box, 0 start, 1
   hold, 2 next line; 104 the credits' texts; then a loop waiting on 101<1>,
-  the fade 7C 7,1,A0 at 004062B0, return), 4062BC the last ending (staff
+  the fade 7C 7,1,A0 at 004062A4, return), 4062BC the last ending (staff
   credits after Songbird Tower, same loop, return at 00406788; right behind
   it, at 0040678C, is the script that calls Lush Tower's and then its letter). Nothing saved on the way. The
   mod's skip sends the script to the fade / the return (ENDINGS).
@@ -645,3 +645,14 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   stays 5 and nothing is said. Recording "2026-12-05 map right right left
   left/scene.log": the first recording made by Claude alone, with the dev
   server (dev record scene, dev press).
+
+## The US version (compared on 2026-12-30, not yet tried live)
+
+- CTR-P-BPJE. Of the 681,655 words of code only one differs besides addresses
+  (00101190: 18A5, there 18A4). So offsets in objects are the same.
+- Read-only data is at the same place up to the script 004062BC. That script is
+  38 hex shorter there, so nearly all after it is 38 lower. From 00543F5C on
+  (the badge grid, the pointers) they are F8 lower; the tables from 00521000
+  on, before that, and 005B66C0 are not moved.
+- Texts: one folder, USmessage, English, the same 5715 labels; 37 texts differ.
+- Addresses in these docs are the European ones.

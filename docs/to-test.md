@@ -6,6 +6,8 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] The US version: every screen once, and a tower's talk (2026-12-30). Its
+      addresses come from comparing the programs, nothing was seen live yet.
 - [ ] Tibby's talk with his mother ends in one press of Start or Select, also
       past "Pwaaaaah!" (2026-12-30).
 - [ ] After "...And that's how Heaven World got its prince back.": one press

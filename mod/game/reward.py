@@ -9,7 +9,7 @@ import struct
 import system
 from game import heap
 
-KINDS = range(0x4F5270, 0x4F52A4, 4)    # around the reward screen's function table
+KINDS = system.VERSION.REWARD_KINDS
 ANIMATIONS = 0x10       # in the screen: pointer to the list of its animations
 
 

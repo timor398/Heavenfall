@@ -43,7 +43,7 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 # The picture after the last talk of the story has two: past the wait for the
 # picture, to the narrator's goodbye, and from there onto the fade. The game
 # records (how often each game was played): onto their fade.
-ENDINGS = {0x406020: (0x4062B0,), 0x4062BC: (0x406788,), 0x40AF54: (0x40AFA0, 0x40AFF4), 0x406BB0: (0x406C90,)}
+ENDINGS = {0x406020: (0x4062A4,), 0x4062BC: (0x406788,), 0x40AF54: (0x40AFA0, 0x40AFF4), 0x406BB0: (0x406C90,)}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 SHOP_SCENE = 0x4EFD7C
@@ -85,3 +85,4 @@ CAFE_SETTINGS = 0x4F9DCC    # the settings page,
 CAFE_SETTING = 0x4F9E14     # one setting's page (control type, StreetPass, play log, timing)
 SICK_BEATS_SCENE = 0x4F1974
 RESULT_GAUGE = 0x4FA068    # kind: the results' score, counted up (+DC shown, +E0 final)
+REWARD_KINDS = range(0x4F5270, 0x4F52A4, 4)   # around the function table of the StreetPass reward screen (game/reward.py)
