@@ -213,14 +213,14 @@ In "sounds":
 The rest:
 
 - Keys: opens a list of the mod's keys. Press Enter on one, then the new key;
-  Escape leaves it as it was. If another action has that key, the two
-  swap. RetroArch's and Azahar's own keys never change: it only says so when
-  one of them uses the key too. Then both do something, except with Control or Shift.
+  Escape leaves it as it was. If another action has that key, the mod says
+  which one, and you press another key. A key that RetroArch or Azahar uses itself can't be chosen
+  either, except with Control or Shift: then only the mod gets it.
   Escape goes back to the settings. The last line restores all keys, after a
   question.
 - Controller: the same list for a controller's buttons. Press Enter or A on
   one, then hold one or both triggers and press the new button; Escape or B
-  leaves it as it was. "Swap face buttons" is here too.
+  leaves it as it was. A button that another action has is refused too. "Swap face buttons" is here too.
 - Restore default settings: asks if you are sure, and starts on No. Your keys
   and buttons stay.
 - Close settings.

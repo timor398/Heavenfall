@@ -504,6 +504,11 @@ keys_emulator_FR	{} l'utilise aussi
 keys_emulator_GE	{} benutzt sie auch
 keys_emulator_IT	{} lo usa già
 keys_emulator_SP	{} también la usa
+keys_refused_EN	{} uses {}
+keys_refused_FR	{} utilise {}
+keys_refused_GE	{} benutzt {}
+keys_refused_IT	{} usa {}
+keys_refused_SP	{} usa {}
 keys_clash_EN	{} uses these keys of the mod too: {}. Change them in the settings: {}
 keys_clash_FR	{} utilise aussi ces touches du mod : {}. Changez-les dans les réglages : {}
 keys_clash_GE	{} benutzt diese Tasten des Mods auch: {}. Ändern in den Einstellungen: {}

@@ -33,9 +33,9 @@ background, only when the user says go; it talks over NVDA).
       Shift, and use them with the left and with the right side. The game must
       not get the key (2026-12-30).
 - [ ] Control+M, controller: give the coins the right trigger and a button, and
-      use it. The game must get nothing from that. Try both triggers too, and a
-      button that is taken: the two swap. Restore the default buttons after,
-      and the game has its right trigger back. Not yet tried in a real
+      use it. The game must get nothing from that. Try both triggers too.
+      Restore the default buttons after, and the game has its right trigger
+      back. Not yet tried in a real
       emulator (2026-12-30).
 - [ ] Start the mod twice: the second one says "Rhythm Heaven Megamix Access is
       already running" and stops, and the first goes on (2026-12-30).
@@ -54,10 +54,8 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Control+M: most settings now say what they do, after the value. Clear
       enough, or too long? (2026-12-30)
 - [ ] Control+M, keys: give an action another key with Enter and that key, and
-      use it. A key that is taken is swapped, F says RetroArch uses it too,
-      Escape goes back. Tried by Claude in the game, but not yet swapping two
-      keys. The key names in the other languages are not checked by
-      a native speaker (2026-12-30).
+      use it. Escape goes back. The key names in the other languages are not checked by a native speaker
+      (2026-12-30).
 - [ ] Practice texts and the towers now say every button: "Control Pad", "Up",
       "Down", "Left", "Right". They were left out: "press to catch". Hear it in
       a practice with buttons, such as Marching Orders or Space Dance. Not seen
