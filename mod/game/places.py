@@ -66,7 +66,8 @@ def in_tower(mem):
     return Place(GAME, mem.u8(here + medals.TOWER_GAMES + floor), None, True)
 
 
-INFO, MAP, LAYOUT = "game_info.msbt", "map.msbt", "layout.msbt"     # parts of the game's texts
+# Parts of the game's texts
+INFO, MAP, LAYOUT, COFFEE = "game_info.msbt", "map.msbt", "layout.msbt", "coffee.msbt"
 GAME_SIZE, GAME_NAME, GAME_ABOUT, GAME_PRACTICE = 0x34, 0x14, 0x18, 0x32    # a game in GAME_TABLE
 GATE_SIZE, GATE_NAME, GATE_ABOUT, GATE_LEVEL, GATE_COST = 0x24, 0x10, 0x14, 0x18, 0x20  # in GATE_TABLE
 GATES_OF_A_GAME, GATES = 4, 0x10            # easy, normal, hard, endless

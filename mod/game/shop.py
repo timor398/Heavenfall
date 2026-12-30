@@ -8,7 +8,7 @@ game's own tables, as its own code does (0018C294)."""
 from collections import namedtuple
 
 import system
-from game import collection, medals, places, scene
+from game import medals, museum, places, scene
 from game.language import game_text
 
 V = system.VERSION
@@ -65,15 +65,15 @@ def at(mem):
     if category == GAMES:
         thing = mem.u8(V.SHOP_SHELVES + GAMES_ON_SHELF * shelf + place)
     else:
-        thing = collection.game_at(mem, shelf, place)
-        count = mem.u32(collection.row_address(shelf))      # the shelf has the one before until it slid
+        thing = museum.game_at(mem, shelf, place)
+        count = mem.u32(museum.row_address(shelf))      # the shelf has the one before until it slid
     state = STATES.get(mem.u8(played + CATEGORIES[category].states + thing))
     return Goods(category, shelf, place, count, thing, state)
 
 
 def shelf_name(mem, goods):
     """The name of a shelf of items or music: the land its games are from."""
-    return collection.row_name(mem, goods.shelf)
+    return museum.row_name(mem, goods.shelf)
 
 
 def shelf_place(goods):
@@ -88,7 +88,7 @@ def for_sale(mem, goods):
         game = V.GAME_TABLE + places.GAME_SIZE * mem.u8(row + GAMES_NUMBER)
         return (places.words_at(mem, game + places.GAME_NAME), mem.u32(row + GAMES_PRICE),
                 places.words_at(mem, game + places.GAME_ABOUT))
-    row, title = V.SHOP_ITEMS + ITEM_SIZE * goods.thing, collection.title(mem, goods.thing)
+    row, title = V.SHOP_ITEMS + ITEM_SIZE * goods.thing, museum.title(mem, goods.thing)
     if goods.category == ITEMS:
         name, price = places.words_at(mem, row + ITEM_NAME, BONUS), mem.u32(row + ITEM_PRICE)
     else:

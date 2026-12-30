@@ -15,7 +15,7 @@ from game import cafe, goat, medals, messages, panes, results, shop  # noqa: E40
 from game.language import LANGUAGE, QuietLines, plain  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
-from screens import other_text  # noqa: E402
+from screens import left_out, other_text  # noqa: E402
 from screens.goat import GoatRest  # noqa: E402
 from start_language import game_language  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
@@ -71,7 +71,7 @@ class WordsFile(unittest.TestCase):
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_the_lines_left_unsaid_are_the_games(self):
         quiet = QuietLines(paths.QUIET_LINES).labels
-        self.assertEqual(set(quiet), set(other_text.WHEN))
+        self.assertEqual(set(quiet), set(left_out.WHEN))
         labels = [label for some in quiet.values() for label in some]
         for language in LANGUAGES:
             for label in labels:

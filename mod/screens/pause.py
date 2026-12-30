@@ -16,11 +16,17 @@ TITLE, ITEM = "T_top_00", "T_pause_%02d"
 MOST = 8
 
 
+def is_open(mem, screen):
+    """Did the game open the menu, and not close it yet? Its words and its
+    cursor are set in the same step (00280CD8), before it slides in."""
+    opening = mem.u32(mem.u32(screen + ANIMATIONS) + 4 * OPEN)
+    return bool(mem.u8(opening + RUNS))
+
+
 def closing(mem, screen):
     """Is the menu on its way out? It can still be seen then, but takes no
     buttons any more (0018EE78)."""
-    opening = mem.u32(mem.u32(screen + ANIMATIONS) + 4 * OPEN)
-    return bool(mem.u8(screen + CHOSEN)) or not mem.u8(opening + RUNS)
+    return bool(mem.u8(screen + CHOSEN)) or not is_open(mem, screen)
 
 
 class Pause(Screen):
@@ -32,14 +38,14 @@ class Pause(Screen):
         self.last = None
 
     def boxes(self, mem):
-        """Its boxes, if the menu is up."""
+        """Its boxes, if the menu is up: open, or closed and still in view."""
         screen = mem.pointer(POINTER)
         if not screen or mem.u32(screen) != KIND or not mem.u8(screen + layers.ON):
             return None, {}
         found = panes.tree(mem, screen)
         first = found.get(ITEM % 0)
-        up = (first and layers.shows(mem, first)
-              and layers.in_view(mem, first, mem.u8(screen + layers.DISPLAY)))
+        up = first and (is_open(mem, screen) or layers.shows(mem, first)
+                        and layers.in_view(mem, first, mem.u8(screen + layers.DISPLAY)))
         return (screen, found) if up else (None, {})
 
     def detect(self, mem):

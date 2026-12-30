@@ -49,7 +49,7 @@ from screens.tower import Tower  # noqa: E402
 from settings import MENU  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from words import WORDS  # noqa: E402
-from game import layers, panes, reward, scene, skill_star, tickflow  # noqa: E402
+from game import reward, skill_star, tickflow, views  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
@@ -64,7 +64,7 @@ SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), Ch
 KEYS = keys.groups(MENU)
 CONTROLS = keys.game_controls
 # The dev server's own reports of this game: dev view NAME
-VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,
+VIEWS = {"texts": views.texts_view, "panes": views.panes_view, "scene": views.scene_view, "star": skill_star.view,
          "scripts": tickflow.view, "reward": reward.view}
 
 if __name__ == "__main__":

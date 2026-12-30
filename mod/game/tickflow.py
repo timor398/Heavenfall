@@ -25,13 +25,14 @@ OPCODE, REST, RETURN = 0x3FF, 0x0E, 0x08    # in an instruction: which one it is
 LONGEST = 20        # instructions looked at; between two waits of a virus are ten
 
 
-def running(mem, kind):
-    """Addresses of the runners of this kind at work now."""
+def running(mem, *kinds):
+    """Addresses of the runners of these kinds at work now, from the game's
+    own list: a few reads, so it can be asked every poll."""
     out, runner = [], mem.u32(mem.u32(MANAGER) + RUNNING)
     for _ in range(MOST):
         if not runner:
             break
-        if mem.u32(runner) == kind:
+        if mem.u32(runner) in kinds:
             out.append(runner)
         runner = mem.u32(runner + BEFORE)
     return out
@@ -55,9 +56,8 @@ def next_steps(mem, runner):
 
 
 def runners(mem):
-    """Addresses of the script runners. Reads the whole heap: only on a key
-    press."""
-    return [address for _kind, address in heap.holding(mem, KINDS)]
+    """Addresses of the runners of a story scene's script: a lesson, an ending."""
+    return running(mem, *KINDS)
 
 
 def places(mem, runner, script):
@@ -98,8 +98,8 @@ def ending_writes(mem):
 def view(mem, ctx, args):
     """The dev server's "scripts" view: every script runner, with its position
     and the places to go back to, and every heap word that holds one of the
-    scripts asked for (scripts=406020,...). Reads the whole heap (16 MB, tens
-    of ms), so record it with --every 10."""
+    scripts asked for (scripts=406020,...). Those are looked for in the whole
+    heap (16 MB, tens of ms), so record that with --every 10."""
     lines = []
     for runner in runners(mem):
         now = (mem.u32(runner + NOW_START), mem.u32(runner + NOW_AT))

@@ -187,6 +187,8 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Quit from the pause menu, then Yes: "Pause!, Quit" is not said again
       (2026-12-29).
 
+- [ ] The pause menu: "Pause!" comes much sooner after Start (2026-12-30:
+      0.02 to 0.05 s after the press, was about 0.13).
 - [ ] After the pause menu, a Yes/No question or a talk choice, what is
       still on screen is not said again (Blue Birds said "You" after every
       Continue, 2026-11-28). A real change of screen is still read.

@@ -15,31 +15,18 @@ that has no file of its own. Comes last in SCREENS.
 - After a box laid over the screen (pause menu, question, talk choice),
   what is still there is not said again.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
-- A setting (BUBBLES) turns off what a rhythm game writes while it is
-  played for real, and the practice lines the game says out loud. Another
-  (HINTS) turns off the lines about buttons ("B Back"), and SAVING "Saving...".
-  Which lines: data/quiet_lines.txt."""
+- What is never said, or only with a setting on: left_out.py."""
 
-import paths
 from verticalblank.screen import Screen
 from verticalblank.systems import EmulatorError
 
-from game import animations, layers, medals, results, rhythm, scene, talk
-from game.language import QuietLines
+from game import animations, layers, medals, results, scene
 from screens.after_results import AFTER_RESULTS
-from screens.parts import off
-from settings import BUBBLES, HINTS, SAVING
+from screens.left_out import LeftOut
 from words import local
 
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
-# Never said: "You", the marker over the player's character in group games,
-# which is only there to find it by eye; "Fin.", Blue Birds' end card, when the
-# end is clear by ear.
-NEVER = {"T_icon_you", "T_fin"}
-# When a line in data/quiet_lines.txt is quiet: always, or while its setting is off
-WHEN = {"never": None, BUBBLES.name: BUBBLES, HINTS.name: HINTS,
-        SAVING.name: SAVING}
 
 
 def in_our_words(read):
@@ -77,7 +64,7 @@ class OtherText(Screen):
         self.without, self.waits = frozenset(without), waits
         self.hold = False   # a menu is about to say its place: that comes first
         self.keep = False   # left for a box over the screen: keep what was said
-        self.quiet = QuietLines(paths.QUIET_LINES)
+        self.left_out = LeftOut(self.PARTS)
         self.unread = 0     # polls in a row that reading failed
         self.reset()
 
@@ -102,9 +89,7 @@ class OtherText(Screen):
         if not self.keep:
             self.reset()
         self.keep = False
-        for when in set(self.quiet.labels) - set(WHEN):
-            ctx.log("%s: quiet_lines.txt: unknown word %r, so these are read: %s" % (
-                self.name, when, " ".join(self.quiet.labels[when])))
+        self.left_out.check(ctx, self.name)
 
     def on_exit(self, ctx):
         self.keep = getattr(ctx.active, "overlay", False)
@@ -143,18 +128,8 @@ class OtherText(Screen):
         for name, (read, after) in PICTURES.items():
             now = self.add(now, name, read(mem), after)
         now = self.dress(mem, now, ctx)
-        boxes, lines = self.left_out(mem)
+        boxes, lines = self.left_out.now(mem)
         return {k: w for k, w in now.items() if k[1] not in boxes and w not in lines}
-
-    def left_out(self, mem):
-        """The boxes and the lines not said now."""
-        boxes, lines = NEVER | talk.boxes(mem) | off(self.PARTS), set()
-        for when, setting in WHEN.items():
-            if setting is None or not setting.value:
-                lines |= self.quiet.get(mem, when)
-        if not BUBBLES.value and rhythm.playing(mem):
-            boxes |= rhythm.BUBBLES
-        return boxes, lines
 
     def add(self, now, name, words, after):
         """now with a picture's words, right after the box they belong to (one

@@ -6,7 +6,7 @@ Game): opening it says the result once, then the choice the cursor is on. The
 epilogue has a card for each result: says which, and its caption."""
 
 import system
-from game import collection, layers, places
+from game import layers, museum, places
 from game.language import game_text
 from screens.menu import Menu, Rest
 from screens.parts import part, won
@@ -27,13 +27,13 @@ class Museum(Menu):
     ABOUT = ("commonT", "practiceT")        # beside Play Game: the description, "No practice"
     TITLE = "titleT"        # on the page the game's name again, on an opened paper that one's own
     BOXES = (NAME, ROW, TITLE, "scoreT", STAR_BOX, SCORE, GATE_SCORE, GATE_NUMBER) + tuple(
-        box for box, _rating in collection.CARDS)
+        box for box, _rating in museum.CARDS)
 
     def at(self, mem):
         """In the rows, or on a page once the sign with the choice's name is up."""
-        choice = collection.choice(mem)
+        choice = museum.choice(mem)
         if choice is None:
-            return collection.museum(mem) or collection.card(mem)
+            return museum.exhibit(mem) or museum.card(mem)
         return choice if self.NAME in self.shown(mem) else None
 
     def shown(self, mem):
@@ -41,29 +41,29 @@ class Museum(Menu):
         return {box: words for (_screen, box), words in self.rest.texts.read(mem).items()}
 
     def arriving(self, mem):
-        return collection.entering_museum(mem)
+        return museum.entering(mem)
 
     def follow(self, mem, ctx):
         """What a choice opens is read as it shows; back from it the choice is
         said again."""
-        opened = collection.is_opened(mem)
+        opened = museum.is_opened(mem)
         self.rest.without = frozenset(self.BOXES) - ({self.TITLE} if opened else set())
-        if opened and isinstance(self.last, collection.Choice):
+        if opened and isinstance(self.last, museum.Choice):
             self.last = self.last._replace(at=None)
-        elif isinstance(self.last, collection.Card) and not opened:
+        elif isinstance(self.last, museum.Card) and not opened:
             self.last = self.last._replace(card=None)
         super().follow(mem, ctx)
 
     def parts(self, mem, ctx, at):
-        if isinstance(at, collection.Exhibit):
-            medal = [] if at.number in collection.GATE_ROWS else won(mem, at.number)
-            return [or_locked(mem, collection.exhibit_name(mem, at))] + medal + ctx.position(at.place + 1, at.count)
-        if isinstance(at, collection.Card):
-            box, rating = collection.CARDS[at.card]
+        if isinstance(at, museum.Exhibit):
+            medal = [] if at.number in museum.GATE_ROWS else won(mem, at.number)
+            return [or_locked(mem, museum.exhibit_name(mem, at))] + medal + ctx.position(at.place + 1, at.count)
+        if isinstance(at, museum.Card):
+            box, rating = museum.CARDS[at.card]
             caption = layers.box_words(mem, (box,)).get(box)    # also while the card still slides in
             return [local(mem, rating), caption] + ctx.position(at.card + 1, at.count)
         shown = self.shown(mem)
-        opened = [] if isinstance(self.last, (collection.Choice, collection.Card)) else self.result(mem, shown)
+        opened = [] if isinstance(self.last, (museum.Choice, museum.Card)) else self.result(mem, shown)
         about = {box: shown[box] for box in self.ABOUT if box in shown}     # only beside Play Game
         self.rest.told.update(about)
         return opened + self.choice_words(mem, at, shown[self.NAME]) + ctx.position(at.at + 1, at.count) + [
@@ -72,7 +72,7 @@ class Museum(Menu):
     def choice_words(self, mem, at, words):
         """The name of a choice; for "???" what it is, and that it is locked."""
         said = or_locked(mem, words)
-        return [words] if said == words else [collection.kind_name(mem, at), said]
+        return [words] if said == words else [museum.kind_name(mem, at), said]
 
     def result(self, mem, shown):
         """The best score and the Skill Star, those that the page shows."""
@@ -87,4 +87,4 @@ class Museum(Menu):
         return at.row
 
     def row_words(self, mem, ctx, at):
-        return [collection.row_name(mem, at.row)]
+        return [museum.row_name(mem, at.row)]

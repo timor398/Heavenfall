@@ -6,11 +6,11 @@ How to look inside Megamix. The method is the kit's (`method.md` and `dev-server
 
 Reports for `dev view` and `dev record`. Each is written in the file named here.
 
-- `scene` (`game/scene.py`): the current scene, the talk box, every screen drawn and the texts. `close=4F3BC8` shows more of one screen and its panes.
-- `texts` (`game/layers.py`): every text showing.
+- `scene` (`game/views.py`): the current scene, the talk box, every screen drawn and the texts. `close=4F3BC8` shows more of one screen and its panes.
+- `texts` (`game/views.py`): every text showing.
 - `star` (`game/skill_star.py`): the Skill Star. Record it with `--whole`.
 - `scripts` (`game/tickflow.py`): the running scripts. `scripts=406020` also finds who holds one; record that with `--whole --every 10`.
-- `reward` (`game/reward.py`) and `panes` (`game/panes.py`): these read the whole heap, and the mod waits 75 to 160 ms. Only when asked, never during a rhythm game.
+- `reward` (`game/reward.py`) and `panes` (`game/views.py`): these read the whole heap, and the mod waits 75 to 160 ms. Only when asked, never during a rhythm game.
 
 For a new screen: `dev record scene --folder "2026-12-28 shop"`, then `dev press` a known sequence.
 

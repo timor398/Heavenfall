@@ -26,8 +26,8 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 ## Where code goes
 
 - `mod/versions`: one file per game version, with its addresses.
-- `mod/game`: facts, never speaks. The current scene is `scene.py`, what is drawn `layers.py`, boxes and their words `panes.py`, the game's texts `messages.py` and `language.py`, scripts `tickflow.py`, finding an object by its kind `heap.py`.
-- `mod/screens`: one file per screen. A menu follows its own cursor and builds on `menu.py`; `game_list.py` is the example. `other_text.py` is the general reader for what is no menu, and stays last in `SCREENS`.
+- `mod/game`: facts, never speaks. The current scene is `scene.py`, what is drawn `layers.py`, boxes and their words `panes.py`, the game's texts `messages.py` and `language.py`, scripts `tickflow.py`, finding an object by its kind `heap.py`, the dev server's reports `views.py`.
+- `mod/screens`: one file per screen. A menu follows its own cursor and builds on `menu.py`; `game_list.py` is the example. `other_text.py` is the general reader for what is no menu, and stays last in `SCREENS`; what it never says, or only with a setting on, is in `left_out.py`.
 - `mod/screens/parts.py`: the parts of a menu's line a player can turn off (medal, high score, description). A screen wraps such words in `part(...)` and never reads the switch itself.
 - `mod/cues`: sounds in the rhythm games. They run in `watch`, so they never take a poll from the screens.
 - `mod/keys.py`: C says the coins, Control+Left and Right step through the touch buttons and Enter taps them, Control+F1 says the keys, Control+M opens the settings. The player can change them in the settings.

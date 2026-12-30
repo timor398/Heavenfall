@@ -173,7 +173,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 
 ## Where the cursor is (from the code, 2026-12-28)
 
-Read by `mod/game/cursor.py`, the museum by `collection.py`. All count from 0, in the scene object unless it says otherwise. All checked live.
+Read by `mod/game/cursor.py`, the museum by `museum.py`. All count from 0, in the scene object unless it says otherwise. All checked live.
 
 - Game list 4F2B20: +1E8 the rows. There +218 how many, +21C which, +204 a list of pointers to them. In a row: +0C its kind, +124 how many places, +128 which. In a row of kind 1, +11C is a list with the order, and +128 is a number in that list (00166B60, 00253C50, 001679A4).
 - Tower 4EFD10: +F8 the floor, 0 the lowest, five floors (002590E0).
@@ -203,7 +203,7 @@ Read by `mod/game/places.py`. 00229E94 writes the list's page every frame from t
 
 ## The words of the other menus (from the code and live, 2026-12-28)
 
-Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cursor changes at the press.
+Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all of them the cursor changes at the press.
 
 - Café (update 001929EC, names 00243254, coffee.msbt). +DC the step (D hex: the player moves), +EC counts down to a talk, +E4 counts up from coming in (no press before 6), +111 who is at the bar (up to 6 a customer). The step stays D while the curator talks: then there is a talk box at [0054D044]. +D8 keeps the half of the counter before at one without halves. +12C picked turnips still to be added, one every 0.15 s.
 - Café, in the file played: +2D99, +2D95 and +2D96 say if the darts, the goat and the shop are open. +3011 turnips to pick.
@@ -322,6 +322,8 @@ Read by `mod/game/cafe.py`, `shop.py` and `collection.py`. In all of them the cu
   (replays: the lesson, then the Café), 406F1C, 406F50 (the lesson itself,
   shared). The lesson ends with a return at 004080E0 (word 464 of it); it
   sets nothing on the way (texts, drums, the star).
+- All runners at work are in the manager's list, [[0054F024]+74] on ("Sick Beats"),
+  the drum lesson's and the endings' too (seen live 2026-12-30).
 - A script runner (kind 004F9EA0, or 004FA5AC in the endings: the same layout,
   seen live 2026-11-28; in the heap; confirmed live in "Play
   Intro"): +0C the script it runs now, +14 its position in words; +68 on,

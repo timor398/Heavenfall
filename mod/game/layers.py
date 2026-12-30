@@ -161,11 +161,3 @@ class Layouts:
     def visible(self, mem, screen, pane):
         """Does this pane of the screen show, within the screen?"""
         return shows(mem, pane) and in_view(mem, pane, mem.u8(screen + DISPLAY))
-
-
-def view(mem, ctx, args):
-    """The dev server's "texts" view: every text showing, top screen first,
-    as the screens read them: the screen object, the text box, the words."""
-    found = Texts().read(mem)
-    lines = ["%08X %s: %s" % (screen, name, words) for (screen, name), words in found.items()]
-    return "\n".join(lines) if lines else "no texts showing"

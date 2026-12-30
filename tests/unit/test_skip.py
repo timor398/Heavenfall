@@ -18,7 +18,7 @@ if HAVE_GAME:
     from verticalblank.memory import Memory
     from screens.skip import MENU, Skip
 
-BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000
+BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT, MANAGER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
 
 
 class Ctx:
@@ -39,13 +39,15 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
     box[talk.LINES:talk.LINES + 4] = lines.to_bytes(4, "little")
     box[talk.SHOWN:talk.SHOWN + 4] = shown.to_bytes(4, "little")
     data = bytearray(0x3000)
-    for addr, value in ((talk.BOX, BOX_AT), (system.VERSION.BUTTONS, INPUT_AT)):
+    for addr, value in ((talk.BOX, BOX_AT), (system.VERSION.BUTTONS, INPUT_AT), (tickflow.MANAGER, MANAGER_AT)):
         data[addr - 0x54D000:addr - 0x54D000 + 4] = value.to_bytes(4, "little")
     inp = bytearray(16)
     inp[4:8] = HELD_AT.to_bytes(4, "little")
     buttons = bytearray(16)
     buttons[4:8] = held.to_bytes(4, "little")
-    blocks = [(0x54D000, bytes(data)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
+    manager = bytearray(0x80)      # the game's list of runners: this one, or none
+    manager[tickflow.RUNNING:tickflow.RUNNING + 4] = (RUNNER_AT if runner else 0).to_bytes(4, "little")
+    blocks = [(0x54D000, bytes(data)), (MANAGER_AT, bytes(manager)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
               (HELD_AT, bytes(buttons))]
     if runner is not None:
         blocks.append((RUNNER_AT, bytes(runner)))
@@ -69,20 +71,11 @@ def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
 class SkipTest(unittest.TestCase):
 
     def setUp(self):
-        self.now, self.runners = LANGUAGE.now, tickflow.runners
+        self.now = LANGUAGE.now
         LANGUAGE.now = lambda mem: "EN"
-        tickflow.runners = self.fake_runners
 
     def tearDown(self):
-        LANGUAGE.now, tickflow.runners = self.now, self.runners
-
-    @staticmethod
-    def fake_runners(mem):
-        """The made-up runner, if this memory has one (the real search reads the heap)."""
-        try:
-            return [RUNNER_AT] if mem.u32(RUNNER_AT) in tickflow.KINDS else []
-        except KeyError:
-            return []
+        LANGUAGE.now = self.now
 
     def press(self, *args, **kw):
         """Start/Select let go, then pressed: what was written."""

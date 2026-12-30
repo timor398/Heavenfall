@@ -12,7 +12,7 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import collection, cursor, medals, shop
+    from game import cursor, medals, museum, shop
     from verticalblank import systems
     from verticalblank.memory import LiveMemory
     from test_other_text import STATES, copy
@@ -86,15 +86,15 @@ class CursorTests(unittest.TestCase):
         self.assertIsNone(shop.at(at(6, 2)))
 
     def test_the_museum(self):
-        def museum(row, at, step=1):
-            found = collection.museum(memory(
+        def at_museum(row, at, step=1):
+            found = museum.exhibit(memory(
                 V.MUSEUM_SCENE, [(SCENE + 0xB0, row), (SCENE + 0xBC, at)], [(SCENE + 0xAC, step)]))
             return found and (found.place + 1, found.count)
         # the rows are the game file's own: four games, a gate, five games
-        self.assertEqual((museum(0, 3), museum(2, 0), museum(9, 4)), ((4, 4), (1, 1), (5, 5)))
-        self.assertEqual(museum(2, 3), (1, 1))  # from a longer row
-        self.assertIsNone(museum(0, 3, 4))      # a game is open
-        self.assertIsNone(museum(0x1D, 0))
+        self.assertEqual((at_museum(0, 3), at_museum(2, 0), at_museum(9, 4)), ((4, 4), (1, 1), (5, 5)))
+        self.assertEqual(at_museum(2, 3), (1, 1))  # from a longer row
+        self.assertIsNone(at_museum(0, 3, 4))      # a game is open
+        self.assertIsNone(at_museum(0x1D, 0))
 
     def test_badges_and_mascots(self):
         for kind, size, column, row in ((V.BADGE_SCENE, V.BADGE_GRID, 0x104, 0x108),
