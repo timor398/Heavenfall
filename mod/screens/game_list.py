@@ -28,8 +28,8 @@ class GameList(Menu):
         medal = won(mem, at.number) if at.kind == places.GAME else []
         return [words["name"], locked] + medal + (
             ctx.position(*position) if position else []) + [
-            words.get(what, "") for what in ("game", "level", "cost")] + [
-            part(DESCRIPTION, words.get("about", "")), part(HIGH_SCORE, words.get("score", ""))]
+            words.get("game", ""), part(DESCRIPTION, words.get("about", "")),
+            words.get("level", ""), words.get("cost", ""), part(HIGH_SCORE, words.get("score", ""))]
 
     def row(self, at):
         return at.land

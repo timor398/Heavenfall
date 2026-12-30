@@ -138,12 +138,12 @@ class MenuTests(unittest.TestCase):
         memory.put(*((SAVE + medals.TOWER_PROGRESS + n, 3) for n in range(places.TOWERS)), size=1)
         screens = [GameList()]
         self.assertEqual(self.polls(screens, memory, 3), [(
-            "Honeybee Land, Saffron Trial, 1 of 2, Coin Toss, Easy, 1 Play: 15, "
-            "Toss the coin and catch it with the right timing.", True)])
+            "Honeybee Land, Saffron Trial, 1 of 2, Coin Toss, "
+            "Toss the coin and catch it with the right timing., Easy, 1 Play: 15", True)])
         memory.put((FIRST_ROW + cursor.PLACE_CHOSEN, 1))
         self.assertEqual(self.polls(screens, memory, 1), [(
-            "Saltwater Trial, 2 of 2, Coin Toss, Normal, Free, "
-            "Toss the coin and catch it with really good timing.", True)])
+            "Saltwater Trial, 2 of 2, Coin Toss, "
+            "Toss the coin and catch it with really good timing., Normal, Free", True)])
         memory.put((ROWS + cursor.ROW_CHOSEN, 1))
         self.assertEqual(self.polls(screens, memory, 1), [("Machine Land, Lush Tower, 1 of 2", True)])
         memory.put((ROWS + places.STEP, 8), size=1)
