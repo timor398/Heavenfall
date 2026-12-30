@@ -6,6 +6,21 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Controller, in RetroArch, on the game list: hold the left trigger, Right
+      and Left step through the touch buttons and the game's cursor stays put.
+      A taps, Up says the coins, Start the buttons, Select the settings.
+- [ ] Controller: let the trigger go while Right is still held. The cursor must
+      not move until Right is pressed again.
+- [ ] Controller: in the settings without the trigger, and the game gets nothing.
+      After B closes them the game must not get that B.
+- [ ] Control+M, keys: give the coins a key with Shift, and one with Control and
+      Shift, and use them with the left and with the right side. The game must
+      not get the key (2026-12-30).
+- [ ] Control+M, controller: give the coins the right trigger and a button, and
+      use it. The game must get nothing from that. Try both triggers too, and a
+      button that is taken: the two swap. Restore the default buttons after,
+      and the game has its right trigger back. Not yet tried in a real
+      emulator (2026-12-30).
 - [ ] Start the mod twice: the second one says "Rhythm Heaven Megamix Access is
       already running" and stops, and the first goes on (2026-12-30).
 - [ ] Control+M: the settings are in submenus, speech and sounds (the user,
@@ -17,8 +32,7 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Control+M: the Sick Beats laughs can be turned off, also in the middle
       of a game: the next laughs are then the game's own (2026-12-30).
 - [ ] Control+M: most settings now say what they do, after the value. Clear
-      enough, or too long? "Button hints and saving" was "play or practice
-      buttons and saving" (2026-12-30).
+      enough, or too long? (2026-12-30)
 - [ ] Control+M, keys: give an action another key with Enter and that key, and
       use it. A key that is taken is swapped, F says RetroArch uses it too,
       Escape goes back. Tried by Claude in the game, but not yet swapping two
@@ -55,9 +69,10 @@ background, only when the user says go; it talks over NVDA).
       and after the pause menu? "Café, Challenges, Open Map"
       waits behind it (2026-12-28).
 
-- [ ] Control+M, "button hints and saving": off, there is no
-      "Saving..." and no "X: Play game, A: Practice" before a game, and a
-      practice still says what to press (2026-12-29).
+- [ ] Control+M, "button hints": off, there is no "B Exit Café" and no "X: Play
+      game, A: Practice" before a game, and a practice still says what to press.
+      Control+F1 and left trigger with Start say them anyway. "Saving" is a
+      setting of its own (2026-12-30).
 - [ ] Control+M: medals, Skill Stars, your flow, high scores and descriptions
       can each be turned off in the menus (2026-12-30).
 - [ ] Museum: the result and the Skill Star after a game's name, as on the

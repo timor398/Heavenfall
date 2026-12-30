@@ -14,11 +14,12 @@ HIGH_SCORE = Switch("high_scores", True)
 DESCRIPTION = Switch("descriptions", True, about=True)
 # Other text (screens/other_text.py)
 BUBBLES = Switch("bubbles", True, about=True)       # what a rhythm game writes while it is played
-HINTS = Switch("hints", True, about=True)           # "Saving...", the play and practice buttons
+HINTS = Switch("hints", True, about=True)           # which button does what, wherever the game shows it
+SAVING = Switch("saving", True, about=True)         # "Saving..."
 # The sounds in the rhythm games (cues)
 STAR_BEEP = Switch("star_beep", True, about=True)
 STAR_BEEP_VOLUME = Volume("star_beep_volume", when=STAR_BEEP)
 SICK_BEATS = Switch("sick_beats", True, about=True)
 
-MENU = Menu([Submenu("speech", [MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS]),
+MENU = Menu([Submenu("speech", [MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS, SAVING]),
              Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS])], paths.SETTINGS)

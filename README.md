@@ -121,10 +121,13 @@ as written here: not with an extra Shift, Control, Alt or the NVDA key. The
 emulator gets the key press too, so these keys should not be set to anything
 in your emulator.
 If one is, the mod says so once at the start.
-You can give the mod other keys in its settings. Keys with Control are safe:
-while you hold Control the mod keeps them from RetroArch and Azahar.
+You can give the mod other keys in its settings, also with Control, Shift or
+both. Those are safe: the mod keeps them from RetroArch and Azahar. But if Shift
+itself is a button in your emulator, the game still gets that. RetroArch has
+Select on the right Shift at first, so use the left one.
 
-- Control+F1: says the mod's keys that work now.
+- Control+F1: says which buttons the game shows on this screen, then the mod's
+  keys that work now.
 - Control+M: opens and closes the mod's settings.
 - C: says your coins, on screens where the game shows them.
 - Control+Right arrow and Control+Left arrow: step through the touch-screen
@@ -132,6 +135,26 @@ while you hold Control the mod keeps them from RetroArch and Azahar.
   one's name. The game doesn't get the arrows then.
 - Enter: taps the touch button that was said last on that screen, also when
   you come back to it later.
+
+On a controller, hold the left trigger and press a button. The game gets
+nothing from the controller while you hold it. This works in RetroArch. If it
+can't work in your emulator, the mod says so.
+
+- Left trigger and Start: says which buttons the game shows on this screen,
+  then the mod's buttons that work now.
+- Left trigger and Select: opens and closes the mod's settings. There you
+  need no trigger: the directional pad moves and changes, A chooses, B goes back.
+- Left trigger and Up: says your coins.
+- Left trigger and Right or Left: step through the touch-screen buttons.
+- Left trigger and A: taps the touch button that was said last.
+
+You can give the mod other buttons in its settings, with the left trigger, the
+right trigger or both. The game doesn't get a trigger that the mod uses.
+
+A and B are the buttons with that letter on your controller. On a PlayStation
+controller A is Cross and B is Circle. To have them the other way round, turn
+on "swap face buttons" in the mod's settings, under "controller". That is only for the mod: the
+game keeps its own.
 
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
@@ -142,7 +165,8 @@ the practice. In a game without a practice both play it.
 
 ## Settings
 
-Control+M opens the settings. While they are open, the emulator gets no keys.
+Control+M opens the settings. While they are open, the emulator gets no keys
+and nothing from the controller.
 The game itself is not paused.
 
 - Up and Down: another setting.
@@ -166,9 +190,11 @@ In "speech":
   it, such as speech bubbles, song words and the song's name. On at first.
   The practice before a game is always read, except for lines the game says
   out loud itself (Flipper-Flop's counts): those follow this setting.
-- Button hints and saving: "X: Play game, A: Practice" before a
-  rhythm game, and "Saving..." each time the game saves. On at first. What a
-  practice tells you to press is always read.
+- Button hints: which button does what, where the game shows it, such as
+  "X: Play game, A: Practice" before a rhythm game and "B Exit Café". On at
+  first. What a practice tells you to press is always read. When this is off,
+  Control+F1 still says them.
+- Saving: "Saving..." each time the game saves. On at first.
 - Positions: where you are in a menu, such as "3 of 4" after a game's name.
   Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
 
@@ -186,9 +212,12 @@ The rest:
 - Keys: opens a list of the mod's keys. Press Enter on one, then the new key;
   Escape leaves it as it was. If another action has that key, the two
   swap. RetroArch's and Azahar's own keys never change: it only says so when
-  one of them uses the key too. Then both do something, except with Control.
+  one of them uses the key too. Then both do something, except with Control or Shift.
   Escape goes back to the settings. The last line restores all keys.
-- Restore default settings: press Enter twice. Your keys stay.
+- Controller: the same list for a controller's buttons. Press Enter or A on
+  one, then hold one or both triggers and press the new button; Escape or B
+  leaves it as it was. "Swap face buttons" is here too.
+- Restore default settings: press Enter twice. Your keys and buttons stay.
 
 A change is saved at once, in settings.txt in the mod's folder.
 

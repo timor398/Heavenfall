@@ -17,7 +17,8 @@ that has no file of its own. Comes last in SCREENS.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
 - A setting (BUBBLES) turns off what a rhythm game writes while it is
   played for real, and the practice lines the game says out loud. Another
-  (HINTS) turns off "Saving..." and the play and practice buttons."""
+  (HINTS) turns off the lines about buttons ("B Back"), and SAVING "Saving...".
+  Which lines: data/quiet_lines.txt."""
 
 import paths
 from verticalblank.screen import Screen
@@ -27,7 +28,7 @@ from game import animations, layers, medals, results, rhythm, scene, talk
 from game.language import QuietLines
 from screens.after_results import AFTER_RESULTS
 from screens.parts import off
-from settings import BUBBLES, HINTS
+from settings import BUBBLES, HINTS, SAVING
 from words import local
 
 # Said only when it changes, not when it appears: box -> our words for it.
@@ -37,7 +38,8 @@ ON_CHANGE = {"moneyT": "coins"}
 # end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
 # When a line in data/quiet_lines.txt is quiet: always, or while its setting is off
-WHEN = {"never": None, BUBBLES.name: BUBBLES, HINTS.name: HINTS}
+WHEN = {"never": None, BUBBLES.name: BUBBLES, HINTS.name: HINTS,
+        SAVING.name: SAVING}
 
 
 def in_our_words(read):

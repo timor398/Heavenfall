@@ -79,13 +79,14 @@ class WordsFile(unittest.TestCase):
         self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
         LANGUAGE.last = "EN"
         said = {plain(messages.by_label("EN", label)) for label in labels}
-        self.assertLessEqual({"Saving...", "X: Play game", "A: Practice"}, said)     # as the text boxes read
+        self.assertLessEqual({"Saving...", "X: Play game", "A: Practice", "B Exit Café", "B Back"}, said)     # as the text boxes read
 
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_no_other_line_reads_like_a_hint(self):
         # lines are left out by their words, so a practice line with the same words would go too
         self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
-        hints = QuietLines(paths.QUIET_LINES).labels["hints"]
+        quiet = QuietLines(paths.QUIET_LINES).labels
+        hints = quiet["hints"] + quiet["saving"]
         words = {}
         for language in LANGUAGES:
             LANGUAGE.last = language

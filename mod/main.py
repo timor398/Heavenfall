@@ -62,10 +62,11 @@ SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), Ch
            Goat(), Badges(), Mascots(), Memories(), OtherText(),
            SickBeats(), SkillStar()]
 KEYS = keys.groups(MENU)
+CONTROLS = keys.game_controls
 # The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,
          "scripts": tickflow.view, "reward": reward.view}
 
 if __name__ == "__main__":
     run(WORDS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, words=WORDS, system=SYSTEM,
-        keys=KEYS, views=VIEWS, menu=MENU)
+        keys=KEYS, views=VIEWS, menu=MENU, controls=CONTROLS)

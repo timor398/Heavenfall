@@ -3,7 +3,8 @@
 # quiet, a tab, and a note (the English words). When it is quiet:
 #   never     never read
 #   bubbles   quiet while "text bubbles in games" is off
-#   hints     quiet while "button hints and saving" is off
+#   hints     quiet while "button hints" is off; the key help still says them
+#   saving    quiet while "saving" is off
 # It works in every language: the mod looks the words up in the language being
 # played. Delete a line to have it always read. What a practice says to press
 # must always be read, so never put such a line here.
@@ -20,9 +21,25 @@ rvlGoma_tutorial_game_00	bubbles	One flipper-roll!
 rvlGoma_tutorial_game_01	bubbles	Two flipper-rolls!
 #
 # The notice each time the game saves.
-cmn_save_T_savingNow	hints	Saving...
+cmn_save_T_savingNow	saving	Saving...
 #
-# The buttons shown with a rhythm game's name, before it starts.
+# Which button does what, wherever the game shows it. First those with a
+# rhythm game's name, before it starts. Not here: "Press A!" on the title
+# screen, the only thing that tells the player is there.
 prologue_a_tutorial	hints	A: Practice
 prologue_x_realgame	hints	X: Play game
 prologue_ax_realgame	hints	A/X: Play game (a game without a practice)
+operation_B_Back	hints	B Back
+operation_B_OutFromCoffee	hints	B Exit Café
+operation_B_OutFromRoom	hints	B Exit
+operation_B_OutFromTreasure	hints	B Exit Challenges
+operation_B_Close	hints	B Close
+operation_B_Close_Drum	hints	Press and hold L, R and B to go back.
+operation_U_NextStage	hints	Up Next Stage
+shop_back_to_coffee	hints	B Back (the shop)
+menuD_BBtnT	hints	B Exit Café
+titleD_T_home	hints	Press HOME to return to HOME Menu.
+dlp_menuD_T_home	hints	The same, in Download Play
+pinBall_D_goat_keyCaption00	hints	Launch Turnip
+pinBall_D_goat_keyCaption01	hints	Change Turnips
+pinBall_D_goat_keyCaption02	hints	B Return to Café

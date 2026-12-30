@@ -226,16 +226,26 @@ setting_bubbles_about_FR	ce qu'un jeu écrit pendant que vous jouez, comme les d
 setting_bubbles_about_GE	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
 setting_bubbles_about_IT	ciò che un gioco scrive mentre giochi, come dialoghi e testi delle canzoni
 setting_bubbles_about_SP	lo que un juego escribe mientras juegas, como diálogos y letras
-setting_hints_EN	button hints and saving
-setting_hints_FR	aide des boutons et sauvegarde
-setting_hints_GE	Tastenhinweise und Speichern
-setting_hints_IT	suggerimenti dei pulsanti e salvataggio
-setting_hints_SP	avisos de botones y guardado
-setting_hints_about_EN	which button plays or practices before a game, and when the game saves
-setting_hints_about_FR	quel bouton joue ou s'entraîne avant un jeu, et quand le jeu sauvegarde
-setting_hints_about_GE	welche Taste vor einem Spiel spielt oder übt, und wann das Spiel speichert
-setting_hints_about_IT	quale pulsante gioca o fa pratica prima di un gioco, e quando il gioco salva
-setting_hints_about_SP	qué botón juega o practica antes de un juego, y cuándo guarda el juego
+setting_hints_EN	button hints
+setting_hints_FR	aide des boutons
+setting_hints_GE	Tastenhinweise
+setting_hints_IT	suggerimenti dei pulsanti
+setting_hints_SP	avisos de botones
+setting_hints_about_EN	which button does what, where the game shows it
+setting_hints_about_FR	quel bouton fait quoi, là où le jeu l'affiche
+setting_hints_about_GE	welche Taste was macht, wo das Spiel es zeigt
+setting_hints_about_IT	quale pulsante fa cosa, dove il gioco lo mostra
+setting_hints_about_SP	qué hace cada botón, donde el juego lo muestra
+setting_saving_EN	saving
+setting_saving_FR	sauvegarde
+setting_saving_GE	Speichern
+setting_saving_IT	salvataggio
+setting_saving_SP	guardado
+setting_saving_about_EN	each time the game saves
+setting_saving_about_FR	chaque fois que le jeu sauvegarde
+setting_saving_about_GE	jedes Mal, wenn das Spiel speichert
+setting_saving_about_IT	ogni volta che il gioco salva
+setting_saving_about_SP	cada vez que el juego guarda
 setting_star_beep_EN	Skill Star beep
 setting_star_beep_FR	bip de l'Étoile talent
 setting_star_beep_GE	Beatstern-Piepton
@@ -384,6 +394,11 @@ key_ctrl_FR	Contrôle {}
 key_ctrl_GE	Steuerung {}
 key_ctrl_IT	Control {}
 key_ctrl_SP	Control {}
+key_shift_EN	Shift {}
+key_shift_FR	Maj {}
+key_shift_GE	Umschalt {}
+key_shift_IT	Maiusc {}
+key_shift_SP	Mayús {}
 key_up_EN	Up arrow
 key_up_FR	Flèche haut
 key_up_GE	Pfeil hoch
@@ -559,3 +574,154 @@ key_right_bracket_FR	Crochet droit
 key_right_bracket_GE	Eckige Klammer zu
 key_right_bracket_IT	Parentesi quadra chiusa
 key_right_bracket_SP	Corchete derecho
+# Controller buttons, as printed on them (the kit's pad/buttons.py)
+buttons_unsupported_EN	the mod's controller buttons don't work with this emulator
+buttons_unsupported_FR	les boutons du mod sur la manette ne marchent pas avec cet émulateur
+buttons_unsupported_GE	die Controller-Tasten der Mod funktionieren mit diesem Emulator nicht
+buttons_unsupported_IT	i pulsanti del mod sul controller non funzionano con questo emulatore
+buttons_unsupported_SP	los botones del mod en el mando no funcionan con este emulador
+button_with_trigger_EN	Left trigger and {}
+button_with_trigger_FR	Gâchette gauche et {}
+button_with_trigger_GE	Linker Trigger und {}
+button_with_trigger_IT	Grilletto sinistro e {}
+button_with_trigger_SP	Gatillo izquierdo y {}
+button_up_EN	Up
+button_up_FR	Haut
+button_up_GE	Hoch
+button_up_IT	Su
+button_up_SP	Arriba
+button_down_EN	Down
+button_down_FR	Bas
+button_down_GE	Runter
+button_down_IT	Giù
+button_down_SP	Abajo
+button_left_EN	Left
+button_left_FR	Gauche
+button_left_GE	Links
+button_left_IT	Sinistra
+button_left_SP	Izquierda
+button_right_EN	Right
+button_right_FR	Droite
+button_right_GE	Rechts
+button_right_IT	Destra
+button_right_SP	Derecha
+button_a_EN	A
+button_a_FR	A
+button_a_GE	A
+button_a_IT	A
+button_a_SP	A
+button_b_EN	B
+button_b_FR	B
+button_b_GE	B
+button_b_IT	B
+button_b_SP	B
+button_x_EN	X
+button_x_FR	X
+button_x_GE	X
+button_x_IT	X
+button_x_SP	X
+button_y_EN	Y
+button_y_FR	Y
+button_y_GE	Y
+button_y_IT	Y
+button_y_SP	Y
+button_cross_EN	Cross
+button_cross_FR	Croix
+button_cross_GE	Kreuz
+button_cross_IT	Croce
+button_cross_SP	Cruz
+button_circle_EN	Circle
+button_circle_FR	Rond
+button_circle_GE	Kreis
+button_circle_IT	Cerchio
+button_circle_SP	Círculo
+button_square_EN	Square
+button_square_FR	Carré
+button_square_GE	Quadrat
+button_square_IT	Quadrato
+button_square_SP	Cuadrado
+button_triangle_EN	Triangle
+button_triangle_FR	Triangle
+button_triangle_GE	Dreieck
+button_triangle_IT	Triangolo
+button_triangle_SP	Triángulo
+button_l_EN	Left shoulder
+button_l_FR	Bouton d'épaule gauche
+button_l_GE	Linke Schultertaste
+button_l_IT	Dorsale sinistro
+button_l_SP	Botón superior izquierdo
+button_r_EN	Right shoulder
+button_r_FR	Bouton d'épaule droit
+button_r_GE	Rechte Schultertaste
+button_r_IT	Dorsale destro
+button_r_SP	Botón superior derecho
+button_l3_EN	Left stick
+button_l3_FR	Stick gauche
+button_l3_GE	Linker Stick
+button_l3_IT	Levetta sinistra
+button_l3_SP	Stick izquierdo
+button_r3_EN	Right stick
+button_r3_FR	Stick droit
+button_r3_GE	Rechter Stick
+button_r3_IT	Levetta destra
+button_r3_SP	Stick derecho
+button_start_EN	Start
+button_start_FR	Start
+button_start_GE	Start
+button_start_IT	Start
+button_start_SP	Start
+button_select_EN	Select
+button_select_FR	Select
+button_select_GE	Select
+button_select_IT	Select
+button_select_SP	Select
+setting_swap_face_buttons_EN	swap face buttons
+setting_swap_face_buttons_FR	inverser les boutons A B X Y
+setting_swap_face_buttons_GE	Tasten A B X Y tauschen
+setting_swap_face_buttons_IT	scambia i pulsanti A B X Y
+setting_swap_face_buttons_SP	intercambiar los botones A B X Y
+setting_swap_face_buttons_about_EN	for the mod only, A and B change places, and X and Y
+setting_swap_face_buttons_about_FR	pour le mod seulement, A et B changent de place, et X et Y
+setting_swap_face_buttons_about_GE	nur für die Mod, A und B tauschen den Platz, und X und Y
+setting_swap_face_buttons_about_IT	solo per il mod, A e B si scambiano, e X e Y
+setting_swap_face_buttons_about_SP	solo para el mod, A y B cambian de lugar, y X e Y
+setting_controller_EN	controller
+setting_controller_FR	manette
+setting_controller_GE	Controller
+setting_controller_IT	controller
+setting_controller_SP	mando
+buttons_press_EN	hold one or both triggers and press the new button for {}, {} cancels
+buttons_press_FR	maintenez une gâchette ou les deux et appuyez sur le nouveau bouton pour {}, {} annule
+buttons_press_GE	einen oder beide Trigger halten und die neue Taste für {} drücken, {} bricht ab
+buttons_press_IT	tieni premuto uno o entrambi i grilletti e premi il nuovo pulsante per {}, {} annulla
+buttons_press_SP	mantén uno o ambos gatillos y pulsa el nuevo botón para {}, {} cancela
+buttons_unknown_EN	hold a trigger with it
+buttons_unknown_FR	maintenez aussi une gâchette
+buttons_unknown_GE	dazu einen Trigger halten
+buttons_unknown_IT	tieni premuto anche un grilletto
+buttons_unknown_SP	mantén también un gatillo
+buttons_none_EN	no button
+buttons_none_FR	aucun bouton
+buttons_none_GE	keine Taste
+buttons_none_IT	nessun pulsante
+buttons_none_SP	ningún botón
+buttons_defaults_EN	restore default buttons
+buttons_defaults_FR	rétablir les boutons par défaut
+buttons_defaults_GE	Standardtasten des Controllers wiederherstellen
+buttons_defaults_IT	ripristina i pulsanti predefiniti
+buttons_defaults_SP	restaurar los botones predeterminados
+buttons_defaults_done_EN	default buttons restored
+buttons_defaults_done_FR	boutons par défaut rétablis
+buttons_defaults_done_GE	Standardtasten des Controllers wiederhergestellt
+buttons_defaults_done_IT	pulsanti predefiniti ripristinati
+buttons_defaults_done_SP	botones predeterminados restaurados
+button_with_right_trigger_EN	Right trigger and {}
+button_with_right_trigger_FR	Gâchette droite et {}
+button_with_right_trigger_GE	Rechter Trigger und {}
+button_with_right_trigger_IT	Grilletto destro e {}
+button_with_right_trigger_SP	Gatillo derecho y {}
+button_with_both_triggers_EN	Both triggers and {}
+button_with_both_triggers_FR	Les deux gâchettes et {}
+button_with_both_triggers_GE	Beide Trigger und {}
+button_with_both_triggers_IT	Entrambi i grilletti e {}
+button_with_both_triggers_SP	Ambos gatillos y {}

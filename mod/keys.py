@@ -1,21 +1,34 @@
 """The mod's own keys (while the emulator is in front).
 
-Control+F1: the keys that work now. Control+M: the mod's settings, which have the
+Control+F1: the buttons the game shows, then the mod's keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
 Control+Right, Control+Left, Enter: the touch buttons, on a screen that has
 them. The arrows step through them and say each name in the game's words, Enter
 taps the one last said on that screen, also after going away and back. With
 none said there yet Enter does nothing. The kit keeps the arrows from the game
-meanwhile (runner.hold_back); Enter reaches it, as RetroArch's Start,
+meanwhile (hold_back in the kit); Enter reaches it, as RetroArch's Start,
 which does nothing on those screens. The tap
-says nothing: the button's own sound and what comes next tell."""
+says nothing: the button's own sound and what comes next tell.
 
+On a controller, with the left trigger held: Right, Left and A for the touch
+buttons, Up for the coins, Select for the settings, Start for the keys."""
+
+import paths
 from game import layers, sound, touch
+from game.language import QuietLines
 from verticalblank.actions import Action, Group, say_keys
 from words import local
 
 COINS = "moneyT"
+HINTS = QuietLines(paths.QUIET_LINES)
+
+
+def game_controls(mem):
+    """What the game itself shows about its buttons now, for the key help: also
+    with the setting "button hints" off."""
+    hints = HINTS.get(mem, "hints")
+    return list(dict.fromkeys(words for words in layers.Texts().read(mem).values() if words in hints))
 
 
 def say_coins(mem, ctx):
@@ -86,9 +99,9 @@ TOUCH = TouchKeys()
 def groups(menu):
     """All the keys. The settings first: open, they have their keys."""
     return [menu.keys(),
-            Group("touch", [Action("next_touch", "ctrl_right", TOUCH.step),
-                            Action("previous_touch", "ctrl_left", lambda mem, ctx: TOUCH.step(mem, ctx, -1)),
-                            Action("tap_touch", "enter", TOUCH.tap, shared=True)], live=lambda mem: bool(touch.buttons(mem))),
-            Group("always", [Action("coins", "c", say_coins),
-                             Action("settings", "ctrl_m", menu.toggle),
-                             Action("help", "ctrl_f1", say_keys)])]
+            Group("touch", [Action("next_touch", "ctrl_right", TOUCH.step, button="right"),
+                            Action("previous_touch", "ctrl_left", lambda mem, ctx: TOUCH.step(mem, ctx, -1), button="left"),
+                            Action("tap_touch", "enter", TOUCH.tap, shared=True, button="a")], live=lambda mem: bool(touch.buttons(mem))),
+            Group("always", [Action("coins", "c", say_coins, button="up"),
+                             Action("settings", "ctrl_m", menu.toggle, button="select"),
+                             Action("help", "ctrl_f1", say_keys, button="start")])]

@@ -161,7 +161,7 @@ class SayingTests(unittest.TestCase):
         self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
         rhythm.playing = lambda mem: False
         from screens import other_text
-        for setting in (settings.BUBBLES, settings.HINTS):
+        for setting in (settings.BUBBLES, settings.HINTS, settings.SAVING):
             self.addCleanup(setattr, setting, "value", setting.value)
         pictures = other_text.PICTURES
         other_text.PICTURES = {}
@@ -213,8 +213,8 @@ class SayingTests(unittest.TestCase):
             BUBBLES.value = False
             self.assertEqual(self.play({(1, box): "1"}), [])
 
-    def test_the_hints_are_a_setting_of_their_own(self):
-        from settings import BUBBLES, HINTS
+    def test_the_hints_and_saving_are_settings_of_their_own(self):
+        from settings import BUBBLES, HINTS, SAVING
         title = {(1, "logo_00"): "Karate Man", (2, "T_x"): "X: Play game", (2, "T_a"): "A: Practice"}
         for bubbles in (True, False):
             BUBBLES.value = bubbles
@@ -223,7 +223,11 @@ class SayingTests(unittest.TestCase):
             self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [("Saving...", True)])
             HINTS.value = False
             self.assertEqual(self.play(title), [("Karate Man", True)])
+            self.assertEqual(self.play({(2, "operationT"): "B Exit Café"}), [])
+            self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [("Saving...", True)])
+            SAVING.value = False
             self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [])
+            SAVING.value = True
             # what a practice says to press is always read
             self.assertEqual(self.play({(1, "window_T"): "Press A to punch!"}), [("Press A to punch!", True)])
 
