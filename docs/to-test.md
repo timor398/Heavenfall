@@ -6,7 +6,8 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
-- [ ] Start or Select in an ending's credits (Lush Tower's and the last), in
+- [ ] Start or Select in an ending's credits (Lush Tower's and Songbird
+      Tower's; after the second its own letter must come, not Lush Tower's), in
       "...And that's how Heaven World got its prince back." after Tibby's talk
       with his mother, and in "Game Records" after that: the
       song fades out in a second and a half, then the next scene comes

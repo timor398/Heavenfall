@@ -42,7 +42,7 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 # the music, onto the game's own fade (Lush Tower) or the return (the other).
 # And the picture after the last talk of the story, up to "The End", and the game
 # records (how often each game was played): onto their fades.
-ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794, 0x40AF54: 0x40AFF4, 0x406BB0: 0x406C90}
+ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406788, 0x40AF54: 0x40AFF4, 0x406BB0: 0x406C90}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 SHOP_SCENE = 0x4EFD7C

@@ -4,7 +4,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 ## Decisions
 
-- European version first, in all its languages from the first day. The US version maybe later: a new file in `mod/versions`, nothing else.
+- European version first, in all its languages from the first day. The US version before the release (the user, 2026-12-30): a new file in `mod/versions`. Compared on 2026-12-30: the same code but for one number, the same text labels, English only; the places the mod uses are all found, most moved by 38 or F8 hex.
 - Few or no sound cues: the rhythm games are played by ear.
 - Citra core in RetroArch. Since 2026-11-28 also the Azahar core and Azahar on its own, for players who only have that. All three confirmed by the user. The Azahar core keeps its own save.
 - The game file is found without being played first. If it is nowhere, the mod says once "start the game in RetroArch or Azahar" and waits.

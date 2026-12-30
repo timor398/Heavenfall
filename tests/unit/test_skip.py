@@ -145,6 +145,13 @@ class SkipTest(unittest.TestCase):
         self.assertEqual(self.press("map_demo_LED", 11, 0, step=0,
                                     runner=runner(now=(0x406020, 0xA4), back=())), [])
 
+    def test_ends_the_staff_credits(self):
+        # after Songbird Tower: on to the script's return, not past it into the next script
+        credits = runner(now=(0x4062BC, 0x20), back=((0x4067A4, 2),))
+        writes = self.press("map_demo_LED", 11, 0, step=0, runner=credits)
+        self.assertEqual([(a, d) for a, d, _why in writes],
+                         [(RUNNER_AT + tickflow.NOW_AT, ((0x406788 - 0x4062BC) // 4).to_bytes(4, "little"))])
+
     def test_ends_the_game_records(self):
         # how often each game was played, after the last ending: on to its fade
         records = runner(now=(0x406BB0, 0x2A), back=((0x406CB0, 2),))

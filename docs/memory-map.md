@@ -279,7 +279,8 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   on, handler 00342610): 406020 Lush Tower (103: the talk box, 0 start, 1
   hold, 2 next line; 104 the credits' texts; then a loop waiting on 101<1>,
   the fade 7C 7,1,A0 at 004062B0, return), 4062BC the last ending (staff
-  credits, same loop, return at 00406794). Nothing saved on the way. The
+  credits after Songbird Tower, same loop, return at 00406788; right behind
+  it, at 0040678C, is the script that calls Lush Tower's and then its letter). Nothing saved on the way. The
   mod's skip sends the script to the fade / the return (ENDINGS).
   Decompiled in extracted/tickompiler/ending.
 - The picture after the last talk of the story (scene 4E, kind of runner
