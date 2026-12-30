@@ -271,7 +271,9 @@ about the game's memory in `docs/memory-map.md`. Run the tests with
 Speech and sound by Loadstar, which uses Prism (both in Vertical Blank's
 `verticalblank/lib`, with their licences). The
 Rhythm Heaven modding community's documents on Tickflow and the game's
-scenes helped a lot (see `docs/resources.md`).
+scenes helped a lot (see `docs/resources.md`). The rules for describing
+pictures come from Stormwatcher and Non-Visual Calculus by Rashad Naqeeb
+(MIT license).
 
 ## License
 

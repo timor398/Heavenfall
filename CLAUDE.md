@@ -18,7 +18,7 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 
 - Every language, always. Text comes from the game in the language being played, and is recognized by its label, never by English words.
 - Our own words need a line in every language, in `data/strings` (`en/mod.txt` and so on), said with `strings.local`. The kit has its own (settings, key help) in the same languages.
-- A description of a picture has its own file in every language, `data/strings/en/pictures/map.txt`; one of a cutscene will go in `cutscenes`. Before writing one, read Stormwatcher's `art-descriptions/GUIDE.md`, and look at the picture itself.
+- A description of a picture has its own file in every language, `data/strings/en/pictures/map.txt`; one of a cutscene will go in `cutscenes`. How to write one: `docs/description-rules.md`.
 - Bubbles in the rhythm games follow the text bubbles setting, also when the game says them out loud. A line that is never read, or only with a setting on, goes in `data/quiet_lines.txt`: by label, not as a box name in the code. Never a line in which a practice says what to press.
 - Never skip a cutscene's talk box itself: it crashed the game. `skip.py` ends story talks, the drum lesson and the endings.
 - Never skip the drum lesson when it is played again from the Café.
@@ -38,6 +38,7 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 
 - `README.md`: for players.
 - `docs/design.md`: decisions, next, gaps.
+- `docs/description-rules.md`: how to put a picture or cutscene into words. Read it first.
 - `docs/to-test.md`: what the user still has to hear. Add to it with every change they can hear.
 - `docs/memory-map.md`: what we know about memory and the game file.
 - `docs/research.md`: views, save states, Ghidra.
