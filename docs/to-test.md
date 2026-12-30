@@ -6,6 +6,12 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Azahar with a controller, on the game list: hold the left trigger, Right and
+      Left step through the touch buttons and the game's cursor stays put, also
+      when only the trigger is let go. The button that closes the settings
+      doesn't reach the game (2026-12-30).
+- [ ] "Swap face buttons" in RetroArch: off, Circle is A in the game and in the
+      mod; on, Cross is A in both. Works in Azahar (2026-12-30).
 - [ ] The US version: every screen once, and a tower's talk (2026-12-30). Its
       addresses come from comparing the programs, nothing was seen live yet.
 - [ ] Tibby's talk with his mother ends in one press of Start or Select, also
@@ -22,21 +28,9 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Control+Enter taps the touch button, with Control held all the time: on
       the game list and in the Café. The game must not get that Enter
       (2026-12-30).
-- [ ] Controller, in RetroArch, on the game list: hold the left trigger, Right
-      and Left step through the touch buttons and the game's cursor stays put.
-      A taps, Up says the coins, Start the buttons, Select the settings.
-- [ ] Controller: let the trigger go while Right is still held. The cursor must
-      not move until Right is pressed again.
-- [ ] Controller: in the settings without the trigger, and the game gets nothing.
-      After B closes them the game must not get that B.
 - [ ] Control+M, keys: give the coins a key with Shift, and one with Control and
       Shift, and use them with the left and with the right side. The game must
       not get the key (2026-12-30).
-- [ ] Control+M, controller: give the coins the right trigger and a button, and
-      use it. The game must get nothing from that. Try both triggers too.
-      Restore the default buttons after, and the game has its right trigger
-      back. Not yet tried in a real
-      emulator (2026-12-30).
 - [ ] Start the mod twice: the second one says "Rhythm Heaven Megamix Access is
       already running" and stops, and the first goes on (2026-12-30).
 - [ ] Control+M: the settings are in submenus, speech and sounds (the user,

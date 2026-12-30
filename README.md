@@ -137,7 +137,7 @@ Select on the right Shift at first, so use the left one.
   when you come back to it later. The game doesn't get this Enter either.
 
 On a controller, hold the left trigger and press a button. The game gets
-nothing from the controller while you hold it. This works in RetroArch. If it
+nothing from the controller while you hold it. This works in RetroArch and Azahar. If it
 can't work in your emulator, the mod says so.
 
 - Left trigger and Start: says which buttons the game shows on this screen,
@@ -151,10 +151,11 @@ can't work in your emulator, the mod says so.
 You can give the mod other buttons in its settings, with the left trigger, the
 right trigger or both. The game doesn't get a trigger that the mod uses.
 
-A and B are the buttons with that letter on your controller. On a PlayStation
-controller A is Cross and B is Circle. To have them the other way round, turn
-on "swap face buttons" in the mod's settings, under "controller". That is only for the mod: the
-game keeps its own.
+A is the right one of the four buttons and B the bottom one, as on a 3DS and as
+emulators have it at first. On a PlayStation controller A is Circle and B is
+Cross. To have them the other way round, turn on "swap face buttons" in the
+mod's settings, under "controller". Then A and B change places, and X and Y,
+both in the game and in the mod. The game has its own back when the mod stops.
 
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café), an ending with its credits, the

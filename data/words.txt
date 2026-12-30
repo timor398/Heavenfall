@@ -589,7 +589,7 @@ key_right_bracket_FR	Crochet droit
 key_right_bracket_GE	Eckige Klammer zu
 key_right_bracket_IT	Parentesi quadra chiusa
 key_right_bracket_SP	Corchete derecho
-# Controller buttons, as printed on them (the kit's pad/buttons.py)
+# Controller buttons, as printed on them (the kit's input/pad/buttons.py)
 buttons_unsupported_EN	the mod's controller buttons don't work with this emulator
 buttons_unsupported_FR	les boutons du mod sur la manette ne marchent pas avec cet émulateur
 buttons_unsupported_GE	die Controller-Tasten der Mod funktionieren mit diesem Emulator nicht
@@ -695,11 +695,11 @@ setting_swap_face_buttons_FR	inverser les boutons A B X Y
 setting_swap_face_buttons_GE	Tasten A B X Y tauschen
 setting_swap_face_buttons_IT	scambia i pulsanti A B X Y
 setting_swap_face_buttons_SP	intercambiar los botones A B X Y
-setting_swap_face_buttons_about_EN	for the mod only, A and B change places, and X and Y
-setting_swap_face_buttons_about_FR	pour le mod seulement, A et B changent de place, et X et Y
-setting_swap_face_buttons_about_GE	nur für die Mod, A und B tauschen den Platz, und X und Y
-setting_swap_face_buttons_about_IT	solo per il mod, A e B si scambiano, e X e Y
-setting_swap_face_buttons_about_SP	solo para el mod, A y B cambian de lugar, y X e Y
+setting_swap_face_buttons_about_EN	in the game and in the mod, A and B change places, and X and Y
+setting_swap_face_buttons_about_FR	dans le jeu et dans le mod, A et B changent de place, et X et Y
+setting_swap_face_buttons_about_GE	im Spiel und in der Mod, A und B tauschen den Platz, und X und Y
+setting_swap_face_buttons_about_IT	nel gioco e nel mod, A e B si scambiano, e X e Y
+setting_swap_face_buttons_about_SP	en el juego y en el mod, A y B cambian de lugar, y X e Y
 setting_controller_EN	controller
 setting_controller_FR	manette
 setting_controller_GE	Controller
