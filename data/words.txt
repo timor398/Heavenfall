@@ -307,11 +307,21 @@ setting_defaults_FR	rétablir les réglages par défaut
 setting_defaults_GE	Standardeinstellungen wiederherstellen
 setting_defaults_IT	ripristina impostazioni predefinite
 setting_defaults_SP	restaurar valores predeterminados
-setting_defaults_sure_EN	{} again to restore
-setting_defaults_sure_FR	encore {} pour rétablir
-setting_defaults_sure_GE	noch einmal {} zum Wiederherstellen
-setting_defaults_sure_IT	ancora {} per ripristinare
-setting_defaults_sure_SP	{} otra vez para restaurar
+question_sure_EN	are you sure?
+question_sure_FR	êtes-vous sûr ?
+question_sure_GE	sind Sie sicher?
+question_sure_IT	confermi?
+question_sure_SP	¿seguro?
+question_no_EN	no
+question_no_FR	non
+question_no_GE	nein
+question_no_IT	no
+question_no_SP	no
+question_yes_EN	yes
+question_yes_FR	oui
+question_yes_GE	ja
+question_yes_IT	sì
+question_yes_SP	sí
 setting_defaults_done_EN	default settings restored
 setting_defaults_done_FR	réglages par défaut rétablis
 setting_defaults_done_GE	Standardeinstellungen wiederhergestellt
