@@ -25,8 +25,8 @@ TEXT_BOX = 0x4F820C
 TALK_BOX = 0x54D044         # pointer to the talk box last started
 BUTTONS = 0x54EFC8          # pointer; its +4 points to the buttons (+4 held, +8 pressed; A 1, B 2, Start or Select 8)
 SOUND_PLAYER = 0x54EFE8     # pointer to the object that plays the sounds (game/sound.py)
-SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC)   # kinds that run one Tickflow script: the drum lesson's, the endings'
-SCRIPT_MANAGER = 0x54F024   # pointer to the object that runs the scripts (game/rhythm.py)
+SCRIPT_RUNNERS = (0x4F9EA0, 0x4FA5AC, 0x4FA65C)     # kinds that run one Tickflow script: the drum lesson's, the endings', the game records'
+SCRIPT_MANAGER = 0x54F024   # pointer to the object that runs the scripts and their music (game/rhythm.py)
 VIRUS_SCRIPT = 0x4FAE5C     # kind: runs the scripts of Sick Beats, one for each virus
 LAUGH_FILE = 0x54           # number of the sound file with the virus's laugh (game/sick_beats.py)
 LAUGH_SCORE = 0x7CA         # in it, where the score of the laugh starts, after its tempo
@@ -39,7 +39,8 @@ LESSON_RETURN = 0x4080E0    # its last instruction: return
 # The endings with credits (Tickflow; their list at 00342970, scenes 56 hex on):
 # script -> where a skip sends it: past the talk, the credits and the wait for
 # the music, onto the game's own fade (Lush Tower) or the return (the other).
-ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
+# And the game records after them, how often each game was played: onto its fade.
+ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794, 0x406BB0: 0x406C90}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 SHOP_SCENE = 0x4EFD7C

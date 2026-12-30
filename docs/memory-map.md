@@ -282,6 +282,13 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   credits, same loop, return at 00406794). Nothing saved on the way. The
   mod's skip sends the script to the fade / the return (ENDINGS).
   Decompiled in extracted/tickompiler/ending.
+- The game records (scene 4D, "Game Records", kind of runner 4FA65C): 406BB0,
+  after the last ending: every game with how often it was played, a loop
+  waiting on 105, the fade 7C 7,0,C0 at 00406C90, return at 00406CAC; then
+  the title (406CB0).
+- To reach these for a test: save state 90 is Play Intro from the Café. Clear
+  its runner's places to go back to and set its script to a loading script:
+  405D14 Lush Tower's ending, 405D8C the last, 40692C the game records.
 - Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B, 8 Start or Select (one bit; seen live),
@@ -543,11 +550,15 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   +4): +B0 its number, volume slide +B8 from, +BC to, +C0 frames, +C4
   frames gone. 00276338(player, sound, handle) stops a sound.
 - The endings' songs (play_sfx 010011C1, 010011C2 in Lush Tower's, 010011C3
-  in the last) are never stopped by their script. After the ending skip
-  the song plays on until the next scene's music fades it (the user: fine,
-  2026-11-28). A fade through the volume slide was tried: no object with
-  that number at +B0 was found in the heap, so the sound objects are
-  elsewhere. Taken out again.
+  in the last) are never stopped by their script, and neither is the music
+  under them.
+- The music's handle: [[0054F024] + 100], set up like the player's own.
+- A sound can end by itself: +9A 1 and +A4 the frames left; at 0 the game
+  stops it (001304F4). The mod's skip writes that and a volume slide to 0
+  (sound.stop_writes). Live, 2026-12-30: the handles are empty afterwards
+  and the next songs play at full volume.
+- The list of waiting sounds can't stop a song: each entry starts a sound on
+  the handle first, which lets go of the song.
 
 ## Results per game (from the code, 2026-11-28; values read live)
 

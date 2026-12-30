@@ -6,6 +6,10 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Start or Select in an ending's credits (Lush Tower's and the last), and in
+      "Game Records" after it, which lists how often you played each game: the
+      song fades out in a second and a half, then the next scene comes
+      (2026-12-30; Claude saw the music stop in all three).
 - [ ] Control+Enter taps the touch button, with Control held all the time: on
       the game list and in the Café. The game must not get that Enter
       (2026-12-30).

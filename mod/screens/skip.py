@@ -1,5 +1,5 @@
-"""Start or Select skips a story talk, an ending with credits, or the drum
-lesson. Says nothing: the game's own jingle and what comes next tell.
+"""Start or Select skips a story talk, an ending with credits, the game records
+after it (how often each game was played), or the drum lesson. Says nothing: the game's own jingle and what comes next tell.
 
 - A story talk: the talk box is set to "every line shown, A just let go", and
   the game ends the talk itself, with everything it does at the end. If a
@@ -7,7 +7,9 @@ lesson. Says nothing: the game's own jingle and what comes next tell.
   the skip stops there: that line comes on A, and a press again ends the rest.
   Never the box of a cutscene: its script runs the lines, and the game
   crashes when the box ends under it.
-- An ending with credits: its script is sent on to its fade.
+- An ending with credits, and the game records: the script is sent on to its
+  fade, and the song fades out with it and stops: the script leaves it playing,
+  because it waits for the song's end itself.
 - The drum lesson: its script is sent to its last instruction, a return. Not
   when it is played again from the Café ("Play Intro"): then someone wants to
   hear it. The first time comes after the file menu, so the last of those two
@@ -20,9 +22,10 @@ doesn't use it, and a rhythm game still pauses."""
 from verticalblank.screen import Screen
 
 import system
-from game import scene, talk, tickflow
+from game import scene, sound, talk, tickflow
 
 BUTTONS, MENU = system.VERSION.BUTTONS, 0x08     # Start or Select
+SONG_FADE = 90      # frames; the picture is black a moment later
 
 
 class Skip(Screen):
@@ -49,6 +52,8 @@ class Skip(Screen):
         if ending:
             for addr, data in ending:
                 ctx.write(addr, data, "skip the ending")
+            for addr, data in sound.stop_writes(mem, SONG_FADE):
+                ctx.write(addr, data, "stop the ending's song")
             return
         at = talk.box(mem)
         if at is None:

@@ -22,7 +22,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - A tap on a touch button plays the sound the button makes when a finger lets go of it (the user, 2026-12-29). The game plays it itself: the mod puts it in the game's list of waiting sounds (memory map, "Touch buttons"). Not the soft sound of the finger going down: a key has no such moment.
 - Sick Beats: the game's own laugh comes from the virus's direction, a beat before the press; up is 7 half steps higher, down 7 lower (the user, 2026-12-29: better than the beep the mod played before). Its score is changed before it starts: turning the sound while it plays was heard as a jump from the middle. It no longer sways around the middle, so its side stays clear. In the endless game right and up can laugh at the same moment, and after a miss other pairs too, so the score holds four turns and each laugh takes the next one by itself (the user heard two from the same side, 2026-12-29).
 - Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early. It has a switch, and a volume that is only in the menu while it is on, as Stormwatcher's footsteps do (the user, 2026-12-30). The volume starts at 50 percent like every volume of the mods. Both play the beep when changed. Sick Beats stays on or off: those are the game's own laughs. No master volume, with one sound of our own.
-- Skipping an ending with Start or Select: the song plays on until the next music. Fine.
+- Skipping an ending with Start or Select, or the game records after the last one (how often each game was played): the song fades out and stops.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
 - Start and Select both skip, because the game has them as one button. Every story talk, the opening too, because on a second playthrough the story is filler. Not the drum lesson from the Café: whoever plays it again wants to hear it.
 - Never said: "You", the marker over the player's character in group games, and "Fin." after Blue Birds. Both only help the eye.
@@ -88,7 +88,6 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
 - In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls. Not checked again since the score holds four turns.
-- No Skill Star beep in the museum when it was last checked (2026-11-28).
 - Question marks (pictures).
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.
 - No positions yet: the menus for playing with friends, the Café's settings pages (the touch buttons do have them).
