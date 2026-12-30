@@ -153,6 +153,14 @@ class SkipTest(unittest.TestCase):
         self.assertEqual([(a, d) for a, d, _why in writes],
                          [(RUNNER_AT + tickflow.NOW_AT, (0x38).to_bytes(4, "little"))])
 
+    def test_ends_the_last_picture(self):
+        # Heaven World got its prince back, waiting for the picture: on to the fade after "The End"
+        picture = runner(now=(0x40AF54, 0x11), back=((0x40AAD4, 2), (0x40AAF0, 0x3A)))
+        picture[0:4] = (0x4FB7E8).to_bytes(4, "little")
+        writes = self.press("map_stage_skTED_endA", 64, 64, step=0, runner=picture)
+        self.assertEqual([(a, d) for a, d, _why in writes],
+                         [(RUNNER_AT + tickflow.NOW_AT, (0x28).to_bytes(4, "little"))])
+
     def test_stops_the_song_of_an_ending(self):
         def stopped(at, volume):
             """The fade from this volume, the frames left, and only then the stop itself."""

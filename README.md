@@ -157,9 +157,9 @@ on "swap face buttons" in the mod's settings, under "controller". That is only f
 game keeps its own.
 
 Start or Select also skips a story talk, the drum lesson (only on the
-story path, not as a replay from the Café), an ending with its credits, or
-the Game Records after it, which list how often you played each game.
-The game carries on and saves as usual.
+story path, not as a replay from the Café), an ending with its credits, the
+picture after the story's last talk, or the Game Records after that, which list how often you
+played each game. The game carries on and saves as usual.
 
 When a rhythm game shows its name before it starts, X plays the game at once and A starts with
 the practice. In a game without a practice both play it.

@@ -1,5 +1,6 @@
-"""Start or Select skips a story talk, an ending with credits, the game records
-after it (how often each game was played), or the drum lesson. Says nothing: the game's own jingle and what comes next tell.
+"""Start or Select skips a story talk, an ending with credits, the picture after
+the last talk of the story, the game records after that (how often each game
+was played), or the drum lesson. Says nothing: the game's own jingle and what comes next tell.
 
 - A story talk: the talk box is set to "every line shown, A just let go", and
   the game ends the talk itself, with everything it does at the end. If a
@@ -7,7 +8,7 @@ after it (how often each game was played), or the drum lesson. Says nothing: the
   the skip stops there: that line comes on A, and a press again ends the rest.
   Never the box of a cutscene: its script runs the lines, and the game
   crashes when the box ends under it.
-- An ending with credits, and the game records: the script is sent on to its
+- An ending with credits, the last picture and the game records: the script is sent on to its
   fade, and the song fades out with it and stops: the script leaves it playing,
   because it waits for the song's end itself.
 - The drum lesson: its script is sent to its last instruction, a return. Not

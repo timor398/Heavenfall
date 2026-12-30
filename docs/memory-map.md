@@ -282,13 +282,24 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   credits, same loop, return at 00406794). Nothing saved on the way. The
   mod's skip sends the script to the fade / the return (ENDINGS).
   Decompiled in extracted/tickompiler/ending.
+- The picture after the last talk of the story (scene 4E, kind of runner
+  4FB7E8): 40AF54, "...And that's how Heaven World got its prince back.",
+  music 010000F7, a loop waiting on 103<1>, then "The End" with a song of its
+  own, the fade 7C 7,0,60 at 0040AFF4, that song's stop (48, 47), and on to
+  the game records.
 - The game records (scene 4D, "Game Records", kind of runner 4FA65C): 406BB0,
   after the last ending: every game with how often it was played, a loop
   waiting on 105, the fade 7C 7,0,C0 at 00406C90, return at 00406CAC; then
   the title (406CB0).
-- To reach these for a test: save state 90 is Play Intro from the Café. Clear
+- To reach these for a test: start Play Intro from the Café, then clear
   its runner's places to go back to and set its script to a loading script:
   405D14 Lush Tower's ending, 405D8C the last, 40692C the game records.
+- How far the story is: a byte at +2CFC of the file (00259270; 12 with all
+  done). 001F18A8 starts the story's talks by it as the map comes in: at 10,
+  in the Heaven World's last row, with Mamarin Palace cleared, Tibby's talk
+  with his mother (map_stage_skTED_endA). Before that 30 frames of fade end
+  the map's music (00256A2C). To see it again: write 10 there, go into the
+  Café and out.
 - Talk choice (step 7): +FC number of answers, +104 the choice box (its +48
   the cursor), +108 the answer taken (99 cancel).
 - Buttons: [0054EFC8] + 4, then +4 held, +8 pressed this frame (1 A, 2 B, 8 Start or Select (one bit; seen live),
