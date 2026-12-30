@@ -8,7 +8,7 @@ import types
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from test_cursor import HAVE_GAME  # noqa: E402
+from made_up import HAVE_GAME  # noqa: E402
 
 if HAVE_GAME:
     from cues.skill_star import SkillStar

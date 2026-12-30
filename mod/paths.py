@@ -19,7 +19,6 @@ WORDS = os.path.join(DATA, "words.txt")
 QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
 SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
 LOG = os.path.join(MOD, "mod.log")
-RECORDINGS = os.path.join(ROOT, "recordings")
 EXTRACTED = os.path.join(ROOT, "extracted")
 
 

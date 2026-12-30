@@ -72,7 +72,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 - Title scene: +A4 byte, state: 0 title, 2 to the slots, 4 slots, 5 to the
   list, 6 list (Start / Change Mii / Delete), 3 back to the slots, 1 back to
   the title. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
-  file menu, +BC title's bottom screen. Seen in "2026-11-24 states/watch.log".
+  file menu, +BC title's bottom screen.
 - Scene kinds seen (recording "2026-11-24 game list"): 4F2B20 game list (+21C
   goes 5, 4, 1, 0 as it comes in, but is 0 too while the scene is still being
   built; +200 (word): 0 only while the player has the list in hand, 1 while

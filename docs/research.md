@@ -36,6 +36,6 @@ The project is Megamix, the program `code.bin`. The game's files are unpacked in
 
 The game's own scripts (Tickflow) are decompiled in `extracted/tickompiler`: the drum lesson, the endings and the games. Memory map, "Tickflow".
 
-## Memory copies for the tests
+## Memory for the tests
 
-"2026-11-24 states" in `recordings` holds two copies of the memory that unit tests read: keep it.
+The unit tests need no recordings: `tests/unit/made_up.py` makes a scene, and screens with text boxes, as the game lays them out.

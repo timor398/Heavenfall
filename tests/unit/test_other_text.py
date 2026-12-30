@@ -1,23 +1,19 @@
-"""The general reader on real memory copies (recordings, not in git), and the
-game's text codes. The copies are skipped if they aren't there."""
+"""The general reader: on made-up screens, and what it says for a row of
+situations. And the game's text codes."""
 
 import os
-import pickle
 import sys
 import types
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
-sys.path.insert(0, MOD)
-import paths  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from made_up import HAVE_GAME, SCENE, Memory, box  # noqa: E402
 
-HAVE_GAME = paths.have_game()
-STATES = os.path.join(paths.RECORDINGS, "2026-11-24 states")
 if HAVE_GAME:
     import settings
     import system
     import words
-    from game import panes, scene
+    from game import layers, panes, scene
     from verticalblank import systems
     from verticalblank.context import Context
     from verticalblank.memory import LiveMemory
@@ -26,26 +22,18 @@ if HAVE_GAME:
     from verticalblank.systems import EmulatorError
     from screens.other_text import OtherText
 
-LINEAR, HEAP = 0x30000000, 0x8000000
-LIST_SCENE = 0x892AB00      # in the game list copy
 
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
+class ScreenTests(unittest.TestCase):
+    """From the panes in memory to what is said."""
 
-def copy(name, changes=()):
-    with open(os.path.join(STATES, name), "rb") as f:
-        saved = {k: bytearray(v) for k, v in pickle.load(f).items()}
-    for addr, value in changes:
-        part, start = ("lin", LINEAR) if addr >= LINEAR else ("heap", HEAP)
-        saved[part][addr - start] = value
-    regions = system.SYSTEM.regions
-    pieces = [(regions["data"][0], bytes(saved["data"])),
-              (regions["heap"][0], bytes(saved["heap"])), (LINEAR, bytes(saved["lin"]))]
-    return LiveMemory(systems.RomFile(pieces + system.SYSTEM.rom().pieces).read)
+    def setUp(self):
+        words.LANGUAGE.now = lambda mem: "EN"
+        self.addCleanup(lambda: words.LANGUAGE.__dict__.pop("now"))
+        self.screens = [OtherText()]
 
-
-@unittest.skipUnless(HAVE_GAME and os.path.isdir(STATES), "needs the game and the recordings")
-class CopyTests(unittest.TestCase):
-    def said(self, mem, polls=20):
-        said = []
+    def said(self, memory, polls=20):
+        said, mem = [], memory.now()
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
         ctx = Context(speech, lambda text: None, None)
         for _ in range(polls):
@@ -53,41 +41,48 @@ class CopyTests(unittest.TestCase):
         self.assertEqual(ctx.errors, {})
         return said
 
-    def setUp(self):
-        self.screens = [OtherText()]
+    def game_list(self):
+        """The game list's boxes and places, two of them loaded but hidden."""
+        memory = Memory(system.VERSION.LIST_SCENE)
+        memory.screens(
+            (2, [box("T_to_map", "Open Map", (0, -104))]),
+            (1, [box("titleT_game1", "Fillbots", (-47, 74))]),
+            (2, [box("T_to_shop", "Café", shown=False), box("T_to_treasure", "Challenges", shown=False),
+                 box("stageT", "Honeybee Land", (0, -66)), box("explainT_game", "This factory builds robots.", (0, 66)),
+                 box("record_scoreT", "High Score: ---", (0, -12))]),
+            (1, [box("moneyT", "6", (168, -109))]))
+        return memory
 
-    def test_game_select(self):
-        said = self.said(copy("game select karate man.pickle"))
+    def test_a_page_is_said_once_from_top_to_bottom_without_what_is_hidden(self):
+        said = self.said(self.game_list())
         self.assertEqual(len(said), 1)      # everything once, together
-        for words in ("Fillbots", "Honeybee Land", "High Score: ---"):
-            self.assertIn(words, said[0])
-        self.assertNotIn("Café", said[0])   # loaded but hidden
+        self.assertTrue(said[0].startswith("Fillbots, "), said)
+        self.assertIn("This factory builds robots., High Score: ---, Honeybee Land", said[0])
+        for hidden in ("Café", "Challenges"):
+            self.assertNotIn(hidden, said[0])
 
-    def test_game_list_waits_until_it_is_in_hand(self):
-        name = "game select karate man.pickle"
+    def test_the_game_list_waits_until_it_is_in_hand(self):
+        memory = self.game_list()
         for busy in (1, 0x101):     # coming in, an event playing
-            self.assertEqual(self.said(copy(name, [(LIST_SCENE + 0x200, busy & 0xFF),
-                                                   (LIST_SCENE + 0x201, busy >> 8)])), [])
-        said = self.said(copy(name))        # ready: the name first
-        self.assertTrue(said[0].startswith("Fillbots, This factory"), said)
+            memory.put((SCENE + 0x200, busy))
+            self.assertEqual(self.said(memory), [])
+        memory.put((SCENE + 0x200, 0))
+        self.assertEqual(len(self.said(memory)), 1)
 
-    def test_coin_key(self):
+    def test_the_coins_key(self):
         from keys import say_coins
-        for name, want in (("game select karate man.pickle", ["6 coins"]),
-                           ("list start.pickle", [])):     # not shown there
+        for memory, want in ((self.game_list(), ["6 coins"]), (Memory(system.VERSION.TITLE_SCENE), [])):
             said = []
-            ctx = types.SimpleNamespace(say=said.append, log=lambda text: None)
-            say_coins(copy(name), ctx)
+            say_coins(memory.now(), types.SimpleNamespace(say=said.append, log=lambda text: None))
             self.assertEqual(said, want)
 
-    def test_title_without_the_waiting_pause_menu(self):
-        # the list copy, with the title switched on and the file menu off
-        mem = copy("list start.pickle", [(0x3119A238, 1), (0x3119A2B8, 0)])
-        said = self.said(mem)
-        self.assertEqual(len(said), 1)
-        self.assertTrue(said[0].startswith("Press A!"))
-        self.assertNotIn("Pause", said[0])
-        self.assertNotIn("Select save data", said[0])
+    def test_not_a_screen_that_is_off_or_waits_out_of_view(self):
+        memory = Memory(system.VERSION.TITLE_SCENE)
+        _title, files, _pause, _beside = memory.screens(
+            (1, [box("T_press", "Press A!", (0, -80))]), (1, [box("T_file_top", "Select save data!", (0, 104))]),
+            (2, [box("T_top_00", "Pause!", scale=0.0)]), (2, [box("T_far", "Far away", (400, 0))]))
+        memory.put((files + layers.ON, 0), size=1)
+        self.assertEqual(self.said(memory), ["Press A!"])
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -106,7 +101,7 @@ class SpeakableTests(unittest.TestCase):
         self.assertEqual(panes.speakable(units), "Hold A now!")
 
 
-@unittest.skipUnless(HAVE_GAME and os.path.isdir(STATES), "needs the game and the recordings")
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
 class LanguageTests(unittest.TestCase):
     def test_every_language_is_told_from_its_text(self):
         texts = words.LANGUAGE.__class__
@@ -120,9 +115,6 @@ class LanguageTests(unittest.TestCase):
             mem = LiveMemory(systems.RomFile([(start, bytes(heap))]).read)
             self.assertEqual(texts().now(mem), code)
             self.assertIn("{}", words.WORDS["coins_" + code])
-
-    def test_the_recorded_game_is_english(self):
-        self.assertEqual(words.LANGUAGE.__class__().now(copy("list start.pickle")), "EN")
 
 
 class FakeTexts:
@@ -207,11 +199,11 @@ class SayingTests(unittest.TestCase):
         from game import rhythm
         from settings import BUBBLES
         rhythm.playing = lambda mem: True
-        for box in ("one_00", "two_00"):        # Fillbots, the short and the long game
+        for name in ("one_00", "two_00"):        # Fillbots, the short and the long game
             BUBBLES.value = True
-            self.assertEqual(self.play({(1, box): "1"}), [("1", True)])
+            self.assertEqual(self.play({(1, name): "1"}), [("1", True)])
             BUBBLES.value = False
-            self.assertEqual(self.play({(1, box): "1"}), [])
+            self.assertEqual(self.play({(1, name): "1"}), [])
 
     def test_the_hints_and_saving_are_settings_of_their_own(self):
         from settings import BUBBLES, HINTS, SAVING

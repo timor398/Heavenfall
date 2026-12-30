@@ -1,25 +1,19 @@
 """Where the player is in each menu (game/cursor.py), on a small made-up
-memory laid out as the game's code says, and on a real copy of the game list."""
+memory laid out as the game's code says."""
 
 import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import paths  # noqa: E402
+from made_up import A, B, C, DATA, HAVE_GAME, HEAP, HOLDER, SAVE, SCENE  # noqa: E402
 
-HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
     from game import cursor, medals, museum, shop
     from verticalblank import systems
     from verticalblank.memory import LiveMemory
-    from test_other_text import STATES, copy
     V = system.VERSION
-
-DATA, HEAP = 0x540000, 0x8000000
-HOLDER, SCENE, A, B, C, SAVE = (HEAP + 0x1000 * n for n in range(6))
 
 
 def memory(kind, words=(), bytes_=()):
@@ -56,10 +50,6 @@ class CursorTests(unittest.TestCase):
         self.assertEqual(row(1, 0, 3, (2, 0, 1)), (2, 3))      # in the row's own order
         self.assertIsNone(row(1, 5, 3, (2, 0, 1)))
         self.assertIsNone(row(0, 4))        # past the end: nothing rather than "5 of 4"
-
-    @unittest.skipUnless(HAVE_GAME and os.path.isdir(STATES), "needs the recordings")
-    def test_the_real_game_list(self):
-        self.assertEqual(cursor.position(copy("game select karate man.pickle")), (2, 4))
 
     def test_a_tower(self):
         self.assertEqual(self.at(V.TOWER_SCENE, [(SCENE + 0xF8, 4)]), (5, 5))

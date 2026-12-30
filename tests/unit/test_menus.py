@@ -7,16 +7,14 @@ import types
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from test_cursor import DATA, HAVE_GAME, HEAP, HOLDER, SAVE, SCENE  # noqa: E402
+from made_up import HAVE_GAME, HEAP, SAVE, SCENE, Memory  # noqa: E402
 
 if HAVE_GAME:
     import system
     import words
     from game import cafe, challenge, cursor, goat, layers, medals, museum, places, shop
     from game.language import game_text
-    from verticalblank import systems
     from verticalblank.context import Context
-    from verticalblank.memory import LiveMemory
     from verticalblank.options import Menu
     from verticalblank.screen import Screen
     from verticalblank.step import step
@@ -35,32 +33,6 @@ if HAVE_GAME:
     V = system.VERSION
 
 ROWS, LIST, PLACES, FIRST_ROW, FIRST_PLACE = (HEAP + 0x1000 * n for n in (6, 7, 8, 9, 10))
-JUDGES = HEAP + 0x17000
-
-
-class Memory:
-    """The parts of the game's memory a test changes as it goes."""
-
-    def __init__(self, kind):
-        # the game's own tables: its data as the game file has it, after the code
-        game = system.SYSTEM
-        start, data = game.regions["data"][0], game.code[game.rom_size:]
-        self.base = game.rom().pieces + [(start, data)]
-        self.data, self.heap = bytearray(0x10000), bytearray(0x18000)
-        known = data[DATA - start:DATA - start + len(self.data)]
-        self.data[:len(known)] = known
-        self.put((V.CURRENT_SCENE, HOLDER), (HOLDER + 4, SCENE), (SCENE, kind), (V.SAVE, SAVE),
-                 (V.JUDGES, JUDGES), (V.STAR_MARK, 9000))
-        self.put((JUDGES + medals.STAR_AT, 7), size=1)
-
-    def put(self, *pairs, size=4):
-        for addr, value in pairs:
-            area, start = (self.heap, HEAP) if addr >= HEAP else (self.data, DATA)
-            area[addr - start:addr - start + size] = value.to_bytes(size, "little")
-
-    def now(self):
-        pieces = [(DATA, bytes(self.data)), (HEAP, bytes(self.heap))]
-        return LiveMemory(systems.RomFile(pieces + self.base).read)
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")

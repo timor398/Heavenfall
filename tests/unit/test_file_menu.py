@@ -1,47 +1,34 @@
-"""The file menu on a real memory copy (recordings, not in git): the words of
-every slot and button, and going in, out and back. Skipped without it."""
+"""The file menu on made-up memory: the words of every slot and button, and
+going in, out and back."""
 
 import os
-import pickle
 import sys
 import types
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
-sys.path.insert(0, MOD)
-import paths  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from made_up import HAVE_GAME, SCENE, Memory, box  # noqa: E402
 
-STATE_FILE = os.path.join(paths.RECORDINGS, "2026-11-24 states", "list start.pickle")
-READY = os.path.exists(STATE_FILE) and paths.have_game()
-if READY:
+if HAVE_GAME:
     import system
-    from verticalblank import systems
     from verticalblank.context import Context
-    from verticalblank.memory import LiveMemory
     from verticalblank.step import step
-    from screens.file_menu import BUTTON, SLOT, STATE, FileMenu
-
-SCENE = 0x892AB00   # in that copy
+    from screens.file_menu import BUTTON, SCREEN, SLOT, STATE, FileMenu
 
 
-@unittest.skipUnless(READY, "needs the recording and the game file")
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
 class FileMenuTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        with open(STATE_FILE, "rb") as f:
-            saved = pickle.load(f)
-        starts = {"data": system.SYSTEM.regions["data"][0],
-                  "heap": system.SYSTEM.regions["heap"][0], "lin": 0x30000000}
-        cls.pieces = [(starts[k], v) for k, v in saved.items()] + system.SYSTEM.rom().pieces
-
     def memory(self, state, slot=0, button=0):
-        rom = systems.RomFile(self.pieces)
-        changed = {SCENE + STATE: bytes([state]), SCENE + SLOT: slot.to_bytes(4, "little"),
-                   SCENE + BUTTON: button.to_bytes(4, "little")}
-
-        def read(addr, n):
-            return changed[addr][:n] if addr in changed else rom.read(addr, n)
-        return LiveMemory(read)
+        """Four slots, of which the first and the last are in use."""
+        memory = Memory(system.VERSION.TITLE_SCENE)
+        boxes = [box("T_file_top", "Select save data!")]
+        for n, name in enumerate(("Ann", "", "", "Bob")):
+            boxes += [box("T_name_%02d" % n, name), box("T_nori_t_%02d" % n, "Flow"), box("T_nori_%02d" % n, str(n))]
+        boxes += [box("T_button_%02d" % n, name) for n, name in enumerate(("Start", "Change Mii", "Delete"))]
+        screen, = memory.screens((1, boxes))
+        memory.put((SCENE + STATE, state), size=1)
+        memory.put((SCENE + SLOT, slot), (SCENE + BUTTON, button), (SCENE + SCREEN, screen))
+        return memory.now()
 
     def play(self, *memories):
         said = []
@@ -56,15 +43,14 @@ class FileMenuTests(unittest.TestCase):
 
     def test_slots(self):
         self.assertEqual(self.play(*[self.memory(4, slot=i) for i in range(4)]),
-                         ["Select save data!, 1, Citra, Flow 0", "2, Flow 0", "3, Flow 0",
-                          "4, Citra, Flow 0"])
+                         ["Select save data!, 1, Ann, Flow 0", "2, Flow 1", "3, Flow 2", "4, Bob, Flow 3"])
 
     def test_list(self):
         self.assertEqual(self.play(*[self.memory(6, button=i) for i in range(3)]),
                          ["Start", "Change Mii", "Delete"])
 
     def test_in_out_and_back(self):
-        slot = "1, Citra, Flow 0"
+        slot = "1, Ann, Flow 0"
         self.assertEqual(self.play(*[self.memory(s) for s in (0, 2, 4, 5, 6, 3, 4, 1, 0, 2, 4)]),
                          ["Select save data!, " + slot, "Start", slot,
                           "Select save data!, " + slot])
