@@ -5,7 +5,9 @@ changes. On the screen a picture or the place says what the numbers are."""
 
 from game import shop
 from screens.menu import Menu, Rest
-from words import amount, local
+from screens.parts import part
+from settings import DESCRIPTION
+from words import amount, local, or_locked
 
 
 class ShopRest(Rest):
@@ -43,10 +45,11 @@ class Shop(Menu):
         if words is None:
             return []
         name, price, about = words
+        about = part(DESCRIPTION, about)
         if at.thing is None:
             return [name] + ctx.position(at.category + 1, len(shop.CATEGORIES)) + [about]
         cost = "" if price is None else amount(mem, shop.CATEGORIES[at.category].money, str(price))
-        return [name, cost] + ctx.position(at.place + 1, at.count) + [about]
+        return [or_locked(mem, name), cost] + ctx.position(at.place + 1, at.count) + [about]
 
     def row(self, at):
         return None if at.thing is None else (at.category, at.shelf)

@@ -161,21 +161,102 @@ rating_try_again_GE	Noch mal
 rating_try_again_IT	Riprova
 rating_try_again_SP	Otra vez
 # The mod's settings (Control+M). Not checked by a native speaker.
+# The parts of a line that can be turned off (screens/parts.py). They use the game's own names for the star and the flow.
+setting_medals_EN	medals in menus
+setting_medals_FR	médailles dans les menus
+setting_medals_GE	Medaillen in Menüs
+setting_medals_IT	medaglie nei menu
+setting_medals_SP	medallas en los menús
+setting_medals_about_EN	OK, Superb or Perfect after a game's name
+setting_medals_about_FR	le résultat après le nom d'un jeu
+setting_medals_about_GE	das Ergebnis nach dem Namen eines Spiels
+setting_medals_about_IT	il risultato dopo il nome di un gioco
+setting_medals_about_SP	el resultado después del nombre de un juego
+setting_stars_EN	Skill Stars in menus
+setting_stars_FR	Étoiles talent dans les menus
+setting_stars_GE	Beatsterne in Menüs
+setting_stars_IT	Stelle talento nei menu
+setting_stars_SP	Estrellas en los menús
+setting_stars_about_EN	after the name of a game where you have it
+setting_stars_about_FR	après le nom d'un jeu où vous l'avez
+setting_stars_about_GE	nach dem Namen eines Spiels, in dem du ihn hast
+setting_stars_about_IT	dopo il nome di un gioco in cui la hai
+setting_stars_about_SP	después del nombre de un juego en el que la tienes
+setting_flow_EN	your flow
+setting_flow_FR	votre rythme
+setting_flow_GE	persönlicher Rhythmus
+setting_flow_IT	senso del ritmo
+setting_flow_SP	tu ritmo
+setting_flow_about_EN	the number in the museum and the file menu
+setting_flow_about_FR	le nombre dans le musée et le menu des fichiers
+setting_flow_about_GE	die Zahl im Museum und bei den Spielständen
+setting_flow_about_IT	il numero nel museo e nel menu dei file
+setting_flow_about_SP	el número en el museo y en el menú de archivos
+setting_high_scores_EN	high scores in menus
+setting_high_scores_FR	meilleurs scores dans les menus
+setting_high_scores_GE	Highscores in Menüs
+setting_high_scores_IT	record nei menu
+setting_high_scores_SP	récords en los menús
+setting_descriptions_EN	descriptions
+setting_descriptions_FR	descriptions
+setting_descriptions_GE	Beschreibungen
+setting_descriptions_IT	descrizioni
+setting_descriptions_SP	descripciones
+setting_descriptions_about_EN	what a game, shop item, mascot or memory is about
+setting_descriptions_about_FR	de quoi parle un jeu, un article, une mascotte ou un souvenir
+setting_descriptions_about_GE	worum es bei einem Spiel, Artikel, Maskottchen oder einer Erinnerung geht
+setting_descriptions_about_IT	di cosa parla un gioco, un articolo, una mascotte o un ricordo
+setting_descriptions_about_SP	de qué trata un juego, un artículo, una mascota o un recuerdo
 setting_bubbles_EN	text bubbles in games
 setting_bubbles_FR	bulles de texte dans les jeux
 setting_bubbles_GE	Sprechblasen in Spielen
 setting_bubbles_IT	fumetti nei giochi
 setting_bubbles_SP	bocadillos de texto en los juegos
-setting_hints_EN	play or practice buttons and saving
-setting_hints_FR	boutons jouer ou s'entraîner et sauvegarde
-setting_hints_GE	Tasten für Spielen oder Üben und Speichern
-setting_hints_IT	pulsanti gioca o tutorial e salvataggio
-setting_hints_SP	botones de jugar o practicar y guardado
+setting_bubbles_about_EN	what a game writes while you play, such as speech and song words
+setting_bubbles_about_FR	ce qu'un jeu écrit pendant que vous jouez, comme les dialogues et les paroles
+setting_bubbles_about_GE	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
+setting_bubbles_about_IT	ciò che un gioco scrive mentre giochi, come dialoghi e testi delle canzoni
+setting_bubbles_about_SP	lo que un juego escribe mientras juegas, como diálogos y letras
+setting_hints_EN	button hints and saving
+setting_hints_FR	aide des boutons et sauvegarde
+setting_hints_GE	Tastenhinweise und Speichern
+setting_hints_IT	suggerimenti dei pulsanti e salvataggio
+setting_hints_SP	avisos de botones y guardado
+setting_hints_about_EN	which button plays or practices before a game, and when the game saves
+setting_hints_about_FR	quel bouton joue ou s'entraîne avant un jeu, et quand le jeu sauvegarde
+setting_hints_about_GE	welche Taste vor einem Spiel spielt oder übt, und wann das Spiel speichert
+setting_hints_about_IT	quale pulsante gioca o fa pratica prima di un gioco, e quando il gioco salva
+setting_hints_about_SP	qué botón juega o practica antes de un juego, y cuándo guarda el juego
+setting_star_beep_EN	Skill Star beep
+setting_star_beep_FR	bip de l'Étoile talent
+setting_star_beep_GE	Beatstern-Piepton
+setting_star_beep_IT	bip della Stella talento
+setting_star_beep_SP	pitido de la Estrella
+setting_star_beep_about_EN	just before the press that earns it
+setting_star_beep_about_FR	juste avant l'appui qui la fait gagner
+setting_star_beep_about_GE	kurz vor dem Druck, der ihn bringt
+setting_star_beep_about_IT	appena prima della pressione che la fa ottenere
+setting_star_beep_about_SP	justo antes de la pulsación que la consigue
+setting_sick_beats_EN	Sick Beats laughs from the side
+setting_sick_beats_FR	rires de Tempo labo selon le côté
+setting_sick_beats_GE	Kranke Beats: Lachen von der Seite
+setting_sick_beats_IT	risate di Ritmo virale dal lato
+setting_sick_beats_SP	risas de Ritmo contagioso desde el lado
+setting_sick_beats_about_EN	each virus laughs from where it comes from, up is higher and down is lower
+setting_sick_beats_about_FR	chaque virus rit de là où il vient, plus aigu en haut et plus grave en bas
+setting_sick_beats_about_GE	jedes Virus lacht von dort, woher es kommt, oben höher und unten tiefer
+setting_sick_beats_about_IT	ogni virus ride da dove arriva, più acuto in alto e più grave in basso
+setting_sick_beats_about_SP	cada virus ríe desde donde viene, más agudo arriba y más grave abajo
 setting_positions_EN	positions
 setting_positions_FR	positions
 setting_positions_GE	Positionen
 setting_positions_IT	posizioni
 setting_positions_SP	posiciones
+setting_positions_about_EN	where you are in a menu, such as 3 of 10
+setting_positions_about_FR	où vous êtes dans un menu, par exemple 3 sur 10
+setting_positions_about_GE	wo du in einem Menü bist, zum Beispiel 3 von 10
+setting_positions_about_IT	dove sei in un menu, per esempio 3 di 10
+setting_positions_about_SP	dónde estás en un menú, por ejemplo 3 de 10
 setting_on_EN	on
 setting_on_FR	activé
 setting_on_GE	an
@@ -197,7 +278,7 @@ setting_not_saved_FR	non enregistré
 setting_not_saved_GE	nicht gespeichert
 setting_not_saved_IT	non salvato
 setting_not_saved_SP	no guardado
-setting_defaults_EN	restore defaults
+setting_defaults_EN	restore default settings
 setting_defaults_FR	rétablir les réglages par défaut
 setting_defaults_GE	Standardeinstellungen wiederherstellen
 setting_defaults_IT	ripristina impostazioni predefinite
@@ -207,7 +288,7 @@ setting_defaults_sure_FR	encore {} pour rétablir
 setting_defaults_sure_GE	noch einmal {} zum Wiederherstellen
 setting_defaults_sure_IT	ancora {} per ripristinare
 setting_defaults_sure_SP	{} otra vez para restaurar
-setting_defaults_done_EN	defaults restored
+setting_defaults_done_EN	default settings restored
 setting_defaults_done_FR	réglages par défaut rétablis
 setting_defaults_done_GE	Standardeinstellungen wiederhergestellt
 setting_defaults_done_IT	impostazioni predefinite ripristinate
@@ -239,6 +320,11 @@ action_next_touch_FR	bouton tactile suivant
 action_next_touch_GE	nächste Touch-Schaltfläche
 action_next_touch_IT	pulsante touch successivo
 action_next_touch_SP	siguiente botón táctil
+action_previous_touch_EN	previous touch button
+action_previous_touch_FR	bouton tactile précédent
+action_previous_touch_GE	vorherige Touch-Schaltfläche
+action_previous_touch_IT	pulsante touch precedente
+action_previous_touch_SP	botón táctil anterior
 action_tap_touch_EN	tap touch button
 action_tap_touch_FR	toucher le bouton tactile
 action_tap_touch_GE	Touch-Schaltfläche antippen
@@ -284,26 +370,26 @@ key_ctrl_FR	Contrôle {}
 key_ctrl_GE	Steuerung {}
 key_ctrl_IT	Control {}
 key_ctrl_SP	Control {}
-key_up_EN	Up
-key_up_FR	Haut
+key_up_EN	Up arrow
+key_up_FR	Flèche haut
 key_up_GE	Pfeil hoch
-key_up_IT	Su
-key_up_SP	Arriba
-key_down_EN	Down
-key_down_FR	Bas
+key_up_IT	Freccia su
+key_up_SP	Flecha arriba
+key_down_EN	Down arrow
+key_down_FR	Flèche bas
 key_down_GE	Pfeil runter
-key_down_IT	Giù
-key_down_SP	Abajo
-key_left_EN	Left
-key_left_FR	Gauche
+key_down_IT	Freccia giù
+key_down_SP	Flecha abajo
+key_left_EN	Left arrow
+key_left_FR	Flèche gauche
 key_left_GE	Pfeil links
-key_left_IT	Sinistra
-key_left_SP	Izquierda
-key_right_EN	Right
-key_right_FR	Droite
+key_left_IT	Freccia sinistra
+key_left_SP	Flecha izquierda
+key_right_EN	Right arrow
+key_right_FR	Flèche droite
 key_right_GE	Pfeil rechts
-key_right_IT	Destra
-key_right_SP	Derecha
+key_right_IT	Freccia destra
+key_right_SP	Flecha derecha
 key_enter_EN	Enter
 key_enter_FR	Entrée
 key_enter_GE	Eingabe
@@ -314,3 +400,138 @@ key_escape_FR	Échap
 key_escape_GE	Escape
 key_escape_IT	Esc
 key_escape_SP	Escape
+# Said for the game's "???": what the player doesn't have yet, or can't go to.
+# Not checked by a native speaker.
+locked_EN	locked
+locked_FR	verrouillé
+locked_GE	gesperrt
+locked_IT	bloccato
+locked_SP	bloqueado
+# Feeding the goat: the buttons are pictures there. {} is the game's own words
+# for what they do ("Launch Turnip"). Not checked by a native speaker.
+circle_pad_down_EN	pull the Circle Pad down and let go: {}
+circle_pad_down_FR	pad circulaire vers le bas, puis relâcher : {}
+circle_pad_down_GE	Schiebepad nach unten ziehen und loslassen: {}
+circle_pad_down_IT	pad scorrevole in basso, poi rilasciare: {}
+circle_pad_down_SP	botón deslizante hacia abajo y soltar: {}
+left_or_right_EN	Left or Right: {}
+left_or_right_FR	Gauche ou Droite : {}
+left_or_right_GE	Links oder Rechts: {}
+left_or_right_IT	Sinistra o Destra: {}
+left_or_right_SP	Izquierda o Derecha: {}
+# The settings' page with the keys, and the names of keys a player can choose.
+setting_keys_EN	keys
+setting_keys_FR	touches
+setting_keys_GE	Tasten
+setting_keys_IT	tasti
+setting_keys_SP	teclas
+setting_submenu_EN	submenu
+setting_submenu_FR	sous-menu
+setting_submenu_GE	Untermenü
+setting_submenu_IT	sottomenu
+setting_submenu_SP	submenú
+keys_press_EN	press the new key for {}, {} cancels
+keys_press_FR	appuyez sur la nouvelle touche pour {}, {} annule
+keys_press_GE	neue Taste für {} drücken, {} bricht ab
+keys_press_IT	premi il nuovo tasto per {}, {} annulla
+keys_press_SP	pulsa la nueva tecla para {}, {} cancela
+keys_unknown_EN	that key can't be used
+keys_unknown_FR	cette touche ne peut pas être utilisée
+keys_unknown_GE	diese Taste geht nicht
+keys_unknown_IT	questo tasto non si può usare
+keys_unknown_SP	esa tecla no se puede usar
+keys_taken_EN	{} is already {}
+keys_taken_FR	{} est déjà {}
+keys_taken_GE	{} ist schon {}
+keys_taken_IT	{} è già {}
+keys_taken_SP	{} ya es {}
+keys_none_EN	no key
+keys_none_FR	aucune touche
+keys_none_GE	keine Taste
+keys_none_IT	nessun tasto
+keys_none_SP	ninguna tecla
+keys_emulator_EN	{} uses it too
+keys_emulator_FR	{} l'utilise aussi
+keys_emulator_GE	{} benutzt sie auch
+keys_emulator_IT	{} lo usa già
+keys_emulator_SP	{} también la usa
+keys_clash_EN	{} uses these keys of the mod too: {}. Change them in the settings: {}
+keys_clash_FR	{} utilise aussi ces touches du mod : {}. Changez-les dans les réglages : {}
+keys_clash_GE	{} benutzt diese Tasten des Mods auch: {}. Ändern in den Einstellungen: {}
+keys_clash_IT	{} usa anche questi tasti della mod: {}. Cambiali nelle impostazioni: {}
+keys_clash_SP	{} también usa estas teclas del mod: {}. Cámbialas en los ajustes: {}
+keys_defaults_EN	restore default keys
+keys_defaults_FR	rétablir les touches par défaut
+keys_defaults_GE	Standardtasten wiederherstellen
+keys_defaults_IT	ripristina i tasti predefiniti
+keys_defaults_SP	restaurar las teclas predeterminadas
+keys_defaults_done_EN	default keys restored
+keys_defaults_done_FR	touches par défaut rétablies
+keys_defaults_done_GE	Standardtasten wiederhergestellt
+keys_defaults_done_IT	tasti predefiniti ripristinati
+keys_defaults_done_SP	teclas predeterminadas restauradas
+action_help_EN	key help
+action_help_FR	aide des touches
+action_help_GE	Tastenhilfe
+action_help_IT	guida ai tasti
+action_help_SP	ayuda de teclas
+key_page_up_EN	Page Up
+key_page_up_FR	Page précédente
+key_page_up_GE	Bild auf
+key_page_up_IT	Pagina su
+key_page_up_SP	Re Pág
+key_page_down_EN	Page Down
+key_page_down_FR	Page suivante
+key_page_down_GE	Bild ab
+key_page_down_IT	Pagina giù
+key_page_down_SP	Av Pág
+key_home_EN	Home
+key_home_FR	Origine
+key_home_GE	Pos 1
+key_home_IT	Inizio
+key_home_SP	Inicio
+key_end_EN	End
+key_end_FR	Fin
+key_end_GE	Ende
+key_end_IT	Fine
+key_end_SP	Fin
+key_semicolon_EN	Semicolon
+key_semicolon_FR	Point-virgule
+key_semicolon_GE	Semikolon
+key_semicolon_IT	Punto e virgola
+key_semicolon_SP	Punto y coma
+key_comma_EN	Comma
+key_comma_FR	Virgule
+key_comma_GE	Komma
+key_comma_IT	Virgola
+key_comma_SP	Coma
+key_period_EN	Period
+key_period_FR	Point
+key_period_GE	Punkt
+key_period_IT	Punto
+key_period_SP	Punto
+key_slash_EN	Slash
+key_slash_FR	Barre oblique
+key_slash_GE	Schrägstrich
+key_slash_IT	Barra
+key_slash_SP	Barra
+key_apostrophe_EN	Apostrophe
+key_apostrophe_FR	Apostrophe
+key_apostrophe_GE	Apostroph
+key_apostrophe_IT	Apostrofo
+key_apostrophe_SP	Apóstrofo
+key_backslash_EN	Backslash
+key_backslash_FR	Barre oblique inverse
+key_backslash_GE	Umgekehrter Schrägstrich
+key_backslash_IT	Barra rovesciata
+key_backslash_SP	Barra invertida
+key_left_bracket_EN	Left bracket
+key_left_bracket_FR	Crochet gauche
+key_left_bracket_GE	Eckige Klammer auf
+key_left_bracket_IT	Parentesi quadra aperta
+key_left_bracket_SP	Corchete izquierdo
+key_right_bracket_EN	Right bracket
+key_right_bracket_FR	Crochet droit
+key_right_bracket_GE	Eckige Klammer zu
+key_right_bracket_IT	Parentesi quadra chiusa
+key_right_bracket_SP	Corchete derecho

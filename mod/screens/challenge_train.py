@@ -6,12 +6,14 @@ stop and for each game chosen there."""
 import system
 from game import challenge, scene
 from screens.other_text import OtherText
+from settings import DESCRIPTION
 
 NAME = challenge.PAGE[0]
 
 
 class ChallengeTrain(OtherText):
     name = "Challenge Train"
+    PARTS = {"explainT": DESCRIPTION}
     MINE = set(challenge.PAGE) | {"position"}
 
     def __init__(self):

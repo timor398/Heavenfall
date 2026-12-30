@@ -4,6 +4,9 @@ import system
 from game import collection, cursor
 from game.language import game_text
 from screens.menu import Menu
+from screens.parts import part
+from settings import DESCRIPTION
+from words import or_locked
 
 
 class Mascots(Menu):
@@ -19,4 +22,4 @@ class Mascots(Menu):
         labels, position = at
         name, about = (game_text(mem, "game_info.msbt", label) for label in labels)
         # both are "???" for one the player doesn't have: once is enough
-        return [name] + (ctx.position(*position) if position else []) + ([about] if about != name else [])
+        return [or_locked(mem, name)] + (ctx.position(*position) if position else []) + ([part(DESCRIPTION, about)] if about != name else [])

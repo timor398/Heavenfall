@@ -15,18 +15,19 @@ that has no file of its own. Comes last in SCREENS.
 - After a box laid over the screen (pause menu, question, talk choice),
   what is still there is not said again.
 - Numbers the game draws as pictures (PICTURES) are taken as one more text.
-- A setting (SAY_BUBBLES) turns off what a rhythm game writes while it is
+- A setting (BUBBLES) turns off what a rhythm game writes while it is
   played for real, and the practice lines the game says out loud. Another
-  (SAY_HINTS) turns off "Saving..." and the play and practice buttons."""
+  (HINTS) turns off "Saving..." and the play and practice buttons."""
 
 import paths
-from verticalblank.options import Switch
 from verticalblank.screen import Screen
 from verticalblank.systems import EmulatorError
 
 from game import animations, layers, medals, results, rhythm, scene, talk
 from game.language import QuietLines
 from screens.after_results import AFTER_RESULTS
+from screens.parts import off
+from settings import BUBBLES, HINTS
 from words import local
 
 # Said only when it changes, not when it appears: box -> our words for it.
@@ -35,11 +36,8 @@ ON_CHANGE = {"moneyT": "coins"}
 # which is only there to find it by eye; "Fin.", Blue Birds' end card, when the
 # end is clear by ear.
 NEVER = {"T_icon_you", "T_fin"}
-# The player's settings, in main.py's MENU
-SAY_BUBBLES = Switch("bubbles", True)
-SAY_HINTS = Switch("hints", True)
 # When a line in data/quiet_lines.txt is quiet: always, or while its setting is off
-WHEN = {"never": None, SAY_BUBBLES.name: SAY_BUBBLES, SAY_HINTS.name: SAY_HINTS}
+WHEN = {"never": None, BUBBLES.name: BUBBLES, HINTS.name: HINTS}
 
 
 def in_our_words(read):
@@ -67,6 +65,7 @@ class OtherText(Screen):
     # takes it down (a second). Longer is a mistake in the mod.
     BUILDING = 60
 
+    PARTS = {}      # box name -> which part it is (screens/parts.py), for those the player can turn off
     counts = {}     # ON_CHANGE box name -> its last words, one for all readers: kept over screens
 
     def __init__(self, without=(), waits=False):
@@ -147,11 +146,11 @@ class OtherText(Screen):
 
     def left_out(self, mem):
         """The boxes and the lines not said now."""
-        boxes, lines = NEVER | talk.boxes(mem), set()
+        boxes, lines = NEVER | talk.boxes(mem) | off(self.PARTS), set()
         for when, setting in WHEN.items():
             if setting is None or not setting.value:
                 lines |= self.quiet.get(mem, when)
-        if not SAY_BUBBLES.value and rhythm.playing(mem):
+        if not BUBBLES.value and rhythm.playing(mem):
             boxes |= rhythm.BUBBLES
         return boxes, lines
 

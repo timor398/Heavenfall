@@ -5,6 +5,9 @@ import system
 from game import collection, cursor
 from game.language import game_text
 from screens.menu import Menu
+from screens.parts import part
+from settings import DESCRIPTION
+from words import or_locked
 
 
 class Memories(Menu):
@@ -18,5 +21,5 @@ class Memories(Menu):
 
     def parts(self, mem, ctx, at):
         (name, about), position = at
-        return ([game_text(mem, collection.COFFEE, name)] + (ctx.position(*position) if position else [])
-                + [game_text(mem, collection.COFFEE, about)])
+        return ([or_locked(mem, game_text(mem, collection.COFFEE, name))] + (ctx.position(*position) if position else [])
+                + [part(DESCRIPTION, game_text(mem, collection.COFFEE, about))])

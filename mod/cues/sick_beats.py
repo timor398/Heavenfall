@@ -6,10 +6,14 @@ Viruses that laugh together each get their own turn.
 Right: from the right. Left: from the left. Up: higher, in the middle.
 Down: lower, in the middle. Change them in TURNS below.
 
+With the setting off every laugh is the game's own again, also when it is
+turned off during the game.
+
 A sound, not speech, so it runs in watch(), next to whatever screen reads
 the texts (practice, pause)."""
 
 from game import scene, sick_beats
+from settings import SICK_BEATS
 from verticalblank.memory import Settled
 from verticalblank.screen import Screen
 
@@ -45,6 +49,12 @@ class SickBeats(Screen):
         if here is None:
             self.last, self.turned = None, ()
             self.next.reset()
+            return
+        if not SICK_BEATS.value:
+            self.last, self.turned = None, ()
+            self.next.reset()
+            for addr, data in sick_beats.middle_writes(mem):
+                ctx.write(addr, data, "the game's own laughs again")
             return
         self.check(ctx, sick_beats.viruses(mem, here))
         self.turn(mem, ctx, here)

@@ -1,11 +1,14 @@
 """The mod's own keys (while the emulator is in front).
 
-F1: the keys that work now. Control+M: the mod's settings, which have the
+Control+F1: the keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
-N, M: the touch buttons of the screen showing. N steps to the next and says
-its name in the game's words, M taps the one last said on that screen, also
-after going away and back. With none said there yet M does nothing. The tap
+Control+Right, Control+Left, Enter: the touch buttons, on a screen that has
+them. The arrows step through them and say each name in the game's words, Enter
+taps the one last said on that screen, also after going away and back. With
+none said there yet Enter does nothing. The kit keeps the arrows from the game
+meanwhile (runner.hold_back); Enter reaches it, as RetroArch's Start,
+which does nothing on those screens. The tap
 says nothing: the button's own sound and what comes next tell."""
 
 from game import layers, sound, touch
@@ -27,7 +30,7 @@ def say_coins(mem, ctx):
 
 
 class TouchKeys:
-    """Every page keeps its own chosen button, so that M taps it again when
+    """Every page keeps its own chosen button, so that Enter taps it again when
     the player comes back there. It is found by its name, or else by its place
     on screen, as a finger would: a toggle (the Café's voice icon) swaps in
     another button with other words at the same place."""
@@ -44,13 +47,13 @@ class TouchKeys:
         by_place = (i for i, (_name, button) in enumerate(found) if touch.place(mem, button) == place)
         return next(by_name, next(by_place, None))
 
-    def step(self, mem, ctx):
+    def step(self, mem, ctx, by=1):
         page, found = touch.page(mem)
         if not found:
             ctx.log("KEY touch: no touch button here")
             return
         last = self.at(mem, page, found)
-        at = 0 if last is None else (last + 1) % len(found)
+        at = min(by, 0) % len(found) if last is None else (last + by) % len(found)
         name, button = found[at]
         self.chosen[page] = (name, touch.place(mem, button))
         ctx.log("KEY touch %d of %d: %s" % (at + 1, len(found), name))
@@ -83,8 +86,9 @@ TOUCH = TouchKeys()
 def groups(menu):
     """All the keys. The settings first: open, they have their keys."""
     return [menu.keys(),
+            Group("touch", [Action("next_touch", "ctrl_right", TOUCH.step),
+                            Action("previous_touch", "ctrl_left", lambda mem, ctx: TOUCH.step(mem, ctx, -1)),
+                            Action("tap_touch", "enter", TOUCH.tap, shared=True)], live=lambda mem: bool(touch.buttons(mem))),
             Group("always", [Action("coins", "c", say_coins),
-                             Action("next_touch", "n", TOUCH.step),
-                             Action("tap_touch", "m", TOUCH.tap),
                              Action("settings", "ctrl_m", menu.toggle),
-                             Action("help", "f1", say_keys)])]
+                             Action("help", "ctrl_f1", say_keys)])]

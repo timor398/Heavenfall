@@ -94,15 +94,18 @@ def words_at(mem, address, part=INFO):
     return game_text(mem, part, label_at(mem, address))
 
 
+def star_words(mem, game):
+    """The game's "Skill Star" for a rhythm game whose star is won, else ""."""
+    return game_text(mem, LAYOUT, "epilogue_commonD_sub_star_T") if medals.has_star(mem, game) else ""
+
+
 def game_words(mem, game):
-    """{what: words} of a rhythm game: its name, description, high score, its
-    Skill Star if that is won, and that it has no practice."""
+    """{what: words} of a rhythm game: its name, description, high score,
+    and that it has no practice."""
     row, score = V.GAME_TABLE + GAME_SIZE * game, medals.score(mem, game)
     out = {"name": words_at(mem, row + GAME_NAME), "about": words_at(mem, row + GAME_ABOUT),
            "score": game_text(mem, MAP, "map_best_score_no_play") if score is None
            else game_text(mem, MAP, "map_best_score", {SCORE: str(score)})}
-    if medals.has_star(mem, game):
-        out["star"] = game_text(mem, LAYOUT, "epilogue_commonD_sub_star_T")     # "Skill Star"
     if not mem.u8(row + GAME_PRACTICE):
         out["no practice"] = game_text(mem, LAYOUT, "map_gameExplain_roomD_practiceT")
     return out
@@ -119,6 +122,12 @@ def gate_words(mem, gate):
             "cost": game_text(mem, INFO, "gate_state_clear") if cleared
             else game_text(mem, MAP, "map_gate_money", {COST: str(mem.u32(row + GATE_COST))}),
             "about": words_at(mem, row + GATE_ABOUT)}
+
+
+def is_locked(mem, place):
+    """Does the game refuse to go in here, with its sound? Only a tower can be
+    closed while the cursor gets there (0037ABD0, 002538E4)."""
+    return place.kind == TOWER and mem.u8(medals.file(mem) + medals.TOWER_PROGRESS + place.number) == 0
 
 
 def words(mem, place):

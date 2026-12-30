@@ -3,7 +3,7 @@ A name with a line per language (coins_EN, coins_FR, ...) is said in the
 language the game runs in, English if that has no line."""
 
 import paths
-from game.language import LANGUAGE
+from game.language import LANGUAGE, game_text
 from verticalblank.words import Words
 
 FALLBACK = "EN"
@@ -34,6 +34,12 @@ WORDS = LanguageWords(paths.WORDS)
 def local(mem, name):
     language = LANGUAGE.now(mem) or FALLBACK
     return WORDS.get("%s_%s" % (name, language)) or WORDS["%s_%s" % (name, FALLBACK)]
+
+
+def or_locked(mem, words):
+    """Our "locked" for the game's "???", which it writes for all the player
+    doesn't have yet; other words as they are."""
+    return local(mem, "locked") if words == game_text(mem, "coffee.msbt", "museum_question_name") else words
 
 
 COUNTED = ("coins", "flow_balls", "turnips", "silver_turnips", "gold_turnips")

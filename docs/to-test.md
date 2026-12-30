@@ -6,6 +6,19 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Control+M: the Skill Star beep is a volume now, and beeps when you
+      change it. Loud enough over the music at 50, and is 10 still of use? Off
+      was heard to be silent when it was still a switch (2026-12-30).
+- [ ] Control+M: the Sick Beats laughs can be turned off, also in the middle
+      of a game: the next laughs are then the game's own (2026-12-30).
+- [ ] Control+M: most settings now say what they do, after the value. Clear
+      enough, or too long? "Button hints and saving" was "play or practice
+      buttons and saving" (2026-12-30).
+- [ ] Control+M, keys: give an action another key with Enter and that key, and
+      use it. A key that is taken is swapped, F says RetroArch uses it too,
+      Escape goes back. Still right after starting the mod again? Only tested
+      without the game. The key names in the other languages are not checked by
+      a native speaker (2026-12-30).
 - [ ] Practice texts and the towers now say every button: "Control Pad", "Up",
       "Down", "Left", "Right". They were left out: "press to catch". Hear it in
       a practice with buttons, such as Marching Orders or Space Dance. Not seen
@@ -37,9 +50,30 @@ background, only when the user says go; it talks over NVDA).
       and after the pause menu? "Café, Challenges, Open Map"
       waits behind it (2026-12-28).
 
-- [ ] Control+M, "play or practice buttons and saving": off, there is no
+- [ ] Control+M, "button hints and saving": off, there is no
       "Saving..." and no "X: Play game, A: Practice" before a game, and a
       practice still says what to press (2026-12-29).
+- [ ] Control+M: medals, Skill Stars, your flow, high scores and descriptions
+      can each be turned off in the menus (2026-12-30).
+- [ ] Museum: the result and the Skill Star after a game's name, as on the
+      game list: "Sneaky Spirits, Superb, Skill Star" (2026-12-30).
+- [ ] Museum, View Epilogue: only the card you are on, "Superb, Who needs
+      rockets?!", no longer all three at once (2026-12-30).
+- [ ] "locked" instead of "???", in the museum, the Café, the shop, the badges,
+      the mascots and the memories, and on the game list after the name of a
+      tower that can't be entered yet: the hand towers, Tibby's Mom
+      (2026-12-30).
+- [ ] Feeding the goat: the help line with its buttons, "18 turnips" at a
+      launch, "40%" when the gauge stops, "LV 2, 20%" at a new level, and Left
+      and Right for silver and gold turnips and coins. Is the percent after
+      each turnip too much? Real Turnip Fever hasn't been played (2026-12-30).
+- [ ] Museum, the page of a game: opening it says the score, "Skill Star" and
+      the first choice, no longer the name twice. Left and Right go through its
+      three or four choices, each with its place. What you don't have says what it is: "Rhythm Item,
+      locked", "Play Music, locked".
+      Closing a paper, the music or the epilogue says the choice again, and B
+      back to the row says the name without the land. Checked live by pressing
+      in four games and a gate (2026-12-30).
 - [ ] Museum: going to another row, the land, gate, tower or shelf comes
       before the name (2026-12-29).
 - [ ] All other menus, now from their own cursor too: Café, Challenge Land's
@@ -91,7 +125,7 @@ background, only when the user says go; it talks over NVDA).
       (2026-12-29). Two "???" next to each other are both
       said. After buying: "Thank you!" and what is left (2026-12-28).
 - [ ] Control+M: the settings open, say "text bubbles in games, on", and
-      arrows, Enter and Escape don't reach the game. F1 says the mod's keys.
+      arrows, Enter and Escape don't reach the game. Control+F1 says the mod's keys.
       Still set after a restart of the mod (2026-12-28).
 - [ ] Text bubbles off: nothing read during a real game, its practice still
       read. Any bubble that still comes through: which game? (2026-12-28)

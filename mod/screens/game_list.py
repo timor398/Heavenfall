@@ -3,15 +3,11 @@ signs to the other world. Says the land when that changed, the name, the result,
 the Skill Star if won, the place in its row, then the rest of its page."""
 
 import system
-from game import cursor, medals, places
+from game import cursor, places
 from screens.menu import Menu
+from screens.parts import part, won
+from settings import DESCRIPTION, HIGH_SCORE
 from words import local
-
-
-def rating(mem, place):
-    """Our words for the result of a rhythm game, "" for other places."""
-    name = medals.rating(mem, place.number) if place.kind == places.GAME else None
-    return local(mem, name) if name else ""
 
 
 class GameList(Menu):
@@ -28,9 +24,12 @@ class GameList(Menu):
         if not words.get("name"):
             return []
         position = cursor.position(mem) if at.kind != places.WAY else None
-        return [words["name"], rating(mem, at), words.get("star", "")] + (
+        locked = local(mem, "locked") if places.is_locked(mem, at) else ""
+        medal = won(mem, at.number) if at.kind == places.GAME else []
+        return [words["name"], locked] + medal + (
             ctx.position(*position) if position else []) + [
-            words.get(what, "") for what in ("game", "level", "cost", "about", "score")]
+            words.get(what, "") for what in ("game", "level", "cost")] + [
+            part(DESCRIPTION, words.get("about", "")), part(HIGH_SCORE, words.get("score", ""))]
 
     def row(self, at):
         return at.land

@@ -5,7 +5,7 @@ picture says what the numbers are."""
 from game import cafe, cursor, layers
 from game.language import game_text
 from screens.menu import Menu, Rest
-from words import amount, local
+from words import amount, local, or_locked
 
 
 class CafeRest(Rest):
@@ -33,7 +33,7 @@ class Cafe(Menu):
         return cafe.counter(mem)
 
     def parts(self, mem, ctx, at):
-        name, position = game_text(mem, "coffee.msbt", at.label), cursor.position(mem)
+        name, position = or_locked(mem, game_text(mem, "coffee.msbt", at.label)), cursor.position(mem)
         if self.last and self.last[:2] == at[:2]:
             return [name]       # the same counter: the last turnips are picked
         return [name] + (ctx.position(*position) if position else []) + self.counts(mem, at)

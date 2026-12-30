@@ -2,9 +2,10 @@
 Skill Star if won, the floor, then the rest of the game's page."""
 
 import system
-from game import cursor, medals, places
+from game import cursor, places
 from screens.menu import Menu
-from words import local
+from screens.parts import part, won
+from settings import DESCRIPTION, HIGH_SCORE
 
 
 class Tower(Menu):
@@ -19,7 +20,7 @@ class Tower(Menu):
         words = places.words(mem, at)
         if not words.get("name"):
             return []
-        rating, position = medals.rating(mem, at.number), cursor.position(mem)
-        return ([words["name"], local(mem, rating) if rating else "", words.get("star", "")]
+        position = cursor.position(mem)
+        return ([words["name"]] + won(mem, at.number)
                 + (ctx.position(*position) if position else [])
-                + [words.get(what, "") for what in ("about", "score", "no practice")])
+                + [part(DESCRIPTION, words["about"]), part(HIGH_SCORE, words["score"]), words.get("no practice", "")])

@@ -3,7 +3,7 @@
 # quiet, a tab, and a note (the English words). When it is quiet:
 #   never     never read
 #   bubbles   quiet while "text bubbles in games" is off
-#   hints     quiet while "play or practice buttons and saving" is off
+#   hints     quiet while "button hints and saving" is off
 # It works in every language: the mod looks the words up in the language being
 # played. Delete a line to have it always read. What a practice says to press
 # must always be read, so never put such a line here.

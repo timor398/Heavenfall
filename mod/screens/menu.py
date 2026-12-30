@@ -97,6 +97,10 @@ class Menu(Screen):
         self.keep = getattr(ctx.active, "overlay", False) and not getattr(ctx.active, "talks", False)
         self.rest.on_exit(ctx)
 
+    def answers(self, at):
+        """Is this new place the answer to a press? Only then it cuts off speech."""
+        return True
+
     def arriving(self, mem):
         """Is the player still coming in, so that the place is known soon?"""
         return False
@@ -123,10 +127,11 @@ class Menu(Screen):
             parts = [part for part in self.row_words(mem, ctx, at) if part] + parts
         if self.at(mem) != at:
             return      # read in the middle of a move, the row changed and the place not yet: next poll
+        answers = self.answers(at)
         self.last = at
         self.rest.moved()
         if not parts:
             ctx.log("%s: no words for %s" % (self.name, at))
             return
-        ctx.announce(parts, "%s: {}" % self.name.upper(), interrupt=not AFTER_RESULTS.waiting)
+        ctx.announce(parts, "%s: {}" % self.name.upper(), interrupt=answers and not AFTER_RESULTS.waiting)
         AFTER_RESULTS.waiting = False

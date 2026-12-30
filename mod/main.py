@@ -22,7 +22,6 @@ if __name__ == "__main__":
     paths.wait_for_game(lambda: Speech().say(_words["mod_name"] + ", " + _words["waiting_for_game"]),
                         print)
 
-from verticalblank.options import Menu  # noqa: E402
 from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402
 from cues.sick_beats import SickBeats  # noqa: E402
@@ -34,10 +33,11 @@ from screens.challenge_list import ChallengeList  # noqa: E402
 from screens.challenge_train import ChallengeTrain  # noqa: E402
 from screens.file_menu import FileMenu  # noqa: E402
 from screens.game_list import GameList  # noqa: E402
+from screens.goat import Goat  # noqa: E402
 from screens.mascots import Mascots  # noqa: E402
 from screens.memories import Memories  # noqa: E402
 from screens.museum import Museum  # noqa: E402
-from screens.other_text import SAY_BUBBLES, SAY_HINTS, OtherText  # noqa: E402
+from screens.other_text import OtherText  # noqa: E402
 from screens.pause import Pause  # noqa: E402
 from screens.question import Question  # noqa: E402
 from screens.shop import Shop  # noqa: E402
@@ -45,6 +45,7 @@ from screens.talk_choice import TalkChoice  # noqa: E402
 from screens.talk_line import TalkLine  # noqa: E402
 from screens.skip import Skip  # noqa: E402
 from screens.tower import Tower  # noqa: E402
+from settings import MENU  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from words import WORDS  # noqa: E402
 from game import layers, panes, reward, scene, skill_star, tickflow  # noqa: E402
@@ -57,9 +58,8 @@ BLOCKS = []     # reads are live (System.live)
 # - After it only sounds, in watch().
 SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
-           Badges(), Mascots(), Memories(), OtherText(),
+           Goat(), Badges(), Mascots(), Memories(), OtherText(),
            SickBeats(), SkillStar()]
-MENU = Menu([SAY_BUBBLES, SAY_HINTS], paths.SETTINGS)   # the player's settings (the kit's options.py)
 KEYS = keys.groups(MENU)
 # The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": layers.view, "panes": panes.view, "scene": scene.view, "star": skill_star.view,

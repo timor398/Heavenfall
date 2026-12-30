@@ -43,6 +43,7 @@ ENDINGS = {0x406020: 0x4062B0, 0x4062BC: 0x406794}
 TOUCH_ICON = 0x4F14B4       # kind: the touch buttons (game list icons, the Café, the settings)
 CAFE_SCENE = 0x4F05E4
 SHOP_SCENE = 0x4EFD7C
+GOAT_SCENE = 0x4F10E8      # kind: feeding the goat
 MUSEUM_SCENE = 0x4F0728
 BADGE_SCENE = 0x4F0124
 MEMORIES_SCENE = 0x4F0268

@@ -10,6 +10,8 @@ from verticalblank.memory import Settled
 from verticalblank.screen import Screen
 
 from game import panes, scene
+from screens.parts import part
+from settings import FLOW as FLOW_PART
 
 KIND = system.VERSION.TITLE_SCENE
 STATE, SLOT, BUTTON, SCREEN = 0xA4, 0xAC, 0xB0, 0xB8    # in the scene object
@@ -66,7 +68,7 @@ class FileMenu(Screen):
             parts = [words(TITLE)] if self.title else []
             # the slot's number is its place too: "2 of 4", or only "2"
             parts += (ctx.position(now[1] + 1, COUNT[SLOTS]) or [str(now[1] + 1)]) + [
-                words(NAME), (words(FLOW) + " " + words(SCORE)).strip()]
+                words(NAME), part(FLOW_PART, (words(FLOW) + " " + words(SCORE)).strip())]
             self.title = False
         else:
             parts = [words(CHOICE)] + ctx.position(now[1] + 1, COUNT[LIST])

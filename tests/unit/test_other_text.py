@@ -14,6 +14,7 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 STATES = os.path.join(paths.RECORDINGS, "2026-11-24 states")
 if HAVE_GAME:
+    import settings
     import system
     import words
     from game import panes, scene
@@ -160,7 +161,7 @@ class SayingTests(unittest.TestCase):
         self.addCleanup(setattr, rhythm, "playing", rhythm.playing)
         rhythm.playing = lambda mem: False
         from screens import other_text
-        for setting in (other_text.SAY_BUBBLES, other_text.SAY_HINTS):
+        for setting in (settings.BUBBLES, settings.HINTS):
             self.addCleanup(setattr, setting, "value", setting.value)
         pictures = other_text.PICTURES
         other_text.PICTURES = {}
@@ -192,35 +193,35 @@ class SayingTests(unittest.TestCase):
 
     def test_bubbles_in_the_real_game_are_a_setting(self):
         from game import rhythm
-        from screens.other_text import SAY_BUBBLES
+        from settings import BUBBLES
         bubble, banner = (1, "window_T"), (1, "TextBox_00")
         shown = {bubble: "Yay!", banner: "Go for Perfect!"}
         for on, playing, said in ((True, True, "Yay!, Go for Perfect!"),
                                   (False, True, "Go for Perfect!"),     # not the game's own bubble
                                   (False, False, "Yay!, Go for Perfect!")):     # the practice
-            SAY_BUBBLES.value = on
+            BUBBLES.value = on
             rhythm.playing = lambda mem, playing=playing: playing
             self.assertEqual(self.play(shown), [(said, True)])
 
     def test_the_factorys_number_is_one_of_the_bubbles(self):
         from game import rhythm
-        from screens.other_text import SAY_BUBBLES
+        from settings import BUBBLES
         rhythm.playing = lambda mem: True
         for box in ("one_00", "two_00"):        # Fillbots, the short and the long game
-            SAY_BUBBLES.value = True
+            BUBBLES.value = True
             self.assertEqual(self.play({(1, box): "1"}), [("1", True)])
-            SAY_BUBBLES.value = False
+            BUBBLES.value = False
             self.assertEqual(self.play({(1, box): "1"}), [])
 
     def test_the_hints_are_a_setting_of_their_own(self):
-        from screens.other_text import SAY_BUBBLES, SAY_HINTS
+        from settings import BUBBLES, HINTS
         title = {(1, "logo_00"): "Karate Man", (2, "T_x"): "X: Play game", (2, "T_a"): "A: Practice"}
         for bubbles in (True, False):
-            SAY_BUBBLES.value = bubbles
-            SAY_HINTS.value = True
+            BUBBLES.value = bubbles
+            HINTS.value = True
             self.assertEqual(self.play(title), [("Karate Man, X: Play game, A: Practice", True)])
             self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [("Saving...", True)])
-            SAY_HINTS.value = False
+            HINTS.value = False
             self.assertEqual(self.play(title), [("Karate Man", True)])
             self.assertEqual(self.play({(2, "T_save"): "Saving..."}), [])
             # what a practice says to press is always read
@@ -233,10 +234,10 @@ class SayingTests(unittest.TestCase):
                          [("Entrance", True), ("Campaign", True), ("Entrance", True), ("Campaign", True)])
 
     def test_practice_lines_the_game_says_itself_follow_the_setting(self):
-        from screens.other_text import SAY_BUBBLES
+        from settings import BUBBLES
         count = {(1, "window_T"): "One flipper-roll!"}
         for on, said in ((True, [("One flipper-roll!", True)]), (False, [])):
-            SAY_BUBBLES.value = on
+            BUBBLES.value = on
             self.assertEqual(self.play(count), said)
         self.assertEqual(self.play({(1, "window_T"): "Very nice."}), [("Very nice.", True)])
 

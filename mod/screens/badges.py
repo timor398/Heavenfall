@@ -4,6 +4,7 @@ import system
 from game import collection, cursor
 from game.language import game_text
 from screens.menu import Menu
+from words import or_locked
 
 
 class Badges(Menu):
@@ -17,4 +18,4 @@ class Badges(Menu):
 
     def parts(self, mem, ctx, at):
         label, position = at
-        return [game_text(mem, "game_info.msbt", label)] + (ctx.position(*position) if position else [])
+        return [or_locked(mem, game_text(mem, "game_info.msbt", label))] + (ctx.position(*position) if position else [])

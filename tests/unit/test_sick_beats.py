@@ -15,6 +15,7 @@ HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
     from cues.sick_beats import SickBeats
+    from settings import SICK_BEATS
     from game import sick_beats, sound, tickflow
     from verticalblank.memory import Memory
 
@@ -140,6 +141,16 @@ class SickBeatsTests(unittest.TestCase):
     def test_a_turned_laugh_is_turned_again(self):
         up = sick_beats.score([(64, 7)] * 4)
         self.assertEqual(self.turned([(3, 0)], [(0, 40.0, True)], score=up, count=2), [(0, 0)])
+
+    def test_off(self):
+        """The game's own laugh is left alone, a turned one goes back."""
+        self.addCleanup(setattr, SICK_BEATS, "value", True)
+        SICK_BEATS.value = False
+        viruses, waits = [(1, 0)], [(0, 40.0, True)]
+        self.assertEqual(self.turned(viruses, waits), [])
+        self.assertEqual(self.turned(viruses, waits, score=sick_beats.score([(64, 7)] * 4)), [sick_beats.MIDDLE])
+        self.assertEqual(self.turned(viruses, waits, score=sick_beats.score([sick_beats.MIDDLE] * 4)), [])
+        self.assertEqual(self.turned(viruses, waits, score=bytes(72)), [])
 
     def play(self, *memories):
         cue, ctx = SickBeats(), Ctx()

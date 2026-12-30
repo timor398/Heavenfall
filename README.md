@@ -26,6 +26,11 @@ below). Reports are very welcome.
 - The Challenge Train: the chosen challenge and its goal.
 - The shop: what each thing is and costs, the shelf you are at, and the coins
   or Flow Balls you have.
+- The museum: each game, and on its page your score and what you can open.
+- Feeding the goat: what you launch and how much is left, how full the goat's
+  gauge is, and its level. Pull the Circle Pad down about two thirds and let
+  go to launch; Left and Right change what you launch.
+- What you don't have yet is said as "locked", where the game shows "???".
 - Other screens: any text that appears or changes is read.
 
 Sounds the mod adds in the rhythm games:
@@ -99,16 +104,19 @@ you restart it or the emulator.
 The mod's keys work only while the emulator's window is in front, and only
 as written here: not with an extra Shift, Control, Alt or the NVDA key. The
 emulator gets the key press too, so these keys should not be set to anything
-in your emulator. (RetroArch opens its own menu with F1 unless you change
-that.)
+in your emulator.
+If one is, the mod says so once at the start.
+You can give the mod other keys in its settings. Keys with Control are safe:
+while you hold Control the mod keeps them from RetroArch and Azahar.
 
-- F1: says the mod's keys that work now.
+- Control+F1: says the mod's keys that work now.
 - Control+M: opens and closes the mod's settings.
 - C: says your coins, on screens where the game shows them.
-- N: steps through the touch-screen buttons on the screen (the game list,
-  the Café and its settings), and says each one's name.
-- M: taps the touch button that N said last on that screen, also when you
-  come back to it later.
+- Control+Right arrow and Control+Left arrow: step through the touch-screen buttons, on
+  the game list, in the Café and in its settings, and say each one's name. The
+  game doesn't get the arrows then.
+- Enter: taps the touch button that was said last on that screen, also when
+  you come back to it later.
 
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café) or an ending with its credits.
@@ -128,16 +136,36 @@ The game itself is not paused.
 
 The settings:
 
+- Medals in menus: your result (OK, Superb or Perfect) after a game's name, on
+  the game list, in the towers and in the museum. On at first. Right after you
+  play a game, its result is always said.
+- Skill Stars in menus: "Skill Star" after the name of a game where you have
+  it, in the same places. On at first.
+- Your flow: the number in the museum and in the file menu. On at first.
+- High scores in menus: on the game list, in the towers and on a game's page in
+  the museum. On at first. The score right after a game is always said.
+- Descriptions: what a game, a thing in the shop, a mascot or a memory is
+  about. On at first. The goal of a challenge is always said.
 - Text bubbles in games: what a rhythm game writes on screen while you play
   it, such as speech bubbles, song words and the song's name. On at first.
   The practice before a game is always read, except for lines the game says
   out loud itself (Flipper-Flop's counts): those follow this setting.
-- Play or practice buttons and saving: "X: Play game, A: Practice" before a
+- Button hints and saving: "X: Play game, A: Practice" before a
   rhythm game, and "Saving..." each time the game saves. On at first. What a
   practice tells you to press is always read.
+- Skill Star beep: the short rising beep just before the press that earns the
+  Skill Star. Its volume, from off to 100 percent; you hear the beep when you
+  change it. 50 percent at first.
+- Sick Beats laughs from the side: each virus laughs from where it comes from.
+  Off, all laughs are the game's own, in the middle. On at first.
 - Positions: where you are in a menu, such as "3 of 4" after a game's name.
   Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
-- Restore defaults: press Enter twice.
+- Keys: opens a list of the mod's keys. Press Enter on one, then the new key;
+  Escape leaves it as it was. If another action has that key, the two
+  swap. RetroArch's and Azahar's own keys never change: it only says so when
+  one of them uses the key too. Then both do something, except with Control.
+  Escape goes back to the settings. The last line restores all keys.
+- Restore default settings: press Enter twice. Your keys stay.
 
 A change is saved at once, in settings.txt in the mod's folder.
 
@@ -148,8 +176,6 @@ A change is saved at once, in settings.txt in the mod's folder.
 - No position is said yet on the Challenge Train, when you play with
   friends, and on the Café's settings pages.
 - The Skill Star beep doesn't sound in the museum yet.
-- While you feed the goat, the turnip counts (drawn as pictures) are not
-  said. In the Café they are.
 - Games installed into Azahar (rather than opened as a file) are not found
   yet.
 - What the mod says before it knows the game's language ("... ready") is in

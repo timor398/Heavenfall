@@ -18,10 +18,10 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - The shop says what its numbers are (the user agreed, 2026-12-28): "shelf 1 of 6", "Bouncy Road, 5 Flow Balls", the description, "you have 3 Flow Balls". Our own words, because the game shows a picture or a bare number. The question before buying stays as the game writes it ("for 5 ?"). The Café the same way: "Shop, you have 3 Flow Balls, 522 coins", and at the goat the turnips, silver turnips and gold turnips.
 - Positions in every menu, on by default, with one setting for all of them (the user, 2026-12-28): "Fillbots, Superb, 2 of 4", then the description. The shop's shelf number follows the same setting. The place comes right after the name (in the shop after the price), before a long description, so a quick move still says it. Both numbers come from the game (`mod/game/cursor.py`); where they aren't known, nothing is said. On the game list it is the place in the row, in a tower the floor from the bottom. On the wheel of challenges only the open ones count. In the file menu "2 of 4" takes the place of the slot's number.
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change.
-- Every page of touch buttons keeps its own chosen button, and M taps it at once when the player comes back there, without saying it first (the user, 2026-12-29). Where N has not said a button yet, M does nothing: it only ever taps (the user, 2026-12-29).
+- Every page of touch buttons keeps its own chosen button, and Enter taps it at once when the player comes back there, without saying it first (the user, 2026-12-29). Where no button was said yet, Enter does nothing: it only ever taps (the user, 2026-12-29).
 - A tap on a touch button plays the sound the button makes when a finger lets go of it (the user, 2026-12-29). The game plays it itself: the mod puts it in the game's list of waiting sounds (memory map, "Touch buttons"). Not the soft sound of the finger going down: a key has no such moment.
 - Sick Beats: the game's own laugh comes from the virus's direction, a beat before the press; up is 7 half steps higher, down 7 lower (the user, 2026-12-29: better than the beep the mod played before). Its score is changed before it starts: turning the sound while it plays was heard as a jump from the middle. It no longer sways around the middle, so its side stays clear. In the endless game right and up can laugh at the same moment, and after a miss other pairs too, so the score holds four turns and each laugh takes the next one by itself (the user heard two from the same side, 2026-12-29).
-- Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early.
+- Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early. Its setting is a volume, with off at the bottom, and plays the beep when changed. Sick Beats stays on or off: those are the game's own laughs. No master volume, with one sound of our own.
 - Skipping an ending with Start or Select: the song plays on until the next music. Fine.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
 - Start and Select both skip, because the game has them as one button. Every story talk, the opening too, because on a second playthrough the story is filler. Not the drum lesson from the Café: whoever plays it again wants to hear it.
@@ -42,6 +42,15 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - "Skill Star" is said after the result of a game whose star is won: a picture, but the game has its own word for it (the user, 2026-12-28).
 - "Clear" is said after the name of a challenge that is cleared (the user, 2026-12-29). On the wheel it is a picture without a word, so it is the game's word from the end of the drum lesson: the one on the train's own result page means "goal" in French, Italian and Spanish.
 - What a place is part of comes first, before its name, and only when it changed: the land on the game list, the land, gate, tower or shelf in the museum, the shelf in the shop, the world on the wheel of challenges (the user, 2026-12-29). `screens/menu.py` does this for every menu: a menu only gives its `row` and `row_words`, and never puts them in its own line.
+- The page of a game in the museum is a row in `screens/museum.py` too, by the page's own cursor (2026-12-30): the general reader said the name twice, and nothing on a move from one "???" to the next.
+
+- "locked" is said for the game's "???" in the Café, the museum, the shop, the badges, the mascots and the memories (the user, 2026-12-30). On the game list it comes after the name of a tower that can't be entered yet, where A only gives the refusal sound; a game in a closed land can't be reached at all. On a game's page in the museum it says what is locked, in the game's own words: "Rhythm Item, locked" (its name in the shop), "Play Music, locked". The game has no word for it: it writes "???" everywhere, each with a label of its own but the same words. So `or_locked` in `words.py` does it for every menu.
+- Feeding the goat (`screens/goat.py`, the user, 2026-12-30): what is launched and how much is left at each launch and change, then the gauge in percent, and the level when it is new. A coin also says which turnip it gives. Nothing during Turnip Fever, when nothing is used up.
+
+- What a player can turn off in a menu's line is a part (`screens/parts.py`, the user, 2026-12-30), after Darkvision and Stormwatcher: a screen says what a part is, one function decides if it is spoken. The order is fixed, as in those mods. No settings per screen: with so few, that only makes the settings longer.
+
+- Control+Left and Right step through the touch buttons, Enter taps (the user, 2026-12-30). The kit keeps the arrows from the emulator while Control is held.
+- All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `words-and-keys.md`.
 
 ## Decided against
 
@@ -76,8 +85,8 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 - The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
 - In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls. Not checked again since the score holds four turns.
 - No Skill Star beep in the museum when it was last checked (2026-11-28).
-- The turnip counts while feeding the goat (pictures; those in the Café are said), and question marks.
+- Question marks (pictures).
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.
-- No positions yet: the menus for playing with friends, the Café's settings pages (N does say them for the touch buttons).
+- No positions yet: the menus for playing with friends, the Café's settings pages (the touch buttons do have them).
 - "ready" is in English: the mod only knows the game's language once a menu has been read. What it says about itself later (a mistake, the game lost) is in the game's language.
 - Mii faces don't draw on the Citra core: a plain square.

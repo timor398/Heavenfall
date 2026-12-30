@@ -11,6 +11,7 @@ from test_cursor import HAVE_GAME  # noqa: E402
 
 if HAVE_GAME:
     from cues.skill_star import SkillStar
+    from settings import STAR_BEEP
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -31,6 +32,26 @@ class SkillStarTests(unittest.TestCase):
         self.assertEqual(self.beeps(chance), [2])
         self.assertEqual(self.beeps(chance + chance), [2, 11])      # the game played again
         self.assertEqual(self.beeps([(None, False), rest, got]), [])
+        self.addCleanup(setattr, STAR_BEEP, "value", STAR_BEEP.default)
+        STAR_BEEP.value = 0
+        self.assertEqual(self.beeps(chance), [])
+
+    def test_an_example_when_its_volume_changes(self):
+        self.addCleanup(setattr, STAR_BEEP, "value", STAR_BEEP.default)
+        cue, loud = SkillStar(), []
+        cue.corner = types.SimpleNamespace(size=lambda mem: None)
+        audio = types.SimpleNamespace(plan_tone=lambda steps, label: loud.append(round(steps[0][1]["volume"], 2)))
+        ctx = types.SimpleNamespace(audio=audio, log=lambda text: None)
+        cue.watch(None, ctx)
+        self.assertEqual(loud, [])
+        STAR_BEEP.change(1)
+        cue.watch(None, ctx)
+        cue.watch(None, ctx)
+        self.assertEqual(loud, [0.36])          # once
+        STAR_BEEP.value = 10
+        STAR_BEEP.change(-1)                    # off: nothing to hear
+        cue.watch(None, ctx)
+        self.assertEqual(loud, [0.36])
 
 
 if __name__ == "__main__":

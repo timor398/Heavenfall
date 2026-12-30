@@ -95,6 +95,16 @@ def turns_in(data):
     return turns if data == score(turns) else None
 
 
+def middle_writes(mem):
+    """What to write so that every laugh sounds as the game's own. Empty when
+    no laugh was turned."""
+    start = sound.file(mem, system.VERSION.LAUGH_FILE)
+    middle = [MIDDLE] * TURNS
+    if not start or turns_in(mem.bytes(start + system.VERSION.LAUGH_SCORE, len(score(middle)))) is None:
+        return []
+    return score_writes(mem, 0, middle)
+
+
 def score_writes(mem, first, turns):
     """[(address, bytes)] to write so that the turns are taken from number
     first on, one by each laugh. A turn of None is left as it is. Empty when

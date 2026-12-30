@@ -12,7 +12,7 @@ from test_cursor import DATA, HAVE_GAME, HEAP, HOLDER, SAVE, SCENE  # noqa: E402
 if HAVE_GAME:
     import system
     import words
-    from game import cafe, challenge, collection, cursor, layers, medals, places, shop
+    from game import cafe, challenge, collection, cursor, goat, layers, medals, places, shop
     from game.language import game_text
     from verticalblank import systems
     from verticalblank.context import Context
@@ -24,7 +24,9 @@ if HAVE_GAME:
     from screens.cafe import Cafe, CafeRest
     from screens.challenge_list import ChallengeList
     from screens.game_list import GameList
+    from screens.goat import feeding_words
     from screens.mascots import Mascots
+    from settings import DESCRIPTION, HIGH_SCORE, MEDAL, STAR
     from screens.memories import Memories
     from screens.menu import Rest
     from screens.museum import Museum
@@ -133,6 +135,7 @@ class MenuTests(unittest.TestCase):
     def test_a_gate_a_tower_and_the_way_up(self):
         memory = self.game_list((2, [4, 5], 5), (1, [8, 0], 5))
         memory.put((SAVE + places.GATE_STATES + 5, 2), size=1)
+        memory.put(*((SAVE + medals.TOWER_PROGRESS + n, 3) for n in range(places.TOWERS)), size=1)
         screens = [GameList()]
         self.assertEqual(self.polls(screens, memory, 3), [(
             "Honeybee Land, Saffron Trial, 1 of 2, Coin Toss, Easy, 1 Play: 15, "
@@ -153,6 +156,21 @@ class MenuTests(unittest.TestCase):
     def test_a_land_that_is_not_open_yet_keeps_its_page_hidden(self):
         memory = self.game_list((0, [0x59], 3))
         self.assertEqual(self.polls([GameList()], memory, 3), [("Honeybee Land, Karate Man, 1 of 1", True)])
+
+    def test_scores_and_descriptions_can_be_off(self):
+        memory = self.game_list((0, [0x59, 0x05], 5))
+        for option in (HIGH_SCORE, DESCRIPTION):
+            self.addCleanup(setattr, option, "value", True)
+            option.value = False
+        self.assertEqual(self.polls([GameList()], memory, 3), [("Honeybee Land, Karate Man, 1 of 2", True)])
+
+    def test_a_tower_that_cannot_be_entered_is_locked(self):
+        memory = self.game_list((places.TOWER, [9, 6], 5))
+        memory.put((SAVE + medals.TOWER_PROGRESS + 9, 3), size=1)
+        screens = [GameList()]
+        self.assertRegex(self.polls(screens, memory, 3)[0][0], "^[^,]+, Tibby's Mom, 1 of 2$")
+        memory.put((FIRST_ROW + cursor.PLACE_CHOSEN, 1))
+        self.assertEqual(self.polls(screens, memory, 1), [("Left-Hand Tower, locked, 2 of 2", True)])
 
     def test_nothing_while_an_event_plays_or_a_game_is_chosen(self):
         memory = self.game_list((0, [0x59], 5))
@@ -240,7 +258,7 @@ class MenuTests(unittest.TestCase):
         self.assertTrue(barista.endswith(", 4 of 7"), barista)          # no numbers, and the old half ignored
         memory.put((SAVE + cafe.IS_OPEN[cafe.DARTS], 0), size=1)
         memory.put((SCENE + cursor.COUNTER, 0))
-        self.assertEqual(self.polls(screens, memory, 1), [("???, 1 of 7", True)])
+        self.assertEqual(self.polls(screens, memory, 1), [("locked, 1 of 7", True)])
 
     def test_the_cafes_numbers_are_said_again_only_when_they_change(self):
         rest, turnips = CafeRest(), (1, "info_goatT_01")
@@ -264,10 +282,10 @@ class MenuTests(unittest.TestCase):
         memory.put((SCENE + shop.STEP, 0xB), size=1)
         (first, _), = self.polls(screens, memory, 1)
         self.assertRegex(first, r"^shelf 1 of 6, Bouncy Road, 5 Flow Balls, 1 of 3, ")
-        for place in (1, 2):                                            # each "???" by itself
+        for place in (1, 2):                                            # each "locked" by itself
             memory.put((shelves + shop.PLACE, place))
             (secret, _), = self.polls(screens, memory, 1)
-            self.assertRegex(secret, r"^\?\?\?, %d of 3, [^,]*$" % (place + 1))
+            self.assertRegex(secret, r"^locked, %d of 3, [^,]*$" % (place + 1))
         memory.put((shelves + shop.PLACE, 0), (shelves + shop.PAGE, 1))
         (second, _), = self.polls(screens, memory, 1)
         self.assertRegex(second, r"^shelf 2 of 6, [^,]+, \d+ Flow Balls?, 1 of 3, ")
@@ -298,13 +316,84 @@ class MenuTests(unittest.TestCase):
         self.assertRegex(first, r"^Honeybee Land, [^,?]+, 1 of 4$")
         memory.put((SCENE + collection.PLACE, 1))
         self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^,?]+, 2 of 4$")
+        game = collection.game_at(mem, 0, 0)
+        memory.put((SAVE + medals.STATE + game, 5), size=1)
+        memory.put((SAVE + medals.MARKS + medals.MARKS_SIZE * game + 2 * 7, 10000), size=2)
+        memory.put((SCENE + collection.PLACE, 0))
+        self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^,?]+, Superb, Skill Star, 1 of 4$")
         memory.put((SCENE + collection.PLACE, 2))
-        self.assertEqual(self.polls(screens, memory, 1), [("???, 3 of 4", True)])
+        self.assertEqual(self.polls(screens, memory, 1), [("locked, 3 of 4", True)])
+        for option, line in ((MEDAL, r"^[^,?]+, Skill Star, 1 of 4$"), (STAR, r"^[^,?]+, 1 of 4$")):
+            self.addCleanup(setattr, option, "value", True)
+            option.value = False
+            memory.put((SCENE + collection.PLACE, 1))
+            self.polls(screens, memory, 1)
+            memory.put((SCENE + collection.PLACE, 0))
+            self.assertRegex(self.polls(screens, memory, 1)[0][0], line)
+        memory.put((SCENE + collection.PLACE, 2))
+        self.polls(screens, memory, 1)
         memory.put((SCENE + collection.ROW, 2))
-        self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^?]+, \?\?\?, 1 of 1$")     # a closed gate
-        for step_now, opened in ((0, False), (1, False), (2, True), (4, True), (5, True), (6, False), (8, False)):
-            memory.put((SCENE + collection.STEP, step_now), size=1)
-            self.assertEqual(collection.game_is_open(memory.now()), opened, step_now)
+        self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^?]+, locked, 1 of 1$")     # a closed gate
+
+    def test_the_page_of_a_game_in_the_museum(self):
+        memory = Memory(V.MUSEUM_SCENE)
+        memory.put((SCENE + collection.STEP, collection.CHOOSING), size=1)
+        for name in ("choice", "is_opened", "card"):
+            self.addCleanup(setattr, collection, name, getattr(collection, name))
+        now = {"at": None, "open": False, "card": None}
+        collection.choice = lambda mem: now["at"]
+        collection.is_opened = lambda mem: now["open"]
+        collection.card = lambda mem: now["card"]
+        museum, shown = Museum(), {}
+        museum.shown = lambda mem: shown
+        self.polls([museum], memory, 3)
+        memory.put((SCENE + collection.STEP, collection.ON_PAGE), size=1)
+        shown.update(titleT_game1="???", titleT="Karate Man", numberT="86", scoreT="Score", starT="Skill Star")
+        page = [collection.Choice(0, 0, at, 4, at) for at in range(4)]
+        now["at"] = page[0]
+        self.assertEqual(self.polls([museum], memory, 2), [("High Score: 86, Skill Star, Rhythm Item, locked, 1 of 4", True)])
+        now["at"] = page[1]
+        self.assertEqual(self.polls([museum], memory, 2), [("Play Music, locked, 2 of 4", True)])
+        now.update(at=None, open=True)
+        self.assertEqual(self.polls([museum], memory, 2), [])
+        now.update(at=page[1], open=False)
+        self.assertEqual(self.polls([museum], memory, 2), [("Play Music, locked, 2 of 4", True)])     # closed again
+        self.addCleanup(setattr, layers, "box_words", layers.box_words)
+        layers.box_words = lambda mem, names: {name: "caption of " + name for name in names}
+        now.update(at=None, open=True, card=collection.Card(0, 0, 1, 3))
+        self.assertEqual(self.polls([museum], memory, 2), [("OK, caption of message_okT, 2 of 3", True)])
+        now["card"] = collection.Card(0, 0, 2, 3)
+        self.assertEqual(self.polls([museum], memory, 2), [("Superb, caption of message_hiT, 3 of 3", True)])
+        now.update(at=page[2], open=False, card=None)
+        shown.update(titleT_game1="View Epilogue")
+        self.assertEqual(self.polls([museum], memory, 2), [("View Epilogue, 3 of 4", True)])
+        shown.update(titleT_game1="Play Game", commonT="Hit the pots!")
+        now["at"] = page[3]
+        self.assertEqual(self.polls([museum], memory, 2), [("Play Game, 4 of 4, Hit the pots!", True)])
+        now["at"] = None
+        memory.put((SCENE + collection.STEP, collection.CHOOSING), size=1)
+        self.assertRegex(self.polls([museum], memory, 2)[0][0], r"^[^,]+, 1 of 4$")     # without the land
+
+    def test_feeding_the_goat(self):
+        def say(at, last):
+            return feeding_words(at, last, lambda name, number: "%d %s" % (number, name), lambda: "LV %d" % at.level)
+        first = goat.Feeding(0, 19, None, 1, 0)
+        launched, eaten = first._replace(left=18), first._replace(left=18, full=20)
+        coins = eaten._replace(chosen=goat.COINS, left=522, loaded=1)
+        self.assertEqual(say(first, None), ["19 turnips", "LV 1", "0%"])
+        self.assertEqual(say(launched, first), ["18 turnips"])
+        self.assertEqual(say(eaten, launched), ["20%"])
+        self.assertEqual(say(coins, eaten), ["522 coins", "1 silver_turnips"])
+        self.assertEqual(say(eaten._replace(level=2, full=5), eaten), ["LV 2", "5%"])
+        self.assertEqual(say(eaten._replace(level=2, full=20), eaten), ["LV 2", "20%"])
+        self.assertEqual(say(launched._replace(full=None), None), ["18 turnips", "LV 1"])   # the highest level
+
+    def test_the_choices_of_a_page(self):
+        kinds = [collection.written(at, four=False, gate=False) for at in range(3)]
+        self.assertEqual(kinds, [(collection.PAPER, False), (collection.MUSIC, False), (collection.PLAY, False)])
+        kinds = [collection.written(at, four=True, gate=True) for at in range(4)]
+        self.assertEqual(kinds, [(collection.PAPER, False), (collection.PAPER, True), (collection.MUSIC, False),
+                                 (collection.PLAY, False)])
 
     def wheel(self):
         """Challenge Land's wheel: in Saffron World 0, 4 (super hard) and a
@@ -395,9 +484,9 @@ class MenuTests(unittest.TestCase):
             memory.put((sizes, 5), (sizes + 4, 4))
             self.assertEqual(self.polls(screens, memory, 3), [])        # not in the player's hands
             memory.put((SCENE + in_hand, 1), size=1)
-            self.assertRegex(self.polls(screens, memory, 3)[0][0], r"^\?\?\?, 1 of 20")
+            self.assertRegex(self.polls(screens, memory, 3)[0][0], r"^locked, 1 of 20")
             memory.put((SCENE + place, 1))
-            self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^\?\?\?, 2 of 20")
+            self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^locked, 2 of 20")
             memory.put((SAVE + states + 1, 2), size=1)
             self.assertRegex(self.polls(screens, memory, 1)[0][0], r"^[^?]+, 2 of 20")
         memory, screens = Memory(V.MEMORIES_SCENE), [Memories()]
@@ -405,7 +494,7 @@ class MenuTests(unittest.TestCase):
         self.assertEqual(self.polls(screens, memory, 3),
                          [("Farewell, 1 of 3, Here's hoping we see each other again!", True)])
         memory.put((SCENE + cursor.MEMORY, 1))
-        self.assertEqual(self.polls(screens, memory, 1), [("???, 2 of 3, Coming soon! Or eventually!", True)])
+        self.assertEqual(self.polls(screens, memory, 1), [("locked, 2 of 3, Coming soon! Or eventually!", True)])
 
     def test_the_other_menus_have_words_in_every_language(self):
         memory = Memory(V.CAFE_SCENE)

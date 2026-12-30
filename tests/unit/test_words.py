@@ -10,11 +10,12 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
 import main  # noqa: E402
 import paths  # noqa: E402
-from game import cafe, medals, messages, panes, results, shop  # noqa: E402
+from game import cafe, goat, medals, messages, panes, results, shop  # noqa: E402
 from game.language import LANGUAGE, QuietLines, plain  # noqa: E402
 from verticalblank.actions import words_for  # noqa: E402
 from verticalblank.wordcheck import problems  # noqa: E402
 from screens import other_text  # noqa: E402
+from screens.goat import GoatRest  # noqa: E402
 from words import COUNTED, WORDS  # noqa: E402
 
 LANGUAGES = list(messages.FOLDERS.values())
@@ -22,7 +23,8 @@ ABOUT_THE_MOD = {name for name in WORDS.kit if name.startswith("mod_")}
 # Said with words.local, or by the kit through WORDS
 LOCAL = (ABOUT_THE_MOD | set(other_text.ON_CHANGE.values()) | set(medals.RATINGS.values())
          | {name for _pane, name in results.GRADES}
-         | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf"}
+         | {name + one for name in COUNTED for one in ("", "_one")} | {"you_have", "shelf", "locked"}
+         | set(GoatRest.BUTTONS.values())
          | set(words_for(main.KEYS)) | set(main.MENU.words()))
 NAMES = [line for name in LOCAL
          for line in ([name] if name in WORDS.words else ["%s_%s" % (name, code) for code in LANGUAGES])]
@@ -77,7 +79,7 @@ class WordsFile(unittest.TestCase):
         self.assertEqual(same, set())
 
     def test_what_the_game_counts_has_words(self):
-        used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values())
+        used = {category.money for category in shop.CATEGORIES} | set(cafe.COUNTERS.values()) | set(goat.AMMO)
         self.assertEqual(used, set(COUNTED))
 
     def test_the_kits_words_follow_the_language(self):
