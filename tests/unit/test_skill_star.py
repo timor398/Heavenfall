@@ -2,6 +2,7 @@
 sizes of the star."""
 
 import os
+import struct
 import sys
 import types
 import unittest
@@ -11,7 +12,9 @@ from test_cursor import HAVE_GAME  # noqa: E402
 
 if HAVE_GAME:
     from cues.skill_star import SkillStar
+    from game import animations, layers, panes, skill_star
     from settings import STAR_BEEP, STAR_BEEP_VOLUME
+    from verticalblank.memory import Memory
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -52,6 +55,30 @@ class SkillStarTests(unittest.TestCase):
         STAR_BEEP.change(-1)                    # off: nothing to hear
         cue.watch(None, ctx)
         self.assertEqual(loud, [0.36])
+
+    def test_what_the_game_shows(self):
+        """The corner star's size, and its animation that says there is a chance."""
+        manager, screen, star, listed, ready = (0x08000000 + 0x1000 * n for n in range(5))
+        for name, fake in (("tree", lambda mem, at: {skill_star.STAR_PANE: star}), ("named", lambda *args: True)):
+            self.addCleanup(setattr, panes, name, getattr(panes, name))
+            setattr(panes, name, fake)
+
+        def corner(on, chance):
+            def put(*values):
+                data = bytearray(0x100)
+                for at, value in values:
+                    data[at:at + 4] = value if isinstance(value, bytes) else value.to_bytes(4, "little")
+                return bytes(data)
+            mem = Memory([
+                (skill_star.MANAGER, put((0, manager))), (manager, put((skill_star.SCREEN, screen))),
+                (screen, put((layers.ON, on), (animations.LIST, listed), (animations.COUNT, 4))),
+                (star, put((layers.MATRIX, struct.pack("<f", 1.5)))),
+                (listed, put((4 * skill_star.READY, ready))), (ready, put((animations.ON, chance)))])
+            picture = skill_star.Corner()
+            return picture.size(mem), picture.chance(mem) if picture.screen else None
+        self.assertEqual(corner(on=1, chance=1), (1.5, True))
+        self.assertEqual(corner(on=1, chance=0), (1.5, False))
+        self.assertEqual(corner(on=0, chance=0), (None, None))
 
 
 if __name__ == "__main__":

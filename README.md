@@ -252,7 +252,7 @@ it here and start the mod again. To change the kit too, clone it next to this
 folder and install that copy (its README says how). The game's facts are in
 `mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
 about the game's memory in `docs/memory-map.md`. Run the tests with
-`python -I tools/replay_all.py`.
+`python -I -m unittest discover -s tests/unit`.
 
 ## Thanks
 

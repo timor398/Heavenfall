@@ -1,7 +1,6 @@
 """The score after a game: the bare number after the game's "High Score"
 sign, the game's word "Score" before it otherwise, and in the language
-played. Real memory in the recording "2026-11-27 score" (both new records),
-through replay_all."""
+played."""
 
 import os
 import sys
@@ -15,6 +14,7 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     from game import language, messages, results
+    from verticalblank.memory import Memory
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -36,6 +36,19 @@ class ScoreTests(unittest.TestCase):
     def test_otherwise_the_games_word_first(self):
         self.assertEqual(self.words(record=False), "Score, 94")
         self.assertEqual(self.words(record=False, language_now="GE"), "Punktzahl, 94")
+
+    def test_only_once_it_has_counted_up(self):
+        self.addCleanup(setattr, results.layers, "screens", results.layers.screens)
+        results.layers.screens = lambda mem: [0x1000]
+        score = results.Score()
+        score.words = lambda mem, screen, points: points
+
+        def at(shown, final):
+            gauge = bytearray(0x100)
+            gauge[:4] = results.GAUGE.to_bytes(4, "little")
+            gauge[results.SHOWN:results.SHOWN + 8] = shown.to_bytes(4, "little") + final.to_bytes(4, "little")
+            return score(Memory([(0x1000, bytes(gauge))]))
+        self.assertEqual([at(0, 0), at(5000, 9190), at(9190, 9190)], [None, None, 91])
 
     def test_the_word_in_every_language(self):
         for lang in ("EN", "FR", "GE", "IT", "SP"):

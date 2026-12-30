@@ -1,2 +1,0 @@
-   0.25  silent
- 159.55  silent | plan 0.000: freq 880.0 pan 0.000 shape sine volume 0.300, 0.060: freq 1320.0 pan 0.000 shape sine volume 0.300, 0.120: volume 0.000
