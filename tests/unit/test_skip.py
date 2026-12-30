@@ -22,6 +22,10 @@ if HAVE_GAME:
 
 BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT, MANAGER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
 PLAYER_AT, MUSIC_AT, SOUND_AT, SONG_AT = 0x08600000, 0x08700000, 0x08800000, 0x08900000
+DATA = 0x54C000
+if HAVE_GAME:       # the scripts that can be skipped, in the order of mod/versions
+    LUSH, CREDITS, PICTURE, RECORDS = tickflow.ENDINGS
+    RECORDS_KIND, PICTURE_KIND = tickflow.KINDS[2:4]
 
 
 class Ctx:
@@ -43,10 +47,10 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
     box[talk.LABEL:talk.LABEL + len(label)] = label.encode()
     box[talk.LINES:talk.LINES + 4] = lines.to_bytes(4, "little")
     box[talk.SHOWN:talk.SHOWN + 4] = shown.to_bytes(4, "little")
-    data = bytearray(0x3000)
+    data = bytearray(0x4000)
     for addr, value in ((talk.BOX, BOX_AT), (system.VERSION.BUTTONS, INPUT_AT), (tickflow.MANAGER, MANAGER_AT),
                         (system.VERSION.SOUND_PLAYER, PLAYER_AT)):
-        data[addr - 0x54D000:addr - 0x54D000 + 4] = value.to_bytes(4, "little")
+        data[addr - DATA:addr - DATA + 4] = value.to_bytes(4, "little")
     inp = bytearray(16)
     inp[4:8] = HELD_AT.to_bytes(4, "little")
     buttons = bytearray(16)
@@ -57,7 +61,7 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
     player, music = bytearray(0x100), bytearray(8)
     for handle, at, slide in ((memoryview(player)[sound.LAST:], SOUND_AT, playing[0]), (memoryview(music), SONG_AT, playing[1])):
         handle[sound.PLAYING:sound.PLAYING + 4] = (at if slide else 0).to_bytes(4, "little")
-    blocks = [(PLAYER_AT, bytes(player)), (MUSIC_AT, bytes(music)), (0x54D000, bytes(data)), (MANAGER_AT, bytes(manager)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
+    blocks = [(PLAYER_AT, bytes(player)), (MUSIC_AT, bytes(music)), (DATA, bytes(data)), (MANAGER_AT, bytes(manager)), (BOX_AT, bytes(box)), (INPUT_AT, bytes(inp)),
               (HELD_AT, bytes(buttons))]
     for at, slide in ((SOUND_AT, playing[0]), (SONG_AT, playing[1])):
         if slide:
@@ -67,7 +71,7 @@ def memory(label, lines, shown, step=talk.LINE_SHOWN if HAVE_GAME else 3, held=0
     return Memory(blocks)
 
 
-def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (0x406F50, 0x2C))):
+def runner(now=(0x4CC284, 3), back=((0x406ED0, 2), (tickflow.LESSON if HAVE_GAME else 0, 0x2C))):
     """A script runner as in the drum lesson: now in a helper that
     waits for the text, going back into the lesson, then the first-time script."""
     r = bytearray(0x100)
@@ -138,27 +142,27 @@ class SkipTest(unittest.TestCase):
 
     def test_ends_the_ending(self):
         # Lush Tower's ending, in its talk: on to the fade (word A1), box untouched
-        lush = runner(now=(0x406020, 0x20), back=())
+        lush = runner(now=(LUSH, 0x20), back=())
         writes = self.press("map_demo_LED", 11, 1, runner=lush)
         self.assertEqual([(a, d) for a, d, _why in writes],
                          [(RUNNER_AT + tickflow.NOW_AT, (0xA1).to_bytes(4, "little"))])
         # in the credits (no talk line): the same; at the fade already: nothing
         self.assertEqual(len(self.press("map_demo_LED", 11, 0, step=0,
-                                        runner=runner(now=(0x406020, 0x80), back=()))), 1)
+                                        runner=runner(now=(LUSH, 0x80), back=()))), 1)
         self.assertEqual(self.press("map_demo_LED", 11, 0, step=0,
-                                    runner=runner(now=(0x406020, 0xA1), back=())), [])
+                                    runner=runner(now=(LUSH, 0xA1), back=())), [])
 
     def test_ends_the_staff_credits(self):
         # after Songbird Tower: on to the script's return, not past it into the next script
-        credits = runner(now=(0x4062BC, 0x20), back=((0x4067A4, 2),))
+        credits = runner(now=(CREDITS, 0x20), back=((0x4067A4, 2),))
         writes = self.press("map_demo_LED", 11, 0, step=0, runner=credits)
         self.assertEqual([(a, d) for a, d, _why in writes],
-                         [(RUNNER_AT + tickflow.NOW_AT, ((0x406788 - 0x4062BC) // 4).to_bytes(4, "little"))])
+                         [(RUNNER_AT + tickflow.NOW_AT, ((tickflow.ENDINGS[CREDITS][0] - CREDITS) // 4).to_bytes(4, "little"))])
 
     def test_ends_the_game_records(self):
         # how often each game was played, after the last ending: on to its fade
-        records = runner(now=(0x406BB0, 0x2A), back=((0x406CB0, 2),))
-        records[0:4] = (0x4FA65C).to_bytes(4, "little")
+        records = runner(now=(RECORDS, 0x2A), back=((0x406CB0, 2),))
+        records[0:4] = RECORDS_KIND.to_bytes(4, "little")
         writes = self.press("map_demo_LED", 11, 0, step=0, runner=records)
         self.assertEqual([(a, d) for a, d, _why in writes],
                          [(RUNNER_AT + tickflow.NOW_AT, (0x38).to_bytes(4, "little"))])
@@ -167,8 +171,8 @@ class SkipTest(unittest.TestCase):
         # Heaven World got its prince back: from the wait for the picture to the
         # narrator's goodbye, from that to the fade, and at the fade nothing
         for now, to in ((0x11, 0x13), (0x13, 0x28), (0x24, 0x28), (0x28, None)):
-            picture = runner(now=(0x40AF54, now), back=((0x40AAD4, 2), (0x40AAF0, 0x3A)))
-            picture[0:4] = (0x4FB7E8).to_bytes(4, "little")
+            picture = runner(now=(PICTURE, now), back=((0x40AAD4, 2), (0x40AAF0, 0x3A)))
+            picture[0:4] = PICTURE_KIND.to_bytes(4, "little")
             writes = self.press("map_stage_skTED_endA", 64, 64, step=0, runner=picture)
             self.assertEqual([(a, d) for a, d, _why in writes],
                              [] if to is None else [(RUNNER_AT + tickflow.NOW_AT, to.to_bytes(4, "little"))])
@@ -180,7 +184,7 @@ class SkipTest(unittest.TestCase):
                     (at + sound.FRAMES_LEFT, SONG_FADE.to_bytes(4, "little")), (at + sound.ENDS, b"\x01")]
 
         def writes(*playing):
-            lush = runner(now=(0x406020, 0x80), back=())
+            lush = runner(now=(LUSH, 0x80), back=())
             return [(a, d) for a, d, _why in self.press("map_demo_LED", 11, 0, step=0, runner=lush, playing=playing)][1:]
 
         self.assertEqual(writes((1, 1, 0, 0), None), stopped(SOUND_AT, 1))
@@ -196,7 +200,7 @@ class SkipTest(unittest.TestCase):
                          [(RUNNER_AT + tickflow.BACK + 8 + 4, end)])
         # the lesson running itself (between two texts): its position now
         writes = self.press("map_gr_opening", 41, 0, step=0,
-                            runner=runner(now=(0x406F50, 0x100), back=((0x406ED0, 2),)))
+                            runner=runner(now=(tickflow.LESSON, 0x100), back=((0x406ED0, 2),)))
         self.assertEqual([(a, d) for a, d, _why in writes], [(RUNNER_AT + tickflow.NOW_AT, end)])
 
     def test_no_lesson(self):

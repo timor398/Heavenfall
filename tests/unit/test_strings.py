@@ -43,7 +43,7 @@ class BeforeTheGame(unittest.TestCase):
 
 class WordsFile(unittest.TestCase):
     def test_a_file_for_every_language_of_the_game(self):
-        self.assertEqual(sorted(FILES), sorted(LANGUAGES))
+        self.assertLessEqual(set(LANGUAGES), set(FILES))
         self.assertEqual(sorted(STRINGS.mod), sorted(["all", *FILES.values()]))
 
     def test_words_fit_the_code(self):

@@ -111,7 +111,7 @@ class TouchTest(unittest.TestCase):
         self.assertEqual(touch.buttons(memory(pending=0x1D)), [])     # going somewhere already
         self.assertEqual(touch.buttons(memory(coming_in=0x101)), [])  # a talk playing
         self.assertEqual(touch.buttons(memory(cafe_state=1, challenge_on=0)), [])  # finger down
-        self.assertEqual(touch.buttons(memory(kind=0x4F05E4)), [])    # another scene
+        self.assertEqual(touch.buttons(memory(kind=system.VERSION.CAFE_SCENE)), [])    # another scene
 
     def test_step_and_tap(self):
         keys, ctx, mem = TouchKeys(), Ctx(), memory()

@@ -181,7 +181,7 @@ class SickBeatsTests(unittest.TestCase):
 
     def test_other_scene(self):
         waits = [(0, 40.0, True)]
-        other = memory([(1, LAUGH)], kind=0x4F2B20, waits=waits)
+        other = memory([(1, LAUGH)], kind=system.VERSION.LIST_SCENE, waits=waits)
         ctx = self.play(other, other)
         self.assertEqual((ctx.lines, ctx.writes), ([], []))
 

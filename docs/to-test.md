@@ -8,8 +8,10 @@ background, only when the user says go; it talks over NVDA).
 
 - [ ] "Swap face buttons" in RetroArch: off, Circle is A in the game and in the
       mod; on, Cross is A in both. Works in Azahar (2026-12-30).
-- [ ] The US version: every screen once, and a tower's talk (2026-12-30). Its
-      addresses come from comparing the programs, nothing was seen live yet.
+- [ ] The US version: play it a while and listen. Claude went through every
+      screen, skip and sound on 2026-12-31 with the speech muted.
+- [ ] With both versions on the computer: the mod takes the one you start, in
+      Azahar too (2026-12-31).
 - [ ] Tibby's talk with his mother ends in one press of Start or Select, also
       past "Pwaaaaah!" (2026-12-30).
 - [ ] After "...And that's how Heaven World got its prince back.": one press

@@ -13,7 +13,7 @@ if HAVE_GAME:
     import settings
     import system
     import strings
-    from game import layers, panes, scene
+    from game import messages, layers, panes, scene
     from verticalblank import systems
     from verticalblank.context import Context
     from verticalblank.memory import LiveMemory
@@ -107,7 +107,7 @@ class LanguageTests(unittest.TestCase):
         texts = strings.LANGUAGE.__class__
         from game import language
         found = language.texts()
-        self.assertEqual(sorted(found), ["EN", "FR", "GE", "IT", "SP"])
+        self.assertEqual(sorted(found), sorted(messages.FOLDERS.values()))
         start, size = system.SYSTEM.regions["heap"]
         for code, data in found.items():
             heap = bytearray(size)

@@ -443,7 +443,9 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   step 6 (the Café); Challenge Land (+68): step 7; only while +20C is -1 and
   the map is in hand. Lower screens: scene +234 (drawn now) and +238.
 - The map (screen at the list's scene +23C, map_stage_mapDR in map_common; read
-  by `mod/game/world_map.py`): a picture without texts. Its button is at +4C in
+  by `mod/game/world_map.py`): a picture without texts. Beside it a touch wheel
+  (screen at +240, map_drum) with the names of the lands around this one, T_bar_00
+  to 06; turning it does what Up and Down do, and those work with the map open. Its button is at +4C in
   the screen at scene +230; its words are map_btn_open and map_btn_close. The
   picture's animations: 1 icon_pos (the player's figure), 2 stage_step (how far
   it is drawn), 3 map_in and 4 map_out (3 on: open). +48 the world, +4C the row
@@ -661,7 +663,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   left/scene.log": the first recording made by Claude alone, with the dev
   server (dev record scene, dev press).
 
-## The US version (compared on 2026-12-30, not yet tried live)
+## The US version (compared on 2026-12-30, tried live on 2026-12-31)
 
 - CTR-P-BPJE. Of the 681,655 words of code only one differs besides addresses
   (00101190: 18A5, there 18A4). So offsets in objects are the same.
@@ -669,5 +671,10 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   38 hex shorter there, so nearly all after it is 38 lower. From 00543F5C on
   (the badge grid, the pointers) they are F8 lower; the tables from 00521000
   on, before that, and 005B66C0 are not moved.
+- The second page of code (00101000), by which the kit knows a 3DS game, is the
+  same in both: the European mod would read the US game and speak nonsense. So
+  the mod looks at 00101180 to 001011C0, which differs (`mod/running.py`).
+- For a test the progress of a European save fits: the save file from byte 8 on
+  goes to [SAVE] + 10 hex. Write it into memory only, with the saves locked.
 - Texts: one folder, USmessage, English, the same 5715 labels; 37 texts differ.
 - Addresses in these docs are the European ones.

@@ -25,6 +25,17 @@ Slot 0 is the user's own. Made on 2026-12-06:
 - 95: the start of Barbershop Remix, before the tower's flow was fixed
 - 96 and 97: Hairold's tower talk
 
+Of the US game, made on 2026-12-31, with the progress of the user's European save from 91 on:
+
+- 90: the title, with its own save, which is nearly new
+- 91 and 92: the file menu, the game list
+- 93: the Café
+- 94: Lush Woods, on Songbird Tower
+- 95: Challenge Land
+- 96: Super Samurai Slice, just before the Skill Star
+- 97: Play Intro, from where the endings can be reached
+- 98: Tibby's talk with his mother
+
 ## The code: Ghidra
 
 The project is Megamix, the program `code.bin`. The game's files are unpacked in `extracted` by `tools/extract.py`. The scripts are the kit's (its `tools.md`):

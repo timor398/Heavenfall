@@ -10,7 +10,7 @@ import time
 
 import versions
 from verticalblank import settings
-from verticalblank.gamefile import game_file
+from verticalblank.gamefile import accepted, candidates, game_file
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
@@ -20,16 +20,34 @@ QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
 SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
 LOG = os.path.join(MOD, "mod.log")
 EXTRACTED = os.path.join(ROOT, "extracted")
+ONLY = "MEGAMIX_VERSION"        # an environment variable: take only this product code (running.py, tests/versions.py)
 
 
 def known_version(path):
-    return path.lower().endswith((".3ds", ".cci")) and versions.of(path) is not None
+    if not path.lower().endswith((".3ds", ".cci")) or versions.of(path) is None:
+        return False
+    return versions.product(path) == os.environ.get(ONLY, versions.product(path))
 
 
 @functools.lru_cache(maxsize=None)
 def game():
     """The game file's path (a decrypted .3ds of a known version)."""
     return game_file(known_version, "a decrypted Rhythm Heaven Megamix .3ds or .cci file of a supported version")
+
+
+def games():
+    """{product code: a game file} of every version found on this computer."""
+    found = {}
+    for path in candidates([]):
+        if os.path.isfile(path) and accepted(path, known_version, []):
+            found.setdefault(versions.product(path), path)
+    return found
+
+
+def only(product):
+    """From now on, take the game file of this version."""
+    os.environ[ONLY] = product
+    game.cache_clear()
 
 
 def have_game():

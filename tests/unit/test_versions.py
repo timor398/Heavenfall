@@ -41,6 +41,13 @@ class VersionsTest(unittest.TestCase):
                 at += 4 + 4 * (word >> 10 & 15)     # the instruction, and the words it takes
             self.assertLessEqual(set(ends), starts, "%X" % script)
 
+    @unittest.skipUnless(len(paths.games()) > 1, "needs the game file of more than one version")
+    def test_a_running_game_is_told_from_the_others(self):
+        from running import MARK, MARK_SIZE
+        from verticalblank.systems.n3ds import game_program
+        marks = {game_program(path)[0][MARK:MARK + MARK_SIZE] for path in paths.games().values()}
+        self.assertEqual(len(marks), len(paths.games()))
+
 
 if __name__ == "__main__":
     unittest.main()

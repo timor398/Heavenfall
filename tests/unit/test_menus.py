@@ -12,7 +12,7 @@ from made_up import HAVE_GAME, HEAP, SAVE, SCENE, Memory  # noqa: E402
 if HAVE_GAME:
     import system
     import strings
-    from game import animations, cafe, challenge, cursor, goat, layers, medals, museum, places, shop
+    from game import animations, cafe, challenge, cursor, goat, layers, medals, messages, museum, places, shop
     from game.language import game_text
     from verticalblank.context import Context
     from verticalblank.options import Menu
@@ -453,7 +453,7 @@ class MenuTests(unittest.TestCase):
         self.assertEqual(self.polls([screen], memory, 4), [("OK?", False)])
 
     def test_every_challenge_has_words_in_every_language(self):
-        for language in ("EN", "FR", "GE", "IT", "SP"):
+        for language in messages.FOLDERS.values():
             strings.LANGUAGE.now = lambda mem, language=language: language
             mem = Memory(V.CHALLENGE_SCENE).now()
             for world in range(cursor.WORLDS):
@@ -503,7 +503,7 @@ class MenuTests(unittest.TestCase):
                                                            "mascot_info_Hidden")}
         labels |= {("coffee.msbt", label) for label in ("movie_caption_NotOpen", "movie_info_NotOpen")}
         rows = [(row, mem.u32(museum.row_address(row))) for row in range(museum.ROWS)]
-        for language in ("EN", "FR", "GE", "IT", "SP"):
+        for language in messages.FOLDERS.values():
             strings.LANGUAGE.now = lambda mem, language=language: language
             for part, label in labels:
                 self.assertTrue(game_text(mem, part, label), (language, label))
@@ -527,7 +527,7 @@ class MenuTests(unittest.TestCase):
 
     def test_every_place_has_words_in_every_language(self):
         mem = Memory(V.LIST_SCENE).now()
-        for language in ("EN", "FR", "GE", "IT", "SP"):
+        for language in messages.FOLDERS.values():
             strings.LANGUAGE.now = lambda mem, language=language: language
             for kind, numbers in ((places.GAME, [n for n in range(medals.GAMES)]),
                                   (places.GATE, [n for n in range(places.GATES) if n % 4 != 3]),

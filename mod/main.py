@@ -15,11 +15,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leav
 import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
-    # Never played in RetroArch or Azahar: wait for the game, and say so.
+    # Never played in RetroArch or Azahar, or more than one version and none runs: wait for the game, and say so.
     from verticalblank.speech import Speech
     from verticalblank.strings import Strings, joined
+    import running
     _strings = Strings(paths.STRINGS)
-    paths.wait_for_game(lambda: Speech().say(joined([_strings["mod_name"], _strings["waiting_for_game"]])), print)
+
+    def _wait_for_game():
+        Speech().say(joined([_strings["mod_name"], _strings["waiting_for_game"]]))
+    paths.wait_for_game(_wait_for_game, print)
+    running.choose(_wait_for_game, print)
 
 from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402

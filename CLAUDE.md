@@ -2,13 +2,13 @@
 
 # Rhythm Heaven Megamix Access
 
-Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European version. It reads the menus and all text; the rhythm games themselves are played by ear.
+Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European and US versions. It reads the menus and all text; the rhythm games themselves are played by ear.
 
 `docs/design.md` says what was decided, what is next and what is missing. Read it before starting work.
 
 ## Game facts
 
-- Product code CTR-P-BPJP, program 000400000018A500, decrypted. Found by itself (`mod/paths.py`): any .3ds or .cci whose product code is in `mod/versions`.
+- Product codes CTR-P-BPJP (Europe, program 000400000018A500) and CTR-P-BPJE (US, 000400000018A400), decrypted. With both on the computer the running one counts (`mod/running.py`). Found by itself (`mod/paths.py`): any .3ds or .cci whose product code is in `mod/versions`.
 - The user plays it in RetroArch with the Citra core. The Azahar core and Azahar on its own work too.
 - Azahar only loads a fully decrypted file: a copy with only the decrypted game part, marked not encrypted.
 - Memory reads are live and cheap: no `BLOCKS`. The research tools take `--system mod/system.py`.
@@ -16,6 +16,7 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European versio
 
 ## Hard rules
 
+- Both versions, always: an address goes in every file of `mod/versions`. `python -I tests/versions.py` runs the unit tests for each.
 - Every language, always. Text comes from the game in the language being played, and is recognized by its label, never by English words.
 - Our own words need a line in every language, in `data/strings` (`en/mod.txt` and so on), said with `strings.local`. The kit has its own (settings, key help) in the same languages.
 - A description of a picture has its own file in every language, `data/strings/en/pictures/map.txt`; one of a cutscene will go in `cutscenes`. How to write one: `docs/description-rules.md`.

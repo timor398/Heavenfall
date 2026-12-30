@@ -55,9 +55,11 @@ change the mod's keys.
 
 - Windows (64-bit).
 - The European version of the game (Rhythm Paradise Megamix, product code
-  CTR-P-BPJP), as a decrypted .3ds or .cci file. You need to dump this from
+  CTR-P-BPJP) or the American one (Rhythm Heaven Megamix, CTR-P-BPJE), as a
+  decrypted .3ds or .cci file. You need to dump this from
   your own cartridge or console. The mod doesn't include the game and can't
-  help you get it. Other versions (US, Japan, Korea) are not supported yet.
+  help you get it. The Japanese and Korean versions are not supported
+  yet.
 - One of these emulators:
   - RetroArch with the Citra core or the Azahar core.
   - Azahar on its own.
@@ -94,6 +96,9 @@ update the mod:
 2. Open a command prompt in the mod's folder and type:
 
        python -I mod\main.py
+
+   With both versions on your computer, the mod takes the one that is running.
+   To change to the other, stop the mod and start it again.
 
 3. You hear "Rhythm Heaven Megamix Access ready". Switch back to the
    emulator and play.
@@ -235,7 +240,8 @@ A change is saved at once, in settings.txt in the mod's folder.
 
 ## Not done yet
 
-- Only the European version.
+- The Japanese and Korean versions.
+- In a tower, the keys for the touch buttons don't find Café and Challenges.
 - The StreetPass reward's pictures (coins, turnips) are not said yet.
 - No position is said yet on the Challenge Train, when you play with
   friends, and on the Café's settings pages.
@@ -264,7 +270,8 @@ it here and start the mod again. To change the kit too, clone it next to this
 folder and install that copy (its README says how). The game's facts are in
 `mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
 about the game's memory in `docs/memory-map.md`. Run the tests with
-`python -I -m unittest discover -s tests/unit`.
+`python -I -m unittest discover -s tests/unit`, or with
+`python -I tests/versions.py` for every version of the game you have.
 
 ## Thanks
 

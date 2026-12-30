@@ -14,7 +14,9 @@ class GameList(Menu):
     name = "game list"
     KIND = system.VERSION.LIST_SCENE
     BOXES = ("titleT_game1", "titleT_game2", "explainT_game", "explainT_gate", "record_scoreT",
-             "T_gate_top", "T_gate_difficulty", "T_gate_cost", "towerT", "stageT")
+             "T_gate_top", "T_gate_difficulty", "T_gate_cost", "towerT", "stageT",
+             # the touch wheel beside the open map: the lands around this one, which Up and Down go to
+             "T_bar_00", "T_bar_01", "T_bar_02", "T_bar_03", "T_bar_04", "T_bar_05", "T_bar_06")
 
     def at(self, mem):
         return places.on_list(mem)
