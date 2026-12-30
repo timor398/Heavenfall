@@ -232,6 +232,11 @@ setting_star_beep_FR	bip de l'Étoile talent
 setting_star_beep_GE	Beatstern-Piepton
 setting_star_beep_IT	bip della Stella talento
 setting_star_beep_SP	pitido de la Estrella
+setting_star_beep_volume_EN	Skill Star beep volume
+setting_star_beep_volume_FR	volume du bip de l'Étoile talent
+setting_star_beep_volume_GE	Lautstärke des Beatstern-Pieptons
+setting_star_beep_volume_IT	volume del bip della Stella talento
+setting_star_beep_volume_SP	volumen del pitido de la Estrella
 setting_star_beep_about_EN	just before the press that earns it
 setting_star_beep_about_FR	juste avant l'appui qui la fait gagner
 setting_star_beep_about_GE	kurz vor dem Druck, der ihn bringt

@@ -16,8 +16,9 @@ DESCRIPTION = Switch("descriptions", True, about=True)
 BUBBLES = Switch("bubbles", True, about=True)       # what a rhythm game writes while it is played
 HINTS = Switch("hints", True, about=True)           # "Saving...", the play and practice buttons
 # The sounds in the rhythm games (cues)
-STAR_BEEP = Volume("star_beep", about=True)
+STAR_BEEP = Switch("star_beep", True, about=True)
+STAR_BEEP_VOLUME = Volume("star_beep_volume", when=STAR_BEEP)
 SICK_BEATS = Switch("sick_beats", True, about=True)
 
 MENU = Menu([Submenu("speech", [MEDAL, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS]),
-             Submenu("sounds", [STAR_BEEP, SICK_BEATS])], paths.SETTINGS)
+             Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS])], paths.SETTINGS)

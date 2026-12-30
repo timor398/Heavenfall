@@ -1,13 +1,13 @@
 """The Skill Star: a short rising beep, in the middle, when the star in the
 corner starts to pulse, just before the press that earns it. Sighted players
 see that; the game's own sound only comes once it is got. A beep and no
-speech, which would cover the beat. Change it in BEEP below. Its volume is
-a setting, which plays it as an example when it is changed.
+speech, which would cover the beat. Change it in BEEP below. It has a
+switch and a volume in the settings, which play it as an example.
 
 It runs in watch(), so it never takes a poll from the screens."""
 
 from game import skill_star
-from settings import STAR_BEEP
+from settings import STAR_BEEP, STAR_BEEP_VOLUME
 from verticalblank.screen import Screen
 
 VOLUME = 0.3    # with the setting as it is at first
@@ -23,14 +23,14 @@ class SkillStar(Screen):
     def __init__(self):
         self.corner = skill_star.Corner()
         self.told = False       # beeped for this chance
-        self.example = False    # its volume was changed: play it once
-        STAR_BEEP.changed = self.play_example
+        self.example = False    # its settings were changed: play it once
+        STAR_BEEP.changed = STAR_BEEP_VOLUME.changed = self.play_example
 
     def play_example(self):
         self.example = True
 
     def beep(self, ctx):
-        volume = VOLUME * STAR_BEEP.value / STAR_BEEP.default
+        volume = VOLUME * STAR_BEEP_VOLUME.value / STAR_BEEP_VOLUME.default
         steps = [(NOTE * i, {"freq": f, "pan": 0.0, "volume": volume, "shape": "sine"})
                  for i, f in enumerate(BEEP)]
         ctx.audio.plan_tone(steps + [(NOTE * len(BEEP), {"volume": 0})], label="skill star beep")

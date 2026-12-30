@@ -19,14 +19,21 @@ below). Reports are very welcome.
 - Story talk, with the speaker's name, and the answers when you get a
   choice.
 - Every Yes/No question, and the pause menu.
-- The game list: the game's name, its description, your high score, and
-  your result (Superb, Perfect or OK). The towers the same way.
+- The game list: the game's name, your result (Superb, Perfect or OK),
+  "Skill Star" if you have it, its description and your high score. The
+  towers the same way.
+- The touch-screen buttons, which you can press with the keyboard (see
+  "Keys").
 - After a game: your score ("High Score" when it is a new record) and your
   rating.
-- The Challenge Train: the chosen challenge and its goal.
+- Challenge Land and the Challenge Train: the chosen challenge, "Clear" once
+  you have cleared it, and its goal.
+- The Café: each counter, and the coins, Flow Balls or turnips you have for it.
 - The shop: what each thing is and costs, the shelf you are at, and the coins
   or Flow Balls you have.
-- The museum: each game, and on its page your score and what you can open.
+- The museum: each game with your result and Skill Star, and on its page your
+  score and what you can open.
+- The badges, the mascots and the memories.
 - Feeding the goat: what you launch and how much is left, how full the goat's
   gauge is, and its level. Pull the Circle Pad down about two thirds and let
   go to launch; Left and Right change what you launch.
@@ -40,6 +47,9 @@ Sounds the mod adds in the rhythm games:
   emulator's fast forward.
 - The Skill Star: a short rising beep when the Skill Star chance comes up,
   in every game.
+
+In the settings you can turn off much of this, set how loud the beep is, and
+change the mod's keys.
 
 ## What you need
 
@@ -112,9 +122,9 @@ while you hold Control the mod keeps them from RetroArch and Azahar.
 - Control+F1: says the mod's keys that work now.
 - Control+M: opens and closes the mod's settings.
 - C: says your coins, on screens where the game shows them.
-- Control+Right arrow and Control+Left arrow: step through the touch-screen buttons, on
-  the game list, in the Café and in its settings, and say each one's name. The
-  game doesn't get the arrows then.
+- Control+Right arrow and Control+Left arrow: step through the touch-screen
+  buttons, on the game list, in the Café and in its settings, and say each
+  one's name. The game doesn't get the arrows then.
 - Enter: taps the touch button that was said last on that screen, also when
   you come back to it later.
 
@@ -160,8 +170,9 @@ In "speech":
 In "sounds":
 
 - Skill Star beep: the short rising beep just before the press that earns the
-  Skill Star. Its volume, from off to 100 percent; you hear the beep when you
-  change it. 50 percent at first.
+  Skill Star. On at first.
+- Skill Star beep volume: only there while the beep is on. You hear the beep
+  when you change it. 50 percent at first.
 - Sick Beats laughs from the side: each virus laughs from where it comes from.
   Off, all laughs are the game's own, in the middle. On at first.
 

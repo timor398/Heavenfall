@@ -9,8 +9,8 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Control+M: the settings are in submenus, speech and sounds (the user,
       2026-12-30). Enter opens one, Escape goes back to it, Control+M closes
       all. Is every setting where you look for it?
-- [ ] Control+M: the Skill Star beep is a volume now, and beeps when you
-      change it. Loud enough over the music at 50, and is 10 still of use? Off
+- [ ] Control+M: the Skill Star beep can be turned on and off, and has a
+      volume below it while it is on. It beeps when you change either. Loud enough over the music at 50, and is 10 still of use? Off
       was heard to be silent when it was still a switch (2026-12-30).
 - [ ] Control+M: the Sick Beats laughs can be turned off, also in the middle
       of a game: the next laughs are then the game's own (2026-12-30).
@@ -19,8 +19,8 @@ background, only when the user says go; it talks over NVDA).
       buttons and saving" (2026-12-30).
 - [ ] Control+M, keys: give an action another key with Enter and that key, and
       use it. A key that is taken is swapped, F says RetroArch uses it too,
-      Escape goes back. Still right after starting the mod again? Only tested
-      without the game. The key names in the other languages are not checked by
+      Escape goes back. Tried by Claude in the game, but not yet swapping two
+      keys. The key names in the other languages are not checked by
       a native speaker (2026-12-30).
 - [ ] Practice texts and the towers now say every button: "Control Pad", "Up",
       "Down", "Left", "Right". They were left out: "press to catch". Hear it in
