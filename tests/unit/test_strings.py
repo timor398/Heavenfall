@@ -18,6 +18,7 @@ from screens import left_out, other_text  # noqa: E402
 from screens.goat import GoatRest  # noqa: E402
 from strings import COUNTED, FILES, STRINGS  # noqa: E402
 
+TRANSLATED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "translated")
 LANGUAGES = list(messages.FOLDERS.values())
 ABOUT_THE_MOD = {name for name in STRINGS.kit["en"] if name.startswith("mod_")}
 # Said with strings.local, or by the kit through STRINGS
@@ -46,7 +47,8 @@ class WordsFile(unittest.TestCase):
         self.assertEqual(sorted(STRINGS.mod), sorted(["all", *FILES.values()]))
 
     def test_words_fit_the_code(self):
-        self.assertEqual(problems(paths.STRINGS, paths.MOD, wanted=NAMES, built=("glyph_",)), [])
+        self.assertEqual(problems(
+            paths.STRINGS, paths.MOD, wanted=NAMES, built=("glyph_",), translated=TRANSLATED), [])
 
     @unittest.skipUnless(paths.have_game(), "needs the game")
     def test_every_picture_in_the_games_texts_has_a_name(self):

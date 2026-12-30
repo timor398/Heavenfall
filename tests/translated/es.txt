@@ -1,0 +1,50 @@
+# What each translation was made from. Written by: python -I -m verticalblank translated
+waiting_for_game	start the game in RetroArch or Azahar, then I will find it
+glyph_e006	Control Pad
+glyph_e079	Up
+glyph_e07a	Down
+glyph_e07b	Left
+glyph_e07c	Right
+coins	{number} coins
+coins_one	{number} coin
+turnips	{number} turnips
+turnips_one	{number} turnip
+silver_turnips	{number} silver turnips
+silver_turnips_one	{number} silver turnip
+gold_turnips	{number} gold turnips
+gold_turnips_one	{number} gold turnip
+flow_balls	{number} Flow Balls
+flow_balls_one	{number} Flow Ball
+you_have	you have {what}
+shelf	shelf {at} of {count}
+rating_ok	OK
+rating_superb	Superb
+rating_perfect	Perfect
+rating_try_again	Try Again
+setting_ratings	ratings in menus
+setting_ratings_about	OK, Superb or Perfect after a game's name
+setting_stars	Skill Stars in menus
+setting_stars_about	after the name of a game where you have it
+setting_flow	your flow
+setting_flow_about	the number in the museum and the file menu
+setting_high_scores	high scores in menus
+setting_descriptions	descriptions
+setting_descriptions_about	what a game, shop item, mascot or memory is about
+setting_bubbles	text bubbles in games
+setting_bubbles_about	what a game writes while you play, such as speech and song words
+setting_hints	button hints
+setting_hints_about	which button does what, where the game shows it
+setting_saving	saving
+setting_saving_about	each time the game saves
+setting_star_beep	Skill Star beep
+setting_star_beep_volume	Skill Star beep volume
+setting_star_beep_about	just before the press that earns it
+setting_sick_beats	Sick Beats laughs from the side
+setting_sick_beats_about	each virus laughs from where it comes from, up is higher and down is lower
+action_coins	coins
+action_next_touch	next touch button
+action_previous_touch	previous touch button
+action_tap_touch	tap touch button
+locked	locked
+circle_pad_down	pull the Circle Pad down and let go: {text}
+left_or_right	Left or Right: {text}
