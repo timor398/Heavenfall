@@ -15,11 +15,14 @@ DESCRIPTION = Switch("descriptions", True, about=True)
 # Other text (screens/other_text.py)
 BUBBLES = Switch("bubbles", True, about=True)       # what a rhythm game writes while it is played
 HINTS = Switch("hints", True, about=True)           # which button does what, wherever the game shows it
+TOUCH_BUTTONS = Switch("touch_buttons", True, about=True)   # "Café", "Open Map" on the lower screen
 SAVING = Switch("saving", True, about=True)         # "Saving..."
+MAP_PICTURE = Switch("map_picture", True, about=True)       # what the map looks like (screens/world_map.py)
 # The sounds in the rhythm games (cues)
 STAR_BEEP = Switch("star_beep", True, about=True)
 STAR_BEEP_VOLUME = Volume("star_beep_volume", when=STAR_BEEP)
 SICK_BEATS = Switch("sick_beats", True, about=True)
 
-MENU = Menu([Submenu("speech", [RATING, STAR, FLOW, HIGH_SCORE, DESCRIPTION, BUBBLES, HINTS, SAVING]),
+MENU = Menu([Submenu("speech", [RATING, STAR, FLOW, HIGH_SCORE, DESCRIPTION, MAP_PICTURE, BUBBLES, HINTS,
+                                TOUCH_BUTTONS, SAVING]),
              Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS])], paths.SETTINGS)

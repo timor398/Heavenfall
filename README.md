@@ -189,6 +189,8 @@ In "speech":
   the museum. On at first. The score right after a game is always said.
 - Descriptions: what a game, a thing in the shop, a mascot or a memory is
   about. On at first. The goal of a challenge is always said.
+- Description of the map: what the picture on the map looks like, when you open
+  it. On at first. Where you are is always said.
 - Text bubbles in games: what a rhythm game writes on screen while you play
   it, such as speech bubbles, song words and the song's name. On at first.
   The practice before a game is always read, except for lines the game says
@@ -197,6 +199,9 @@ In "speech":
   "X: Play game, A: Practice" before a rhythm game and "B Exit Café". On at
   first. What a practice tells you to press is always read. When this is off,
   Control+F1 still says them.
+- Touch buttons: the words on the lower screen's buttons, such as "Café,
+  Challenges, Open Map" on the game list and "Manual, Settings" in the Café. On
+  at first. When this is off, the keys that step through them still say them.
 - Saving: "Saving..." each time the game saves. On at first.
 - Positions: where you are in a menu, such as "3 of 4" after a game's name.
   Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.

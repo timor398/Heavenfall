@@ -439,6 +439,15 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - The game list (001F26EC): the Café icon (lower screen +64) finished:
   step 6 (the Café); Challenge Land (+68): step 7; only while +20C is -1 and
   the map is in hand. Lower screens: scene +234 (drawn now) and +238.
+- The map (screen at the list's scene +23C, map_stage_mapDR in map_common; read
+  by `mod/game/world_map.py`): a picture without texts. Its button is at +4C in
+  the screen at scene +230; its words are map_btn_open and map_btn_close. The
+  picture's animations: 1 icon_pos (the player's figure), 2 stage_step (how far
+  it is drawn), 3 map_in and 4 map_out (3 on: open). +48 the world, +4C the row
+  of the land, +50 on the way to the other world (0022B654). stage_step's frame
+  (0022CA70): 0 to 9 the highest open land on earth, the clouds above it still
+  there; 10 the rainbow too; 11 to 15 heaven's five lands, the palace dark at
+  14; 16 all golden.
 - A tap by the mod: +30 set to 3. Tried by hand on the Café icon: the
   scene's +20C began its countdown with +210 = 6 and the Café opened.
 - Screens built from their layout (the Café's pages) keep their buttons in a

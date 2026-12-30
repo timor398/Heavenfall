@@ -4,6 +4,7 @@
 #   never     never read
 #   bubbles   quiet while "text bubbles in games" is off
 #   hints     quiet while "button hints" is off; the key help still says them
+#   touch_buttons   quiet while "touch buttons" is off; the keys that step through them still say them
 #   saving    quiet while "saving" is off
 # It works in every language: the mod looks the words up in the language being
 # played. Delete a line to have it always read. What a practice says to press
@@ -19,6 +20,22 @@ rvlGoma_tutorial_talk_00	bubbles	One flipper-roll!
 rvlGoma_tutorial_talk_01	bubbles	Two flipper-rolls!
 rvlGoma_tutorial_game_00	bubbles	One flipper-roll!
 rvlGoma_tutorial_game_01	bubbles	Two flipper-rolls!
+#
+# The words on the touch buttons: the game list's and the Café's.
+map_gameStageInfoD_T_to_shop	touch_buttons	Café
+map_gameStageInfoD_T_to_treasure	touch_buttons	Challenges
+map_roomStageInfoD_T_to_shop	touch_buttons	Café (in a tower)
+map_roomStageInfoD_T_to_treasure	touch_buttons	Challenges (in a tower)
+Info_campaign_perfectD_T_to_shop	touch_buttons	Café
+Info_campaign_perfectD_T_to_treasure	touch_buttons	Challenges
+map_btn_open	touch_buttons	Open Map
+map_btn_close	touch_buttons	Close Map
+map_gameStageInfoD_T_to_map	touch_buttons	Map
+map_roomStageInfoD_T_to_map	touch_buttons	Map (in a tower)
+coffee_config_open	touch_buttons	Settings
+coffee_config_close	touch_buttons	Close (the settings)
+dlp_menu_T_button_00	touch_buttons	The same, in Download Play
+menuD_T_to_manual	touch_buttons	Manual
 #
 # The notice each time the game saves.
 cmn_save_T_savingNow	saving	Saving...

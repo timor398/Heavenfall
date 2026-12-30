@@ -83,7 +83,7 @@ class WordsFile(unittest.TestCase):
         # lines are left out by their words, so a practice line with the same words would go too
         self.addCleanup(setattr, LANGUAGE, "last", LANGUAGE.last)
         quiet = QuietLines(paths.QUIET_LINES).labels
-        hints = quiet["hints"] + quiet["saving"]
+        hints = quiet["hints"] + quiet["touch_buttons"] + quiet["saving"]
         words = {}
         for language in LANGUAGES:
             LANGUAGE.last = language

@@ -21,6 +21,11 @@ background, only when the user says go; it talks over NVDA).
       with his mother, and in "Game Records" after that: the
       song fades out in a second and a half, then the next scene comes
       (2026-12-30; Claude saw the music stop in all four).
+- [ ] The map: "Open Map" is now the last touch button on the game list. Opening
+      it says where you are and what the picture shows. "Close Map" is the only
+      button then. Is the description good, and not too long (2026-12-30)?
+- [ ] "Touch buttons" off in the settings: "Café, Open Map" isn't read any more,
+      and Control+Right still says them (2026-12-30).
 - [ ] The Café, when the barista starts to talk by himself (as on the first
       visit): nothing of the menu before that talk, and all of it after
       (2026-12-30).
@@ -305,7 +310,6 @@ background, only when the user says go; it talks over NVDA).
       about 10 seconds.
 - [ ] Button pictures in texts: only A and HOME checked; the others from
       what is known of the 3DS. D-pad and some others have no word yet.
-- [ ] Map ("Open Map"), Café, challenges, shop: not seen yet.
 - [ ] Change Mii and Delete's question boxes: ask the user first, and back up
       the save (game closed).
 

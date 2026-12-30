@@ -2,7 +2,8 @@
 
 - A setting (BUBBLES) turns off what a rhythm game writes while it is
   played for real, and the practice lines the game says out loud. Another
-  (HINTS) turns off the lines about buttons ("B Back"), and SAVING "Saving...".
+  (HINTS) turns off the lines about buttons ("B Back"), TOUCH_BUTTONS the words on touch buttons ("Café"), and SAVING
+  "Saving...".
   Which lines: data/quiet_lines.txt.
 - The parts of a menu's line that the player turned off (parts.py)."""
 
@@ -10,7 +11,7 @@ import paths
 from game import rhythm, talk
 from game.language import QuietLines
 from screens.parts import off
-from settings import BUBBLES, HINTS, SAVING
+from settings import BUBBLES, HINTS, SAVING, TOUCH_BUTTONS
 
 # Never said: "You", the marker over the player's character in group games,
 # which is only there to find it by eye; "Fin.", Blue Birds' end card, when the
@@ -18,7 +19,7 @@ from settings import BUBBLES, HINTS, SAVING
 NEVER = {"T_icon_you", "T_fin"}
 # When a line in data/quiet_lines.txt is quiet: always, or while its setting is off
 WHEN = {"never": None, BUBBLES.name: BUBBLES, HINTS.name: HINTS,
-        SAVING.name: SAVING}
+        TOUCH_BUTTONS.name: TOUCH_BUTTONS, SAVING.name: SAVING}
 
 
 class LeftOut:

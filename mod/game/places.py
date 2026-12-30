@@ -134,7 +134,7 @@ def is_locked(mem, place):
 def words(mem, place):
     """{what: words} of a Place, empty for a number the game has no words for."""
     if place.kind == WAY and place.number < len(WAY_NAMES):
-        return {"name": game_text(mem, MAP, WAY_NAMES[place.number]),
+        return {"name": way_name(mem, place.number),
                 "about": game_text(mem, INFO, WAY_ABOUTS[place.number])}
     if place.kind == TOWER and place.number < TOWERS:
         return {"name": words_at(mem, V.TOWER_TABLE + TOWER_SIZE * place.number)}
@@ -145,6 +145,11 @@ def words(mem, place):
     else:
         return {}
     return found if place.opened else {"name": found["name"]}
+
+
+def way_name(mem, world):
+    """The name of the sign to the other world, in this world."""
+    return game_text(mem, MAP, WAY_NAMES[world])
 
 
 def land_name(mem, land):

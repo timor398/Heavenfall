@@ -9,7 +9,7 @@ would have done, with its own sound and fade. The button's own sound belongs
 to the finger, so that is played apart (tap_sound)."""
 
 import system
-from game import layers, panes, scene, sound
+from game import layers, panes, scene, sound, world_map
 from game.language import game_text
 from verticalblank.strings import joined
 
@@ -23,6 +23,7 @@ LIST_LOWER = (0x234, 0x238)     # its two lower screens (earth and sky); +38 dra
 LIST_ICONS = ((0x64, "map_gameStageInfoD_T_to_shop"),       # the Café
               (0x68, "map_gameStageInfoD_T_to_treasure"))   # Challenge Land
 DRAWN = 0x38
+MAP_SCREEN, MAP_BUTTON = 0x230, 0x4C                         # the screen of the map's button, and the button in it
 
 
 def can_tap(mem, button):
@@ -43,18 +44,28 @@ def tap_sound(mem, button):
 
 def game_list(mem):
     """[(name, button)] of the game list's touch icons that can be tapped now:
-    only while the list is in the player's hands and nothing else is coming."""
+    only while the list is in the player's hands and nothing else is coming.
+    An open map lies over the others."""
     here = scene.current(mem, LIST)
     if not here or not scene.ready(mem) or mem.u32(here + LIST_PENDING) != 0xFFFFFFFF:
         return []
+    if world_map.is_open(mem, here):
+        return map_button(mem, here, "map_btn_close")
     for lower in LIST_LOWER:
         screen = mem.pointer(here + lower)
         if screen and mem.u8(screen + DRAWN):
             return [(game_text(mem, "layout.msbt", label), mem.u32(screen + offset))
                     for offset, label in LIST_ICONS
                     if mem.u32(mem.u32(screen + offset)) == system.VERSION.TOUCH_ICON
-                    and can_tap(mem, mem.u32(screen + offset))]
+                    and can_tap(mem, mem.u32(screen + offset))] + map_button(mem, here, "map_btn_open")
     return []
+
+
+def map_button(mem, here, label):
+    """[(name, button)] of the game list's button for the map, [] while it can't be tapped."""
+    screen = mem.pointer(here + MAP_SCREEN)
+    button = mem.pointer(screen + MAP_BUTTON) if screen and mem.u8(screen + DRAWN) else None
+    return [(game_text(mem, "map.msbt", label), button)] if can_tap(mem, button) else []
 
 
 # A screen built from its layout keeps its buttons in a list: +48 the first,

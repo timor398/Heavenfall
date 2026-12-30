@@ -59,7 +59,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 ## Decided against
 
-- The map icon, and the slideshow of ending cards in the museum (2026-11-28).
+- The slideshow of ending cards in the museum (2026-11-28).
 - Saying NEW on the game list: the game doesn't let you move past a new game, so it tells a player nothing (2026-11-28).
 - Describing a remix's prologue (scene 4F1B90): only a picture, and the name was on the page before (2026-12-06).
 - Speeding up the game (2026-12-15).

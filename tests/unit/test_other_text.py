@@ -212,6 +212,15 @@ class SayingTests(unittest.TestCase):
             BUBBLES.value = False
             self.assertEqual(self.play({(1, name): "1"}), [])
 
+    def test_the_touch_buttons_are_a_setting_of_their_own(self):
+        from settings import HINTS, TOUCH_BUTTONS
+        self.addCleanup(setattr, TOUCH_BUTTONS, "value", True)
+        page = {(2, "T_to_shop"): "Café", (2, "T_to_map"): "Open Map", (2, "operationT"): "B Back"}
+        self.assertTrue(HINTS.value)
+        self.assertEqual(self.play(page), [("Café, Open Map, B Back", True)])
+        TOUCH_BUTTONS.value = False
+        self.assertEqual(self.play(page), [("B Back", True)])
+
     def test_the_hints_and_saving_are_settings_of_their_own(self):
         from settings import BUBBLES, HINTS, SAVING
         title = {(1, "logo_00"): "Karate Man", (2, "T_x"): "X: Play game", (2, "T_a"): "A: Practice"}

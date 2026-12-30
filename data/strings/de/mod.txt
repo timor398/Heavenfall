@@ -48,10 +48,14 @@ setting_flow_about	die Zahl im Museum und bei den Spielständen
 setting_high_scores	Highscores in Menüs
 setting_descriptions	Beschreibungen
 setting_descriptions_about	worum es bei einem Spiel, Artikel, Maskottchen oder einer Erinnerung geht
+setting_map_picture	Beschreibung der Karte
+setting_map_picture_about	wie das Bild der Karte aussieht, wenn du sie öffnest
 setting_bubbles	Sprechblasen in Spielen
 setting_bubbles_about	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
 setting_hints	Tastenhinweise
 setting_hints_about	welche Taste was macht, wo das Spiel es zeigt
+setting_touch_buttons	Touch-Schaltflächen
+setting_touch_buttons_about	die Wörter auf den Schaltflächen des unteren Bildschirms, etwa Café und Karte
 setting_saving	Speichern
 setting_saving_about	jedes Mal, wenn das Spiel speichert
 setting_star_beep	Beatstern-Piepton
@@ -70,3 +74,27 @@ locked	gesperrt
 # for what they do ("Launch Turnip").
 circle_pad_down	Schiebepad nach unten ziehen und loslassen: {text}
 left_or_right	Links oder Rechts: {text}
+# The map on the game list has no text. First where the player is, then what the picture
+# shows. {name} is the game's own name of a land, {looks} one of the lines below it.
+map_here	du bist hier: {place}
+map_floor	{name}: {looks}
+map_tower	ein hoher runder Turm, auf orangefarbenes Papier gezeichnet, von unten nach oben
+map_honeybee	gelb, mit kleinen Pflanzen und einer Biene
+map_machine	hellblau, mit einem blauen Auto und Stahlträgern
+map_gate	grauer Stein mit einer kleinen dunklen Tür
+map_citrus	hellorange, mit einer großen Orange
+map_donut	blau und lila, mit einem tropfenden lila Donut
+map_barbershop	rote Streifen, mit einer Schere
+map_songbird	fliederfarben, mit Vogelspuren und einem gestreiften Ei
+map_lush	eine grüne Baumkrone mit sechs kleinen bunten Türmen und einem großen braunen in der Mitte
+map_clouds	weiße Wolken verdecken alles darüber
+map_rainbow	ganz oben führt ein Regenbogen in die Wolken
+map_night_sky	ein dunkler Himmel mit weißen Sternen und einem Regenbogen, der aus einer Wolke kommt, von unten nach oben
+map_golden_sky	ein gelber Himmel mit rosa Sternen und einem Regenbogen, der aus einer Wolke kommt, von unten nach oben
+map_star	eine schwebende weiße Scheibe mit einem lächelnden Stern
+map_comet	eine schwebende weiße Scheibe mit einem lächelnden Kometen
+map_planets	eine schwebende weiße Scheibe mit zwei lächelnden Ringplaneten
+map_heaven_gate	eine rosa Wand mit einer kleinen dunklen Tür
+map_palace	ein Palast in Rosa und Lila mit drei Kuppeln
+map_golden_palace	ein goldener Palast mit drei Kuppeln
+map_dark_palace	darüber der dunkle Umriss eines Palasts

@@ -44,6 +44,7 @@ from screens.talk_choice import TalkChoice  # noqa: E402
 from screens.talk_line import TalkLine  # noqa: E402
 from screens.skip import Skip  # noqa: E402
 from screens.tower import Tower  # noqa: E402
+from screens.world_map import WorldMap  # noqa: E402
 from settings import MENU  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from strings import STRINGS  # noqa: E402
@@ -58,7 +59,7 @@ BLOCKS = []     # reads are live (System.live)
 SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Goat(), Badges(), Mascots(), Memories(), OtherText(),
-           SickBeats(), SkillStar()]
+           WorldMap(), SickBeats(), SkillStar()]
 KEYS = keys.groups(MENU)
 CONTROLS = keys.game_controls
 # The dev server's own reports of this game: dev view NAME

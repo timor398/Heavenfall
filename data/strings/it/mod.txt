@@ -48,10 +48,14 @@ setting_flow_about	il numero nel museo e nel menu dei file
 setting_high_scores	record nei menu
 setting_descriptions	descrizioni
 setting_descriptions_about	di cosa parla un gioco, un articolo, una mascotte o un ricordo
+setting_map_picture	descrizione della mappa
+setting_map_picture_about	com'è l'immagine della mappa, quando la apri
 setting_bubbles	fumetti nei giochi
 setting_bubbles_about	ciò che un gioco scrive mentre giochi, come dialoghi e testi delle canzoni
 setting_hints	suggerimenti dei pulsanti
 setting_hints_about	quale pulsante fa cosa, dove il gioco lo mostra
+setting_touch_buttons	pulsanti touch
+setting_touch_buttons_about	le parole sui pulsanti dello schermo inferiore, come il Caffè e la mappa
 setting_saving	salvataggio
 setting_saving_about	ogni volta che il gioco salva
 setting_star_beep	bip della Stella talento
@@ -70,3 +74,27 @@ locked	bloccato
 # for what they do ("Launch Turnip").
 circle_pad_down	pad scorrevole in basso, poi rilasciare: {text}
 left_or_right	Sinistra o Destra: {text}
+# The map on the game list has no text. First where the player is, then what the picture
+# shows. {name} is the game's own name of a land, {looks} one of the lines below it.
+map_here	sei qui: {place}
+map_floor	{name}: {looks}
+map_tower	un'alta torre rotonda disegnata su carta arancione, dal basso verso l'alto
+map_honeybee	giallo, con piccole piante e un'ape
+map_machine	azzurro, con un'auto blu e travi d'acciaio
+map_gate	pietra grigia con una piccola porta scura
+map_citrus	arancione chiaro, con una grande arancia
+map_donut	blu e viola, con una ciambella viola che gocciola
+map_barbershop	strisce rosse, con un paio di forbici
+map_songbird	lilla, con impronte di uccelli e un uovo a strisce
+map_lush	una chioma verde con sei piccole torri colorate e una grande torre marrone al centro
+map_clouds	nuvole bianche nascondono tutto ciò che sta sopra
+map_rainbow	in cima un arcobaleno sale tra le nuvole
+map_night_sky	un cielo scuro con stelle bianche e un arcobaleno che esce da una nuvola, dal basso verso l'alto
+map_golden_sky	un cielo giallo con stelle rosa e un arcobaleno che esce da una nuvola, dal basso verso l'alto
+map_star	un disco bianco sospeso con una stella sorridente
+map_comet	un disco bianco sospeso con una cometa sorridente
+map_planets	un disco bianco sospeso con due pianeti ad anelli sorridenti
+map_heaven_gate	un muro rosa con una piccola porta scura
+map_palace	un palazzo rosa e viola con tre cupole
+map_golden_palace	un palazzo d'oro con tre cupole
+map_dark_palace	sopra, la sagoma scura di un palazzo

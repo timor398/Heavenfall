@@ -13,13 +13,14 @@ import paths  # noqa: E402
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
     import system
-    from game import scene, sound, touch
+    from game import animations, scene, sound, touch, world_map
     from game.language import LANGUAGE
     from keys import TouchKeys
     from verticalblank.memory import Memory
 
 HOLDER, SCENE, LOWER, CAFE, CHALLENGE = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
 SOUNDS, PLAYER = 0x08600000, 0x08700000
+MAP, MAP_BUTTONS, MAP_BUTTON = 0x08800000, 0x08900000, 0x08A00000
 CONFIRM = 0x10002C6     # SE_KETTEI_SMALL
 
 
@@ -45,8 +46,8 @@ def u32(n):
 
 
 def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_in=0, kind=None,
-           let_go=0xFFFFFFFF, waiting=0):
-    """let_go: the sound of both buttons. waiting: how many places in the list of sounds are taken."""
+           let_go=0xFFFFFFFF, waiting=0, map_open=None):
+    """map_open: None without the map and its button. let_go: the sound of both buttons. waiting: how many places in the list of sounds are taken."""
     data = bytearray(0x3000)
     at = system.VERSION.SOUND_PLAYER - 0x54D000
     data[at:at + 4] = u32(PLAYER)
@@ -72,7 +73,19 @@ def memory(cafe_on=1, challenge_on=1, cafe_state=0, pending=0xFFFFFFFF, coming_i
         b[touch.ENABLED], b[touch.STATE] = on, state
         b[touch.SOUNDS:touch.SOUNDS + 4] = u32(SOUNDS)
         return bytes(b)
-    return Memory([(0x54D000, bytes(data)), (HOLDER, bytes(holder)), (SCENE, bytes(here)),
+    the_map = bytearray(0x100)
+    if map_open is not None:
+        here[touch.MAP_SCREEN:touch.MAP_SCREEN + 4] = u32(MAP_BUTTONS)
+        here[world_map.MAP:world_map.MAP + 4] = u32(MAP)
+        the_map[animations.LIST:animations.LIST + 4] = u32(MAP + 0x80)
+        the_map[animations.COUNT] = 5
+        the_map[0x80 + 4 * world_map.OPEN:0x84 + 4 * world_map.OPEN] = u32(MAP + 0xA0)
+        the_map[0xA0 + animations.ON] = map_open
+    buttons = bytearray(0x80)
+    buttons[touch.DRAWN] = 1
+    buttons[touch.MAP_BUTTON:touch.MAP_BUTTON + 4] = u32(MAP_BUTTON)
+    return Memory([(MAP, bytes(the_map)), (MAP_BUTTONS, bytes(buttons)), (MAP_BUTTON, button(1)),
+                   (0x54D000, bytes(data)), (HOLDER, bytes(holder)), (SCENE, bytes(here)),
                    (LOWER, bytes(lower)), (CAFE, button(cafe_on, cafe_state)),
                    (CHALLENGE, button(challenge_on)), (PLAYER, bytes(player)),
                    (SOUNDS, u32(0x10002B8) + u32(let_go))])
@@ -91,6 +104,8 @@ class TouchTest(unittest.TestCase):
     def test_the_icons(self):
         self.assertEqual([n for n, _b in touch.buttons(memory())], ["Café", "Challenges"])
         self.assertEqual([n for n, _b in touch.buttons(memory(challenge_on=0))], ["Café"])
+        self.assertEqual([n for n, _b in touch.buttons(memory(map_open=0))], ["Café", "Challenges", "Open Map"])
+        self.assertEqual([n for n, _b in touch.buttons(memory(map_open=1))], ["Close Map"])     # it covers the others
 
     def test_none_when_the_list_is_busy(self):
         self.assertEqual(touch.buttons(memory(pending=0x1D)), [])     # going somewhere already
