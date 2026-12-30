@@ -207,7 +207,6 @@ background, only when the user says go; it talks over NVDA).
       New (2026-11-28): Play Intro from the Café is never skipped. Start or
       Select there only pauses; Continue and A go on with the lesson as
       normal. On a new save the skip works as before.
-      Save backup: "recordings/2026-11-28 save backup before talk skip".
 - [ ] Challenge Train list, now from its own cursor like the other menus
       (2026-12-29): the name at the press, and going to another world (left
       and right) the world before the name. After the description the charge

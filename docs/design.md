@@ -74,7 +74,7 @@ The user said yes.
 5. The user tests the exe once with the game.
 6. Upload only when the user says so. The name RhythmHeavenMegamixAccess is fine; ask whether it is public or private.
 
-Done for this (2026-11-28): git checked clean of ROM, saves, recordings, logs and personal paths; its history rewritten to timor398 and the GitHub noreply address (backup in `recordings/2026-11-28 git backup before email rewrite`); the replay works in a fresh clone; the README is written, for the user to read through.
+Done for this (2026-11-28): git checked clean of ROM, saves, recordings, logs and personal paths; its history rewritten to timor398 and the GitHub noreply address; the README is written, for the user to read through.
 
 To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs no settings since 2026-12-28.
 

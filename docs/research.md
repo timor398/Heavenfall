@@ -36,8 +36,6 @@ The project is Megamix, the program `code.bin`. The game's files are unpacked in
 
 The game's own scripts (Tickflow) are decompiled in `extracted/tickompiler`: the drum lesson, the endings and the games. Memory map, "Tickflow".
 
-## Save backups
+## Memory copies for the tests
 
-In `recordings`: "2026-11-24 save backup", "2026-11-28 save backup before talk skip" and "2026-12-28 save backup".
-
-"2026-11-24 states" there holds two copies of the memory that unit tests read: keep it.
+"2026-11-24 states" in `recordings` holds two copies of the memory that unit tests read: keep it.
