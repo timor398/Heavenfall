@@ -309,7 +309,6 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Map ("Open Map"), Café, challenges, shop: not seen yet.
 - [ ] Change Mii and Delete's question boxes: ask the user first, and back up
       the save (game closed).
-- [ ] A controller button for the coins, if wanted.
 
 ## Confirmed in the log
 
