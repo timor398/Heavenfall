@@ -203,7 +203,8 @@ In "sounds":
 - Skill Star beep: the short rising beep just before the press that earns the
   Skill Star. On at first.
 - Skill Star beep volume: only there while the beep is on. You hear the beep
-  when you change it. 50 percent at first.
+  when you change it. From off to 100 percent, in steps of 5. 50 percent at
+  first.
 - Sick Beats laughs from the side: each virus laughs from where it comes from.
   Off, all laughs are the game's own, in the middle. On at first.
 

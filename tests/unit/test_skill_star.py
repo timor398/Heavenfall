@@ -51,10 +51,12 @@ class SkillStarTests(unittest.TestCase):
         STAR_BEEP_VOLUME.change(1)
         cue.watch(None, ctx)
         cue.watch(None, ctx)
-        self.assertEqual(loud, [0.36])          # once
+        self.assertEqual(loud, [0.33])          # once
+        STAR_BEEP_VOLUME.change(-20)            # down to nothing
+        cue.watch(None, ctx)
         STAR_BEEP.change(-1)                    # off: nothing to hear
         cue.watch(None, ctx)
-        self.assertEqual(loud, [0.36])
+        self.assertEqual(loud, [0.33, 0.0])
 
     def test_what_the_game_shows(self):
         """The corner star's size, and its animation that says there is a chance."""

@@ -27,8 +27,9 @@ background, only when the user says go; it talks over NVDA).
       2026-12-30). Enter opens one, Escape goes back to it, Control+M closes
       all. Is every setting where you look for it?
 - [ ] Control+M: the Skill Star beep can be turned on and off, and has a
-      volume below it while it is on. It beeps when you change either. Loud enough over the music at 50, and is 10 still of use? Off
-      was heard to be silent when it was still a switch (2026-12-30).
+      volume below it while it is on. It beeps when you change either. Loud
+      enough over the music at 50? It goes down to off in steps of 5. The switch
+      off was heard to be silent (2026-12-30).
 - [ ] Control+M: the Sick Beats laughs can be turned off, also in the middle
       of a game: the next laughs are then the game's own (2026-12-30).
 - [ ] Control+M: most settings now say what they do, after the value. Clear
