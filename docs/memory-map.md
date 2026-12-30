@@ -308,7 +308,8 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - Commands inside a line (code group 2, run by 0029BEA4 as the line is
   typed): kind 0 go on with another talk, 1 a talk choice, 2 a branch, 3 and
   4 the speaker's face and pose, 5 pay coins, 6 and 7 flags on the map
-  scene, 8 a map call, 9 a notice (Café, Challenge Land open). Group 3
+  scene, 8 the towers of the row wake up (001F4798, animations only; just in
+  Tibby's talk with his mother, line 33), 9 a notice (Café, Challenge Land open). Group 3
   (0029BD78 and the typing): 1 box style, 2 a pause, 3 the speaker's voice
   (002259E4 sets the box's +50 from a list at 00225AEC: SE_MAP_VOICE_TEBIRI,
   _BEE, _BIRD_ANGRY, _GATE_ALL...), 4 starts or stops the talk's music

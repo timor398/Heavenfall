@@ -124,6 +124,9 @@ class SkipTest(unittest.TestCase):
         # the talk's music (line 3, Boondog's entrance) doesn't stop it
         self.ended(self.press("map_stage_gr00_intro", 20, 1), 20)
 
+        # Tibby and his mother: the Palace waking up (line 33) is only a look
+        self.ended(self.press("map_stage_skTED_endA", 64, 1), 64)
+
     def test_nothing_to_skip(self):
         self.assertEqual(self.press("map_gate_00_intro", 21, 20), [])    # the acting line is next
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file

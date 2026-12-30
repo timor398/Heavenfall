@@ -28,10 +28,11 @@ CODE = 0x0E
 def harmless(group, kind):
     """Commands that only change the look or the sound: colour and size (group
     0), a number or name put in (1), the speaker's face and pose (2: 3, 4),
+    the towers on the map waking up in Tibby's talk with his mother (2: 8),
     the box's style, pauses, the voice and the talk's music (3; the game list
     starts its own once a talk ends), variants of a line and credits (4). The
     rest of group 2 acts on the game."""
-    return group in (0, 1, 3, 4) or (group, kind) in ((2, 3), (2, 4))
+    return group in (0, 1, 3, 4) or (group, kind) in ((2, 3), (2, 4), (2, 8))
 
 
 def commands(words):
