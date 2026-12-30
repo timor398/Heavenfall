@@ -133,8 +133,8 @@ Select on the right Shift at first, so use the left one.
 - Control+Right arrow and Control+Left arrow: step through the touch-screen
   buttons, on the game list, in the Café and in its settings, and say each
   one's name. The game doesn't get the arrows then.
-- Enter: taps the touch button that was said last on that screen, also when
-  you come back to it later.
+- Control+Enter: taps the touch button that was said last on that screen, also
+  when you come back to it later. The game doesn't get this Enter either.
 
 On a controller, hold the left trigger and press a button. The game gets
 nothing from the controller while you hold it. This works in RetroArch. If it

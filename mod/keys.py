@@ -3,12 +3,11 @@
 Control+F1: the buttons the game shows, then the mod's keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
-Control+Right, Control+Left, Enter: the touch buttons, on a screen that has
-them. The arrows step through them and say each name in the game's words, Enter
-taps the one last said on that screen, also after going away and back. With
-none said there yet Enter does nothing. The kit keeps the arrows from the game
-meanwhile (hold_back in the kit); Enter reaches it, as RetroArch's Start,
-which does nothing on those screens. The tap
+Control+Right, Control+Left, Control+Enter: the touch buttons, on a screen that
+has them. The arrows step through them and say each name in the game's words,
+Enter taps the one last said on that screen, also after going away and back.
+With none said there yet it does nothing. The kit keeps these keys from the
+game (hold_back in the kit). The tap
 says nothing: the button's own sound and what comes next tell.
 
 On a controller, with the left trigger held: Right, Left and A for the touch
@@ -43,7 +42,7 @@ def say_coins(mem, ctx):
 
 
 class TouchKeys:
-    """Every page keeps its own chosen button, so that Enter taps it again when
+    """Every page keeps its own chosen button, so that the tap key taps it again when
     the player comes back there. It is found by its name, or else by its place
     on screen, as a finger would: a toggle (the Café's voice icon) swaps in
     another button with other words at the same place."""
@@ -101,7 +100,7 @@ def groups(menu):
     return [menu.keys(),
             Group("touch", [Action("next_touch", "ctrl_right", TOUCH.step, button="right"),
                             Action("previous_touch", "ctrl_left", lambda mem, ctx: TOUCH.step(mem, ctx, -1), button="left"),
-                            Action("tap_touch", "enter", TOUCH.tap, shared=True, button="a")], live=lambda mem: bool(touch.buttons(mem))),
+                            Action("tap_touch", "ctrl_enter", TOUCH.tap, button="a")], live=lambda mem: bool(touch.buttons(mem))),
             Group("always", [Action("coins", "c", say_coins, button="up"),
                              Action("settings", "ctrl_m", menu.toggle, button="select"),
                              Action("help", "ctrl_f1", say_keys, button="start")])]

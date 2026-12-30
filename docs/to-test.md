@@ -6,6 +6,9 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] Control+Enter taps the touch button, with Control held all the time: on
+      the game list and in the Café. The game must not get that Enter
+      (2026-12-30).
 - [ ] Controller, in RetroArch, on the game list: hold the left trigger, Right
       and Left step through the touch buttons and the game's cursor stays put.
       A taps, Up says the coins, Start the buttons, Select the settings.
