@@ -20,7 +20,7 @@ that has no file of its own. Comes last in SCREENS.
 from verticalblank.screen import Screen
 from verticalblank.systems import EmulatorError
 
-from game import animations, layers, medals, results, scene
+from game import animations, layers, medals, money, results, scene
 from screens.after_results import AFTER_RESULTS
 from screens.left_out import LeftOut
 from strings import local
@@ -124,7 +124,8 @@ class OtherText(Screen):
 
     def showing(self, mem, ctx):
         """{(screen, box): words} of what is to be said, in order."""
-        now = {key: words for key, words in self.texts.read(mem).items() if key[1] not in self.without}
+        now = {key: words for key, words in self.texts.read(mem).items()
+               if key[1] not in self.without and not money.counting(mem, *key)}
         for name, (read, after) in PICTURES.items():
             now = self.add(now, name, read(mem), after)
         now = self.dress(mem, now, ctx)

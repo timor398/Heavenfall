@@ -25,6 +25,8 @@ background, only when the user says go; it talks over NVDA).
       with his mother, and in "Game Records" after that: the
       song fades out in a second and a half, then the next scene comes
       (2026-12-30; Claude saw the music stop in all four).
+- [ ] Coins after a game, and when you buy something: only the last number is
+      said, once the game has counted them all (2026-12-30).
 - [ ] Control+Enter taps the touch button, with Control held all the time: on
       the game list and in the Café. The game must not get that Enter
       (2026-12-30).

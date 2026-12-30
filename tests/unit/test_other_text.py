@@ -117,8 +117,10 @@ class LanguageTests(unittest.TestCase):
 
 
 class FakeTexts:
+    now = None      # what shows, of the last one made
+
     def __init__(self, texts):
-        self.texts = texts
+        self.texts = FakeTexts.now = texts
 
     def read(self, mem):
         return self.texts
@@ -154,6 +156,12 @@ class SayingTests(unittest.TestCase):
         from screens import other_text
         for setting in (settings.BUBBLES, settings.HINTS, settings.SAVING):
             self.addCleanup(setattr, setting, "value", setting.value)
+        from game import money
+        OtherText.counts.clear()    # shared by the screens: nothing left of another test
+        self.counting = set()       # the amounts from which the game still counts on
+        self.real_counting = money.counting
+        self.addCleanup(setattr, money, "counting", money.counting)
+        money.counting = lambda mem, screen, name: name == "moneyT" and FakeTexts.now[screen, name] in self.counting
         pictures = other_text.PICTURES
         other_text.PICTURES = {}
         self.addCleanup(lambda: setattr(other_text, "PICTURES", pictures))
@@ -350,6 +358,22 @@ class SayingTests(unittest.TestCase):
         self.assertEqual(self.play({m: "6", a: "Punch."}, {a: "Punch."}, {m: "6", a: "Punch."},
                                    {m: "12", a: "Punch."}),
                          [("Punch.", True), ("12 coins", False)])
+
+    def test_coins_that_are_counted_up_are_said_at_the_end(self):
+        m, a = (1, "moneyT"), (1, "explain")
+        self.counting = {"7", "8", "9"}
+        self.assertEqual(self.play({m: "6", a: "Punch."}, {m: "7", a: "Punch."}, {m: "8", a: "Kick."},
+                                   {m: "9", a: "Kick."}, {m: "10", a: "Kick."}, {m: "10", a: "Kick."}),
+                         [("Punch.", True), ("Kick.", True), ("10 coins", False)])
+
+    def test_when_the_money_is_counted(self):
+        from game import money
+        screen = 0x31000000
+        values = {screen: money.KIND, screen + 0x54: 3, screen + 0x64: 0, screen + 0x100: money.KIND + 4}
+        mem = types.SimpleNamespace(u32=values.__getitem__)
+        self.assertEqual([self.real_counting(mem, *at) for at in (
+            (screen, "moneyT"), (screen, "noriT"), (screen, "goatT"), (screen + 0x100, "moneyT"))],
+            [True, False, False, False])
 
     def test_a_text_that_blinks_is_said_once(self):
         # "Go for Perfect!" goes off and on while its animation plays

@@ -521,6 +521,9 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 ## Texts and coins
 
 - Coins: text box moneyT (screen kind 4F0458; seen 6, then 12 after a game).
+  That screen counts them up or down one by one (0018DA6C): +50 the number
+  shown, +54 how many are still to be counted, below 0 when paying. The same
+  for the Flow Balls (noriT) at +60 and +64. Done when that is 0.
   The game list: titleT_game1 name, explainT_game, record_scoreT, stageT.
   Dialogue: T_name (who), T_window (the line, typed).
 - In a text: 0E, group, kind, size in bytes, then that many bytes is a code
