@@ -295,6 +295,9 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - To reach these for a test: start Play Intro from the Café, then clear
   its runner's places to go back to and set its script to a loading script:
   405D14 Lush Tower's ending, 405D8C the last, 40692C the game records.
+  From test state 90 (the drum lesson, which runs such a script) it works
+  without the Café. The runner's address changes in the first seconds after
+  loading: look it up and write to it in one go (`dev py --file`).
 - How far the story is: a byte at +2CFC of the file (00259270; 12 with all
   done). 001F18A8 starts the story's talks by it as the map comes in: at 10,
   in the Heaven World's last row, with Mamarin Palace cleared, Tibby's talk
