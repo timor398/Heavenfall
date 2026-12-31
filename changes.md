@@ -2,7 +2,7 @@
 
 What is new in each version of Heavenfall, for players.
 
-## Next version
+## 1.0.0
 
 - The first version: the whole game can be played.
 - Works with the European version in all its languages, and with the American version.
