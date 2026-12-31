@@ -54,7 +54,7 @@ The zip is always called `Heavenfall.zip`: the README names it so.
 
 20. Download the zip from https://github.com/timor398/Heavenfall/releases/latest/download/Heavenfall.zip into a new folder in the scratchpad. Its sha256 is that of step 12.
 21. `gh release view v<version> --repo timor398/Heavenfall --json tagName,assets,isDraft` shows the tag and only that zip, with a sha256 `digest`, and no draft. The updater (`src/update.py`) needs all of these: the tag `v<version>`, the zip's name and its digest.
-22. Put an empty heading "Next version" on top of the versions in `changes.md` again, commit it as "Changes: the next version", and push it.
+22. Put a heading "Next version", with empty "New features" and "Bug fixes" under it, on top of the versions in `changes.md` again, commit it as "Changes: the next version", and push it.
 23. Tell the user the address of the release and what was checked.
 
 ## When it goes wrong

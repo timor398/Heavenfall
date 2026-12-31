@@ -2,6 +2,12 @@
 
 What is new in each version of Heavenfall, for players.
 
+## Next version
+
+### New features
+
+### Bug fixes
+
 ## 1.0.0
 
 First release: full screen reader access to Rhythm Heaven Megamix, in the European and American versions.
