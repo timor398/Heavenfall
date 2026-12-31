@@ -59,6 +59,7 @@ from system import SYSTEM  # noqa: E402
 from strings import STRINGS  # noqa: E402
 from game import skill_star, tickflow, views  # noqa: E402
 
+VERSION = "1.0.0"
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
 # - SystemQuestion before FileMenu: a new save asks about sharing data there.
@@ -78,4 +79,4 @@ VIEWS = {"texts": views.texts_view, "panes": views.panes_view, "scene": views.sc
 
 if __name__ == "__main__":
     run(STRINGS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, strings=STRINGS, system=SYSTEM,
-        keys=KEYS, views=VIEWS, menu=MENU, controls=CONTROLS)
+        keys=KEYS, views=VIEWS, menu=MENU, controls=CONTROLS, version=VERSION)
