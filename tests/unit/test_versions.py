@@ -1,4 +1,4 @@
-"""The files with each game version's places (mod/versions): every version has
+"""The files with each game version's places (src/versions): every version has
 all of them, and in the version whose game file is here (skipped without it) a
 skip never lands in the middle of a script's instruction."""
 
@@ -8,7 +8,7 @@ import importlib
 import sys
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
 sys.path.insert(0, MOD)
 import paths  # noqa: E402
 import versions  # noqa: E402

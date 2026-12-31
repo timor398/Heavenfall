@@ -15,7 +15,6 @@ if HAVE_GAME:
     from game import animations, cafe, challenge, cursor, goat, layers, medals, messages, museum, places, shop
     from game.language import game_text
     from verticalblank.context import Context
-    from verticalblank.options import Menu
     from verticalblank.screen import Screen
     from verticalblank.step import step
     from screens.badges import Badges
@@ -24,7 +23,7 @@ if HAVE_GAME:
     from screens.game_list import GameList
     from screens.goat import feeding_words
     from screens.mascots import Mascots
-    from settings import DESCRIPTION, HIGH_SCORE, RATING, STAR
+    from settings import DESCRIPTION, HIGH_SCORE, MENU, RATING, STAR
     from screens.memories import Memories
     from screens.menu import Rest
     from screens.museum import Museum
@@ -43,8 +42,7 @@ class MenuTests(unittest.TestCase):
         self.said = []
         speech = types.SimpleNamespace(say=lambda text, interrupt=True: self.said.append((text, interrupt)))
         self.ctx = Context(speech, lambda text: None, None)
-        self.ctx.strings, self.ctx.menu = strings.STRINGS, Menu([], file=None)
-        self.ctx.menu.positions.value = True
+        self.ctx.strings, self.ctx.menu = strings.STRINGS, MENU
 
     def polls(self, screens, memory, count):
         """What is said in so many polls."""

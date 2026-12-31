@@ -2,9 +2,9 @@
 # Only what the game has no text for. Each line: a name the mod uses, a tab, the
 # words. You may change the words. What stands in {} is filled in, and may go to
 # another place in the sentence. What every mod says (settings, keys) is in the kit.
-# Said once when the game file isn't known yet (never played in RetroArch or
-# Azahar), in the language of Windows.
-waiting_for_game	start the game in RetroArch or Azahar, then I will find it
+# Said once when the game file isn't known yet (never played in RetroArch, Azahar or
+# BizHawk), in the language of Windows.
+waiting_for_game	start the game in RetroArch, Azahar or BizHawk, then I will find it
 # The control pad, and the control pad with one arm lit.
 glyph_e006	Control Pad
 glyph_e079	Up
@@ -49,7 +49,7 @@ setting_high_scores	high scores in menus
 setting_descriptions	descriptions
 setting_descriptions_about	what a game, shop item, mascot or memory is about
 setting_map_picture	description of the map
-setting_map_picture_about	what the picture on the map looks like, when you open it
+setting_map_picture_about	what the place where you are looks like, when you open the map
 setting_bubbles	text bubbles in games
 setting_bubbles_about	what a game writes while you play, such as speech and song words
 setting_hints	button hints
@@ -58,6 +58,8 @@ setting_touch_buttons	touch buttons
 setting_touch_buttons_about	the words on the lower screen's buttons, such as Café and Open Map
 setting_saving	saving
 setting_saving_about	each time the game saves
+setting_positions	positions
+setting_positions_about	where you are in a menu, such as 3 of 10
 setting_star_beep	Skill Star beep
 setting_star_beep_volume	Skill Star beep volume
 setting_star_beep_about	just before the press that earns it

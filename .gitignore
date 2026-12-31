@@ -8,6 +8,8 @@ recordings/
 *.sav
 # What the player chose in the settings menu
 /settings.txt
+# A sound of the player's own
+/skill_star.wav
 # Logs and Python leftovers
 *.log
 __pycache__/

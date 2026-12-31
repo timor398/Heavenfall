@@ -17,7 +17,7 @@ if HAVE_GAME:
     from verticalblank import systems
     from verticalblank.context import Context
     from verticalblank.memory import LiveMemory
-    from verticalblank.options import Menu
+    from settings import MENU
     from verticalblank.step import step
     from verticalblank.systems import EmulatorError
     from screens.other_text import OtherText
@@ -265,8 +265,7 @@ class SayingTests(unittest.TestCase):
         reader.detect = lambda mem: True
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
-        ctx.strings, ctx.menu = strings.STRINGS, Menu([], file=None)
-        ctx.menu.positions.value = True
+        ctx.strings, ctx.menu = strings.STRINGS, MENU
         two = challenge.Stop(1, 0, 2)
         for stop, texts in ((None, page), (None, {**page, (1, "goalT"): "Goal!"}),
                             (two, {**page, name: "Spaceball"}), (two._replace(which=1), {**page, name: "Marchers"}),

@@ -27,12 +27,6 @@ def local(mem, name):
     return STRINGS[name]
 
 
-def sentences(parts):
-    """Whole sentences as one text, for a description. A line's parts are
-    joined with commas instead (joined, in the kit)."""
-    return " ".join(part for part in parts if part)
-
-
 def or_locked(mem, words):
     """Our "locked" for the game's "???", which it writes for all the player
     doesn't have yet; other words as they are."""

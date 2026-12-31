@@ -16,7 +16,7 @@ FIRST_IN_HEAVEN, ALL_OF_HEAVEN = 11, 16     # CLEARED counts on from earth (0 to
 # world: 0 earth, 1 heaven. row: of the land the player is at, None on the way
 # to the other world. drawn: how far the map is drawn, counted in that world.
 Shown = namedtuple("Shown", "world row drawn")
-WHOLE = (FIRST_IN_HEAVEN - 1, ALL_OF_HEAVEN - FIRST_IN_HEAVEN)     # drawn, when a world is complete
+ALL_GOLDEN = ALL_OF_HEAVEN - FIRST_IN_HEAVEN       # drawn, when heaven is complete
 
 
 def is_open(mem, here):

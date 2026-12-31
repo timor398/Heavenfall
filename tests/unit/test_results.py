@@ -7,7 +7,7 @@ import sys
 import types
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
 sys.path.insert(0, MOD)
 import paths  # noqa: E402
 

@@ -1,7 +1,7 @@
 """Where things are: one place for the mod, the tools and the tests.
 
 The game file is never copied into this folder. The kit's gamefile.py finds
-it: a file whose product code is a version this mod knows (mod/versions). The
+it: a file whose product code is a version this mod knows (src/versions). The
 mod needs it while playing too, for the game's code and texts."""
 
 import functools
@@ -10,7 +10,7 @@ import time
 
 import versions
 from verticalblank import settings
-from verticalblank.gamefile import accepted, candidates, game_file
+from verticalblank.gamefile import accepted, candidates, game_file, open_now
 
 MOD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(MOD)
@@ -18,7 +18,8 @@ DATA = os.path.join(ROOT, "data")
 STRINGS = os.path.join(DATA, "strings")
 QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
 SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
-LOG = os.path.join(MOD, "mod.log")
+SKILL_STAR = os.path.join(ROOT, "skill_star.wav")     # the player's own, if there is one
+LOG = os.path.join(ROOT, "mod.log")
 EXTRACTED = os.path.join(ROOT, "extracted")
 ONLY = "MEGAMIX_VERSION"        # an environment variable: take only this product code (running.py, tests/versions.py)
 
@@ -58,17 +59,25 @@ def have_game():
         return False
 
 
+def other_game():
+    """The 3DS game that a running emulator has open, when this mod doesn't know it, or None."""
+    return next((path for path in open_now([]) if path.lower().endswith((".3ds", ".cci"))
+                 and not accepted(path, known_version, [])), None)
+
+
 def wait_for_game(say, log, every=2.0):
     """Until the game file is found: say once that the game should be played,
-    then look again every few seconds. For someone who never played it in
-    RetroArch or Azahar: both note a game once it is started."""
-    told = False
+    or that the one that runs is no version this mod knows (say gets its file),
+    then look again every few seconds. For someone who never played it in an
+    emulator: once it runs, the emulator has the file open."""
+    told = set()
     while True:
         try:
             return game()
         except settings.Missing as e:
-            if not told:
-                log(str(e).splitlines()[0])
-                say()
-                told = True
+            other = other_game()
+            if other not in told:
+                log("no version this mod knows: " + other if other else str(e).splitlines()[0])
+                say(other)
+                told.add(other)
             time.sleep(every)

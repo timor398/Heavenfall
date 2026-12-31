@@ -6,12 +6,13 @@ import sys
 import types
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
 sys.path.insert(0, MOD)
 import paths  # noqa: E402
 
 HAVE_GAME = paths.have_game()
 if HAVE_GAME:
+    from settings import MENU
     from verticalblank.context import Context
     from verticalblank.step import step
     from screens import question
@@ -44,6 +45,7 @@ class QuestionTests(unittest.TestCase):
         said = []
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append(words))
         ctx = Context(speech, lambda text: None, None)
+        ctx.menu = MENU
         for height in arrow_heights:
             state["arrow"] = height
             for _ in range(polls):
@@ -53,11 +55,11 @@ class QuestionTests(unittest.TestCase):
 
     def test_question_then_each_answer_once(self):
         self.assertEqual(self.play(UPPER, LOWER, UPPER),
-                         ["Wanna use 10 coins?, No", "Yes", "No"])
+                         ["Wanna use 10 coins?, No, 1 of 2", "Yes, 2 of 2", "No, 1 of 2"])
 
     def test_nothing_while_the_arrow_moves(self):
         self.assertEqual(self.play(UPPER, -41.0, LOWER),
-                         ["Wanna use 10 coins?, No", "Yes"])
+                         ["Wanna use 10 coins?, No, 1 of 2", "Yes, 2 of 2"])
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
@@ -93,6 +95,7 @@ class TalkChoiceTests(unittest.TestCase):
         said = []
         speech = types.SimpleNamespace(say=lambda words, interrupt=True: said.append((words, interrupt)))
         ctx = Context(speech, lambda text: None, None)
+        ctx.menu = MENU
         while shown:
             step([screen], None, ctx)
             shown.pop(0)
@@ -109,10 +112,10 @@ class TalkChoiceTests(unittest.TestCase):
         shown = ([(answers, "I'll do it!")] * 5 + [(answers, "Not right now...")] * 5
                  + [(answers, "I'll do it!")] * 5 + [((), None)])
         self.assertEqual(self.play(shown),
-                         [("I'll do it!, Not right now...", False), ("Not right now...", True),
-                          ("I'll do it!", True)])
+                         [("I'll do it!, Not right now...", False), ("Not right now..., 2 of 2", True),
+                          ("I'll do it!, 1 of 2", True)])
 
     def test_not_on_the_first_answer_says_where_it_is(self):
         answers = ("I'll do it!", "Not right now...")
         self.assertEqual(self.play([(answers, "Not right now...")] * 5),
-                         [("I'll do it!, Not right now..., Not right now...", False)])
+                         [("I'll do it!, Not right now..., Not right now..., 2 of 2", False)])

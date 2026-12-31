@@ -8,7 +8,7 @@ Taken from two mods by Rashad Naqeeb, both under the MIT license: the guide for 
 
 1. Search for the words first (`findtext`). Text in the picture that the game also has as text is read from the game.
 2. Look at the picture itself, large and sharp: a screenshot, or the picture from the game's layout files (`layout/*.zlib`, `.bflim` inside). Zoom in on every part you name.
-3. A picture from the files doesn't tell what the player sees now. Read in the game's code which parts are hidden, and when: often an animation of the screen shows and hides them (`mod/game/animations.py`).
+3. A picture from the files doesn't tell what the player sees now. Read in the game's code which parts are hidden, and when: often an animation of the screen shows and hides them (`src/game/animations.py`).
 4. Write only what you can see. What you can't make out is left out. Never fill it in from the name, a walkthrough or what you know of the game: the listener can't check it.
 5. Find out what the player hasn't seen yet, and leave that out: on the map, all that is behind the clouds.
 
@@ -71,7 +71,7 @@ Give each part that changes its own line, and choose the lines by the game's own
 - Every language has the same files. A translation follows these rules too: it describes the picture, not the English sentence.
 - When a line is said, or which lines, is in the code, once for all languages.
 
-The map is the example: `mod/screens/world_map.py` and `pictures/map.txt`.
+The map is the example: `src/screens/world_map.py` and `pictures/map.txt`.
 
 ## Check it
 

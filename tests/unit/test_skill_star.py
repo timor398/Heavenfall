@@ -6,11 +6,13 @@ import struct
 import sys
 import types
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from made_up import HAVE_GAME  # noqa: E402
 
 if HAVE_GAME:
+    import paths
     from cues.skill_star import SkillStar
     from game import animations, layers, panes, skill_star
     from settings import STAR_BEEP, STAR_BEEP_VOLUME
@@ -57,6 +59,14 @@ class SkillStarTests(unittest.TestCase):
         STAR_BEEP.change(-1)                    # off: nothing to hear
         cue.watch(None, ctx)
         self.assertEqual(loud, [0.33, 0.0])
+
+    def test_a_sound_of_the_player(self):
+        played = []
+        with mock.patch.object(paths, "SKILL_STAR", __file__):      # any file that exists
+            cue = SkillStar()
+        cue.beep(types.SimpleNamespace(audio=types.SimpleNamespace(ping=lambda **sound: played.append(sound))))
+        self.assertEqual(played, [{"sound": __file__, "volume": 0.5}])
+        self.assertEqual(cue.sounds, [__file__])        # read before the start
 
     def test_what_the_game_shows(self):
         """The corner star's size, and its animation that says there is a chance."""

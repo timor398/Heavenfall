@@ -71,7 +71,11 @@ a pane in memory, with its name from the layout file. A pane (offsets):
   which scene. 4F02D4: title screen and file menu.
 - Title scene: +A4 byte, state: 0 title, 2 to the slots, 4 slots, 5 to the
   list, 6 list (Start / Change Mii / Delete), 3 back to the slots, 1 back to
-  the title. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
+  the title. From its update (00183820): 7 a new save's Mii is chosen, 8 and 9
+  Change Mii, 11 and 12 how to delete (X and Y held; +C0 counts the frames), 13
+  deleted (the message goes with A or B), 14 a new save's questions, such as
+  sharing data with Nintendo (001833E0, its step at +A5), 10 the game starts.
+  Messages are in the system box: T_system_cmn, with two buttons T_system_cmn_00. +AC slot 0-3, +B0 list cursor 0-2. +B4 title screen object, +B8
   file menu, +BC title's bottom screen.
 - Scene kinds seen (recording "2026-11-24 game list"): 4F2B20 game list (+21C
   goes 5, 4, 1, 0 as it comes in, but is 0 too while the scene is still being
@@ -173,7 +177,7 @@ a pane in memory, with its name from the layout file. A pane (offsets):
 
 ## Where the cursor is (from the code, 2026-12-28)
 
-Read by `mod/game/cursor.py`, the museum by `museum.py`. All count from 0, in the scene object unless it says otherwise. All checked live.
+Read by `src/game/cursor.py`, the museum by `museum.py`. All count from 0, in the scene object unless it says otherwise. All checked live.
 
 - Game list 4F2B20: +1E8 the rows. There +218 how many, +21C which, +204 a list of pointers to them. In a row: +0C its kind, +124 how many places, +128 which. In a row of kind 1, +11C is a list with the order, and +128 is a number in that list (00166B60, 00253C50, 001679A4).
 - Tower 4EFD10: +F8 the floor, 0 the lowest, five floors (002590E0).
@@ -188,7 +192,7 @@ Read by `mod/game/cursor.py`, the museum by `museum.py`. All count from 0, in th
 
 ## The words of the game list and the towers (from the code, 2026-12-28; checked on a copy of the list and in a recording)
 
-Read by `mod/game/places.py`. 00229E94 writes the list's page every frame from the cursor, 00258EF4 a tower's.
+Read by `src/game/places.py`. 00229E94 writes the list's page every frame from the cursor, 00258EF4 a tower's.
 
 - Both cursors of the list change at the press, before the slide: the place by 00166B60, 00253C50 or 001679A4, the row by 00253ED8. A tower's floor too (002590E0).
 - The rows' +22C, what the list is doing: 1 in hand, 2 and 3 to another land, 4 and 5 to another place, 6 chosen, 8 to the sign to the other world, 9 at it, 10 back from it.
@@ -203,7 +207,7 @@ Read by `mod/game/places.py`. 00229E94 writes the list's page every frame from t
 
 ## The words of the other menus (from the code and live, 2026-12-28)
 
-Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all of them the cursor changes at the press.
+Read by `src/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all of them the cursor changes at the press.
 
 - Café (update 001929EC, names 00243254, coffee.msbt). +DC the step (D hex: the player moves), +EC counts down to a talk, +E4 counts up from coming in (no press before 6), +111 who is at the bar (up to 6 a customer). The step stays D while the curator talks: then there is a talk box at [0054D044]. Before that box opens and after it closes, one of the animations 12 to 15 hex of the screen at +A4 is on (its +14): no press is taken then either (002444EC). The first visit begins with such a talk. +D8 keeps the half of the counter before at one without halves. +12C picked turnips still to be added, one every 0.15 s.
 - Café, in the file played: +2D99, +2D95 and +2D96 say if the darts, the goat and the shop are open. +3011 turnips to pick.
@@ -445,7 +449,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   step 6 (the Café); Challenge Land (+68): step 7; only while +20C is -1 and
   the map is in hand. Lower screens: scene +234 (drawn now) and +238.
 - The map (screen at the list's scene +23C, map_stage_mapDR in map_common; read
-  by `mod/game/world_map.py`): a picture without texts. Beside it a touch wheel
+  by `src/game/world_map.py`): a picture without texts. Beside it a touch wheel
   (screen at +240, map_drum) with the names of the lands around this one, T_bar_00
   to 06; turning it does what Up and Down do, and those work with the map open. Its button is at +4C in
   the screen at scene +230; its words are map_btn_open and map_btn_close. The
@@ -486,7 +490,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   player's +760 each frame), +24 handle (0: the player's own). 001158C0 goes
   through them every frame, plays those at 0 or more and puts the defaults
   back. So a sound number and "in use" in a free place play a sound of the
-  game's on the next frame: `mod/game/sound.py` (from the code, 2026-12-29;
+  game's on the next frame: `src/game/sound.py` (from the code, 2026-12-29;
   free places seen live with the defaults in them).
 - The Café's buttons have a let-go sound of their own (00343358, 00360424,
   00332EB4, 00336BC8): SE_KETTEI_SMALL (010002C6), SE_KETTEI_MIDDLE (C5) or
@@ -549,7 +553,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   with Up lit: its picture is in the game's font FotSura24px. E006 the control pad,
   E07A Down, E07B Left, E07C Right, E042 the A of a Wii remote: from 3dbrew's
   "System Font" page, and they fit the sentences in every language.
-- The language: no name of it was found in memory; `mod/game/language.py` looks
+- The language: no name of it was found in memory; `src/game/language.py` looks
   for one text from the game file.
 
 ## The game file
@@ -692,7 +696,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   on, before that, and 005B66C0 are not moved.
 - The second page of code (00101000), by which the kit knows a 3DS game, is the
   same in both: the European mod would read the US game and speak nonsense. So
-  the mod looks at 00101180 to 001011C0, which differs (`mod/running.py`).
+  the mod looks at 00101180 to 001011C0, which differs (`src/running.py`).
 - For a test the progress of a European save fits: the save file from byte 8 on
   goes to [SAVE] + 10 hex. Write it into memory only, with the saves locked.
 - Texts: one folder, USmessage, English, the same 5715 labels; 37 texts differ.

@@ -1,11 +1,21 @@
 # To test live (by the user)
 
 Tick off and write down what was heard. Remove an item once the user
-confirms it. Start the mod with `python -I mod/main.py` (Claude: in the
+confirms it. Start the mod with `python -I src/main.py` (Claude: in the
 background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] The exe, `dist\Heavenfall\Heavenfall.exe`:
+      speech, C for the coins, the Skill Star beep, the settings, and whether
+      Windows Defender stays quiet (2026-12-31).
+- [ ] A sound of your own for the Skill Star: `skill_star.wav` next to
+      the exe
+      (2027-01-01).
+- [ ] BizHawk: menus, C, Control+M (the game must get no keys while the settings
+      are open), Control+Right on the game list (the game must not get the
+      arrow), and the left trigger with Up on a controller (the game must not
+      move). Is there more lag than in RetroArch (2026-12-31)?
 - [ ] "Swap face buttons" in RetroArch: off, Circle is A in the game and in the
       mod; on, Cross is A in both. Works in Azahar (2026-12-30).
 - [ ] The US version: play it a while and listen. Claude went through every
@@ -33,9 +43,8 @@ background, only when the user says go; it talks over NVDA).
       song fades out in a second and a half, then the next scene comes
       (2026-12-30; Claude saw the music stop in all four).
 - [ ] The map: "Open Map" is now the last touch button on the game list. Opening
-      it says where you are and what the picture shows. "Close Map" is the only
-      button then. Can you build the picture in your head, and is it not too long
-      (2026-12-30)?
+      it says where you are and what only that place looks like. "Close Map" is
+      the only button then (2027-01-01).
 - [ ] "Touch buttons" off in the settings: "Café, Open Map" isn't read any more,
       and Control+Right still says them (2026-12-30).
 - [ ] The Café, when the barista starts to talk by himself (as on the first
@@ -49,8 +58,8 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Control+M, keys: give the coins a key with Shift, and one with Control and
       Shift, and use them with the left and with the right side. The game must
       not get the key (2026-12-30).
-- [ ] Start the mod twice: the second one says "Rhythm Heaven Megamix Access is
-      already running" and stops, and the first goes on (2026-12-30).
+- [ ] Start the mod twice: the second one says "Heavenfall is already
+      running" and stops, and the first goes on (2026-12-30).
 - [ ] Control+M: the settings are in submenus, speech and sounds (the user,
       2026-12-30). Enter opens one, Escape goes back to it, Control+M closes
       all. Is every setting where you look for it?
@@ -316,11 +325,16 @@ background, only when the user says go; it talks over NVDA).
 - [ ] Another language (console language in Citra): the texts, and our words
       (coins) in that language. Then a native speaker for our words.
 - [ ] Another game or version running: "unsupported game or version" after
-      about 10 seconds.
+      about 10 seconds. Also in Azahar and BizHawk.
 - [ ] Button pictures in texts: only A and HOME checked; the others from
       what is known of the 3DS. D-pad and some others have no word yet.
-- [ ] Change Mii and Delete's question boxes: ask the user first, and back up
-      the save (game closed).
+- [ ] On a controller, any button cuts off the line being said, and the answer
+      to the press is still said whole (2027-01-01).
+- [ ] A new save: the question about sharing data with Nintendo, and Yes and No
+      as you move between them (2027-01-01).
+- [ ] Delete in the file menu: how to do it (hold X and Y), then "Save data has
+      been deleted." B goes back to "Delete" (2027-01-01).
+- [ ] Change Mii: ask the user first, and back up the save (game closed).
 
 ## Confirmed in the log
 

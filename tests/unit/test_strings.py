@@ -7,7 +7,7 @@ import struct
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
 import main  # noqa: E402
 import paths  # noqa: E402
 from game import cafe, goat, medals, messages, panes, results, shop  # noqa: E402

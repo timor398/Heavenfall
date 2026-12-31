@@ -1,300 +1,203 @@
-# Rhythm Heaven Megamix Access
+# Heavenfall
 
-Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix in Europe) on the
-3DS, for blind and visually impaired players. It runs next to the emulator and
-reads the game's menus and text aloud through your screen reader (NVDA, JAWS)
-or the Windows voice.
+Heavenfall is a screen reader mod for Rhythm Heaven Megamix on the 3DS, called Rhythm Paradise Megamix in Europe. It runs next to the emulator and reads the menus, the story, the questions and your results through your screen reader (NVDA, JAWS) or the Windows voice.
 
-The rhythm games themselves are played by ear, as the game intends. The mod
-reads what a sighted player sees and the sound doesn't tell: menus, story talk,
-questions, scores and results. All text comes from the game itself, in the
-language you play in.
+The rhythm games themselves you play by ear, as they were made to be played. The mod adds a sound only where the game shows something you can't hear.
 
-This is a test version. What is still missing is under "Not done yet". Reports
-are very welcome.
+**You can play the whole story with this mod**, and the Café, the shop, the museum and the challenges too. This is still a test version: see [What doesn't work yet](#what-doesnt-work-yet).
 
-## What you need
+Lost in the game? Press Control+F1, or the left trigger and Start on a controller. It says which buttons the game shows on this screen, then the mod's keys that work there.
 
-- Windows (64-bit).
-- The European version of the game (Rhythm Paradise Megamix, product code
-  CTR-P-BPJP) or the American one (Rhythm Heaven Megamix, CTR-P-BPJE), as a
-  decrypted .3ds or .cci file. You need to dump this from your own cartridge or
-  console. The mod doesn't include the game and can't help you get it. The
-  Japanese and Korean versions are not supported yet.
-- One of these emulators:
-  - RetroArch with the Citra core or the Azahar core.
-  - Azahar on its own.
-- Python 3 (3.12 or newer), 64-bit, from python.org.
-- Vertical Blank, the part all these mods share (see "Getting the mod"). No
-  other packages are needed.
+## Installing
 
-### For RetroArch
+### What you need
 
-Use the Citra or the Azahar core. No settings are needed.
+- Windows, 64-bit.
+- The game as a decrypted .3ds or .cci file, dumped from your own cartridge or console. The European version (product code CTR-P-BPJP) and the American one (CTR-P-BPJE) both work. The mod doesn't include the game and can't help you get it.
+- An emulator: RetroArch with the Citra or the Azahar core, Azahar on its own, or BizHawk. RetroArch is tested most and needs no special settings. BizHawk is new here and hardly tested, so tell me how it goes.
 
-### For Azahar
+### Getting the mod
 
-Azahar refuses a game file that is only partly decrypted (the game part is
-decrypted, but the file's other parts are still marked as encrypted). If it
-won't load your file, make a fully decrypted copy of it. RetroArch's Citra core
-loads either kind.
+1. Download `Heavenfall.zip` from the [latest release](https://github.com/timor398/Heavenfall/releases/latest).
+2. Unpack it anywhere. Keep everything in the folder together: the exe needs the files next to it. You never have to open the `_internal` folder.
 
-## Getting the mod
+To update, stop the mod and unpack the new ZIP over the old folder. Your settings and your own sound stay. To uninstall, delete the folder.
 
-On this page, open Code, then Download ZIP, and unpack it anywhere. Or, with
-git:
+### Starting
 
-    git clone https://github.com/timor398/RhythmHeavenMegamixAccess
+1. Start the game in your emulator.
+2. Open `Heavenfall.exe` in the mod's folder. A console window opens and stays open while the mod runs.
+3. You hear "Heavenfall ready". Switch back to the emulator and play.
 
-Then install Vertical Blank. This gets it from GitHub. Run it again when you
-update the mod:
+You can also start the mod before the game, and it finds the game again when you restart the emulator. To stop the mod, close its console window, or press Control+C there.
 
-    python -I -m pip install --force-reinstall https://github.com/timor398/VerticalBlank/archive/main.zip
+### If it doesn't start
 
-## Starting it
+- Windows warns that the file is unrecognized: the exe isn't signed. Choose More info, then Run anyway.
+- Your antivirus blocks or removes it: the mod reads the emulator's memory, listens for its own keys, and puts a small piece of code in the emulator to keep the controller from the game while you hold the trigger. Some antivirus programs distrust that. Please report it, with the name of your antivirus. You can also run the mod with Python: see [For developers](#for-developers).
+- "start the game in RetroArch, Azahar or BizHawk, then I will find it": the mod can't find your game file yet. Start the game, and the mod goes on by itself: it sees which file the emulator has open. If it keeps waiting while the game runs, check that it is the European or American version, and that the emulator doesn't run as administrator. A game installed into Azahar, rather than opened as a file, is not found yet.
+- "unsupported game or version": the emulator runs another game, or a version of this one that the mod doesn't know. It works with the European and the American version.
+- "is already running": the mod was started before, so you don't need this second one.
+- Azahar won't load the game: your file is probably only partly decrypted. Renaming it to .cci doesn't help. Make a fully decrypted copy, or use RetroArch's Citra core, which loads either kind.
+- You have both versions of the game and changed to the other one: stop the mod and start it again.
 
-1. Start the game in RetroArch or Azahar.
-2. Open a command prompt in the mod's folder and type:
+## Playing
 
-       python -I mod\main.py
+### Menus
 
-3. You hear "Rhythm Heaven Megamix Access ready". Switch back to the emulator
-   and play.
+Move through the game's menus with its own buttons, and the mod says what you are on. On the game list that is the game's name, your result (OK, Superb or Perfect), "Skill Star" if you have it, where you are in the list, what the game is about and your high score. Something you don't have yet, where the game shows "???", is said as "locked".
 
-To stop the mod, go back to the command prompt and press Control+C, or close
-it.
+Press C to hear your coins, on any screen where the game shows them.
 
-The mod finds the game file by itself: the game you played last in RetroArch or
-Azahar, RetroArch's playlists, or the folders the emulators look for games in.
-If it can't find it, it says once "start the game in RetroArch or Azahar, then
-I will find it", and waits.
+### Touch buttons
 
-If the mod runs already, a second start only says "is already running".
+Some buttons are only on the 3DS's touch screen, such as Café, Challenges and Open Map on the game list. Control+Right and Control+Left step through them, and Control+Enter taps the one you heard last. This works on the game list, in the Café and in the Café's settings.
 
-You can start the mod before or after the game. It finds the game again if you
-restart it or the emulator.
+Open Map says where you are and describes what the map looks like.
 
-If you have both the European and the American version, the mod takes the one
-that is running. To change to the other, stop the mod and start it again.
+### Rhythm games
 
-Until it knows the game's language, the mod speaks the language of Windows
-(English, if the game doesn't have that one).
+When a game shows its name, press A to start with the practice, or X to play it at once. In a game without a practice, both play it.
 
-## Keys
+The practice is read to you, with the buttons to press. Afterwards you hear your score, "High Score" if it is a new record, and your rating.
 
-### Keyboard
+The mod adds two sounds:
 
-The mod's keys work only while the emulator's window is in front, and only as
-written here: not with an extra Shift, Control, Alt or the NVDA key. The
-emulator gets the key press too, so these keys should not be set to anything in
-your emulator. If one is, the mod says so once at the start. You can give the
-mod other keys in its settings, also with Control, Shift or both. Those are
-safe: the mod keeps them from RetroArch and Azahar. But if Shift itself is a
-button in your emulator, the game still gets that. RetroArch has Select on the
-right Shift at first, so use the left one.
-
-- Control+F1: says which buttons the game shows on this screen, then the mod's
-  keys that work now.
-- Control+M: opens and closes the mod's settings.
-- C: says your coins, on screens where the game shows them.
-- Control+Right arrow and Control+Left arrow: step through the touch-screen
-  buttons, on the game list, in the Café and in its settings, and say each
-  one's name. The game doesn't get the arrows then.
-- Control+Enter: taps the touch button that was said last on that screen, also
-  when you come back to it later. The game doesn't get this Enter either.
-
-### Controller
-
-On a controller, hold the left trigger and press a button. The game gets
-nothing from the controller while you hold it. This works in RetroArch and
-Azahar. If it can't work in your emulator, the mod says so.
-
-- Left trigger and Start: says which buttons the game shows on this screen,
-  then the mod's buttons that work now.
-- Left trigger and Select: opens and closes the mod's settings. There you need
-  no trigger: the directional pad moves and changes, A chooses, B goes back.
-- Left trigger and Up: says your coins.
-- Left trigger and Right or Left: step through the touch-screen buttons.
-- Left trigger and A: taps the touch button that was said last.
-
-You can give the mod other buttons in its settings, with the left trigger, the
-right trigger or both. The game doesn't get a trigger that the mod uses.
-
-A is the right one of the four buttons and B the bottom one, as on a 3DS and as
-emulators have it at first. On a PlayStation controller A is Circle and B is
-Cross. To have them the other way round, turn on "swap face buttons" in the
-mod's settings, under "controller". Then A and B change places, and X and Y,
-both in the game and in the mod. The game has its own back when the mod stops.
+- The Skill Star: a short rising beep just before the press that can earn you the star, in every game.
+- Sick Beats: each virus laughs from the side it comes from, just before you press. Left and right are where you hear them, a higher laugh is up and a lower one is down. This is not reliable in the emulator's fast forward.
 
 ### Skipping
 
-Start or Select, the game's own buttons, skip these with the mod running:
+With the mod running, the game's own Start or Select button skips:
 
-- A story talk. If it has a question in it, or news such as the Café opening,
-  you go straight to that. Press again to skip the rest.
-- The drum lesson at the start of the story. Not when you play it again from
-  the Café.
+- A story talk. If it has a question or news in it, such as the Café opening, you go straight to that. Press again to skip the rest.
+- The drum lesson at the start of the story, but not when you play it again from the Café.
 - An ending with its credits.
-- The picture after the last talk of the story. The narrator who speaks after
-  it takes a press of its own.
-- The Game Records after that, which list how often you played each game.
+- The picture after the last talk of the story, then the narrator (a second press), then the Game Records.
 
 The game carries on and saves as usual.
 
-### Before a rhythm game
+### The Café and beyond
 
-When a rhythm game shows its name before it starts, X plays it at once and A
-starts with the practice. In a game without a practice both play it.
+- The shop: what each thing is and costs, the shelf you are at, and the coins or Flow Balls you have.
+- The museum: each game with your result, and on its page your score and what you can open. The badges, mascots and memories are read too.
+- The goat: what you launch and how much is left, how full its gauge is, and its level. Left and Right change what you launch. To launch, pull the Circle Pad down about two thirds and let go.
+- The StreetPass Terrace: who you can have a duel with, their Flow and favorite game, and what you win. The game has people of its own there, so you don't need to meet anyone.
+- Challenge Land and the Challenge Train: the challenge, its goal, and "Clear" once you have done it.
 
-## What it reads
+## Keys
 
-- The file menu and the save slots.
-- Story talk, with the speaker's name, and questions with their answers.
-- Every Yes/No question, and the pause menu.
-- The game list: the game's name, your result (Superb, Perfect or OK), "Skill
-  Star" if you have it, its description and your high score. The towers the
-  same way.
-- The map: where you are, and what the picture looks like.
-- The touch-screen buttons, which you can press with the keyboard (see "Keys").
-- After a game: your score ("High Score" when it is a new record) and your
-  rating.
-- Challenge Land and the Challenge Train: the chosen challenge, "Clear" once
-  you have cleared it, and its goal.
-- The Café: each counter, and the coins, Flow Balls or turnips you have for it.
-- The shop: what each thing is and costs, the shelf you are at, and the coins
-  or Flow Balls you have.
-- The museum: each game with your result and Skill Star, and on its page your
-  score and what you can open.
-- The badges, the mascots and the memories.
-- Feeding the goat: what you launch and how much is left, how full the goat's
-  gauge is, and its level. Pull the Circle Pad down about two thirds and let go
-  to launch; Left and Right change what you launch.
-- The StreetPass Terrace in the Café: who you can have a duel with, their Flow
-  and favorite game, and what you win. The game has people of its own there, so
-  you don't need to meet anyone.
-- What you don't have yet is said as "locked", where the game shows "???".
-- Other screens: any text that appears or changes is read.
+The mod's keys work only while the emulator's window is in front. You can change them all in the mod's settings.
 
-Sounds the mod adds in the rhythm games:
+- Control+F1: the buttons the game shows on this screen, then the mod's keys that work now
+- Control+M: open or close the mod's settings
+- C: your coins
+- Control+Right and Control+Left: next and previous touch button
+- Control+Enter: tap the touch button you heard last on this screen
 
-- Sick Beats: each virus laughs from where it comes from, just before you
-  press: left, right, higher for up, lower for down. Not reliable in the
-  emulator's fast forward.
-- The Skill Star: a short rising beep when the Skill Star chance comes up, in
-  every game.
+The emulator gets a plain key such as C too, so don't use that key for a button in your emulator. If you do, the mod warns you once at the start. Keys with Control or Shift are safe: only the mod gets them. But if Shift itself is a button in your emulator, the game still gets that. In RetroArch the right Shift is Select at first, so use the left one.
 
-In the settings you can turn off much of this, set how loud the beep is, and
-change the mod's keys.
+## Controller
+
+Hold the left trigger and press a button. While you hold it, the game gets nothing from the controller. If this can't work in your emulator, the mod says so.
+
+- Left trigger and Start: the buttons the game shows, then the mod's buttons that work now
+- Left trigger and Select: open or close the mod's settings
+- Left trigger and Up: your coins
+- Left trigger and Right or Left: next and previous touch button
+- Left trigger and A: tap the touch button you heard last
+
+A is the right one of the four buttons and B the bottom one, as on a 3DS. On a PlayStation controller, A is Circle and B is Cross. If you want them the other way round, turn on "swap face buttons" in the settings, under "controller". It swaps A with B and X with Y, in the game and in the mod, for as long as the mod runs.
+
+Every button you press cuts off what is being said, as a key does.
+
+You can choose other buttons in the settings, with the left trigger, the right trigger or both. The game doesn't get a trigger that the mod uses.
 
 ## Settings
 
-Control+M opens the settings. While they are open, the emulator gets no keys
-and nothing from the controller. The game itself is not paused.
+Control+M opens the settings. The emulator gets no keys or buttons while they are open, but the game is not paused.
 
-- Up and Down: another setting.
-- Left and Right: change it. Enter turns it on or off, or opens a submenu.
-- Escape: back from a submenu, or close the settings.
-- Control+M: close the settings from anywhere.
+- Up and Down: move through the settings
+- Left and Right: change one
+- Enter: turn it on or off, or open a submenu
+- Escape: back, or close
+- On a controller: the directional pad moves and changes, A chooses, B goes back. You don't need the trigger here.
 
-In "speech":
+A change is saved at once, in settings.txt in the mod's folder. Everything under speech and sounds is on until you turn it off.
 
-- Ratings in menus: your result (OK, Superb or Perfect) after a game's name, on
-  the game list, in the towers and in the museum. On at first. Right after you
-  play a game, its result is always said.
-- Skill Stars in menus: "Skill Star" after the name of a game where you have
-  it, in the same places. On at first.
-- Your flow: the number in the museum and in the file menu. On at first.
-- High scores in menus: on the game list, in the towers and on a game's page in
-  the museum. On at first. The score right after a game is always said.
-- Descriptions: what a game, a thing in the shop, a mascot or a memory is
-  about. On at first. The goal of a challenge is always said.
-- Description of the map: what the picture on the map looks like, when you open
-  it. On at first. Where you are is always said.
-- Text bubbles in games: what a rhythm game writes on screen while you play it,
-  such as speech bubbles, song words and the song's name. On at first. The
-  practice before a game is always read, except for lines the game says out
-  loud itself (Flipper-Flop's counts): those follow this setting.
-- Button hints: which button does what, where the game shows it, such as "X:
-  Play game, A: Practice" before a rhythm game and "B Exit Café". On at first.
-  What a practice tells you to press is always read. When this is off,
-  Control+F1 still says them.
-- Touch buttons: the words on the lower screen's buttons, such as "Café,
-  Challenges, Open Map" on the game list and "Manual, Settings" in the Café. On
-  at first. When this is off, the keys that step through them still say them.
-- Saving: "Saving..." each time the game saves. On at first.
-- Positions: where you are in a menu, such as "3 of 4" after a game's name.
-  Also the shop's shelves ("shelf 1 of 6") and this menu. On at first.
+### Speech
 
-In "sounds":
+- Ratings in menus: OK, Superb or Perfect after a game's name. Your result right after a game is always said.
+- Skill Stars in menus: "Skill Star" after the name of a game where you have it.
+- Your flow: the number in the museum and the file menu.
+- High scores in menus. The score right after a game is always said.
+- Descriptions: what a game, shop item, mascot or memory is about. The goal of a challenge is always said.
+- Description of the map: what the place where you are looks like, when you open the map. The place's name is always said.
+- Text bubbles in games: what a game writes while you play, such as speech, song words and the song's name. The practice is always read, except for lines the game says out loud itself, such as the counts in Flipper-Flop.
+- Button hints: which button does what, where the game shows it, such as "X: Play game, A: Practice". What a practice tells you to press is always read, and Control+F1 always says the buttons.
+- Touch buttons: the words on the lower screen's buttons. The keys that step through them always say them.
+- Saving: "Saving..." each time the game saves.
+- Positions: where you are in a menu, such as "3 of 4", and the shop's shelves.
 
-- Skill Star beep: the short rising beep just before the press that earns the
-  Skill Star. On at first.
-- Skill Star beep volume: only there while the beep is on. You hear the beep
-  when you change it. From off to 100 percent, in steps of 5. 50 percent at
-  first.
-- Sick Beats laughs from the side: each virus laughs from where it comes from.
-  Off, all laughs are the game's own, in the middle. On at first.
+### Sounds
 
-The rest:
+- Skill Star beep.
+- Skill Star beep volume: from off to 100 percent, 50 at first. You hear the beep as you change it.
+- To use a sound of your own as the beep, name it `skill_star.wav`, put it in the mod's folder, next to the exe, and start the mod again. It has to be a WAV file, and a short one works best. Delete it to get the beep back.
+- Sick Beats laughs from the side. When this is off, you hear the game's own laughs, in the middle.
 
-- Keys: opens a list of the mod's keys. Press Enter on one, then the new key;
-  Escape leaves it as it was. If another action has that key, the mod says
-  which one, and you press another key. A key that RetroArch or Azahar uses
-  itself can't be chosen either, except with Control or Shift: then only the
-  mod gets it. Escape goes back to the settings. The last line restores all
-  keys, after a question.
-- Controller: the same list for a controller's buttons. Press Enter or A on
-  one, then hold one or both triggers and press the new button; Escape or B
-  leaves it as it was. A button that another action has is refused too. "Swap
-  face buttons" is here too.
-- Restore default settings: asks if you are sure, and starts on No. Your keys
-  and buttons stay.
-- Close settings.
+### Keys and controller
 
-A change is saved at once, in settings.txt in the mod's folder.
+- Keys: press Enter on an action, then its new key. Escape leaves it as it was. The mod refuses a key that another action has, or that your emulator uses itself, unless it has Control or Shift. The last line restores all keys.
+- Controller: press Enter or A on an action, then hold one or both triggers and press the new button. Escape or B leaves it as it was. "Swap face buttons" is here too.
 
-## Not done yet
+Restore default settings asks if you are sure. It leaves your keys and buttons alone.
 
-- The Japanese and Korean versions.
-- In a tower, the keys for the touch buttons don't find Café and Challenges.
-- No position is said yet on the Challenge Train, when you play with friends,
-  and on the Café's settings pages.
-- The Skill Star beep doesn't sound in the museum yet.
-- Games installed into Azahar (rather than opened as a file) are not found yet.
-- The mod's own words (coins, the result names, the settings and the key help)
-  are not checked by native speakers. They are in data\strings, a folder per
-  language, and you can change them there.
+## Languages
+
+The mod speaks the language you play the game in: English, French, German, Italian or Spanish. The game's texts come from the game itself. Until the mod knows the game's language, it speaks the language of Windows, or English if the game doesn't have that one.
+
+The mod's own words, such as its settings, have not been checked by native speakers yet. They are in `data\strings`, a folder per language, and corrections are very welcome.
+
+## What doesn't work yet
+
+- Cutscenes are not described.
+- The Japanese and Korean versions are not supported.
+- Your position in the list is not said when you play with friends, or on the Café's settings pages.
+- Games installed into Azahar are not found: open the game as a file.
 
 ## Reporting a problem
 
-When a part of the mod makes a mistake, you hear it once ("Mod error in shop"),
-and the rest of the mod goes on. The mod also says when it loses the game, and
-when the game that runs is one it doesn't know.
+Open an issue on [the issues page](https://github.com/timor398/Heavenfall/issues). Say where you were, what you did, what you heard, and what you expected. Attach `mod.log` from the mod's folder: it holds everything the mod said. It starts fresh each time you start the mod, and the two runs before are kept as `mod.1.log` and `mod.2.log`.
 
-Everything the mod says is written to mod\mod.log, fresh each time it starts.
-The two runs before are kept as mod.1.log and mod.2.log. When you report
-something, please say what you did and what you heard or expected, and attach
-mod.log from that run. Open an issue on this GitHub page.
+If a part of the mod makes a mistake, you hear it once, such as "Mod error in shop", and the rest goes on. Those are worth reporting too.
 
 ## For developers
 
-The mod is Python, built on Vertical Blank. To fix something in the mod, change
-it here and start the mod again. To change the kit too, clone it next to this
-folder and install that copy (its README says how). The game's facts are in
-`mod/game`, what is said in `mod/screens` and `mod/cues`, and what we know
-about the game's memory in `docs/memory-map.md`. Run the tests with `python -I
--m unittest discover -s tests/unit`, or with `python -I tests/versions.py` for
-every version of the game you have.
+The mod is written in Python, on top of [Vertical Blank](https://github.com/timor398/VerticalBlank), the part my retro game mods share. To run it without the exe, you need 64-bit Python 3.12 or newer. In a command prompt:
+
+    git clone https://github.com/timor398/Heavenfall
+    cd Heavenfall
+    python -I -m pip install --force-reinstall https://github.com/timor398/VerticalBlank/archive/main.zip
+    python -I src\main.py
+
+To change Vertical Blank too, clone it next to this folder and install your copy, as its README explains.
+
+- `src/game`: the facts about the game
+- `src/screens` and `src/cues`: what is said and played
+- `docs/memory-map.md`: what we know about the game's memory
+
+Run the tests with the first command, or with the second for every version of the game you have:
+
+    python -I -m unittest discover -s tests/unit
+    python -I tests/versions.py
 
 ## Thanks
 
-Speech and sound by Loadstar, which uses Prism (both in Vertical Blank's
-`verticalblank/lib`, with their licences). The Rhythm Heaven modding
-community's documents on Tickflow and the game's scenes helped a lot (see
-`docs/resources.md`). The rules for describing pictures come from Stormwatcher
-and Non-Visual Calculus by Rashad Naqeeb (MIT license).
+- Rashad Naqeeb, whose Stormwatcher and Non-Visual Calculus (MIT license) gave this mod its rules for describing pictures.
+- The Rhythm Heaven modding community, for its documents on Tickflow and the game's scenes. They are listed in `docs/resources.md`.
+- Loadstar, for speech and sound, and Prism, which it uses. Both come with Vertical Blank, with their licenses.
 
 ## License
 
-The zlib license: see [LICENSE](LICENSE). The game and its texts are Nintendo's
-and are not part of this mod.
+The zlib license: see [LICENSE](LICENSE). The game and its texts are Nintendo's and are not part of this mod.

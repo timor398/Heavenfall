@@ -2,9 +2,9 @@
 # Only what the game has no text for. Each line: a name the mod uses, a tab, the
 # words. You may change the words. What stands in {} is filled in, and may go to
 # another place in the sentence. What every mod says (settings, keys) is in the kit.
-# Said once when the game file isn't known yet (never played in RetroArch or
-# Azahar), in the language of Windows.
-waiting_for_game	lancez le jeu dans RetroArch ou Azahar, je le trouverai ensuite
+# Said once when the game file isn't known yet (never played in RetroArch, Azahar or
+# BizHawk), in the language of Windows.
+waiting_for_game	lancez le jeu dans RetroArch, Azahar ou BizHawk, je le trouverai ensuite
 # The control pad, and the control pad with one arm lit.
 glyph_e006	croix directionnelle
 glyph_e079	Haut
@@ -49,7 +49,7 @@ setting_high_scores	meilleurs scores dans les menus
 setting_descriptions	descriptions
 setting_descriptions_about	de quoi parle un jeu, un article, une mascotte ou un souvenir
 setting_map_picture	description de la carte
-setting_map_picture_about	à quoi ressemble l'image de la carte, quand vous l'ouvrez
+setting_map_picture_about	à quoi ressemble l'endroit où vous êtes, quand vous ouvrez la carte
 setting_bubbles	bulles de texte dans les jeux
 setting_bubbles_about	ce qu'un jeu écrit pendant que vous jouez, comme les dialogues et les paroles
 setting_hints	aide des boutons
@@ -58,6 +58,8 @@ setting_touch_buttons	boutons tactiles
 setting_touch_buttons_about	les mots sur les boutons de l'écran inférieur, comme le Café et la carte
 setting_saving	sauvegarde
 setting_saving_about	chaque fois que le jeu sauvegarde
+setting_positions	positions
+setting_positions_about	où vous êtes dans un menu, par exemple 3 sur 10
 setting_star_beep	bip de l'Étoile talent
 setting_star_beep_volume	volume du bip de l'Étoile talent
 setting_star_beep_about	juste avant l'appui qui la fait gagner

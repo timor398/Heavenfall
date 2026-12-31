@@ -11,7 +11,7 @@ import os
 import sys
 import zlib
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import paths  # noqa: E402
 from verticalblank.systems.n3ds import game_program  # noqa: E402
 from verticalblank.systems.n3ds_files import msbt, romfs_files, sarc  # noqa: E402

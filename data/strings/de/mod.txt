@@ -2,9 +2,9 @@
 # Only what the game has no text for. Each line: a name the mod uses, a tab, the
 # words. You may change the words. What stands in {} is filled in, and may go to
 # another place in the sentence. What every mod says (settings, keys) is in the kit.
-# Said once when the game file isn't known yet (never played in RetroArch or
-# Azahar), in the language of Windows.
-waiting_for_game	starte das Spiel in RetroArch oder Azahar, dann finde ich es
+# Said once when the game file isn't known yet (never played in RetroArch, Azahar or
+# BizHawk), in the language of Windows.
+waiting_for_game	starte das Spiel in RetroArch, Azahar oder BizHawk, dann finde ich es
 # The control pad, and the control pad with one arm lit.
 glyph_e006	Steuerkreuz
 glyph_e079	Oben
@@ -49,7 +49,7 @@ setting_high_scores	Highscores in Menüs
 setting_descriptions	Beschreibungen
 setting_descriptions_about	worum es bei einem Spiel, Artikel, Maskottchen oder einer Erinnerung geht
 setting_map_picture	Beschreibung der Karte
-setting_map_picture_about	wie das Bild der Karte aussieht, wenn du sie öffnest
+setting_map_picture_about	wie der Ort aussieht, an dem du bist, wenn du die Karte öffnest
 setting_bubbles	Sprechblasen in Spielen
 setting_bubbles_about	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
 setting_hints	Tastenhinweise
@@ -58,6 +58,8 @@ setting_touch_buttons	Touch-Schaltflächen
 setting_touch_buttons_about	die Wörter auf den Schaltflächen des unteren Bildschirms, etwa Café und Karte
 setting_saving	Speichern
 setting_saving_about	jedes Mal, wenn das Spiel speichert
+setting_positions	Positionen
+setting_positions_about	wo du in einem Menü bist, zum Beispiel 3 von 10
 setting_star_beep	Beatstern-Piepton
 setting_star_beep_volume	Lautstärke des Beatstern-Pieptons
 setting_star_beep_about	kurz vor dem Druck, der ihn bringt

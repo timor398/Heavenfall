@@ -1,5 +1,5 @@
 """The console and the game version, for the mod and the research tools
-(--system mod/system.py)."""
+(--system src/system.py)."""
 
 import os
 import sys

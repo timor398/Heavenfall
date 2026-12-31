@@ -8,7 +8,7 @@ import struct
 import sys
 import unittest
 
-MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod"))
+MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
 sys.path.insert(0, MOD)
 import paths  # noqa: E402
 
@@ -23,7 +23,7 @@ if HAVE_GAME:
 BOX_AT, INPUT_AT, HELD_AT, RUNNER_AT, MANAGER_AT = 0x08100000, 0x08200000, 0x08300000, 0x08400000, 0x08500000
 PLAYER_AT, MUSIC_AT, SOUND_AT, SONG_AT = 0x08600000, 0x08700000, 0x08800000, 0x08900000
 DATA = 0x54C000
-if HAVE_GAME:       # the scripts that can be skipped, in the order of mod/versions
+if HAVE_GAME:       # the scripts that can be skipped, in the order of src/versions
     LUSH, CREDITS, PICTURE, RECORDS = tickflow.ENDINGS
     RECORDS_KIND, PICTURE_KIND = tickflow.KINDS[2:4]
 

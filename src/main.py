@@ -1,5 +1,5 @@
 """Speech for Rhythm Heaven Megamix / Rhythm Paradise Megamix (3DS).
-Runs next to RetroArch (Citra or Azahar core) or Azahar. Run: python -I main.py (Ctrl+C stops)."""
+Runs next to RetroArch (Citra or Azahar core), Azahar or BizHawk. Run: python -I main.py (Ctrl+C stops)."""
 
 import os
 import sys
@@ -15,16 +15,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leav
 import paths  # noqa: E402,F401
 
 if __name__ == "__main__":
-    # Never played in RetroArch or Azahar, or more than one version and none runs: wait for the game, and say so.
+    # Never played in an emulator, or more than one version and none runs: wait for the game, and say so.
+    # Or say that the one that runs is a version this mod doesn't know.
     from verticalblank.speech import Speech
     from verticalblank.strings import Strings, joined
     import running
     _strings = Strings(paths.STRINGS)
 
-    def _wait_for_game():
-        Speech().say(joined([_strings["mod_name"], _strings["waiting_for_game"]]))
-    paths.wait_for_game(_wait_for_game, print)
-    running.choose(_wait_for_game, print)
+    def _say(other=None):
+        mod = _strings["mod_name"]
+        Speech().say(_strings["mod_unsupported"].format(mod=mod) if other else joined([mod, _strings["waiting_for_game"]]))
+    paths.wait_for_game(_say, print)
+    running.choose(_say, print)
 
 from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402
@@ -59,11 +61,12 @@ from game import skill_star, tickflow, views  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
+# - SystemQuestion before FileMenu: a new save asks about sharing data there.
 # - Question before Pause: the quit question opens over the pause menu.
 # - TalkLine before the menus: while someone talks, only that is said.
 # - OtherText last of those that speak: what the others don't handle.
 # - After it only sounds, in watch().
-SCREENS = [Skip(), FileMenu(), Question(), SystemQuestion(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
+SCREENS = [Skip(), SystemQuestion(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Goat(), StreetPass(), Badges(), Mascots(), Memories(), OtherText(),
            WorldMap(), SickBeats(), SkillStar()]

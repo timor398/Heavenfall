@@ -1,5 +1,5 @@
 """Which version of the game is running, for a player who has more than one.
-The rest of the mod is made for one version from the start (mod/system.py), so
+The rest of the mod is made for one version from the start (src/system.py), so
 this is settled before anything else is loaded."""
 
 import os

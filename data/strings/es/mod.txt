@@ -2,9 +2,9 @@
 # Only what the game has no text for. Each line: a name the mod uses, a tab, the
 # words. You may change the words. What stands in {} is filled in, and may go to
 # another place in the sentence. What every mod says (settings, keys) is in the kit.
-# Said once when the game file isn't known yet (never played in RetroArch or
-# Azahar), in the language of Windows.
-waiting_for_game	inicia el juego en RetroArch o Azahar y lo encontraré
+# Said once when the game file isn't known yet (never played in RetroArch, Azahar or
+# BizHawk), in the language of Windows.
+waiting_for_game	inicia el juego en RetroArch, Azahar o BizHawk y lo encontraré
 # The control pad, and the control pad with one arm lit.
 glyph_e006	cruz de control
 glyph_e079	Arriba
@@ -49,7 +49,7 @@ setting_high_scores	récords en los menús
 setting_descriptions	descripciones
 setting_descriptions_about	de qué trata un juego, un artículo, una mascota o un recuerdo
 setting_map_picture	descripción del mapa
-setting_map_picture_about	cómo es la imagen del mapa, cuando lo abres
+setting_map_picture_about	cómo es el lugar donde estás, cuando abres el mapa
 setting_bubbles	bocadillos de texto en los juegos
 setting_bubbles_about	lo que un juego escribe mientras juegas, como diálogos y letras
 setting_hints	avisos de botones
@@ -58,6 +58,8 @@ setting_touch_buttons	botones táctiles
 setting_touch_buttons_about	las palabras de los botones de la pantalla inferior, como la cafetería y el mapa
 setting_saving	guardado
 setting_saving_about	cada vez que el juego guarda
+setting_positions	posiciones
+setting_positions_about	dónde estás en un menú, por ejemplo 3 de 10
 setting_star_beep	pitido de la Estrella
 setting_star_beep_volume	volumen del pitido de la Estrella
 setting_star_beep_about	justo antes de la pulsación que la consigue

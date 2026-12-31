@@ -1,11 +1,10 @@
 # The picture on the map of the game list, which has no text.
 # Style: say what can be seen, in plain words and full sentences, with where each thing is.
 # No comparisons for effect, no story, and nothing that can't be seen in the picture.
-# {place} and {name} are the game's own names of lands; {looks} is one of the lines
-# that start with a small letter.
+# {place} is the game's own name of a land; {looks} is one of the lines that start
+# with a small letter.
 map_here	You are at {place}.
-map_floor	{name}: {looks}
-map_tower	A tall round tower, drawn on rough orange paper. It is a stack of wide layers in different colors. From the bottom up:
+map_here_looks	You are at {place}, {looks}
 map_honeybee	a light yellow layer with small green plants on it, and a striped bee in the middle.
 map_machine	a light blue layer. A bright blue car stands on the left, and on the right two steel girders form a V.
 map_gate	a narrower layer of gray stone, with a small dark door in the middle.
@@ -14,14 +13,9 @@ map_donut	a dark blue and purple layer, with a big purple donut on the right. Pu
 map_barbershop	a layer with red stripes, and a pair of open pink scissors on the left.
 map_songbird	a light purple layer with small red and gray plants on it, and a big egg with white and purple stripes on the right.
 map_lush	a wide layer of green leaves. On top of it stands a thick brown tree trunk with a green treetop. Three small trunks stand on each side of it: red, orange and yellow on the left, and blue-green, blue and purple on the right.
-map_clouds	White clouds cover the tower above that.
-map_rainbow	From the treetop a rainbow leads straight up into white clouds.
-map_night_sky	A dark brown sky with white stars. At the bottom a rainbow comes up through a small white cloud. Above the cloud, from the bottom up:
-map_golden_sky	A light yellow sky with pink stars. At the bottom a rainbow comes up through a small white cloud. Above the cloud, from the bottom up:
 map_star	a flat white disc that floats in the sky, with a light blue star on its left side.
 map_comet	a flat white disc, with a round light blue comet with a short tail on its right side.
 map_planets	a flat white disc, with two light blue planets on it, one on each side. Each planet has a ring and a smiling face.
 map_heaven_gate	a pink wall on top of the disc with the planets, with a small dark door in the middle.
 map_palace	a pink and purple palace on a white disc. It has three domes, and the middle one is purple. In front of it stand two tall white statues with round heads, one on each side of the door.
 map_golden_palace	a golden palace on a white disc. It has three domes. In front of it stand two tall golden statues with round heads, one on each side of the door.
-map_dark_palace	On a white disc above the wall stands a palace with three domes. All of it is dark, so only its outline shows.

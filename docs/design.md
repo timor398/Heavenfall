@@ -4,10 +4,11 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 ## Decisions
 
-- European version first, in all its languages from the first day. The US version before the release (the user, 2026-12-30): a new file in `mod/versions`. Compared on 2026-12-30: the same code but for one number, the same text labels, English only; the places the mod uses are all found, most moved by 38 or F8 hex.
+- European version first, in all its languages from the first day. The US version before the release (the user, 2026-12-30): a new file in `src/versions`. Compared on 2026-12-30: the same code but for one number, the same text labels, English only; the places the mod uses are all found, most moved by 38 or F8 hex.
 - Few or no sound cues: the rhythm games are played by ear.
 - Citra core in RetroArch. Since 2026-11-28 also the Azahar core and Azahar on its own, for players who only have that. All three confirmed by the user. The Azahar core keeps its own save.
-- The game file is found without being played first. If it is nowhere, the mod says once "start the game in RetroArch or Azahar" and waits.
+- BizHawk before the first release (the user, 2026-12-31). Its Encore core keeps the memory as Citra does, so the mod found the US version at once in 2.11.2. Not played with yet.
+- The game file is found without being played first. If it is nowhere, the mod says once "start the game in RetroArch, Azahar or BizHawk" and waits.
 - Our own words, because the game has no clean text for them: the coins, and a game's result (Superb, OK, Perfect; from the game's own longer lines). The user agreed. Not checked by native speakers.
 - Lines the game says out loud (Flipper-Flop's counts, Frog Hop's "Spin it, boys") follow the text bubbles setting (the user, 2026-12-28; before, the counts were never read). Those in a practice are listed by label, because the rest of a practice is always read.
 - `data/quiet_lines.txt` is the one list of lines that are not always read, each with when it is quiet: never read (only Challenge Land's Download Play button), or with a setting off. One file and not one per setting (the user, 2026-12-29).
@@ -16,9 +17,10 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Text bubbles in games is on by default, so nobody misses text without knowing it. Off, it leaves out everything a rhythm game writes while it is played for real: bubbles, song words, the song's name and artist. Practices are always read (but for the lines the game says out loud), and so are "Go for Perfect!", the pause menu and the results. It is practice as long as the game offers Skip in the pause menu (memory map, "Practice or real game").
 - On the Challenge Train the next game's page is read once the game has written it, not while the train moves on (2026-12-28).
 - The shop says what its numbers are (the user agreed, 2026-12-28): "shelf 1 of 6", "Bouncy Road, 5 Flow Balls", the description, "you have 3 Flow Balls". Our own words, because the game shows a picture or a bare number. The question before buying stays as the game writes it ("for 5 ?"). The Café the same way: "Shop, you have 3 Flow Balls, 522 coins", and at the goat the turnips, silver turnips and gold turnips.
-- Positions in every menu, on by default, with one setting for all of them (the user, 2026-12-28): "Fillbots, Superb, 2 of 4", then the description. The shop's shelf number follows the same setting. The place comes right after the name (in the shop after the price), before a long description, so a quick move still says it. Both numbers come from the game (`mod/game/cursor.py`); where they aren't known, nothing is said. On the game list it is the place in the row, in a tower the floor from the bottom. On the wheel of challenges only the open ones count. In the file menu "2 of 4" takes the place of the slot's number.
+- Positions in every menu, on by default, with one setting for all of them (the user, 2026-12-28): "Fillbots, Superb, 2 of 4", then the description. The shop's shelf number follows the same setting. The place comes right after the name (in the shop after the price), before a long description, so a quick move still says it. Both numbers come from the game (`src/game/cursor.py`); where they aren't known, nothing is said. On the game list it is the place in the row, in a tower the floor from the bottom. On the wheel of challenges only the open ones count. In the file menu "2 of 4" takes the place of the slot's number.
 - The coins are on a key (C), because sighted players see them all the time. By themselves they are only said when they change, once the game has counted them all (the user, 2026-12-30).
 - Every page of touch buttons keeps its own chosen button, and Control+Enter taps it at once when the player comes back there, without saying it first (the user, 2026-12-29). Where no button was said yet, it does nothing: it only ever taps (the user, 2026-12-29).
+- The map says only the place where the player is, and what that looks like (the user, 2027-01-01). The whole picture, from the bottom up, was too much at once. The towers on the game list have no description yet.
 - A tap on a touch button plays the sound the button makes when a finger lets go of it (the user, 2026-12-29). The game plays it itself: the mod puts it in the game's list of waiting sounds (memory map, "Touch buttons"). Not the soft sound of the finger going down: a key has no such moment.
 - Sick Beats: the game's own laugh comes from the virus's direction, a beat before the press; up is 7 half steps higher, down 7 lower (the user, 2026-12-29: better than the beep the mod played before). Its score is changed before it starts: turning the sound while it plays was heard as a jump from the middle. It no longer sways around the middle, so its side stays clear. In the endless game right and up can laugh at the same moment, and after a miss other pairs too, so the score holds four turns and each laugh takes the next one by itself (the user heard two from the same side, 2026-12-29).
 - Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early. It has a switch, and a volume that is only in the menu while it is on, as Stormwatcher's footsteps do (the user, 2026-12-30). The volume starts at 50 percent like every volume of the mods. Both play the beep when changed. Sick Beats stays on or off: those are the game's own laughs. No master volume, with one sound of our own.
@@ -46,7 +48,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - What a place is part of comes first, before its name, and only when it changed: the land on the game list, the land, gate, tower or shelf in the museum, the shelf in the shop, the world on the wheel of challenges (the user, 2026-12-29). `screens/menu.py` does this for every menu: a menu only gives its `row` and `row_words`, and never puts them in its own line.
 - The page of a game in the museum is a row in `screens/museum.py` too, by the page's own cursor (2026-12-30): the general reader said the name twice, and nothing on a move from one "???" to the next.
 
-- "locked" is said for the game's "???" in the Café, the museum, the shop, the badges, the mascots and the memories (the user, 2026-12-30). On the game list it comes after the name of a tower that can't be entered yet, where A only gives the refusal sound; a game in a closed land can't be reached at all. On a game's page in the museum it says what is locked, in the game's own words: "Rhythm Item, locked" (its name in the shop), "Play Music, locked". The game has no word for it: it writes "???" everywhere, each with a label of its own but the same words. So `or_locked` in `mod/strings.py` does it for every menu.
+- "locked" is said for the game's "???" in the Café, the museum, the shop, the badges, the mascots and the memories (the user, 2026-12-30). On the game list it comes after the name of a tower that can't be entered yet, where A only gives the refusal sound; a game in a closed land can't be reached at all. On a game's page in the museum it says what is locked, in the game's own words: "Rhythm Item, locked" (its name in the shop), "Play Music, locked". The game has no word for it: it writes "???" everywhere, each with a label of its own but the same words. So `or_locked` in `src/strings.py` does it for every menu.
 - Feeding the goat (`screens/goat.py`, the user, 2026-12-30): what is launched and how much is left at each launch and change, then the gauge in percent, and the level when it is new. A coin also says which turnip it gives. Nothing during Turnip Fever, when nothing is used up.
 
 - A gate is said in the order of its page (the user, 2026-12-30): the trial, its place, the game, the description, then how hard it is and what it costs.
@@ -56,7 +58,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - What the mod says before it knows the game's language ("ready", "is already running", "start the game") is in the language of Windows, English if the game doesn't have it (2026-12-30): the game's own is only known once a menu has been read.
 - Our own words are strings, a folder per language, and the kit has its part in the same languages (the user, 2026-12-30), after Stormwatcher, Darkvision and Non-Visual Calculus. Dragon Warrior and WarioWare stay in English only.
 - Keys that RetroArch uses by default get Control, so F1 became Control+F1 (2026-12-30).
-- All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `strings-and-keys.md`.
+- All settings are in `src/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `strings-and-keys.md`.
 
 - The StreetPass list's pictures (the user, 2026-12-31): "new", our own word, and the game's own "Reward" for the chest.
 
@@ -69,18 +71,16 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 
 ## Next: an exe for players
 
-The user said yes.
+The first release has the exe, not Python (the user, 2026-12-31). It is made with PyInstaller: fine as long as Windows Defender doesn't complain (the user). If it ever does: Python's own portable version, signed by the Python Software Foundation, with a small .cmd file to start it, loaded the whole mod in a try.
 
-1. The kit's `pack/pack.py` makes the folder and the zip: a small exe that holds Python, next to `mod`, `data`, `README.md` and the kit. Tried with WarioAccess (2026-12-28), not yet with this mod. The console window stays, and Control+C stops it.
-2. The zip in `dist` is older and still has a kit folder: the new one replaces it.
-3. A version number.
-4. README: players use the exe, Python only for developers. Mention antivirus warnings.
-5. The user tests the exe once with the game.
-6. Upload only when the user says so. The name RhythmHeavenMegamixAccess is fine; ask whether it is public or private.
+1. The kit's `pack/pack.py` makes the folder and the zip: an exe with the code inside, next to `data`, `README.md` and `LICENSE` (the user, 2027-01-01: players get no code files). Give it `--name Heavenfall`. The console window stays, and Control+C stops it. Make it again after every change, and scan it with Defender.
+2. A version number.
+3. The user tests the exe once with the game.
+4. Upload only when the user says so. It is called Heavenfall (the user, 2027-01-01): "Access" sounds like a mod for motor disabilities, and the name should be more mysterious. A few small games on itch.io have that name too, no mod for screen readers was found.
 
 Done for this (2026-11-28): git checked clean of ROM, saves, recordings, logs and personal paths; its history rewritten to timor398 and the GitHub noreply address; the README is written, for the user to read through.
 
-To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs no settings since 2026-12-28.
+To check in the README: Python 3.12 or newer, for developers (only 3.12 tested).
 
 ## Later
 
@@ -99,7 +99,7 @@ Last of all, after everything else, or earlier if someone asks for it (the user,
 - We need both game files first. The mod found none on this computer (2026-12-31), and which product codes they have is to be checked.
 - The letters are no problem: the 3DS stores text as UTF-16, which holds Japanese and Korean, and the mod already reads that. No Shift-JIS.
 - To find out: whether Japanese text has the small reading aids above kanji (furigana), so nothing is said twice.
-- Each gets a file in `mod/versions`, found by comparing the programs, as for the US version. The Japanese one came first, so it may differ more.
+- Each gets a file in `src/versions`, found by comparing the programs, as for the US version. The Japanese one came first, so it may differ more.
 - Our own words get a folder each, `ja` and `ko`, in the game and in the kit. The other mods do the same: Arcana, Non-Visual Calculus and Stormwatcher keep one plain UTF-8 text per language, with one form for every number, and let the language use its own punctuation. A native speaker has to check them.
 - The player needs a Japanese or Korean voice in their screen reader.
 

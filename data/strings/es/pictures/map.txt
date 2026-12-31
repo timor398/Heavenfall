@@ -1,11 +1,10 @@
 # The picture on the map of the game list, which has no text.
 # Style: say what can be seen, in plain words and full sentences, with where each thing is.
 # No comparisons for effect, no story, and nothing that can't be seen in the picture.
-# {place} and {name} are the game's own names of lands; {looks} is one of the lines
-# that start with a small letter.
+# {place} is the game's own name of a land; {looks} is one of the lines that start
+# with a small letter.
 map_here	Estás aquí: {place}.
-map_floor	{name}: {looks}
-map_tower	Una torre alta y redonda, dibujada sobre papel naranja rugoso. Está hecha de capas anchas de distintos colores, una encima de otra. De abajo arriba:
+map_here_looks	Estás aquí: {place}, {looks}
 map_honeybee	una capa amarillo claro con pequeñas plantas verdes, y una abeja a rayas en el centro.
 map_machine	una capa azul claro. A la izquierda hay un coche azul vivo, y a la derecha dos vigas de acero forman una V.
 map_gate	una capa más estrecha de piedra gris, con una pequeña puerta oscura en el centro.
@@ -14,14 +13,9 @@ map_donut	una capa azul oscuro y morada, con una gran rosquilla morada a la dere
 map_barbershop	una capa a rayas rojas, con unas tijeras rosas abiertas a la izquierda.
 map_songbird	una capa morado claro con pequeñas plantas rojas y grises, y a la derecha un huevo grande a rayas blancas y moradas.
 map_lush	una capa ancha de hojas verdes. Encima hay un grueso tronco de árbol marrón con una copa verde. A cada lado hay tres troncos pequeños: rojo, naranja y amarillo a la izquierda, y verde azulado, azul y morado a la derecha.
-map_clouds	Unas nubes blancas cubren la torre más arriba.
-map_rainbow	De la copa sale un arcoíris que sube recto hacia unas nubes blancas.
-map_night_sky	Un cielo marrón oscuro con estrellas blancas. Abajo, un arcoíris sube a través de una pequeña nube blanca. Encima de la nube, de abajo arriba:
-map_golden_sky	Un cielo amarillo claro con estrellas rosas. Abajo, un arcoíris sube a través de una pequeña nube blanca. Encima de la nube, de abajo arriba:
 map_star	un disco blanco y plano que flota en el cielo, con una estrella azul claro en el lado izquierdo.
 map_comet	un disco blanco y plano, con un cometa redondo azul claro de cola corta en el lado derecho.
 map_planets	un disco blanco y plano con dos planetas azul claro, uno a cada lado. Cada planeta tiene un anillo y una cara sonriente.
 map_heaven_gate	una pared rosa encima del disco de los planetas, con una pequeña puerta oscura en el centro.
 map_palace	un palacio rosa y morado sobre un disco blanco. Tiene tres cúpulas, y la del centro es morada. Delante hay dos estatuas altas y blancas de cabeza redonda, una a cada lado de la puerta.
 map_golden_palace	un palacio dorado sobre un disco blanco. Tiene tres cúpulas. Delante hay dos estatuas altas y doradas de cabeza redonda, una a cada lado de la puerta.
-map_dark_palace	Sobre un disco blanco encima de la pared hay un palacio con tres cúpulas. Está todo oscuro, y solo se ve su contorno.

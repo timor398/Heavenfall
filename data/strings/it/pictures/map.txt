@@ -1,11 +1,10 @@
 # The picture on the map of the game list, which has no text.
 # Style: say what can be seen, in plain words and full sentences, with where each thing is.
 # No comparisons for effect, no story, and nothing that can't be seen in the picture.
-# {place} and {name} are the game's own names of lands; {looks} is one of the lines
-# that start with a small letter.
+# {place} is the game's own name of a land; {looks} is one of the lines that start
+# with a small letter.
 map_here	Sei qui: {place}.
-map_floor	{name}: {looks}
-map_tower	Un'alta torre rotonda, disegnata su ruvida carta arancione. È fatta di larghi strati di colori diversi, uno sopra l'altro. Dal basso verso l'alto:
+map_here_looks	Sei qui: {place}, {looks}
 map_honeybee	uno strato giallo chiaro con piccole piante verdi, e un'ape a strisce al centro.
 map_machine	uno strato azzurro. A sinistra c'è un'auto blu acceso, e a destra due travi d'acciaio formano una V.
 map_gate	uno strato più stretto di pietra grigia, con una piccola porta scura al centro.
@@ -14,14 +13,9 @@ map_donut	uno strato blu scuro e viola, con una grande ciambella viola a destra.
 map_barbershop	uno strato a strisce rosse, con un paio di forbici rosa aperte a sinistra.
 map_songbird	uno strato viola chiaro con piccole piante rosse e grigie, e a destra un grande uovo a strisce bianche e viola.
 map_lush	un largo strato di foglie verdi. Sopra c'è un grosso tronco d'albero marrone con una chioma verde. Su ogni lato ci sono tre piccoli tronchi: rosso, arancione e giallo a sinistra, e verde acqua, blu e viola a destra.
-map_clouds	Nuvole bianche coprono la torre più in alto.
-map_rainbow	Dalla chioma un arcobaleno sale dritto tra nuvole bianche.
-map_night_sky	Un cielo marrone scuro con stelle bianche. In basso un arcobaleno sale attraverso una piccola nuvola bianca. Sopra la nuvola, dal basso verso l'alto:
-map_golden_sky	Un cielo giallo chiaro con stelle rosa. In basso un arcobaleno sale attraverso una piccola nuvola bianca. Sopra la nuvola, dal basso verso l'alto:
 map_star	un disco bianco e piatto sospeso nel cielo, con una stella azzurra sul lato sinistro.
 map_comet	un disco bianco e piatto, con una cometa rotonda azzurra dalla coda corta sul lato destro.
 map_planets	un disco bianco e piatto con due pianeti azzurri, uno per lato. Ogni pianeta ha un anello e un volto sorridente.
 map_heaven_gate	un muro rosa sopra il disco con i pianeti, con una piccola porta scura al centro.
 map_palace	un palazzo rosa e viola su un disco bianco. Ha tre cupole, e quella al centro è viola. Davanti ci sono due alte statue bianche con la testa rotonda, una per ogni lato della porta.
 map_golden_palace	un palazzo dorato su un disco bianco. Ha tre cupole. Davanti ci sono due alte statue dorate con la testa rotonda, una per ogni lato della porta.
-map_dark_palace	Su un disco bianco sopra il muro c'è un palazzo con tre cupole. È tutto scuro, e se ne vede solo la sagoma.
