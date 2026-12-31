@@ -37,6 +37,8 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European and US
 ## Docs
 
 - `README.md`: for players.
+- `changes.md`: what is new, for players. New lines go under "Next version"; how to write one is in the kit's `RULES.md`.
+- `.claude/skills/release/SKILL.md`: how a release is made. Only the user starts it, with `/release 1.0.0`.
 - `docs/design.md`: decisions, next, gaps.
 - `docs/description-rules.md`: how to put a picture or cutscene into words. Read it first.
 - `docs/to-test.md`: what the user still has to hear. Add to it with every change they can hear.

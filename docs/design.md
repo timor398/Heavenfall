@@ -69,18 +69,16 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Describing a remix's prologue (scene 4F1B90): only a picture, and the name was on the page before (2026-12-06).
 - Speeding up the game (2026-12-15).
 
-## Next: an exe for players
+## Releases
 
-The first release has the exe, not Python (the user, 2026-12-31). It is made with PyInstaller: fine as long as Windows Defender doesn't complain (the user). If it ever does: Python's own portable version, signed by the Python Software Foundation, with a small .cmd file to start it, loaded the whole mod in a try.
-
-1. The kit's `pack/pack.py` makes the folder and the zip: an exe with the code inside, next to `data`, `README.md` and `LICENSE` (the user, 2027-01-01: players get no code files). Give it `--name Heavenfall`. The console window stays, and Control+C stops it. Make it again after every change, and scan it with Defender.
-2. A version number.
-3. The user tests the exe once with the game.
-4. Upload only when the user says so. It is called Heavenfall (the user, 2027-01-01): "Access" sounds like a mod for motor disabilities, and the name should be more mysterious. A few small games on itch.io have that name too, no mod for screen readers was found.
-
-Done for this (2026-11-28): git checked clean of ROM, saves, recordings, logs and personal paths; its history rewritten to timor398 and the GitHub noreply address; the README is written, for the user to read through.
-
-To check in the README: Python 3.12 or newer, for developers (only 3.12 tested).
+- `/release 1.0.0` does all of it (the user, 2026-12-31), as in Stormwatcher: `.claude/skills/release/SKILL.md`. Upload only when the user says so.
+- The first version is 1.0.0, and Heavenfall and Vertical Blank are both public (the user, 2026-12-31). The user completed the whole game with the mod.
+- `VERSION` in `src/main.py` is the version number. It is in the first line of the log, for reports.
+- Players get an exe, not Python (the user, 2026-12-31), and no code files (the user, 2027-01-01). It is made with PyInstaller, by the kit's `pack/pack.py`: fine as long as Windows Defender doesn't complain (the user). If it ever does: Python's own portable version, signed by the Python Software Foundation, with a small .cmd file to start it, loaded the whole mod in a try.
+- The console window stays, and Control+C stops the mod.
+- It is called Heavenfall (the user, 2027-01-01): "Access" sounds like a mod for motor disabilities, and the name should be more mysterious. A few small games on itch.io have that name too, no mod for screen readers was found.
+- Decided against: a file for the Loadstone mod manager, as Stormwatcher has. This mod is a program of its own that can be unpacked anywhere.
+- To check: Python 3.12 or newer, for developers (only 3.12 tested).
 
 ## Later
 

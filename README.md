@@ -4,7 +4,7 @@ Heavenfall is a screen reader mod for Rhythm Heaven Megamix on the 3DS, called R
 
 The rhythm games themselves you play by ear, as they were made to be played. The mod adds a sound only where the game shows something you can't hear.
 
-**You can play the whole story with this mod**, and the Café, the shop, the museum and the challenges too. This is still a test version: see [What doesn't work yet](#what-doesnt-work-yet).
+**I have completed the whole game with this mod.** You can play the story, the Café, the shop, the museum and the challenges. A few things are still missing: see [What doesn't work yet](#what-doesnt-work-yet).
 
 Lost in the game? Press Control+F1, or the left trigger and Start on a controller. It says which buttons the game shows on this screen, then the mod's keys that work there.
 
@@ -21,7 +21,7 @@ Lost in the game? Press Control+F1, or the left trigger and Start on a controlle
 1. Download `Heavenfall.zip` from the [latest release](https://github.com/timor398/Heavenfall/releases/latest).
 2. Unpack it anywhere. Keep everything in the folder together: the exe needs the files next to it. You never have to open the `_internal` folder.
 
-To update, stop the mod and unpack the new ZIP over the old folder. Your settings and your own sound stay. To uninstall, delete the folder.
+To update, stop the mod and unpack the new ZIP over the old folder. Your settings and your own sound stay. What is new in each version: [the list of changes](https://github.com/timor398/Heavenfall/blob/main/changes.md). To uninstall, delete the folder.
 
 ### Starting
 
@@ -168,7 +168,7 @@ The mod's own words, such as its settings, have not been checked by native speak
 
 ## Reporting a problem
 
-Open an issue on [the issues page](https://github.com/timor398/Heavenfall/issues). Say where you were, what you did, what you heard, and what you expected. Attach `mod.log` from the mod's folder: it holds everything the mod said. It starts fresh each time you start the mod, and the two runs before are kept as `mod.1.log` and `mod.2.log`.
+Open an issue on [the issues page](https://github.com/timor398/Heavenfall/issues). Say where you were, what you did, what you heard, and what you expected. Attach `mod.log` from the mod's folder: it holds the mod's version and everything it said. It starts fresh each time you start the mod, and the two runs before are kept as `mod.1.log` and `mod.2.log`.
 
 If a part of the mod makes a mistake, you hear it once, such as "Mod error in shop", and the rest goes on. Those are worth reporting too.
 
