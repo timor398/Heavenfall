@@ -5,6 +5,13 @@
 # Said once when the game file isn't known yet (never played in RetroArch, Azahar or
 # BizHawk), in the language of Windows.
 waiting_for_game	starte das Spiel in RetroArch, Azahar oder BizHawk, dann finde ich es
+# At the start, when there is a newer version. The player answers with a key: the letters
+# of update_yes and update_no, which the question names.
+update_question	{mod} {new} ist verfügbar, du hast {old}. Jetzt aktualisieren? J oder N
+update_yes	j
+update_no	n
+update_downloading	wird heruntergeladen
+update_failed	das Update ist fehlgeschlagen, {mod} {old} startet
 # The control pad, and the control pad with one arm lit.
 glyph_e006	Steuerkreuz
 glyph_e079	Oben
@@ -65,6 +72,8 @@ setting_star_beep_volume	Lautstärke des Beatstern-Pieptons
 setting_star_beep_about	kurz vor dem Druck, der ihn bringt
 setting_sick_beats	Kranke Beats: Lachen von der Seite
 setting_sick_beats_about	jedes Virus lacht von dort, woher es kommt, oben höher und unten tiefer
+setting_updates	nach Updates suchen
+setting_updates_about	fragt GitHub beim Start des Mods nach einer neueren Version
 # F1, the mod's keys that work now: what each does, and the key.
 action_coins	Münzen
 action_next_touch	nächste Touch-Schaltfläche

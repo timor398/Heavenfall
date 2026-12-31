@@ -1,10 +1,10 @@
 # Heavenfall
 
-Heavenfall is a screen reader mod for Rhythm Heaven Megamix on the 3DS, called Rhythm Paradise Megamix in Europe. It runs next to the emulator and reads the menus, the story, the questions and your results through your screen reader (NVDA, JAWS) or the Windows voice.
+Heavenfall is a screen reader mod for Rhythm Heaven Megamix on the 3DS, called Rhythm Paradise Megamix in Europe. It runs next to the emulator and reads the menus, the story, the questions and your results through your screen reader (NVDA, JAWS) or SAPI.
 
 The rhythm games themselves you play by ear, as they were made to be played. The mod adds a sound only where the game shows something you can't hear.
 
-**I have completed the whole game with this mod.** You can play the story, the Café, the shop, the museum and the challenges. A few things are still missing: see [What doesn't work yet](#what-doesnt-work-yet).
+**I have completed the whole game with this mod. You can do everything in the story, the Café, the shop, the museum and the challenges. A few things are still missing: see [What doesn't work yet](#what-doesnt-work-yet).
 
 Lost in the game? Press Control+F1, or the left trigger and Start on a controller. It says which buttons the game shows on this screen, then the mod's keys that work there.
 
@@ -21,7 +21,20 @@ Lost in the game? Press Control+F1, or the left trigger and Start on a controlle
 1. Download `Heavenfall.zip` from the [latest release](https://github.com/timor398/Heavenfall/releases/latest).
 2. Unpack it anywhere. Keep everything in the folder together: the exe needs the files next to it. You never have to open the `_internal` folder.
 
-To update, stop the mod and unpack the new ZIP over the old folder. Your settings and your own sound stay. What is new in each version: [the list of changes](https://github.com/timor398/Heavenfall/blob/main/changes.md). To uninstall, delete the folder.
+To uninstall, delete the folder.
+
+### Updating
+
+When the mod starts, it asks GitHub if there is a newer version. If there is, you hear "Heavenfall 1.1.0 is available, you have 1.0.0. Update now? Y or N". Answer in the mod's console window.
+
+- Y: the mod downloads the new version, checks it, puts it in place and starts again by itself. Your settings and your own sound stay.
+- N: the mod starts as usual, and asks again next time.
+
+If the update fails, the version you have starts, and `update.log` in the mod's folder says why. The mod sends GitHub nothing about you, only the question. To turn it off: "check for updates" in the settings.
+
+Updating by hand: unpack the new ZIP somewhere else, and copy `settings.txt` and `skill_star.wav` from the old folder to the new one, if they are there.
+
+What is new in each version: [the list of changes](https://github.com/timor398/Heavenfall/blob/main/changes.md).
 
 ### Starting
 
@@ -70,10 +83,10 @@ The mod adds two sounds:
 
 With the mod running, the game's own Start or Select button skips:
 
-- A story talk. If it has a question or news in it, such as the Café opening, you go straight to that. Press again to skip the rest.
+- A story text. If it has a question or news in it, such as the Café opening, you go straight to that. Press again to skip the rest.
 - The drum lesson at the start of the story, but not when you play it again from the Café.
 - An ending with its credits.
-- The picture after the last talk of the story, then the narrator (a second press), then the Game Records.
+- The picture after the last text of the story, then the narrator (a second press), then the Game Records.
 
 The game carries on and saves as usual.
 
@@ -146,6 +159,10 @@ A change is saved at once, in settings.txt in the mod's folder. Everything under
 - To use a sound of your own as the beep, name it `skill_star.wav`, put it in the mod's folder, next to the exe, and start the mod again. It has to be a WAV file, and a short one works best. Delete it to get the beep back.
 - Sick Beats laughs from the side. When this is off, you hear the game's own laughs, in the middle.
 
+### Check for updates
+
+Asks GitHub for a newer version when the mod starts: see [Updating](#updating).
+
 ### Keys and controller
 
 - Keys: press Enter on an action, then its new key. Escape leaves it as it was. The mod refuses a key that another action has, or that your emulator uses itself, unless it has Control or Shift. The last line restores all keys.
@@ -157,7 +174,7 @@ Restore default settings asks if you are sure. It leaves your keys and buttons a
 
 The mod speaks the language you play the game in: English, French, German, Italian or Spanish. The game's texts come from the game itself. Until the mod knows the game's language, it speaks the language of Windows, or English if the game doesn't have that one.
 
-The mod's own words, such as its settings, have not been checked by native speakers yet. They are in `data\strings`, a folder per language, and corrections are very welcome.
+The mod's own words, such as its settings, have not been checked by native speakers yet. They are in `data\strings`, a folder per language, and corrections are very welcome. An update replaces those files, so send me what you change.
 
 ## What doesn't work yet
 
@@ -196,6 +213,7 @@ Run the tests with the first command, or with the second for every version of th
 
 - Rashad Naqeeb, whose Stormwatcher and Non-Visual Calculus (MIT license) gave this mod its rules for describing pictures.
 - The Rhythm Heaven modding community, for its documents on Tickflow and the game's scenes. They are listed in `docs/resources.md`.
+- ChipsAhoiMcCoy, whose Arcana (zlib license) gave this mod the idea for its updates.
 - Loadstar, for speech and sound, and Prism, which it uses. Both come with Vertical Blank, with their licenses.
 
 ## License

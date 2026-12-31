@@ -6,6 +6,8 @@ background, only when the user says go; it talks over NVDA).
 
 ## Now
 
+- [ ] The first real update, from 1.0.0 to the next version, from GitHub. With a
+      test version on this computer N and Y worked (2026-12-31).
 - [ ] The exe, `dist\Heavenfall\Heavenfall.exe`:
       speech, C for the coins, the Skill Star beep, the settings, and whether
       Windows Defender stays quiet (2026-12-31).

@@ -1,5 +1,10 @@
 # What each translation was made from. Written by: python -I -m verticalblank translated
 waiting_for_game	start the game in RetroArch, Azahar or BizHawk, then I will find it
+update_question	{mod} {new} is available, you have {old}. Update now? Y or N
+update_yes	y
+update_no	n
+update_downloading	downloading
+update_failed	the update failed, {mod} {old} starts
 glyph_e006	Control Pad
 glyph_e079	Up
 glyph_e07a	Down
@@ -47,6 +52,8 @@ setting_star_beep_volume	Skill Star beep volume
 setting_star_beep_about	just before the press that earns it
 setting_sick_beats	Sick Beats laughs from the side
 setting_sick_beats_about	each virus laughs from where it comes from, up is higher and down is lower
+setting_updates	check for updates
+setting_updates_about	asks GitHub for a newer version when the mod starts
 action_coins	coins
 action_next_touch	next touch button
 action_previous_touch	previous touch button

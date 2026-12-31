@@ -77,6 +77,10 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Players get an exe, not Python (the user, 2026-12-31), and no code files (the user, 2027-01-01). It is made with PyInstaller, by the kit's `pack/pack.py`: fine as long as Windows Defender doesn't complain (the user). If it ever does: Python's own portable version, signed by the Python Software Foundation, with a small .cmd file to start it, loaded the whole mod in a try.
 - The console window stays, and Control+C stops the mod.
 - It is called Heavenfall (the user, 2027-01-01): "Access" sounds like a mod for motor disabilities, and the name should be more mysterious. A few small games on itch.io have that name too, no mod for screen readers was found.
+- Updates (the user, 2026-12-31): `src/update.py` asks at the start, in the console window, and the player answers Y or N. The mod waits for the answer, so nobody misses it. It is Arcana's idea, but Arcana runs in the game and has no window, so it has a page in its settings and installs at the next start. "Check for updates" in the settings turns it off.
+- The updater is this game's own, never the kit's (the user, 2026-12-31): each mod has its own address, files and releases. The next game copies it.
+- GitHub gets 3 seconds to answer. That is for the network only, never for speech.
+- Known gap: when the computer stops in the moment the files are moved, the mod has to be unpacked again.
 - Decided against: a file for the Loadstone mod manager, as Stormwatcher has. This mod is a program of its own that can be unpacked anywhere.
 - To check: Python 3.12 or newer, for developers (only 3.12 tested).
 

@@ -14,13 +14,17 @@ except ModuleNotFoundError:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
 import paths  # noqa: E402,F401
 
+VERSION = "1.0.0"
+
 if __name__ == "__main__":
     # Never played in an emulator, or more than one version and none runs: wait for the game, and say so.
     # Or say that the one that runs is a version this mod doesn't know.
     from verticalblank.speech import Speech
     from verticalblank.strings import Strings, joined
     import running
+    import update
     _strings = Strings(paths.STRINGS)
+    update.look(_strings["mod_name"], VERSION, _strings)
 
     def _say(other=None):
         mod = _strings["mod_name"]
@@ -59,7 +63,6 @@ from system import SYSTEM  # noqa: E402
 from strings import STRINGS  # noqa: E402
 from game import skill_star, tickflow, views  # noqa: E402
 
-VERSION = "1.0.0"
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
 # - SystemQuestion before FileMenu: a new save asks about sharing data there.

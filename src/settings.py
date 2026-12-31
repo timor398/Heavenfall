@@ -23,7 +23,8 @@ POSITIONS = Switch("positions", True, about=True)   # "3 of 10", in every menu (
 STAR_BEEP = Switch("star_beep", True, about=True)
 STAR_BEEP_VOLUME = Volume("star_beep_volume", when=STAR_BEEP)
 SICK_BEATS = Switch("sick_beats", True, about=True)
+UPDATES = Switch("updates", True, about=True)       # look for a new version at the start (update.py)
 
 MENU = Menu([Submenu("speech", [RATING, STAR, FLOW, HIGH_SCORE, DESCRIPTION, MAP_PICTURE, BUBBLES, HINTS,
                                 TOUCH_BUTTONS, SAVING, POSITIONS]),
-             Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS])], paths.SETTINGS, positions=POSITIONS)
+             Submenu("sounds", [STAR_BEEP, STAR_BEEP_VOLUME, SICK_BEATS]), UPDATES], paths.SETTINGS, positions=POSITIONS)

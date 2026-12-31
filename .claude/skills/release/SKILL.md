@@ -24,7 +24,7 @@ The game is this folder, the kit is `../VerticalBlank`. Both are on `main`, and 
 ## Phase 2: version, changes and tests
 
 6. Set `VERSION` in `src/main.py`.
-7. In `changes.md`, call the heading "Next version" `<version>`. If it has no lines, stop and ask. Compare them with `git log v<previous>..HEAD` for changes players notice (the first time: with the README). Check each line against the rule for `changes.md` in the kit's `RULES.md`. Show the user the exact text and wait for a yes.
+7. In `changes.md`, call the heading "Next version" `<version>`. If it has no lines, stop and ask. Compare them with `git log v<previous>..HEAD` for changes players notice (the first time: with the README). Check each line against the rule for `changes.md` in the kit's `RULES.md`. From the second release on, the lines are under `### New features` and `### Bug fixes`. Show the user the exact text and wait for a yes.
 8. Side by side: `python -I check.py` in the kit, and `python -I tests/versions.py` in the game. Both must pass.
 
 ## Phase 3: the download
@@ -38,10 +38,10 @@ The game is this folder, the kit is `../VerticalBlank`. Both are on `main`, and 
 
 13. Commit `src/main.py` and `changes.md` as "Release <version>".
 14. Write the notes to a file in the scratchpad:
-    - The part of `changes.md` for this version, word for word, without its heading.
-    - "To install: download `Heavenfall.zip` below, unpack it anywhere, start the game in your emulator, then open `Heavenfall.exe`. You need your own copy of the game."
-    - "GitHub's own Source code downloads are not the mod."
-    - A link to the README: https://github.com/timor398/Heavenfall#readme
+    - "**I have completed the whole game with this mod.**"
+    - `## What's changed`, then the part of `changes.md` for this version, word for word, without its heading.
+    - `## Installing`, as a numbered list: download `Heavenfall.zip` below and unpack it anywhere (the "Source code" downloads are not the mod); start the game in your emulator, with your own copy of the game; open `Heavenfall.exe`. From the second release on, first: "Do you have the mod already? Start it and press Y."
+    - Links to the README, https://github.com/timor398/Heavenfall#readme, for the keys, and to its part "What doesn't work yet".
 15. Ask one question that names everything that goes online: which projects, public, the version, and the notes. Wait for a yes.
 16. `git tag v<version>` in the game.
 17. The kit first, because the game's README installs it from GitHub. New: `gh repo create timor398/VerticalBlank --public --source . --remote origin --push`. Otherwise `git push origin main`.
@@ -53,7 +53,7 @@ The zip is always called `Heavenfall.zip`: the README names it so.
 ## Phase 5: check
 
 20. Download the zip from https://github.com/timor398/Heavenfall/releases/latest/download/Heavenfall.zip into a new folder in the scratchpad. Its sha256 is that of step 12.
-21. `gh release view v<version> --repo timor398/Heavenfall --json tagName,assets,isDraft` shows the tag and only that zip, and no draft.
+21. `gh release view v<version> --repo timor398/Heavenfall --json tagName,assets,isDraft` shows the tag and only that zip, with a sha256 `digest`, and no draft. The updater (`src/update.py`) needs all of these: the tag `v<version>`, the zip's name and its digest.
 22. Put an empty heading "Next version" on top of the versions in `changes.md` again, commit it as "Changes: the next version", and push it.
 23. Tell the user the address of the release and what was checked.
 
