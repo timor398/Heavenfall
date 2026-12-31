@@ -229,10 +229,7 @@ background, only when the user says go; it talks over NVDA).
       2026-11-28: the narrations, the drum lesson, the opening talk and the
       first stage's talk each end in one press of Start or Select; a talk
       after a game too; the game goes on and saves; everything up to clearing
-      a stage, the lock and the new games too). Still to check: the gates (a
-      talk that stops early at a line that does something: a question such as
-      the Gatekeepers', coins, a notice: the line before it shows at once, A
-      brings it, a press again ends the rest); the drum lesson skipped during
+      a stage, the lock and the new games too). Still to check: the drum lesson skipped during
       the drumming itself.
       New (2026-11-28): Play Intro from the Café is never skipped. Start or
       Select there only pauses; Continue and A go on with the lesson as
