@@ -4,7 +4,7 @@ Heavenfall is a screen reader mod for Rhythm Heaven Megamix on the 3DS, called R
 
 The rhythm games themselves you play by ear, as they were made to be played. The mod adds a sound only where the game shows something you can't hear.
 
-**I have completed the whole game with this mod. You can do everything in the story, the Café, the shop, the museum and the challenges. A few things are still missing: see [What doesn't work yet](#what-doesnt-work-yet).
+**I have completed the whole game with this mod.** You can do everything in the story, the Café, the shop, the museum and the challenges. A few things are still missing: see [What doesn't work yet](#what-doesnt-work-yet).
 
 Lost in the game? Press Control+F1, or the left trigger and Start on a controller. It says which buttons the game shows on this screen, then the mod's keys that work there.
 

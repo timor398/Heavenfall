@@ -4,13 +4,15 @@ What is new in each version of Heavenfall, for players.
 
 ## 1.0.0
 
-First release: Rhythm Heaven Megamix with a screen reader.
+First release: full screen reader access to Rhythm Heaven Megamix, in the European and American versions.
 
-- Reads the menus, the story, the questions and your results, through your screen reader or SAPI.
-- The Café, the shop, the museum and the challenges can be played too.
-- Works with the European version in all its languages, and with the American version.
-- A beep tells you when to press for the Skill Star.
+- Speech through your screen reader or SAPI, in the language you play the game in.
+- The story, the practices, questions, and your score and rating after each game.
+- The game list, with your ratings, high scores and Skill Stars, and descriptions of the map.
+- The Café, the shop, the museum, StreetPass, feeding the goat, Challenge Land and the Challenge Train.
+- A beep just before the press that can earn you the Skill Star. You can use a sound of your own.
 - In Sick Beats, each virus laughs from the side it comes from.
-- Start or Select skips story texts and endings.
-- You can change the mod's keys and controller buttons in the settings.
-- The mod can update itself: it asks when there is a new version.
+- Start or Select skips story texts, the drum lesson and endings.
+- Keys and controller buttons for your coins, the touch buttons, and help with the keys that work now.
+- Settings for what is said, the sounds, and every key and button of the mod.
+- Asks when there is a new version, and installs it for you.
