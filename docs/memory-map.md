@@ -328,7 +328,9 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - The mod's skip (screens/skip.py): in step 3, all lines count as shown and
   the step goes to 4, so the game closes the talk itself. With a line ahead
   that has a group 2 command other than 3 and 4, +48 goes to that line's
-  number instead: the next A shows it, so the command still runs.
+  number instead: the game brings that line at once. Commands run as a line
+  is written (end of step 2), so none is lost on the line that was left. A line
+  with a choice goes from step 2 to 7, not 3, and is typed there.
 
 ## Tickflow, the game's scripts (2026-11-28)
 

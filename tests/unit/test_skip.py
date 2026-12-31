@@ -102,9 +102,10 @@ class SkipTest(unittest.TestCase):
         return ctx.writes
 
     def target(self, writes):
-        """The line a skip stops at (one write: the count of lines shown)."""
-        self.assertEqual(len(writes), 1)
-        self.assertEqual(writes[0][0], BOX_AT + talk.SHOWN)
+        """The line a skip goes to: the count of lines shown, then A just let go."""
+        self.assertEqual([a for a, _d, _why in writes], [BOX_AT + talk.SHOWN, BOX_AT + talk.STEP])
+        self.assertEqual(writes[1][1], bytes([talk.A_HELD]))
+        self.assertNotIn("end", writes[0][2])
         return int.from_bytes(writes[0][1], "little")
 
     def ended(self, writes, lines):
@@ -122,9 +123,10 @@ class SkipTest(unittest.TestCase):
         self.ended(self.press("map_stage_gr05_intro", 42, 2, step=talk.A_HELD), 42)
         self.ended(self.press("map_gr_opening", 41, 2), 41)        # the opening too
 
-    def test_stops_where_a_command_acts(self):
+    def test_goes_to_where_a_command_acts(self):
         # the Gatekeepers: line 20 goes on with another talk
         self.assertEqual(self.target(self.press("map_gate_00_intro", 21, 3)), 20)
+        self.assertEqual(self.target(self.press("map_gate_00_intro", 21, 20)), 20)    # it is next
         # the talk's music (line 3, Boondog's entrance) doesn't stop it
         self.ended(self.press("map_stage_gr00_intro", 20, 1), 20)
 
@@ -132,7 +134,6 @@ class SkipTest(unittest.TestCase):
         self.ended(self.press("map_stage_skTED_endA", 64, 1), 64)
 
     def test_nothing_to_skip(self):
-        self.assertEqual(self.press("map_gate_00_intro", 21, 20), [])    # the acting line is next
         self.assertEqual(self.press("no_such_talk", 10, 2), [])          # not in the game file
         self.assertEqual(self.press("map_stage_gr05_intro", 42, 2, step=2), [])  # no line on screen
 

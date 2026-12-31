@@ -95,6 +95,14 @@ class TalkTests(unittest.TestCase):
         self.box(3, shown=3)
         self.assertEqual(self.polls(screens), [("Tibby, Oh.", True)])
 
+    def test_a_line_that_asks_is_said_before_its_answers(self):
+        self.shown = {"T_name": "Rupert", "T_window": "Eh?"}
+        self.box(2)
+        self.polls([TalkLine()])
+        self.box(talk.ASKS)
+        self.assertEqual(self.polls([TalkLine()], 1), [("Rupert, Eh?", True)])
+        self.assertIsNone(talk.box(self.memory.now()))      # and a skip leaves it alone
+
     def test_a_second_talk_says_the_name_again(self):
         screens = [TalkLine()]
         self.shown = {"T_name": "Hairold", "T_window": "Hi!"}

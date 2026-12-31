@@ -5,7 +5,7 @@ was played), or the drum lesson. Says nothing: the game's own jingle and what co
 - A story talk: the talk box is set to "every line shown, A just let go", and
   the game ends the talk itself, with everything it does at the end. If a
   line ahead has commands that act on the game (a question, coins, a notice),
-  the skip stops there: that line comes on A, and a press again ends the rest.
+  the skip goes straight to that line, and a press again ends the rest.
   Never the box of a cutscene: its script runs the lines, and the game
   crashes when the box ends under it.
 - An ending with credits, the last picture and the game records: the script is

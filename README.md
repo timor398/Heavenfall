@@ -165,7 +165,8 @@ both in the game and in the mod. The game has its own back when the mod stops.
 Start or Select also skips a story talk, the drum lesson (only on the
 story path, not as a replay from the Café), an ending with its credits, the
 picture after the story's last talk, or the Game Records after that, which list how often you
-played each game. The narrator who
+played each game. If the talk ends in a question, or in news such as the Café
+opening, the skip goes straight to that. The narrator who
 speaks after that picture takes a press of its own. The game carries on and saves as usual.
 
 When a rhythm game shows its name before it starts, X plays the game at once and A starts with

@@ -24,6 +24,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Skill Star: a short rising beep when the corner star starts to pulse, in every game. A beep and not speech, so it never covers the beat. It follows the star's own pulse, because Frog Hop and Ringside have no countdown. At the script's star command it came far too early. It has a switch, and a volume that is only in the menu while it is on, as Stormwatcher's footsteps do (the user, 2026-12-30). The volume starts at 50 percent like every volume of the mods. Both play the beep when changed. Sick Beats stays on or off: those are the game's own laughs. No master volume, with one sound of our own.
 - Skipping an ending with Start or Select, the picture after the story's last talk, or the game records after it (how often each game was played): the song fades out and stops.
 - The first time a tower is cleared, the cleared game isn't said before the next one.
+- A skip goes straight to a question or news in the talk, without an A in between (the user, 2026-12-31).
 - Start and Select both skip, because the game has them as one button. Every story talk, the opening too, because on a second playthrough the story is filler. Not the drum lesson from the Café: whoever plays it again wants to hear it.
 - Never said: "You", the marker over the player's character in group games, and "Fin." after Blue Birds. Both only help the eye.
 - A screen that can't be read for a moment, while the game builds it, is only noted in the log. After a second it counts as a mistake and is spoken.

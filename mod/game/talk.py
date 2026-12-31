@@ -3,8 +3,8 @@ talk box"). Where a skip may jump to. No speech here.
 
 A talk is named by a label ("map_stage_gr05_intro"); its lines are the game
 texts label_00, label_01... Some lines carry commands the game runs as the
-line is typed (pay coins, a question, a notice); a skip never jumps over
-those, it stops on them so they still run."""
+line comes in (pay coins, a question, a notice); a skip never jumps over
+those, it goes to them so they still run."""
 
 import struct
 from collections import namedtuple
@@ -20,6 +20,7 @@ PANE = 0x08     # the text box it types into (every talk, its maker 00242E3C): T
 TYPES, TYPED = 0x4C, 0x58       # does it type its lines; letters typed so far
 NAME = "T_name"                 # the box with who speaks, beside the line
 LINE_SHOWN, A_HELD = 3, 4       # steps where a line is on screen
+ASKS = 7                        # the same, for a line that ends in a choice; its answers come once it is typed
 BETWEEN = {1, 2, 6}             # the box opens, the next line comes, the box closes
 Line = namedtuple("Line", "key pane box words")     # key: tells this line from any other
 CODE = 0x0E
@@ -48,10 +49,11 @@ def commands(words):
     return found
 
 
-def box(mem):
-    """The talk box's address while one of its lines is on screen, else None."""
+def box(mem, steps=(LINE_SHOWN, A_HELD)):
+    """The talk box's address while one of its lines is on screen, else None.
+    A line that asks is left out, because a skip can't pass it."""
     at = mem.pointer(BOX)
-    if at and mem.u8(at + STEP) in (LINE_SHOWN, A_HELD) and not mem.u8(at + PAUSED):
+    if at and mem.u8(at + STEP) in steps and not mem.u8(at + PAUSED):
         return at
     return None
 
@@ -74,13 +76,13 @@ def going_on(mem):
     if at is None or mem.u8(at + PAUSED) or text_box(mem, at) is None:
         return False
     step = mem.u8(at + STEP)
-    return step in (LINE_SHOWN, A_HELD) or step in BETWEEN and not in_cutscene(mem, at)
+    return step in (LINE_SHOWN, A_HELD, ASKS) or step in BETWEEN and not in_cutscene(mem, at)
 
 
 def line(mem):
     """The Line on screen, None while there is none. The game writes the whole
     line with its first letter, and hides what isn't typed yet (003572CC)."""
-    at = box(mem)
+    at = box(mem, (LINE_SHOWN, A_HELD, ASKS))
     pane = text_box(mem, at) if at else None
     if pane is None or mem.u8(at + TYPES) == 1 and not mem.uint(at + TYPED, 2):
         return None
@@ -118,9 +120,8 @@ def in_cutscene(mem, at):
 
 def skip_target(mem, at):
     """Where a skip goes: the first line ahead with a command that acts (its
-    number), or END when none is ahead: the talk ends. None when there is
-    nothing to skip (that line is next, or a line the game file doesn't
-    have)."""
+    number), or END when none is ahead: the talk ends. None when the game
+    file doesn't have a line."""
     name = label(mem, at)
     lines, shown = mem.u32(at + LINES), mem.u32(at + SHOWN)
     language = LANGUAGE.now(mem) or "EN"
@@ -129,15 +130,14 @@ def skip_target(mem, at):
         if words is None:
             return None
         if not all(harmless(*c) for c in commands(words)):
-            return n if n > shown else None
+            return n
     return END
 
 
 def skip_writes(at, target, lines):
-    """(address, bytes) to write for a skip. To a line: the count of lines
-    shown, so that line comes next on A, through the game's own way (the
-    line before it shows at once). END: every line shown and A just let go;
-    the game then ends the talk itself (its jingle, what comes after)."""
-    if target == END:
-        return [(at + SHOWN, lines.to_bytes(4, "little")), (at + STEP, bytes([A_HELD]))]
-    return [(at + SHOWN, target.to_bytes(4, "little"))]
+    """(address, bytes) to write for a skip: the count of lines shown, and A
+    just let go. The game then brings the target line itself (00357A50), with
+    what it does; at END, with every line shown, it ends the talk (its jingle,
+    what comes after)."""
+    shown = lines if target == END else target
+    return [(at + SHOWN, shown.to_bytes(4, "little")), (at + STEP, bytes([A_HELD]))]

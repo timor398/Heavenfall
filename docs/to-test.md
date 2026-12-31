@@ -12,6 +12,11 @@ background, only when the user says go; it talks over NVDA).
       screen, skip and sound on 2026-12-31 with the speech muted.
 - [ ] With both versions on the computer: the mod takes the one you start. It
       did in RetroArch and in Azahar (2026-12-31).
+- [ ] Start or Select in a talk goes straight to its question or news: the
+      gatekeepers, the Café opening, the Challenge Train, the curator, the coin
+      helper (2026-12-31).
+- [ ] The question itself is said before its answers ("ARE YOU PREPARED FOR
+      THE CHALLENGE?"); it was left out before (2026-12-31).
 - [ ] The StreetPass Terrace in the Café: the question, the list, a duel, and
       the reward ("10 coins") (2026-12-31).
 - [ ] A super hard challenge played to the end: "Clear" after its name then
