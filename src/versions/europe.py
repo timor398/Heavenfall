@@ -86,5 +86,6 @@ CAFE_SETTINGS = 0x4F9DCC    # the settings page,
 CAFE_SETTING = 0x4F9E14     # one setting's page (control type, StreetPass, play log, timing)
 SICK_BEATS_SCENE = 0x4F1974
 MONEY = 0x4F0458           # kind: the coins and Flow Balls on screen (game/money.py)
+FALLING_COINS = 0x4FA044   # kind: the coins a rhythm game gave, falling (game/money.py)
 RESULT_GAUGE = 0x4FA068    # kind: the results' score, counted up (+DC shown, +E0 final)
 REWARD = 0x4F527C          # kind: what a StreetPass duel gave (game/reward.py)

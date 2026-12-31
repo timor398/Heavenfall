@@ -375,13 +375,28 @@ class SayingTests(unittest.TestCase):
                          [("Punch.", True), ("Kick.", True), ("10 coins", False)])
 
     def test_when_the_money_is_counted(self):
-        from game import money
+        from game import layers, money
+        self.addCleanup(setattr, layers, "screens", layers.screens)
+        layers.screens = lambda mem: []
         screen = 0x31000000
         values = {screen: money.KIND, screen + 0x54: 3, screen + 0x64: 0, screen + 0x100: money.KIND + 4}
         mem = types.SimpleNamespace(u32=values.__getitem__)
         self.assertEqual([self.real_counting(mem, *at) for at in (
             (screen, "moneyT"), (screen, "noriT"), (screen, "goatT"), (screen + 0x100, "moneyT"))],
             [True, False, False, False])
+
+    def test_coins_that_fall_after_a_game_are_counted_when_the_last_one_landed(self):
+        from game import layers, money
+        self.addCleanup(setattr, layers, "screens", layers.screens)
+        screen, falling, coins = 0x31000000, 0x32000000, (0x33000000, 0x33001000, 0x33002000)
+        values = {screen: money.KIND, screen + 0x54: 0, screen + 0x64: 0, falling: money.FALLING, falling + 0x160: 3}
+        values.update({falling + 0x98 + 4 * i: coin for i, coin in enumerate(coins)})
+        layers.screens = lambda mem: [screen, falling]
+        for landed, counting in ((0, False), (1, True), (2, True), (3, False)):
+            flags = {coin + layers.FLAGS: 2 | (i >= landed) for i, coin in enumerate(coins)}
+            mem = types.SimpleNamespace(u32=values.__getitem__, u8=flags.__getitem__)
+            self.assertEqual(self.real_counting(mem, screen, "moneyT"), counting, landed)
+            self.assertFalse(self.real_counting(mem, screen, "noriT"))
 
     def test_a_text_that_blinks_is_said_once(self):
         # "Go for Perfect!" goes off and on while its animation plays

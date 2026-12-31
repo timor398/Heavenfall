@@ -50,8 +50,7 @@ background, only when the user says go; it talks over NVDA).
 - [ ] The Café, when the barista starts to talk by himself (as on the first
       visit): nothing of the menu before that talk, and all of it after
       (2026-12-30).
-- [ ] Coins after a game, and when you buy something: only the last number is
-      said, once the game has counted them all (2026-12-30).
+- [ ] Coins when you buy something: only the last number is said (2026-12-30).
 - [ ] Control+Enter taps the touch button, with Control held all the time: on
       the game list and in the Café. The game must not get that Enter
       (2026-12-30).

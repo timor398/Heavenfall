@@ -544,6 +544,10 @@ Read by `src/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   That screen counts them up or down one by one (0018DA6C): +50 the number
   shown, +54 how many are still to be counted, below 0 when paying. The same
   for the Flow Balls (noriT) at +60 and +64. Done when that is 0.
+- After a game the coins fall one by one (00338CA8, screen kind 4FA044, at +A8
+  of the results scene; from the code): +160 how many, +98 their panes, 4 bytes
+  each. Bit 0 of a pane's +44 goes off as the coin lands, and then 1 is added to
+  the counter above. That is 0 again between two coins.
   The game list: titleT_game1 name, explainT_game, record_scoreT, stageT.
   Dialogue: T_name (who), T_window (the line, typed).
 - In a text: 0E, group, kind, size in bytes, then that many bytes is a code
