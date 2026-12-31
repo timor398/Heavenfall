@@ -10,8 +10,12 @@ background, only when the user says go; it talks over NVDA).
       mod; on, Cross is A in both. Works in Azahar (2026-12-30).
 - [ ] The US version: play it a while and listen. Claude went through every
       screen, skip and sound on 2026-12-31 with the speech muted.
-- [ ] With both versions on the computer: the mod takes the one you start, in
-      Azahar too (2026-12-31).
+- [ ] With both versions on the computer: the mod takes the one you start. It
+      did in RetroArch and in Azahar (2026-12-31).
+- [ ] The StreetPass Terrace in the Café: the question, the list, a duel, and
+      the reward ("10 coins") (2026-12-31).
+- [ ] A super hard challenge played to the end: "Clear" after its name then
+      (2026-12-31).
 - [ ] Tibby's talk with his mother ends in one press of Start or Select, also
       past "Pwaaaaah!" (2026-12-30).
 - [ ] After "...And that's how Heaven World got its prince back.": one press

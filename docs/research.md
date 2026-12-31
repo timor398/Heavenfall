@@ -10,7 +10,7 @@ Reports for `dev view` and `dev record`. Each is written in the file named here.
 - `texts` (`game/views.py`): every text showing.
 - `star` (`game/skill_star.py`): the Skill Star. Record it with `--whole`.
 - `scripts` (`game/tickflow.py`): the running scripts. `scripts=406020` also finds who holds one; record that with `--whole --every 10`.
-- `reward` (`game/reward.py`) and `panes` (`game/views.py`): these read the whole heap, and the mod waits 75 to 160 ms. Only when asked, never during a rhythm game.
+- `panes` (`game/views.py`): this reads the whole heap, and the mod waits 75 to 160 ms. Only when asked, never during a rhythm game.
 
 For a new screen: `dev record scene --folder "2026-12-28 shop"`, then `dev press` a known sequence.
 

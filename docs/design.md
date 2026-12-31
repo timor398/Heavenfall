@@ -31,7 +31,7 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - What cuts off speech (2026-12-28): a move in a menu, the next line of a talk, a Yes/No question (it answers A: waiting would mean hearing the whole description first), and the bubbles in the rhythm games, which come too late when they wait. What waits: everything in the results of a game (scene 4A) and the first text after them, the answers of a talk choice, and the sign of a chosen challenge.
 - The mod reads the game 60 times a second, the game's own pace (the kit's default; the user, 2026-12-28). It was 20, from the days when every read went over the network. Measured: 4 to 9 ms a poll, 12 at most, and the game keeps its 60 frames.
 - No timers (the user, 2026-12-28): what the mod waits for is something the game does. The only wait left before speaking is one more frame: a value must be the same on two polls, so that one caught halfway through a change isn't said. A blinking text is told from one that is gone by the screen's animations (`game/animations.py`), a chance at the Skill Star by its animation "star_ready", and a menu's other texts wait for its name by the game's own step for coming in. Three counts are left, none before speech: how long a screen may be unreadable before it counts as a mistake, how often a screen's boxes are looked up again, and how often the language is looked for when it wasn't found.
-- Texts are written whole; only the talk printer shows one bit by bit, and talk has its own file. Not checked live: the endings' credits, a StreetPass reward, and the badges, mascots and memories at 60 polls.
+- Texts are written whole; only the talk printer shows one bit by bit, and talk has its own file. Not checked live: the endings' credits, and the badges, mascots and memories at 60 polls.
 - In the Café a counter says its numbers with its name. Stay there, and only a number that changed is said, once it is counted up: picking turnips says "No Turnips", then "27 turnips".
 - Every menu has its own file that follows its cursor, so that a move is said at once and not after the slide (the user, 2026-12-28). The general reader is not split, and stays for what is no menu.
 - The Challenge Train between two games (`challenge_train.py`, not the wheel of challenges) is the one exception: its file is a general reader, because only what shows tells which texts of the page count. The game writes the page at the press, so it is as fast.
@@ -87,7 +87,7 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 
 ## Known gaps
 
-- The StreetPass reward says "You got a reward!, 11, 5": its pictures (coins and turnips, our words agreed) have no names yet. Look with `dev view reward` while one shows. Memory map, "StreetPass reward".
+- The StreetPass list has two pictures without a word: "NEW", and a chest for a person who still has a reward. Our own words for them are up to the user. In the data: memory map, "StreetPass Terrace". Real people met through StreetPass were never seen, only the game's own.
 - In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls. Not checked again since the score holds four turns.
 - Question marks (pictures).
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.

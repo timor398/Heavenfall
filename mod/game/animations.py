@@ -30,6 +30,14 @@ def is_on(mem, screen, number):
     return at is not None and mem.u8(at + ON) != 0
 
 
+def frame(mem, screen, number):
+    """How far one of them is, which for a picture that never moves is which
+    picture it shows; None if the screen has no such animation."""
+    first = mem.pointer(screen + LIST)
+    at = mem.pointer(first + 4 * number) if first is not None and number < mem.u32(screen + COUNT) <= MOST else None
+    return None if at is None else struct.unpack("<f", mem.bytes(at + FRAME, 4))[0]
+
+
 def playing(mem, screen):
     """{number: frame} of the animations that move now; none on a screen that
     isn't drawn any more."""

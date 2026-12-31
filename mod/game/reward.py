@@ -1,44 +1,18 @@
-"""The StreetPass reward screen (docs/memory-map.md, "StreetPass reward").
-Only a view for research: its pictures have no words yet. No speech here.
-
-Animations 1 and 2 of the screen ("pattern_icon") are the two icons, whose
-frame is 0 coin, 1 copper, 2 gold, 3 silver. Unknown: where the frame is kept."""
-
-import struct
+"""What a StreetPass duel gave: each number is beside a picture of what it
+counts (docs/memory-map.md, "StreetPass reward"). No speech here."""
 
 import system
-from game import heap
+from game import animations
 
-KINDS = system.VERSION.REWARD_KINDS
-ANIMATIONS = 0x10       # in the screen: pointer to the list of its animations
-
-
-def view(mem, ctx, args):
-    """The dev server's "reward" view, for while a reward shows. Every object
-    of the reward screen's kinds in the heap, and its animations: the words
-    holding 1, 2 or 3 as a float, and each animation's first 0x60 bytes. Reads
-    the whole heap."""
-    lines = []
-    for kind, screen in heap.holding(mem, KINDS):
-        animations = mem.u32(screen + ANIMATIONS)
-        lines.append("object %08X kind %X, animations at %08X" % (screen, kind, animations))
-        if in_heap(animations):
-            for n in range(5):
-                lines += animation(mem, n, mem.u32(animations + 4 * n))
-    return "\n".join(lines) if lines else "no reward screen objects"
+KIND = system.VERSION.REWARD
+PICTURE = {"T_value00": 1, "T_value01": 2}      # the number's box -> the animation of its picture
+WHAT = ("coins", "turnips", "gold_turnips", "silver_turnips")   # by the picture's frame (001743C0)
 
 
-def in_heap(address):
-    start, size = system.SYSTEM.regions["heap"]
-    return start <= address < start + size
-
-
-def animation(mem, n, at):
-    """The lines about one of the screen's animations."""
-    if not in_heap(at):
-        return []
-    data = mem.bytes(at, 0x60)
-    numbers = " ".join("+%X=%g" % (4 * i, number) for i, number in enumerate(struct.unpack("<24f", data))
-                       if number in (1.0, 2.0, 3.0))
-    return ["  animation %d at %08X kind %08X" % (n, at, mem.u32(at)),
-            "    " + numbers, "    " + data.hex(" ", 4)]
+def counted(mem, screen, box):
+    """What the number in this box counts, one of WHAT; None for another box
+    or screen."""
+    if box not in PICTURE or mem.u32(screen) != KIND:
+        return None
+    frame = animations.frame(mem, screen, PICTURE[box])
+    return None if frame is None else WHAT[int(frame)]

@@ -555,7 +555,25 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
 - Text: /EU{EN,FR,GE,IT,SP}message/pajama.zlib: 4 bytes of size, zlib, SARC
   archive of MSBT files, UTF-16. 5715 texts in each language, same order.
 
-## StreetPass reward (from the code, 2026-11-28; not yet seen live)
+## StreetPass Terrace (live, 2026-12-31)
+
+- Scene 58 hex, kind 4F2B8C, reached from the Café. No StreetPass is needed:
+  the game has 15 people of its own (Dieter and Boondog came first).
+- +B0 what goes on: 1 the question and the first message, 2 the list, 3 the
+  duel. +A8 the list, +AC the duel.
+- The list: +2140 the place, +2164 and +2168 begin and end of all shown (a
+  pointer each). +44 and +48 the real people (A0 hex each, name at +80, none
+  seen). +1FA4 the game's own (18 hex each): +0C the Flow, +0E the favorite
+  game, +0F the number, +10 a 2 while there is a chest, 1 once beaten, +14 a 1
+  for "NEW" (the picture new_02; the chosen one is always row 02).
+- On a move the place changes first, the words within the same frame.
+- The question before it ("Activate StreetPass for this software?") is the
+  game's shared message box with two buttons: animation 2 on is the first
+  button chosen, 5 the second (002B2890, read by the game at 002B2FEC).
+- The duel is a script. To see the reward quickly: once "Ready?" comes, send
+  the second runner to 408E30 (the player wins).
+
+## StreetPass reward (from the code, 2026-11-28; seen live, 2026-12-31)
 
 - "You got a reward!" after a won duel: two numbers (T_value00, T_value01),
   each after a picture and "×". The picture is one of four (the layout's
@@ -568,9 +586,7 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   (00258424). The reward itself is on the stack: only the screen's
   animations keep the picture. The screen object: +10 a list of its
   animations (00283294), 1 and 2 the icons. Function table near 004F5280.
-- `dev view reward` (game/reward.py): run while the screen shows, to find
-  where an animation keeps its frame. Seen on the map too (2026-12-05): one
-  object of kind 4F5270 exists there, with no animations list.
+- The frame is a float at +10 in the animation. The screen is kind 4F527C.
 
 ## Sounds playing (from the code, 2026-11-28)
 

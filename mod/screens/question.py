@@ -13,7 +13,7 @@ from verticalblank.screen import Screen
 
 from game import layers, panes
 
-QUESTION, ANSWERS, ARROW = "confirmT", ("confirmUT", "confirmDT"), "menuU_arrow"
+ARROW = "menuU_arrow"
 NEAR = 6        # the arrow is level with its answer (the answers are 30 apart)
 
 
@@ -29,6 +29,8 @@ def chosen(arrow_y, answers):
 class Question(Screen):
     name = "question"
     overlay = True      # a box over the screen: the general reader keeps what it said
+    QUESTION, ANSWERS = "confirmT", ("confirmUT", "confirmDT")
+    OTHERS = (ARROW,)   # what must show as well
 
     def __init__(self):
         self.layouts = layers.Layouts()
@@ -36,12 +38,17 @@ class Question(Screen):
         self.last = None
 
     def find(self, mem):
-        """{name: pane} of the question showing with its arrow, or None."""
-        screen, found = self.layouts.find(mem, (ARROW, QUESTION) + ANSWERS)
-        if screen and all(self.layouts.visible(mem, screen, found[name])
-                          for name in (ARROW, QUESTION) + ANSWERS):
-            return found
+        """(screen, {name: pane}) of the question showing, or None."""
+        names = (self.QUESTION,) + self.ANSWERS + self.OTHERS
+        screen, found = self.layouts.find(mem, names)
+        if screen and all(self.layouts.visible(mem, screen, found[name]) for name in names):
+            return screen, found
         return None
+
+    def answer(self, mem, screen, found):
+        """The name of the chosen answer, or None."""
+        return chosen(layers.place(mem, found[ARROW])[1],
+                      [(name, layers.place(mem, found[name])[1]) for name in self.ANSWERS])
 
     def detect(self, mem):
         return self.find(mem) is not None
@@ -51,18 +58,18 @@ class Question(Screen):
         self.last = None
 
     def update(self, mem, ctx):
-        found = self.find(mem)
-        if not found:
+        showing = self.find(mem)
+        if not showing:
             return
-        answer = chosen(layers.place(mem, found[ARROW])[1],
-                        [(name, layers.place(mem, found[name])[1]) for name in ANSWERS])
-        question = panes.text(mem, found[QUESTION])
+        screen, found = showing
+        answer = self.answer(mem, screen, found)
+        question = panes.text(mem, found[self.QUESTION])
         now = self.settled.update((question, answer and panes.text(mem, found[answer])))
         if now is None or now[1] is None or now == self.last:
             return
         parts = [now[1]]
         if self.last is None or self.last[0] != now[0]:
             parts.insert(0, now[0])
-        parts += ctx.position(ANSWERS.index(answer) + 1, len(ANSWERS))
+        parts += ctx.position(self.ANSWERS.index(answer) + 1, len(self.ANSWERS))
         self.last = now
         ctx.announce([p for p in parts if p], "QUESTION %s: {}" % answer)

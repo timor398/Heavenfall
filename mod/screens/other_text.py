@@ -20,10 +20,10 @@ that has no file of its own. Comes last in SCREENS.
 from verticalblank.screen import Screen
 from verticalblank.systems import EmulatorError
 
-from game import animations, layers, medals, money, results, scene
+from game import animations, layers, medals, money, results, reward, scene
 from screens.after_results import AFTER_RESULTS
 from screens.left_out import LeftOut
-from strings import local
+from strings import amount, local
 
 # Said only when it changes, not when it appears: box -> our words for it.
 ON_CHANGE = {"moneyT": "coins"}
@@ -126,11 +126,18 @@ class OtherText(Screen):
         """{(screen, box): words} of what is to be said, in order."""
         now = {key: words for key, words in self.texts.read(mem).items()
                if key[1] not in self.without and not money.counting(mem, *key)}
+        now = {key: self.with_picture(mem, key, words) for key, words in now.items()}
         for name, (read, after) in PICTURES.items():
             now = self.add(now, name, read(mem), after)
         now = self.dress(mem, now, ctx)
         boxes, lines = self.left_out.now(mem)
         return {k: w for k, w in now.items() if k[1] not in boxes and w not in lines}
+
+    def with_picture(self, mem, key, words):
+        """A number of a StreetPass reward with what it counts, which is a
+        picture there; other words as they are."""
+        what = reward.counted(mem, *key)
+        return amount(mem, what, words) if what else words
 
     def add(self, now, name, words, after):
         """now with a picture's words, right after the box they belong to (one

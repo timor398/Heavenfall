@@ -45,6 +45,8 @@ from screens.other_text import OtherText  # noqa: E402
 from screens.pause import Pause  # noqa: E402
 from screens.question import Question  # noqa: E402
 from screens.shop import Shop  # noqa: E402
+from screens.street_pass import StreetPass  # noqa: E402
+from screens.system_question import SystemQuestion  # noqa: E402
 from screens.talk_choice import TalkChoice  # noqa: E402
 from screens.talk_line import TalkLine  # noqa: E402
 from screens.skip import Skip  # noqa: E402
@@ -53,7 +55,7 @@ from screens.world_map import WorldMap  # noqa: E402
 from settings import MENU  # noqa: E402
 from system import SYSTEM  # noqa: E402
 from strings import STRINGS  # noqa: E402
-from game import reward, skill_star, tickflow, views  # noqa: E402
+from game import skill_star, tickflow, views  # noqa: E402
 
 BLOCKS = []     # reads are live (System.live)
 # The first one showing speaks.
@@ -61,15 +63,15 @@ BLOCKS = []     # reads are live (System.live)
 # - TalkLine before the menus: while someone talks, only that is said.
 # - OtherText last of those that speak: what the others don't handle.
 # - After it only sounds, in watch().
-SCREENS = [Skip(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
+SCREENS = [Skip(), FileMenu(), Question(), SystemQuestion(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
-           Goat(), Badges(), Mascots(), Memories(), OtherText(),
+           Goat(), StreetPass(), Badges(), Mascots(), Memories(), OtherText(),
            WorldMap(), SickBeats(), SkillStar()]
 KEYS = keys.groups(MENU)
 CONTROLS = keys.game_controls
 # The dev server's own reports of this game: dev view NAME
 VIEWS = {"texts": views.texts_view, "panes": views.panes_view, "scene": views.scene_view, "star": skill_star.view,
-         "scripts": tickflow.view, "reward": reward.view}
+         "scripts": tickflow.view}
 
 if __name__ == "__main__":
     run(STRINGS["mod_name"], BLOCKS, SCREENS, log_path=paths.LOG, strings=STRINGS, system=SYSTEM,

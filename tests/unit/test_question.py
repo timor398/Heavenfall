@@ -36,7 +36,7 @@ class QuestionTests(unittest.TestCase):
             place=lambda mem, pane: (0.0, state["arrow"] if pane == "menuU_arrow" else heights[pane]))
         text = types.SimpleNamespace(text=lambda mem, pane: boxes[pane])
         screen = question.Question()
-        screen.find = lambda mem: {name: name for name in list(boxes) + ["menuU_arrow"]}
+        screen.find = lambda mem: ("box", {name: name for name in list(boxes) + ["menuU_arrow"]})
         old = question.layers, question.panes
         question.layers, question.panes = fake, text
         self.addCleanup(lambda: setattr(question, "layers", old[0]))
@@ -58,6 +58,28 @@ class QuestionTests(unittest.TestCase):
     def test_nothing_while_the_arrow_moves(self):
         self.assertEqual(self.play(UPPER, -41.0, LOWER),
                          ["Wanna use 10 coins?, No", "Yes"])
+
+
+@unittest.skipUnless(HAVE_GAME, "needs the game file")
+class SystemQuestionTests(unittest.TestCase):
+    """Which button is chosen, from the animations that are on."""
+
+    def chosen(self, *on):
+        from screens import system_question
+        old = system_question.animations
+        system_question.animations = types.SimpleNamespace(is_on=lambda mem, screen, number: number in on)
+        try:
+            return system_question.SystemQuestion().answer(None, "box", {})
+        finally:
+            system_question.animations = old
+
+    def test_the_button_drawn_as_chosen(self):
+        self.assertEqual(self.chosen(2, 6), "T_button_00")
+        self.assertEqual(self.chosen(3, 5), "T_button_01")
+
+    def test_none_once_a_button_is_pressed(self):
+        self.assertIsNone(self.chosen(4, 6))
+        self.assertIsNone(self.chosen(3, 7))
 
 
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
