@@ -88,6 +88,21 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 - The drum cue of other rhythm games, as in Sick Beats: find it in the scene's Tickflow command handler (memory map, "Sick Beats").
 - Some day (the user, 2026-11-28): spoken descriptions of what happens on screen in the rhythm games, one line per scene. First find where a game keeps its stage; Tickflow is the likely way (`resources.md`).
 
+### Audio descriptions
+
+Audio descriptions come after the release (the user, 2026-12-30), and how is still open. Claude's proposal: the kit's `docs/cutscenes.md` for the timing, Megamix's `docs/description-rules.md` for the words, Arcana's `src/ad.cpp` for short lines between the talk and a setting. Where they go (the user agreed, 2026-12-30): each cutscene its own file in every language's strings folder (`data/strings/en/cutscenes/<name>.txt`), a name and the sentence on each line, as Non-Visual Calculus does. The strings loader and the check of the languages already take such files. When each line is said stays apart, once for all languages, so a translator can't break it; the kit's cutscene files have both on one line, so its reader must learn this. The first line of a file can tell a translator which style to use. Start with one cutscene. The user (2026-12-30): read by the screen reader only, no recorded voice; they need not be short, except maybe while playing a rhythm game, which is to be tested. To find out: can a scene that runs by itself wait until a longer description is done.
+
+### The Japanese and Korean versions
+
+Last of all, after everything else, or earlier if someone asks for it (the user, 2026-12-31): the Japanese and Korean versions. What is known:
+
+- We need both game files first. The mod found none on this computer (2026-12-31), and which product codes they have is to be checked.
+- The letters are no problem: the 3DS stores text as UTF-16, which holds Japanese and Korean, and the mod already reads that. No Shift-JIS.
+- To find out: whether Japanese text has the small reading aids above kanji (furigana), so nothing is said twice.
+- Each gets a file in `mod/versions`, found by comparing the programs, as for the US version. The Japanese one came first, so it may differ more.
+- Our own words get a folder each, `ja` and `ko`, in the game and in the kit. The other mods do the same: Arcana, Non-Visual Calculus and Stormwatcher keep one plain UTF-8 text per language, with one form for every number, and let the language use its own punctuation. A native speaker has to check them.
+- The player needs a Japanese or Korean voice in their screen reader.
+
 ## Known gaps
 
 - StreetPass: real people met that way were never seen, only the game's own. Turnips as a reward weren't seen live.
