@@ -565,7 +565,8 @@ Read by `mod/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   pointer each). +44 and +48 the real people (A0 hex each, name at +80, none
   seen). +1FA4 the game's own (18 hex each): +0C the Flow, +0E the favorite
   game, +0F the number, +10 a 2 while there is a chest, 1 once beaten, +14 a 1
-  for "NEW" (the picture new_02; the chosen one is always row 02).
+  for "NEW" (the pictures new_02 and, for the chest, muscleU_present_07; the chosen one is
+  always row 02).
 - On a move the place changes first, the words within the same frame.
 - The question before it ("Activate StreetPass for this software?") is the
   game's shared message box with two buttons: animation 2 on is the first

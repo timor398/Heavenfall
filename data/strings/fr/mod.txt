@@ -70,6 +70,8 @@ action_previous_touch	bouton tactile précédent
 action_tap_touch	toucher le bouton tactile
 # Said for the game's "???": what the player doesn't have yet, or can't go to.
 locked	verrouillé
+# On the StreetPass list: a person the player has had no duel with yet. A picture there.
+new	nouveau
 # Feeding the goat: the buttons are pictures there. {text} is the game's own words
 # for what they do ("Launch Turnip").
 circle_pad_down	pad circulaire vers le bas, puis relâcher : {text}

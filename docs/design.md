@@ -57,6 +57,8 @@ What was decided for Megamix, what is next, and what is missing. "The user" is t
 - Keys that RetroArch uses by default get Control, so F1 became Control+F1 (2026-12-30).
 - All settings are in `mod/settings.py`, and the player can change the mod's keys (the user, 2026-12-30): the kit's `strings-and-keys.md`.
 
+- The StreetPass list's pictures (the user, 2026-12-31): "new", our own word, and the game's own "Reward" for the chest.
+
 ## Decided against
 
 - The slideshow of ending cards in the museum (2026-11-28).
@@ -87,7 +89,7 @@ To check in the README: Python 3.12 or newer (only 3.12 tested). RetroArch needs
 
 ## Known gaps
 
-- The StreetPass list has two pictures without a word: "NEW", and a chest for a person who still has a reward. Our own words for them are up to the user. In the data: memory map, "StreetPass Terrace". Real people met through StreetPass were never seen, only the game's own.
+- StreetPass: real people met that way were never seen, only the game's own. Turnips as a reward weren't seen live.
 - In the emulator's fast forward some Sick Beats laughs come from the wrong side (3 of 9 in one round, 2026-12-29; none of 46 at normal speed): the game goes through several frames between two polls. Not checked again since the score holds four turns.
 - Question marks (pictures).
 - Only checked by tests, not seen live: the wheel of challenges on the menu base (2026-12-29), a "???" in the shop, and the position at a stop of the Challenge Train with several games.

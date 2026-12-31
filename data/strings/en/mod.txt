@@ -70,6 +70,8 @@ action_previous_touch	previous touch button
 action_tap_touch	tap touch button
 # Said for the game's "???": what the player doesn't have yet, or can't go to.
 locked	locked
+# On the StreetPass list: a person the player has had no duel with yet. A picture there.
+new	new
 # Feeding the goat: the buttons are pictures there. {text} is the game's own words
 # for what they do ("Launch Turnip").
 circle_pad_down	pull the Circle Pad down and let go: {text}

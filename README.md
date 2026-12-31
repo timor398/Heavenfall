@@ -242,8 +242,6 @@ A change is saved at once, in settings.txt in the mod's folder.
 
 - The Japanese and Korean versions.
 - In a tower, the keys for the touch buttons don't find Café and Challenges.
-- On the StreetPass Terrace, two pictures in the list are not said yet: "NEW",
-  and a chest for who still has a reward for you.
 - No position is said yet on the Challenge Train, when you play with
   friends, and on the Café's settings pages.
 - The Skill Star beep doesn't sound in the museum yet.

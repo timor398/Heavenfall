@@ -50,6 +50,7 @@ action_next_touch	next touch button
 action_previous_touch	previous touch button
 action_tap_touch	tap touch button
 locked	locked
+new	new
 circle_pad_down	pull the Circle Pad down and let go: {text}
 left_or_right	Left or Right: {text}
 map_here	You are at {place}.

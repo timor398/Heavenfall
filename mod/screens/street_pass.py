@@ -1,11 +1,12 @@
 """The StreetPass Terrace's list of people: the title once, then who is chosen,
-the place, their Flow and their favorite game. The duel itself is played by
+"new" and "Reward" (pictures there), the place, their Flow and their favorite game. The duel itself is played by
 ear; its words are for the general reader."""
 
 from verticalblank.memory import Settled
 
 from game import street_pass
 from screens.menu import Menu
+from strings import local
 
 
 class StreetPass(Menu):
@@ -35,4 +36,5 @@ class StreetPass(Menu):
         return [at.title]
 
     def parts(self, mem, ctx, at):
-        return [at.name] + ctx.position(*at.position) + ["%s %s" % (at.flow_label, at.flow), at.game_label, at.game]
+        signs = [local(mem, "new") if at.new else "", street_pass.reward_word(mem) if at.reward else ""]
+        return [at.name] + signs + ctx.position(*at.position) + ["%s %s" % (at.flow_label, at.flow), at.game_label, at.game]
