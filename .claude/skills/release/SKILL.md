@@ -25,14 +25,14 @@ The game is this folder, the kit is `../VerticalBlank`. Both are on `main`, and 
 
 6. Set `VERSION` in `src/main.py`.
 7. In `changes.md`, call the heading "Next version" `<version>`. If it has no lines, stop and ask. Compare them with `git log v<previous>..HEAD` for changes players notice (the first time: with the README). Check each line against the rule for `changes.md` in the kit's `RULES.md`. From the second release on, the lines are under `### New features` and `### Bug fixes`. Show the user the exact text and wait for a yes.
-8. Side by side: `python -I check.py` in the kit, and `python -I tests/versions.py` in the game. Both must pass.
+8. Side by side: `python -I check.py` in the kit, and `python -I tests/versions.py` in the game. Both must pass. Then test live what is new in this version, through the dev server with the speech muted (the kit's `docs/dev-server.md`): each new thing, each of its settings, and a press that goes wrong. Save the player's game first and give it back after. Say what couldn't be tested this way, such as how something sounds. Also read the README's player parts against the changes.
 
 ## Phase 3: the download
 
 9. If `dist/Heavenfall` has a `settings.txt` or `skill_star.wav`, copy them out first: the user made them, and packing clears the folder. Then, in the kit's folder: `C:\pack-python\Scripts\python.exe -I pack/pack.py ../Heavenfall --name Heavenfall`. Pack again after every change.
 10. The zip holds `Heavenfall.exe`, `data`, `README.md`, `LICENSE` and `_internal` directly, with no folder `Heavenfall` around them, and no log, settings, game file or recording. Unpacking already makes a folder, so one inside gives players two. The updater (`EXE` in `src/update.py`) counts on this too. List the top level of the zip to check it.
 11. Scan the zip and the folder with Defender: `"C:\Program Files\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <full path> -DisableRemediation`. Exit code 0 is clean. Anything else stops the release.
-12. Write down the sha256 of the zip. Don't ask the user for a test: they test while the mod is made. Start `dist\Heavenfall\Heavenfall.exe` yourself for a moment and stop it again. Go on only when `dist/Heavenfall/mod.log` says "Heavenfall <version> started" in its first line and holds no error.
+12. Write down the sha256 of the zip. Don't ask the user for a test: they test while the mod is made, and the live test in step 8 is Claude's. Start `dist\Heavenfall\Heavenfall.exe` yourself for a moment and stop it again. Go on only when `dist/Heavenfall/mod.log` says "Heavenfall <version> started" in its first line and holds no error.
 
 ## Phase 4: upload
 

@@ -25,10 +25,12 @@ To uninstall, delete the folder.
 
 ### Updating
 
-When the mod starts, it asks GitHub if there is a newer version. If there is, you hear "Heavenfall 1.1.0 is available, you have 1.0.0. Update now? Y or N". Answer in the mod's console window.
+When the mod starts, it asks GitHub if there is a newer version. If there is, you hear "Heavenfall 1.2.0 is available, you have 1.1.0. Update now? Y or N". Answer in the mod's console window.
 
 - Y: the mod downloads the new version, checks it, puts it in place and starts again by itself. Your settings and your own sound stay.
 - N: the mod starts as usual, and asks again next time.
+
+Version 1.0.0 can't update itself: do that one by hand, once.
 
 If the update fails, the version you have starts, and `update.log` in the mod's folder says why. The mod sends GitHub nothing about you, only the question. To turn it off: "check for updates" in the settings.
 
@@ -78,6 +80,8 @@ The mod adds two sounds:
 
 - The Skill Star: a short rising beep just before the press that can earn you the star, in every game.
 - Sick Beats: each virus laughs from the side it comes from, just before you press. Left and right are where you hear them, a higher laugh is up and a lower one is down. This is not reliable in the emulator's fast forward.
+
+In Charging Chicken you hear the timer count down while you hold the button. In the settings you choose speech, sounds or off.
 
 ### Skipping
 
@@ -160,8 +164,8 @@ A change is saved at once, in settings.txt in the mod's folder. Everything under
 
 - Skill Star beep.
 - Skill Star beep volume: from off to 100 percent, 50 at first. You hear the beep as you change it.
-- Charging Chicken sounds volume: only here when the timer is set to sounds.
 - To use a sound of your own as the beep, name it `skill_star.wav`, put it in the mod's folder, next to the exe, and start the mod again. It has to be a WAV file, and a short one works best. Delete it to get the beep back.
+- Charging Chicken sounds volume: only here when the timer is set to sounds.
 - Sick Beats laughs from the side. When this is off, you hear the game's own laughs, in the middle.
 
 ### Check for updates
