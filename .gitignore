@@ -10,6 +10,8 @@ recordings/
 /settings.txt
 # A sound of the player's own
 /skill_star.wav
+# Sounds the mod took out of the player's game file
+/game_sounds/
 # What the last update left (src/update.py)
 /update/
 # Logs and Python leftovers

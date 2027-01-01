@@ -1,6 +1,6 @@
 ---
 name: release
-description: Make and publish a Heavenfall release from start to finish - version number, changes.md, tests, the exe and its zip, a Defender scan, the user's own test, commit, tag, upload of Vertical Blank and Heavenfall, the GitHub release, and a check of what is online. The argument is the new version, e.g. /release 1.0.0.
+description: Make and publish a Heavenfall release from start to finish - version number, changes.md, tests, the exe and its zip, a Defender scan, a start of the exe, commit, tag, upload of Vertical Blank and Heavenfall, the GitHub release, and a check of what is online. The argument is the new version, e.g. /release 1.0.0.
 argument-hint: <version>
 disable-model-invocation: true
 ---
@@ -30,9 +30,9 @@ The game is this folder, the kit is `../VerticalBlank`. Both are on `main`, and 
 ## Phase 3: the download
 
 9. If `dist/Heavenfall` has a `settings.txt` or `skill_star.wav`, copy them out first: the user made them, and packing clears the folder. Then, in the kit's folder: `C:\pack-python\Scripts\python.exe -I pack/pack.py ../Heavenfall --name Heavenfall`. Pack again after every change.
-10. The zip holds `Heavenfall.exe`, `data`, `README.md`, `LICENSE` and `_internal`, all in one folder `Heavenfall`, and no log, settings, game file or recording.
+10. The zip holds `Heavenfall.exe`, `data`, `README.md`, `LICENSE` and `_internal` directly, with no folder `Heavenfall` around them, and no log, settings, game file or recording. Unpacking already makes a folder, so one inside gives players two. The updater (`EXE` in `src/update.py`) counts on this too. List the top level of the zip to check it.
 11. Scan the zip and the folder with Defender: `"C:\Program Files\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <full path> -DisableRemediation`. Exit code 0 is clean. Anything else stops the release.
-12. Write down the sha256 of the zip. Ask the user to start `dist\Heavenfall\Heavenfall.exe` with the game. Go on only when they say it works, and the first line of `dist/Heavenfall/mod.log` says "Heavenfall <version> started".
+12. Write down the sha256 of the zip. Don't ask the user for a test: they test while the mod is made. Start `dist\Heavenfall\Heavenfall.exe` yourself for a moment and stop it again. Go on only when `dist/Heavenfall/mod.log` says "Heavenfall <version> started" in its first line and holds no error.
 
 ## Phase 4: upload
 
@@ -40,7 +40,7 @@ The game is this folder, the kit is `../VerticalBlank`. Both are on `main`, and 
 14. Write the notes to a file in the scratchpad:
     - "**I have completed the whole game with this mod.**"
     - `## What's changed`, then the part of `changes.md` for this version, word for word, without its heading.
-    - `## Installing`, as a numbered list: download `Heavenfall.zip` below and unpack it anywhere (the "Source code" downloads are not the mod); start the game in your emulator, with your own copy of the game; open `Heavenfall.exe`. From the second release on, first: "Do you have the mod already? Start it and press Y."
+    - `## Installing`, as a numbered list: download `Heavenfall.zip` below and unpack it into a folder of its own (the "Source code" downloads are not the mod); start the game in your emulator, with your own copy of the game; open `Heavenfall.exe`. From the second release on, first: "Do you have the mod already? Start it and press Y." In the first release after 1.0.0 add: "From 1.0.0 this update doesn't work by itself: download it once by hand, and copy `settings.txt` and `skill_star.wav` from the old folder, if they are there." 1.0.0 expects a folder in the zip; it says the update failed and starts as always.
     - Links to the README, https://github.com/timor398/Heavenfall#readme, for the keys, and to its part "What doesn't work yet".
 15. Ask one question that names everything that goes online: which projects, public, the version, and the notes. Wait for a yes.
 16. `git tag v<version>` in the game.

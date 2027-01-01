@@ -5,13 +5,15 @@
   (HINTS) turns off the lines about buttons ("B Back"), TOUCH_BUTTONS the words on touch buttons ("Café"), and SAVING
   "Saving...".
   Which lines: data/quiet_lines.txt.
+- PRACTICE_COUNT turns off "4 more times!" and "Clear" in a practice: by box,
+  because the number is in the line.
 - The parts of a menu's line that the player turned off (parts.py)."""
 
 import paths
 from game import rhythm, talk
 from game.language import QuietLines
 from screens.parts import off
-from settings import BUBBLES, HINTS, SAVING, TOUCH_BUTTONS
+from settings import BUBBLES, HINTS, PRACTICE_COUNT, SAVING, TOUCH_BUTTONS
 
 # Never said: "You", the marker over the player's character in group games,
 # which is only there to find it by eye; "Fin.", Blue Birds' end card, when the
@@ -42,4 +44,6 @@ class LeftOut:
                 lines |= self.quiet.get(mem, when)
         if not BUBBLES.value and rhythm.playing(mem):
             boxes |= rhythm.BUBBLES
+        if not PRACTICE_COUNT.value:
+            boxes |= rhythm.PRACTICE_COUNT | (rhythm.PRACTICE_CLEAR if rhythm.practicing(mem) else set())
         return boxes, lines

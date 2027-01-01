@@ -19,7 +19,7 @@ Lost in the game? Press Control+F1, or the left trigger and Start on a controlle
 ### Getting the mod
 
 1. Download `Heavenfall.zip` from the [latest release](https://github.com/timor398/Heavenfall/releases/latest).
-2. Unpack it anywhere. Keep everything in the folder together: the exe needs the files next to it. You never have to open the `_internal` folder.
+2. Unpack it into a folder of its own, anywhere. "Extract all" in Windows makes that folder for you. Keep everything in the folder together: the exe needs the files next to it. You never have to open the `_internal` folder.
 
 To uninstall, delete the folder.
 
@@ -60,7 +60,7 @@ You can also start the mod before the game, and it finds the game again when you
 
 Move through the game's menus with its own buttons, and the mod says what you are on. On the game list that is the game's name, your result (OK, Superb or Perfect), "Skill Star" if you have it, where you are in the list, what the game is about and your high score. Something you don't have yet, where the game shows "???", is said as "locked".
 
-Press C to hear your coins, on any screen where the game shows them.
+Press C to hear your coins, on any screen where the game shows them. Press F to hear your Flow Balls, anywhere once you have chosen your file.
 
 ### Touch buttons
 
@@ -105,6 +105,7 @@ The mod's keys work only while the emulator's window is in front. You can change
 - Control+F1: the buttons the game shows on this screen, then the mod's keys that work now
 - Control+M: open or close the mod's settings
 - C: your coins
+- F: your Flow Balls. In RetroArch F also turns full screen on and off: change one of the two
 - Control+Right and Control+Left: next and previous touch button
 - Control+Enter: tap the touch button you heard last on this screen
 
@@ -117,6 +118,7 @@ Hold the left trigger and press a button. While you hold it, the game gets nothi
 - Left trigger and Start: the buttons the game shows, then the mod's buttons that work now
 - Left trigger and Select: open or close the mod's settings
 - Left trigger and Up: your coins
+- Left trigger and Down: your Flow Balls
 - Left trigger and Right or Left: next and previous touch button
 - Left trigger and A: tap the touch button you heard last
 
@@ -147,6 +149,8 @@ A change is saved at once, in settings.txt in the mod's folder. Everything under
 - Descriptions: what a game, shop item, mascot or memory is about. The goal of a challenge is always said.
 - Description of the map: what the place where you are looks like, when you open the map. The place's name is always said.
 - Text bubbles in games: what a game writes while you play, such as speech, song words and the song's name. The practice is always read, except for lines the game says out loud itself, such as the counts in Flipper-Flop.
+- Times left in a practice: how many times you still have to do it, such as "4 more times!", and "Clear" when you are done.
+- Charging Chicken timer: the number that counts down while you hold the button. Speech says every number. Sounds plays the game's own voices for 3, 2 and 1 and a low one at 0, and nothing before those. Or turn it off.
 - Button hints: which button does what, where the game shows it, such as "X: Play game, A: Practice". What a practice tells you to press is always read, and Control+F1 always says the buttons.
 - Touch buttons: the words on the lower screen's buttons. The keys that step through them always say them.
 - Saving: "Saving..." each time the game saves.
@@ -156,6 +160,7 @@ A change is saved at once, in settings.txt in the mod's folder. Everything under
 
 - Skill Star beep.
 - Skill Star beep volume: from off to 100 percent, 50 at first. You hear the beep as you change it.
+- Charging Chicken sounds volume: only here when the timer is set to sounds.
 - To use a sound of your own as the beep, name it `skill_star.wav`, put it in the mod's folder, next to the exe, and start the mod again. It has to be a WAV file, and a short one works best. Delete it to get the beep back.
 - Sick Beats laughs from the side. When this is off, you hear the game's own laughs, in the middle.
 

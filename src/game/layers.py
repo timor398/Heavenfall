@@ -30,11 +30,12 @@ def screens(mem):
     return found
 
 
-def shows(mem, pane):
-    """Is the pane on, with all its parents, and not faded out?"""
+def shows(mem, pane, fading=False):
+    """Is the pane on, with all its parents, and not faded out? fading: one
+    that is still to fade in counts too."""
     for _ in range(MAX_DEPTH):
         flags, opacity = mem.bytes(pane + FLAGS, 2)
-        if not flags & 1 or not opacity:
+        if not flags & 1 or not (opacity or fading):
             return False
         pane = mem.u32(pane + PARENT)
         if not pane:
@@ -134,12 +135,13 @@ def box_words(mem, names):
 
 def beside(mem, pane, name):
     """The words of the box with this name on the same screen as this text
-    box, "" if it isn't there or doesn't show."""
+    box, "" if it isn't there or is off. A new speaker's name still fades in
+    while the line already starts, so how far it is doesn't count."""
     for screen in screens(mem):
         found, boxes = TREES.get(mem, screen, (name,))
         if any(box == pane for _name, box in boxes):
             box = found.get(name)
-            return panes.text(mem, box) if box and shows(mem, box) else ""
+            return panes.text(mem, box) if box and shows(mem, box, fading=True) else ""
     return ""
 
 

@@ -6,7 +6,14 @@ What is new in each version of Heavenfall, for players.
 
 ### New features
 
+- F says your Flow Balls, and so do the left trigger and Down on a controller.
+- The timer in Charging Chicken is read while you hold the button. A setting makes it speech, sounds or off.
+- A setting for how many times you still have to do something in a practice, such as "4 more times!".
+
 ### Bug fixes
+
+- In the story, the name of whoever speaks is said every time someone else starts to talk.
+- In a land you come to for the first time, only the land's name is said before the talk.
 
 ## 1.0.0
 

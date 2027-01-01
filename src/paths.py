@@ -19,6 +19,7 @@ STRINGS = os.path.join(DATA, "strings")
 QUIET_LINES = os.path.join(DATA, "quiet_lines.txt")
 SETTINGS = os.path.join(ROOT, "settings.txt")       # what the player chose in the settings menu
 SKILL_STAR = os.path.join(ROOT, "skill_star.wav")     # the player's own, if there is one
+GAME_SOUNDS = os.path.join(ROOT, "game_sounds")     # made from the game file (game/samples.py)
 LOG = os.path.join(ROOT, "mod.log")
 EXTRACTED = os.path.join(ROOT, "extracted")
 ONLY = "MEGAMIX_VERSION"        # an environment variable: take only this product code (running.py, tests/versions.py)

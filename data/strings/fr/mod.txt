@@ -59,6 +59,10 @@ setting_map_picture	description de la carte
 setting_map_picture_about	à quoi ressemble l'endroit où vous êtes, quand vous ouvrez la carte
 setting_bubbles	bulles de texte dans les jeux
 setting_bubbles_about	ce qu'un jeu écrit pendant que vous jouez, comme les dialogues et les paroles
+setting_practice_count	fois restantes à l'entraînement
+setting_practice_count_about	combien de fois vous devez encore le faire, par exemple Encore 4 fois, et Réussi quand c'est fini
+setting_charge_timer	minuteur de Poulet en roue libre
+setting_charge_timer_about	le nombre du compte à rebours pendant que vous maintenez le bouton
 setting_hints	aide des boutons
 setting_hints_about	quel bouton fait quoi, là où le jeu l'affiche
 setting_touch_buttons	boutons tactiles
@@ -69,6 +73,7 @@ setting_positions	positions
 setting_positions_about	où vous êtes dans un menu, par exemple 3 sur 10
 setting_star_beep	bip de l'Étoile talent
 setting_star_beep_volume	volume du bip de l'Étoile talent
+setting_charge_timer_volume	volume des sons de Poulet en roue libre
 setting_star_beep_about	juste avant l'appui qui la fait gagner
 setting_sick_beats	rires de Tempo labo selon le côté
 setting_sick_beats_about	chaque virus rit de là où il vient, plus aigu en haut et plus grave en bas
@@ -76,6 +81,7 @@ setting_updates	chercher des mises à jour
 setting_updates_about	demande à GitHub s'il y a une nouvelle version quand le mod démarre
 # F1, the mod's keys that work now: what each does, and the key.
 action_coins	pièces
+action_flow_balls	orbes talent
 action_next_touch	bouton tactile suivant
 action_previous_touch	bouton tactile précédent
 action_tap_touch	toucher le bouton tactile

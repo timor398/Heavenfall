@@ -76,6 +76,18 @@ class ScreenTests(unittest.TestCase):
             say_coins(memory.now(), types.SimpleNamespace(say=said.append, log=lambda text: None))
             self.assertEqual(said, want)
 
+    def test_the_flow_balls_key(self):
+        from game import medals
+        from keys import say_flow_balls
+        from made_up import SAVE
+        for kind, number, want in ((system.VERSION.LIST_SCENE, 3, ["3 Flow Balls"]), (system.VERSION.LIST_SCENE, 1, ["1 Flow Ball"]),
+                                   (system.VERSION.LIST_SCENE, 0, ["0 Flow Balls"]), (system.VERSION.TITLE_SCENE, 3, [])):
+            memory, said = Memory(kind), []
+            memory.put((SAVE + medals.FILE, 1))
+            memory.put((SAVE + medals.FILE_SIZE + medals.FLOW_BALLS, number), size=2)
+            say_flow_balls(memory.now(), types.SimpleNamespace(say=said.append, log=lambda text: None))
+            self.assertEqual(said, want)
+
     def test_not_a_screen_that_is_off_or_waits_out_of_view(self):
         memory = Memory(system.VERSION.TITLE_SCENE)
         _title, files, _pause, _beside = memory.screens(
@@ -211,6 +223,20 @@ class SayingTests(unittest.TestCase):
             self.assertEqual(self.play({(1, name): "1"}), [("1", True)])
             BUBBLES.value = False
             self.assertEqual(self.play({(1, name): "1"}), [])
+
+    def test_what_a_practice_counts_is_a_setting(self):
+        from game import rhythm
+        from settings import PRACTICE_COUNT
+        self.addCleanup(setattr, PRACTICE_COUNT, "value", True)
+        self.addCleanup(setattr, rhythm, "practicing", rhythm.practicing)
+        practice = ({(1, "T_String"): "1 more time!", (1, "T_String_OL"): "1 more time!"}, {(1, "clearT"): "Clear"},
+                    {(1, "window_T"): "Great!"})
+        rhythm.practicing = lambda mem: True
+        self.assertEqual([words for words, _ in self.play(*practice)], ["1 more time!", "Clear", "Great!"])
+        PRACTICE_COUNT.value = False
+        self.assertEqual([words for words, _ in self.play(*practice)], ["Great!"])
+        rhythm.practicing = lambda mem: False       # a gate's, after the real game
+        self.assertEqual(self.play({(1, "clearT"): "Game Clear!"}), [("Game Clear!", True)])
 
     def test_the_touch_buttons_are_a_setting_of_their_own(self):
         from settings import HINTS, TOUCH_BUTTONS

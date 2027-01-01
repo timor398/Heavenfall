@@ -1,6 +1,7 @@
 """The game list: the lands with their games, the gates, the towers, and the
 signs to the other world. Says the land when that changed, the name, the result,
-the Skill Star if won, the place in its row, then the rest of its page."""
+the Skill Star if won, the place in its row, then the rest of its page. In a land the player comes to
+for the first time only the land is said: someone there talks first."""
 
 import system
 from game import cursor, places
@@ -8,6 +9,11 @@ from screens.menu import Menu
 from screens.parts import part, won
 from settings import DESCRIPTION, HIGH_SCORE
 from strings import local
+
+
+def is_new(at):
+    """Is this a game or gate in a land whose talk is still to come?"""
+    return at.kind in (places.GAME, places.GATE) and not at.opened
 
 
 class GameList(Menu):
@@ -22,6 +28,8 @@ class GameList(Menu):
         return places.on_list(mem)
 
     def parts(self, mem, ctx, at):
+        if is_new(at):
+            return [places.land_name(mem, at.land)]
         words = places.words(mem, at)
         if not words.get("name"):
             return []
@@ -34,7 +42,7 @@ class GameList(Menu):
             words.get("level", ""), words.get("cost", ""), part(HIGH_SCORE, words.get("score", ""))]
 
     def row(self, at):
-        return at.land
+        return None if is_new(at) else at.land
 
     def row_words(self, mem, ctx, at):
         return [places.land_name(mem, at.land)]

@@ -34,6 +34,7 @@ if __name__ == "__main__":
 
 from verticalblank.runner import run  # noqa: E402
 import keys  # noqa: E402
+from cues.charging_chicken import ChargingChicken  # noqa: E402
 from cues.sick_beats import SickBeats  # noqa: E402
 from cues.skill_star import SkillStar  # noqa: E402
 from screens.badges import Badges  # noqa: E402
@@ -69,11 +70,11 @@ BLOCKS = []     # reads are live (System.live)
 # - Question before Pause: the quit question opens over the pause menu.
 # - TalkLine before the menus: while someone talks, only that is said.
 # - OtherText last of those that speak: what the others don't handle.
-# - After it only sounds, in watch().
+# - After it what only runs in watch(): sounds, and a timer that is said.
 SCREENS = [Skip(), SystemQuestion(), FileMenu(), Question(), Pause(), TalkChoice(), TalkLine(), ChallengeList(),
            ChallengeLand(), ChallengeTrain(), GameList(), Tower(), Cafe(), Shop(), Museum(),
            Goat(), StreetPass(), Badges(), Mascots(), Memories(), OtherText(),
-           WorldMap(), SickBeats(), SkillStar()]
+           WorldMap(), SickBeats(), SkillStar(), ChargingChicken()]
 KEYS = keys.groups(MENU)
 CONTROLS = keys.game_controls
 # The dev server's own reports of this game: dev view NAME

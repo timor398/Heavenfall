@@ -27,11 +27,12 @@ Speech for Rhythm Heaven Megamix (Rhythm Paradise Megamix), 3DS, European and US
 ## Where code goes
 
 - `src/versions`: one file per game version, with its addresses.
-- `src/game`: facts, never speaks. The current scene is `scene.py`, what is drawn `layers.py`, boxes and their words `panes.py`, the game's texts `messages.py` and `language.py`, scripts `tickflow.py`, finding an object by its kind `heap.py`, the dev server's reports `views.py`.
+- `src/game`: facts, never speaks. The current scene is `scene.py`, what is drawn `layers.py`, boxes and their words `panes.py`, the game's texts `messages.py` and `language.py`, scripts `tickflow.py`, samples out of the game's sound files `samples.py`, finding an object by its kind `heap.py`, the dev server's reports `views.py`.
 - `src/screens`: one file per screen. A menu follows its own cursor and builds on `menu.py`; `game_list.py` is the example. `other_text.py` is the general reader for what is no menu, and stays last in `SCREENS`; what it never says, or only with a setting on, is in `left_out.py`.
 - `src/screens/parts.py`: the parts of a menu's line a player can turn off (rating, high score, description). A screen wraps such words in `part(...)` and never reads the switch itself.
-- `src/cues`: sounds in the rhythm games. They run in `watch`, so they never take a poll from the screens.
-- `src/keys.py`: C says the coins, Control+Left and Right step through the touch buttons and Control+Enter taps them, Control+F1 says the keys, Control+M opens the settings. The player can change them in the settings.
+- `src/cues`: sounds in the rhythm games, and Charging Chicken's timer. They run in `watch`, so they never take a poll from the screens.
+- `src/keys.py`: C says the coins, F the Flow Balls, Control+Left and Right step through the touch buttons and Control+Enter taps them, Control+F1 says the keys, Control+M opens the settings. The player can change them in the settings.
+- `src/repeats.py` and `repeat_hook.py`: keep the repeats of a held key from the screen reader while Charging Chicken's timer is spoken. Never at any other time.
 - `src/update.py`: at the start of the exe, asks for a newer release and puts it in place. It counts on the tag, the zip's name and what is in the zip: change those together.
 - `src/settings.py`: every setting, and the menu. The code that obeys one imports it.
 

@@ -59,6 +59,10 @@ setting_map_picture	descripción del mapa
 setting_map_picture_about	cómo es el lugar donde estás, cuando abres el mapa
 setting_bubbles	bocadillos de texto en los juegos
 setting_bubbles_about	lo que un juego escribe mientras juegas, como diálogos y letras
+setting_practice_count	veces que faltan en la práctica
+setting_practice_count_about	cuántas veces tienes que hacerlo todavía, por ejemplo 4 veces más, y ¡Bien! cuando terminas
+setting_charge_timer	temporizador de Pollo eléctrico
+setting_charge_timer_about	el número de la cuenta atrás mientras mantienes el botón
 setting_hints	avisos de botones
 setting_hints_about	qué hace cada botón, donde el juego lo muestra
 setting_touch_buttons	botones táctiles
@@ -69,6 +73,7 @@ setting_positions	posiciones
 setting_positions_about	dónde estás en un menú, por ejemplo 3 de 10
 setting_star_beep	pitido de la Estrella
 setting_star_beep_volume	volumen del pitido de la Estrella
+setting_charge_timer_volume	volumen de los sonidos de Pollo eléctrico
 setting_star_beep_about	justo antes de la pulsación que la consigue
 setting_sick_beats	risas de Ritmo contagioso desde el lado
 setting_sick_beats_about	cada virus ríe desde donde viene, más agudo arriba y más grave abajo
@@ -76,6 +81,7 @@ setting_updates	buscar actualizaciones
 setting_updates_about	pregunta a GitHub si hay una versión más reciente al iniciar el mod
 # F1, the mod's keys that work now: what each does, and the key.
 action_coins	monedas
+action_flow_balls	esferas musicales
 action_next_touch	siguiente botón táctil
 action_previous_touch	botón táctil anterior
 action_tap_touch	tocar el botón táctil

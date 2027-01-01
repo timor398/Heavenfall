@@ -3,6 +3,8 @@
 Control+F1: the buttons the game shows, then the mod's keys that work now. Control+M: the mod's settings, which have the
 arrows, Enter and Escape while they are open (the kit's options.py).
 C: the coins, where the game shows them.
+F: the Flow Balls, everywhere but in the title and file menu. Only the Café and
+the shop show them, so they come from the save data.
 Control+Right, Control+Left, Control+Enter: the touch buttons, on a screen that
 has them. The arrows step through them and say each name in the game's words,
 Enter taps the one last said on that screen, also after going away and back.
@@ -11,14 +13,14 @@ game (hold_back in the kit). The tap
 says nothing: the button's own sound and what comes next tell.
 
 On a controller, with the left trigger held: Right, Left and A for the touch
-buttons, Up for the coins, Select for the settings, Start for the keys."""
+buttons, Up for the coins, Down for the Flow Balls, Select for the settings, Start for the keys."""
 
 import paths
-from game import layers, sound, touch
+from game import layers, medals, sound, touch
 from game.language import QuietLines
 from verticalblank.actions import Action, Group, say_keys
 from verticalblank.strings import joined
-from strings import local
+from strings import amount, local
 
 COINS = "moneyT"
 HINTS = QuietLines(paths.QUIET_LINES)
@@ -40,6 +42,18 @@ def say_coins(mem, ctx):
             ctx.say(said)
             return
     ctx.log("KEY coins: not shown here")
+
+
+
+def say_flow_balls(mem, ctx):
+    """How many Flow Balls the player has."""
+    number = medals.flow_balls(mem)
+    if number is None:
+        ctx.log("KEY Flow Balls: no file is played")
+        return
+    said = amount(mem, "flow_balls", str(number))
+    ctx.log("KEY Flow Balls: " + said)
+    ctx.say(said)
 
 
 class TouchKeys:
@@ -103,5 +117,6 @@ def groups(menu):
                             Action("previous_touch", "ctrl_left", lambda mem, ctx: TOUCH.step(mem, ctx, -1), button="left"),
                             Action("tap_touch", "ctrl_enter", TOUCH.tap, button="a")], live=lambda mem: bool(touch.buttons(mem))),
             Group("always", [Action("coins", "c", say_coins, button="up"),
+                             Action("flow_balls", "f", say_flow_balls, button="down"),
                              Action("settings", "ctrl_m", menu.toggle, button="select"),
                              Action("help", "ctrl_f1", say_keys, button="start")])]

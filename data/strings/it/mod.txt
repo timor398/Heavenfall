@@ -59,6 +59,10 @@ setting_map_picture	descrizione della mappa
 setting_map_picture_about	com'è il posto in cui sei, quando apri la mappa
 setting_bubbles	fumetti nei giochi
 setting_bubbles_about	ciò che un gioco scrive mentre giochi, come dialoghi e testi delle canzoni
+setting_practice_count	volte rimaste nella pratica
+setting_practice_count_about	quante volte devi ancora farlo, per esempio Ancora 4 volte, e Completato quando hai finito
+setting_charge_timer	timer di Pollo a reazione
+setting_charge_timer_about	il numero del conto alla rovescia mentre tieni premuto il pulsante
 setting_hints	suggerimenti dei pulsanti
 setting_hints_about	quale pulsante fa cosa, dove il gioco lo mostra
 setting_touch_buttons	pulsanti touch
@@ -69,6 +73,7 @@ setting_positions	posizioni
 setting_positions_about	dove sei in un menu, per esempio 3 di 10
 setting_star_beep	bip della Stella talento
 setting_star_beep_volume	volume del bip della Stella talento
+setting_charge_timer_volume	volume dei suoni di Pollo a reazione
 setting_star_beep_about	appena prima della pressione che la fa ottenere
 setting_sick_beats	risate di Ritmo virale dal lato
 setting_sick_beats_about	ogni virus ride da dove arriva, più acuto in alto e più grave in basso
@@ -76,6 +81,7 @@ setting_updates	cerca aggiornamenti
 setting_updates_about	chiede a GitHub se c'è una versione più recente quando il mod si avvia
 # F1, the mod's keys that work now: what each does, and the key.
 action_coins	monete
+action_flow_balls	sfere del ritmo
 action_next_touch	pulsante touch successivo
 action_previous_touch	pulsante touch precedente
 action_tap_touch	tocca il pulsante touch

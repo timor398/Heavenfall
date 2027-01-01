@@ -15,7 +15,7 @@ from game.language import game_text
 V = system.VERSION
 # kind: one of the four below. number: of that game, gate or tower, or the
 # world the way starts from. land: (world, row), None at a sign and in a tower.
-# opened: False hides all but the name.
+# opened: False until the talk in its land is over.
 Place = namedtuple("Place", "kind number land opened")
 GAME, TOWER, GATE, WAY = 0, 1, 2, "way"     # the numbers are the game's own (in a place)
 
@@ -144,7 +144,7 @@ def words(mem, place):
         found = gate_words(mem, place.number)
     else:
         return {}
-    return found if place.opened else {"name": found["name"]}
+    return found
 
 
 def way_name(mem, world):

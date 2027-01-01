@@ -34,9 +34,10 @@ def write(folder, **files):
 
 
 def contents(folder):
+    """Every file as text; Latin-1 takes any byte, and a downloaded zip can be among them."""
     out = {}
     for name in update.files(folder):
-        with open(os.path.join(folder, name)) as f:
+        with open(os.path.join(folder, name), encoding="latin-1") as f:
             out[name.replace(os.sep, "/")] = f.read()
     return out
 
@@ -136,8 +137,8 @@ class Files(unittest.TestCase):
         site = os.path.join(self.folder, "site")
         os.makedirs(site)
         with zipfile.ZipFile(os.path.join(site, update.ZIP), "w") as z:
-            z.writestr("Heavenfall/Heavenfall.exe", "new")
-            z.writestr("Heavenfall/data/words.txt", "new")
+            z.writestr(update.EXE, "new")
+            z.writestr("data/words.txt", "new")
         with open(os.path.join(site, update.ZIP), "rb") as f:
             digest = hashlib.sha256(f.read()).hexdigest()
 

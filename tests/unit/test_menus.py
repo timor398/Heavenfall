@@ -123,9 +123,15 @@ class MenuTests(unittest.TestCase):
         memory.put((ROWS + places.STEP, 9), size=1)
         self.assertEqual(self.polls([GameList()], memory, 3), [("To Heaven World, Up to Heaven World!", True)])
 
-    def test_a_land_that_is_not_open_yet_keeps_its_page_hidden(self):
+    def test_only_the_land_until_its_talk_is_over(self):
         memory = self.game_list((0, [0x59], 3))
-        self.assertEqual(self.polls([GameList()], memory, 3), [("Honeybee Land, Karate Man, 1 of 1", True)])
+        screens = [GameList()]
+        self.assertEqual(self.polls(screens, memory, 3), [("Honeybee Land", True)])
+        opened = self.game_list((0, [0x59], 5))
+        (said, _), = self.polls(screens, opened, 3)
+        self.assertTrue(said.startswith("Honeybee Land, Karate Man, 1 of 1, The key"), said)
+        gate = self.game_list((2, [4], 3))
+        self.assertEqual(self.polls([GameList()], gate, 3), [("Honeybee Land", True)])
 
     def test_scores_and_descriptions_can_be_off(self):
         memory = self.game_list((0, [0x59, 0x05], 5))

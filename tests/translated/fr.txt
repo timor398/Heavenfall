@@ -39,6 +39,10 @@ setting_map_picture	description of the map
 setting_map_picture_about	what the place where you are looks like, when you open the map
 setting_bubbles	text bubbles in games
 setting_bubbles_about	what a game writes while you play, such as speech and song words
+setting_practice_count	times left in a practice
+setting_practice_count_about	how many times you still have to do it, such as 4 more times, and Clear when you are done
+setting_charge_timer	Charging Chicken timer
+setting_charge_timer_about	the number that counts down while you hold the button
 setting_hints	button hints
 setting_hints_about	which button does what, where the game shows it
 setting_touch_buttons	touch buttons
@@ -49,12 +53,14 @@ setting_positions	positions	same
 setting_positions_about	where you are in a menu, such as 3 of 10
 setting_star_beep	Skill Star beep
 setting_star_beep_volume	Skill Star beep volume
+setting_charge_timer_volume	Charging Chicken sounds volume
 setting_star_beep_about	just before the press that earns it
 setting_sick_beats	Sick Beats laughs from the side
 setting_sick_beats_about	each virus laughs from where it comes from, up is higher and down is lower
 setting_updates	check for updates
 setting_updates_about	asks GitHub for a newer version when the mod starts
 action_coins	coins
+action_flow_balls	Flow Balls
 action_next_touch	next touch button
 action_previous_touch	previous touch button
 action_tap_touch	tap touch button

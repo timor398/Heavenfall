@@ -251,7 +251,10 @@ Read by `src/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   as the whole line is written, at +58 = 0 (live, state 97). For another
   speaker the story screen (kind 4F3B60, update 002AB630) first slides the
   picture, writes the name when that ends (00223408), and doesn't run the
-  talk box until the slide is over, so +58 stays 0. From the code; a change of
+  talk box until the slide is over, so +58 stays 0. Then the line starts at
+  once, while the name fades in over ten frames (animation change_after of
+  map_common: N_name_act from 0 to 255). For a speaker without a name
+  N_name_act is off. From the code; a change of
   speaker was only seen in the recording "2026-11-27 score". On that screen
   +50 is the talk box and +54 the speaker's number (names at 0052AFBC).
 
@@ -432,6 +435,21 @@ Read by `src/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   section 2401): leaves give string number and item number (01 sounds, 02
   wave sets, 03 banks, 06 groups).
 
+## Charging Chicken (from the code, 2027-01-01; not seen live)
+
+- Scene kind 4F2A24, update 001ED938, its Tickflow commands 00165744.
+- +644 the step: 2 waits for the button, 3 charging (001EF75C), 4 on let go.
+- +645 the blocks of the road, four for each beat. +648 how long the button is
+  held, +64C how long is right: floats, 48 a beat.
+- The timer is a picture, "number", at +2B8: the beats less the whole beats
+  held (001EDAC0), from the press until a beat after zero. Its size (+5C) goes
+  to 0 where the player has to count alone. +800: 0 when it doesn't show at all.
+- Let go: step 4, and +648 stays as it was (001EFB08). Too early to drive: step 9
+  and +648 is 0 again.
+- The music: [0054F024] + 10C the ticks each frame, +110 all of them so far
+  (00116880), floats. The charge grows by +10C too.
+- Flow Balls in a file: +2DC6, two bytes (00257AFC), after the coins at +2DC4.
+
 ## Touch buttons (from the code, confirmed by hand 2026-11-28)
 
 - The touch: [0054EFC8] + 8 (the input object's second part): +18 and +24
@@ -510,6 +528,17 @@ Read by `src/game/cafe.py`, `shop.py`, `museum.py` and `collection.py`. In all o
   waiting sound ("Touch buttons") has them too: +14 pitch, +18 side.
 - Seen live: SE_KETTEI_SMALL put in the waiting list with side -1 and 1
   played with -1 and 1 at +CC.
+
+## Samples in a group file (from the game file, 2027-01-01)
+
+- A sound effect's name leads to a short score, that to a bank, and the bank to
+  a sample in a wave archive. The archives are in sound/group/*.bcgrp.
+  `src/game/samples.py` takes one sample out, by group, archive and number.
+- GROUP_COMMON_VOICE_EN, archive 1373, the same in both versions: 0 to 3 the
+  practice woman's "one" to "four" (SE_WOMAN_COUNT1_EN to 4), 4 and 5 a high and
+  a low "hai". SE_WOMAN_HAI_EN picks one of those two at random.
+- The versus game counts with the same recordings (SE_VS_EN_COUNT), the first
+  and third a semitone higher.
 
 ## Sound files (seen live 2026-12-29)
 

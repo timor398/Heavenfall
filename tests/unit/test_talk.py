@@ -7,7 +7,8 @@ import types
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from made_up import HAVE_GAME, HEAP, SCENE  # noqa: E402
+import made_up  # noqa: E402
+from made_up import HAVE_GAME, HEAP, SCENE, box  # noqa: E402
 
 if HAVE_GAME:
     import system
@@ -43,6 +44,7 @@ class Place(Menu if HAVE_GAME else object):
 @unittest.skipUnless(HAVE_GAME, "needs the game file")
 class TalkTests(unittest.TestCase):
     def setUp(self):
+        self.beside, self.text = layers.beside, panes.text
         self.shown = {}         # box -> words, on the talk's screen
         for owner, name, new in ((panes, "is_pane", lambda mem, pane: pane == PANE_AT),
                                  (panes, "name", lambda mem, pane: "T_window"),
@@ -102,6 +104,16 @@ class TalkTests(unittest.TestCase):
         self.box(talk.ASKS)
         self.assertEqual(self.polls([TalkLine()], 1), [("Rupert, Eh?", True)])
         self.assertIsNone(talk.box(self.memory.now()))      # and a skip leaves it alone
+
+    def test_a_name_that_still_fades_in(self):
+        panes.text = self.text
+        memory = made_up.Memory(V.LIST_SCENE)
+        screen, = memory.screens((1, [box("T_name", "Tibby"), box("T_window", "Huh?")]))
+        name, line = (screen + 0x100 + 0x200 * n for n in (1, 2))
+        memory.put((name + layers.FLAGS + 1, 0), size=1)        # not to be seen yet
+        self.assertEqual(self.beside(memory.now(), line, "T_name"), "Tibby")
+        memory.put((name + layers.FLAGS, 0), size=1)            # a speaker without a name
+        self.assertEqual(self.beside(memory.now(), line, "T_name"), "")
 
     def test_a_second_talk_says_the_name_again(self):
         screens = [TalkLine()]

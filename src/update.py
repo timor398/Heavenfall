@@ -30,7 +30,7 @@ from verticalblank.windows.onlyone import is_running
 
 NEWEST = "https://api.github.com/repos/timor398/Heavenfall/releases/latest"
 ZIP = "Heavenfall.zip"
-EXE = os.path.join("Heavenfall", "Heavenfall.exe")      # in the zip
+EXE = "Heavenfall.exe"      # in the zip, with no folder around it
 WORK = os.path.join(paths.ROOT, "update")       # the download, and what it replaced until the next start
 LOG = os.path.join(paths.ROOT, "update.log")
 ANSWER = 3          # seconds GitHub gets to answer, so a bad connection doesn't keep the player waiting
@@ -135,7 +135,7 @@ def download(address, digest):
         z.extractall(new)
     if not os.path.isfile(os.path.join(new, EXE)):
         raise ValueError("the download has no " + EXE)
-    return os.path.join(new, os.path.dirname(EXE))
+    return new
 
 
 def files(folder):

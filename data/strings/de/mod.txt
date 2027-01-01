@@ -59,6 +59,10 @@ setting_map_picture	Beschreibung der Karte
 setting_map_picture_about	wie der Ort aussieht, an dem du bist, wenn du die Karte öffnest
 setting_bubbles	Sprechblasen in Spielen
 setting_bubbles_about	was ein Spiel beim Spielen schreibt, etwa Gesprochenes und Liedtexte
+setting_practice_count	verbleibende Male beim Üben
+setting_practice_count_about	wie oft du es noch machen musst, etwa Noch 4-mal, und Geschafft!, wenn du fertig bist
+setting_charge_timer	Heizende Hühnchen!: Timer
+setting_charge_timer_about	die Zahl, die herunterzählt, während du die Taste hältst
 setting_hints	Tastenhinweise
 setting_hints_about	welche Taste was macht, wo das Spiel es zeigt
 setting_touch_buttons	Touch-Schaltflächen
@@ -69,6 +73,7 @@ setting_positions	Positionen
 setting_positions_about	wo du in einem Menü bist, zum Beispiel 3 von 10
 setting_star_beep	Beatstern-Piepton
 setting_star_beep_volume	Lautstärke des Beatstern-Pieptons
+setting_charge_timer_volume	Lautstärke der Klänge in Heizende Hühnchen!
 setting_star_beep_about	kurz vor dem Druck, der ihn bringt
 setting_sick_beats	Kranke Beats: Lachen von der Seite
 setting_sick_beats_about	jedes Virus lacht von dort, woher es kommt, oben höher und unten tiefer
@@ -76,6 +81,7 @@ setting_updates	nach Updates suchen
 setting_updates_about	fragt GitHub beim Start des Mods nach einer neueren Version
 # F1, the mod's keys that work now: what each does, and the key.
 action_coins	Münzen
+action_flow_balls	Rhythmuskugeln
 action_next_touch	nächste Touch-Schaltfläche
 action_previous_touch	vorherige Touch-Schaltfläche
 action_tap_touch	Touch-Schaltfläche antippen

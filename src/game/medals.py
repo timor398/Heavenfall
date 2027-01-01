@@ -12,6 +12,7 @@ STATE = 0x1CB4                          # in a file: one byte per game
 SCORE, SCORE_SCALE = 0x2234, (0x147B, 19)   # in a file: two bytes per game, below 0 if never played
 MARKS, MARKS_SIZE = 0x2434, 0x10        # in a file: eight marks of two bytes per game
 STAR_AT = 5                             # in the judges: which of those marks is the star's
+FLOW_BALLS = 0x2DC6                     # in a file: how many the player has (two bytes; 00257AFC)
 GAMES = 0x68
 # The state -> names in data/strings: icon_clear, icon_medal (gold),
 # icon_perfect (platinum). No picture for the others: Try Again, not played.
@@ -23,6 +24,13 @@ def file(mem):
     save = mem.pointer(SAVE)
     played = mem.u32(save + FILE) if save else None
     return None if played is None or played > 3 else save + played * FILE_SIZE
+
+
+
+def flow_balls(mem):
+    """How many Flow Balls the player has, None while no file is played."""
+    played = None if scene.current(mem, system.VERSION.TITLE_SCENE) else file(mem)
+    return None if played is None else mem.uint(played + FLOW_BALLS, 2)
 
 
 def state(mem, game):
