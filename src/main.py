@@ -14,7 +14,7 @@ except ModuleNotFoundError:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
 import paths  # noqa: E402,F401
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 if __name__ == "__main__":
     # Never played in an emulator, or more than one version and none runs: wait for the game, and say so.
