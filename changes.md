@@ -2,6 +2,12 @@
 
 What is new in each version of Heavenfall, for players.
 
+## Next version
+
+### New features
+
+### Bug fixes
+
 ## 1.1.0
 
 ### New features
